@@ -157,6 +157,7 @@ def cok_islevli_satirlar(satirlar, tanim, liste_fiyatlari, sozluk):
 
 
 DEGISIM_ESIGI = 0.05   # liste fiyatı medyanında %5'ten küçük fark "aynı" sayılır
+ORNEKLEM_FARKI = 0.25  # ürün sayıları %25'ten fazla farklıysa karşılaştırma kesin hüküm vermez
 
 
 def onceki_tarama(yol=ortak.KOK / "data" / "web-fiyat-taramasi.csv"):
@@ -191,6 +192,18 @@ def fiyat_degisimi(urun, site, satirlar, onceki):
     not_.update({"onceki_medyan": eski_medyan, "onceki_n": int(float(eski["n"])),
                  "degisim_yuzde": round(oran * 100, 1),
                  "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)"})
+    # Örneklemler farklıysa (ör. önceki tarama yalnız ilk sayfa: n 24, bugün 99; ya da önceki
+    # taramada abajurlar yoktu) medyan farkı fiyattan değil, karşılaştırılan ürün kümesinden
+    # gelebilir; kesin hüküm ("düştü, kalıcı olabilir") verilmez.
+    onceki_n, bugun_n = not_["onceki_n"], len(satirlar)
+    if onceki_n and abs(bugun_n - onceki_n) / onceki_n > ORNEKLEM_FARKI:
+        ek = f"örneklem farklı (önceki {onceki_n}, bugün {bugun_n} ürün)"
+        if abs(oran) < DEGISIM_ESIGI:
+            not_["neden"] = f"Liste fiyatı önceki taramayla aynı düzeyde; {ek}."
+        else:
+            not_["neden"] = (f"Liste fiyatı medyanı {eski_medyan:.2f} → {liste_medyan:.2f} TL; {ek}, "
+                             f"fark fiyattan değil örneklemden olabilir.")
+        return not_
     if abs(oran) < DEGISIM_ESIGI:
         not_["neden"] = (f"Kampanyalı fiyat (liste fiyatı medyanı {liste_medyan:.2f} TL); normal fiyat değişmedi."
                          if kampanyali else "Liste fiyatı önceki taramayla aynı düzeyde.")

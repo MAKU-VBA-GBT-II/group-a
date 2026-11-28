@@ -168,12 +168,18 @@ class Isleme(unittest.TestCase):
         self.assertEqual(satirlar[0]["eslesme_guveni"], "yuksek")
 
     def test_fiyat_degisimi_onceki_taramayla(self):
-        onceki = {("Şampuan", "Gratis"): {"medyan": "266", "n": "24"}}
+        onceki = {("Şampuan", "Gratis"): {"medyan": "266", "n": "1"}}   # aynı büyüklükte örneklem
         k = lambda f: [kart("Elseve Şampuan 400 ml", ["Elseve Şampuan 400 ml", f], "/a-p-1")]
         self.assertIn("aynı düzeyde", self.isle(k("269,00 TL"), onceki=onceki)[1]["fiyat_degisimi"]["neden"])
         self.assertIn("düştü", self.isle(k("199,00 TL"), onceki=onceki)[1]["fiyat_degisimi"]["neden"])
         self.assertIn("yükseldi", self.isle(k("349,00 TL"), onceki=onceki)[1]["fiyat_degisimi"]["neden"])
         self.assertIn("karşılaştırılamadı", self.isle(k("269,00 TL"), onceki={})[1]["fiyat_degisimi"]["neden"])
+        # Örneklem çok farklıysa (önceki 1, bugün 5 ürün) hüküm verilmez
+        onceki_buyuk = onceki
+        cok = [kart(f"Şampuan {i} 400 ml", [f"Şampuan {i} 400 ml", "199,00 TL"], f"/a-p-{i}") for i in range(5)]
+        neden = self.isle(cok, onceki=onceki_buyuk)[1]["fiyat_degisimi"]["neden"]
+        self.assertIn("örneklem farklı (önceki 1, bugün 5 ürün)", neden)
+        self.assertNotIn("düştü", neden)
 
 
 class Teslim(unittest.TestCase):
