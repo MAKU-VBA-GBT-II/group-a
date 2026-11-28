@@ -1,0 +1,721 @@
+{
+  "baslangic": "2026-11-29T00:52:29+03:00",
+  "site": {
+    "Gratis": {
+      "robots_okundu": "2026-11-29T00:52:30+03:00",
+      "robots_durum": 200,
+      "crawl_delay": null
+    },
+    "IKEA": {
+      "robots_okundu": "2026-11-29T00:54:42+03:00",
+      "robots_durum": 200,
+      "crawl_delay": null
+    }
+  },
+  "kategori": {
+    "Gratis/Nemlendirici": {
+      "site_kategorisi": "Yüz Nemlendirici Gece Kremleri",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/cilt-bakim/yuz-nemlendirici-gece-kremleri-c-5020132",
+          "zaman": "2026-11-29T00:52:30+03:00",
+          "robots": true,
+          "bekleme_sn": 4.1,
+          "durum": 200,
+          "marka_sayisi": 17,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/cilt-bakim/yuz-nemlendirici-gece-kremleri-c-5020132?page=2",
+          "zaman": "2026-11-29T00:52:41+03:00",
+          "robots": true,
+          "bekleme_sn": 4.8,
+          "durum": 200,
+          "okunan": 4
+        }
+      ],
+      "okunan_kart": 28,
+      "haric": {
+        "serum": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Gold&Platinum Ozel Fiyat": 24
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Hada Labo Tokyo Pürüzsüzleştirici ve Nemlendirici Gündüz ve Gece Kremi 50 ml",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "300,00 TL",
+          "karsilastirma": "750,00 TL"
+        },
+        {
+          "ad": "Hada Labo Tokyo Glow Nemlendirici Gece ve Gündüz Kremi 50 ml",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "390,00 TL",
+          "karsilastirma": "975,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Revitalift Lazer X3 Yoğun Yaşlanma Karşıtı Gece Bakım Kremi 50 ml",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "587,50 TL",
+          "karsilastirma": "1.175,50 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {
+        "Gratis'e Özel": 1
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [
+        "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/loreal-paris-yas-uzmani-45-kirisiklik-karsiti-sikilastirici-gece-kremi-50-ml-p-10754248",
+        "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-yogun-nemlendirici-kirisiklik-karsiti-gunduz-gece-kremi-50-ml-p-10327963",
+        "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/olalab-yaslanma-karsiti-yenileyici-nemlendirici-retinol-gece-yuz-kremi-50-ml-p-10211142"
+      ],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 1
+      },
+      "kampanya_bitisleri": [],
+      "satir": 24,
+      "medyan_indirimli": null,
+      "medyan_normal": 564.75,
+      "liste_fiyatimiz": 559.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 24,
+        "liste_fiyati_medyani": 564.75,
+        "onceki_medyan": 560.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 0.8,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı önceki taramayla aynı düzeyde."
+      }
+    },
+    "Gratis/Şampuan": {
+      "site_kategorisi": "Şampuanlar",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301",
+          "zaman": "2026-11-29T00:52:46+03:00",
+          "robots": true,
+          "bekleme_sn": 3.2,
+          "durum": 200,
+          "marka_sayisi": 55,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=2",
+          "zaman": "2026-11-29T00:52:51+03:00",
+          "robots": true,
+          "bekleme_sn": 4.3,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=3",
+          "zaman": "2026-11-29T00:52:57+03:00",
+          "robots": true,
+          "bekleme_sn": 3.7,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=4",
+          "zaman": "2026-11-29T00:53:02+03:00",
+          "robots": true,
+          "bekleme_sn": 3.6,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=5",
+          "zaman": "2026-11-29T00:53:07+03:00",
+          "robots": true,
+          "bekleme_sn": 4.9,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "kuru şampuan": 20,
+        "saç kremi": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Gold&Platinum Ozel Fiyat": 78
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Bee Beauty Mor Şampuan 250 ml",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "71,50 TL",
+          "karsilastirma": "179,00 TL"
+        },
+        {
+          "ad": "Head & Shoulders 2'si 1 Arada İpeksi Yumuşaklık Kepek Karşıtı Şampuan 300 ml",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "139,50 TL",
+          "karsilastirma": "279,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Elseve Turunculaşma Karşıtı Mor Şampuan 200 ml",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "222,50 TL",
+          "karsilastirma": "445,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {
+        "Online Özel": 2
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 1,
+      "elendi": {
+        "fiyat bandı dışı": 2
+      },
+      "kampanya_bitisleri": [],
+      "satir": 78,
+      "medyan_indirimli": null,
+      "medyan_normal": 256.5,
+      "liste_fiyatimiz": 269.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 78,
+        "liste_fiyati_medyani": 256.5,
+        "onceki_medyan": 266.0,
+        "onceki_n": 24,
+        "degisim_yuzde": -3.6,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı önceki taramayla aynı düzeyde; örneklem farklı (önceki 24, bugün 78 ürün)."
+      }
+    },
+    "Gratis/Parfüm": {
+      "site_kategorisi": "Parfüm",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401",
+          "zaman": "2026-11-29T00:53:15+03:00",
+          "robots": true,
+          "bekleme_sn": 4.7,
+          "durum": 200,
+          "marka_sayisi": 60,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=2",
+          "zaman": "2026-11-29T00:53:22+03:00",
+          "robots": true,
+          "bekleme_sn": 3.9,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=3",
+          "zaman": "2026-11-29T00:53:27+03:00",
+          "robots": true,
+          "bekleme_sn": 4.1,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=4",
+          "zaman": "2026-11-29T00:53:32+03:00",
+          "robots": true,
+          "bekleme_sn": 3.1,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=5",
+          "zaman": "2026-11-29T00:53:36+03:00",
+          "robots": true,
+          "bekleme_sn": 3.3,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "deodorant": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Gold&Platinum Ozel Fiyat": 99
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Bee Beauty Lilac Amethyst EDT Kadın Parfüm 50 ml",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "147,50 TL",
+          "karsilastirma": "369,00 TL"
+        },
+        {
+          "ad": "Puccini Lovely Night EDP Kadın Parfüm 100 ml",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "519,50 TL",
+          "karsilastirma": "1.299,00 TL"
+        },
+        {
+          "ad": "Bee Beauty Pink Dream EDT Kadın Parfüm 50 ml",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "147,50 TL",
+          "karsilastirma": "369,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {
+        "Gratis'e Özel": 14,
+        "Online Özel": 21
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 36,
+        "çoklu paket": 1
+      },
+      "kampanya_bitisleri": [],
+      "satir": 99,
+      "medyan_indirimli": null,
+      "medyan_normal": 899.0,
+      "liste_fiyatimiz": 1199.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 99,
+        "liste_fiyati_medyani": 899.0,
+        "onceki_medyan": 1199.0,
+        "onceki_n": 24,
+        "degisim_yuzde": -25.0,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 1199.00 → 899.00 TL; örneklem farklı (önceki 24, bugün 99 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "Gratis/Güneş Kremi": {
+      "site_kategorisi": "Güneş Ürünleri",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516",
+          "zaman": "2026-11-29T00:53:41+03:00",
+          "robots": true,
+          "bekleme_sn": 4.6,
+          "durum": 200,
+          "marka_sayisi": 58,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=2",
+          "zaman": "2026-11-29T00:53:47+03:00",
+          "robots": true,
+          "bekleme_sn": 3.6,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=3",
+          "zaman": "2026-11-29T00:53:52+03:00",
+          "robots": true,
+          "bekleme_sn": 3.1,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=4",
+          "zaman": "2026-11-29T00:53:56+03:00",
+          "robots": true,
+          "bekleme_sn": 3.9,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=5",
+          "zaman": "2026-11-29T00:54:03+03:00",
+          "robots": true,
+          "bekleme_sn": 3.5,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "bronzlaştırıcı": 2,
+        "baş isim: nemlendirici": 1,
+        "fondöten": 1
+      },
+      "kararsiz": [
+        {
+          "ad": "Nivea Q10 Power Kırışıklık Karşıtı ve Sıkılaştırıcı Gündüz Yüz Bakım Kremi 50 ml",
+          "url": "https://www.gratis.com/yuz-gunes-kremleri/nivea-q10-power-kirisiklik-karsiti-ve-sikilastirici-gunduz-yuz-bakim-kremi-50-ml-p-10029685"
+        },
+        {
+          "ad": "Nivea Luminous630 Thiamidol Etkili Leke Karşıtı Gündüz Yüz Kremi 40 ml",
+          "url": "https://www.gratis.com/yuz-gunes-kremleri/nivea-luminous630-thiamidol-etkili-leke-karsiti-gunduz-yuz-kremi-40-ml-p-10570807"
+        }
+      ],
+      "kosullu_fiyat": {
+        "Gold&Platinum Ozel Fiyat": 87
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Skin1004 Madagascar Centella Hyalu-Cica Silky-Fit Güneş Stiği SPF 50+ PA++++ 20 gr",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "385,00 TL",
+          "karsilastirma": "1.080,00 TL"
+        },
+        {
+          "ad": "rom&nd Zero Sun Clean 50+SPF Güneş Kremi 50 ml 01 Fresh",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "279,50 TL",
+          "karsilastirma": "699,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Revitalift Clinical SPF 50+ Günlük Yüksek UV Korumalı Yüz Güneş Kremi 50 ml",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "449,50 TL",
+          "karsilastirma": "899,50 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {
+        "Gratis'e Özel": 10,
+        "Korean Beauty": 5,
+        "Online Özel": 7
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [
+        "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagaskar-centella-hyaluronik-asit-iceren-su-bazli-50-spf-gunes-serumu-2li-50-ml-50-ml-p-10213027",
+        "https://www.gratis.com/gunes-spreyleri/nivea-sun-spf50-gunes-koruyucu-ve-ferahlik-vucut-spreyi-200-ml-p-10001354",
+        "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-hyalucica-su-bazli-50-spf-pa-gunes-kremi-100-ml-p-10213026",
+        "https://www.gratis.com/gunes-spreyleri/nivea-sun-spf50-gunes-koruyucu-ve-bronzluk-gunes-kremi-sprey-200-ml-p-10017002",
+        "https://www.gratis.com/gunes-kremleri/hada-labo-tokyo-sun-gunes-losyonu-50spf-200-ml-p-10431818",
+        "https://www.gratis.com/yuz-gunes-kremleri/bee-beauty-gunesten-koruyucu-ve-ton-esitleyici-pembe-yuz-kremi-50spf-50-ml-p-10396669",
+        "https://www.gratis.com/bebek-cocuk-gunes-kremleri/nivea-sun-bebek-spf50-koruma-ve-bakim-hassas-cilt-cocuk-gunes-kremi-sprey-200-ml-p-10028917"
+      ],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 3
+      },
+      "kampanya_bitisleri": [],
+      "satir": 87,
+      "medyan_indirimli": null,
+      "medyan_normal": 651.0,
+      "liste_fiyatimiz": 619.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 87,
+        "liste_fiyati_medyani": 651.0,
+        "onceki_medyan": 625.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 4.2,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı önceki taramayla aynı düzeyde; örneklem farklı (önceki 24, bugün 87 ürün)."
+      }
+    },
+    "Gratis/Ruj": {
+      "site_kategorisi": "Ruj",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101",
+          "zaman": "2026-11-29T00:54:08+03:00",
+          "robots": true,
+          "bekleme_sn": 3.4,
+          "durum": 200,
+          "marka_sayisi": 25,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=2",
+          "zaman": "2026-11-29T00:54:13+03:00",
+          "robots": true,
+          "bekleme_sn": 4.7,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=3",
+          "zaman": "2026-11-29T00:54:19+03:00",
+          "robots": true,
+          "bekleme_sn": 4.5,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=4",
+          "zaman": "2026-11-29T00:54:25+03:00",
+          "robots": true,
+          "bekleme_sn": 4.6,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=5",
+          "zaman": "2026-11-29T00:54:31+03:00",
+          "robots": true,
+          "bekleme_sn": 3.3,
+          "durum": 200,
+          "tekrar_deneme": true,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "dudak balmı": 6
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Gold&Platinum Ozel Fiyat": 94
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 163 Ice Mocha",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "63,50 TL",
+          "karsilastirma": "159,00 TL"
+        },
+        {
+          "ad": "Beaulis Must Have It Mini Mat Ruj Kiti 227 Favourites",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "74,00 TL",
+          "karsilastirma": "185,00 TL"
+        },
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 194 Heartbreaker",
+          "etiket": "Gold&Platinum Ozel Fiyat",
+          "fiyat": "63,50 TL",
+          "karsilastirma": "159,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {
+        "Gratis'e Özel": 7,
+        "Online Özel": 1
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 3
+      },
+      "kampanya_bitisleri": [],
+      "satir": 94,
+      "medyan_indirimli": null,
+      "medyan_normal": 384.5,
+      "liste_fiyatimiz": 379.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 94,
+        "liste_fiyati_medyani": 384.5,
+        "onceki_medyan": 379.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 1.5,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı önceki taramayla aynı düzeyde; örneklem farklı (önceki 24, bugün 94 ürün)."
+      }
+    },
+    "IKEA/Masa Lambası": {
+      "site_kategorisi": "Masa Lambaları",
+      "iz": [
+        {
+          "adres": "https://www.ikea.com.tr/kategori/masa-lambalari",
+          "zaman": "2026-11-29T00:54:42+03:00",
+          "robots": true,
+          "bekleme_sn": 4.4,
+          "durum": 200,
+          "yuklemeler": [
+            {
+              "kart": 24,
+              "zaman": "2026-11-29T00:54:50+03:00",
+              "sonraki_bekleme_sn": 5.0
+            },
+            {
+              "kart": 48,
+              "zaman": "2026-11-29T00:55:00+03:00",
+              "sonraki_bekleme_sn": 5.0
+            },
+            {
+              "kart": 93,
+              "zaman": "2026-11-29T00:55:08+03:00",
+              "sonraki_bekleme_sn": 3.3
+            }
+          ],
+          "okunan": 93
+        }
+      ],
+      "okunan_kart": 93,
+      "haric": {},
+      "kararsiz": [],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 73
+      },
+      "kampanya_bitisleri": [
+        {
+          "ad": "TERTIAL çalışma lambası",
+          "url": "https://www.ikea.com.tr/urun/tertial-koyu-gri-calisma-lambasi-50355395",
+          "bitis": "2026-11-29",
+          "liste": 1399.0,
+          "indirimli": 1199.0
+        }
+      ],
+      "satir": 93,
+      "medyan_indirimli": 1199.0,
+      "medyan_normal": 1999.0,
+      "liste_fiyatimiz": 399.0,
+      "uyari": "medyan liste fiyatımızdan %50'den fazla sapıyor",
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 1,
+        "normal": 92,
+        "liste_fiyati_medyani": 1999.0,
+        "onceki_medyan": 1699.0,
+        "onceki_n": 52,
+        "degisim_yuzde": 17.7,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 1699.00 → 1999.00 TL; örneklem farklı (önceki 52, bugün 93 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    }
+  },
+  "basarisiz": [],
+  "bitis": "2026-11-29T00:55:16+03:00",
+  "cok_islevli": [
+    {
+      "ad": "The Purest Solutions Görünmez UV Koruması Günlük Yoğun Nemlendirici SPF 50+ 50 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/the-purest-solutions-gorunmez-uv-korumasi-gunluk-yogun-nemlendirici-spf-50-50-ml-p-10072927",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "Loreal Paris Revitalift Hyalüronik Asit İçeren Dolgunlaştırıcı Hafif Yapılı SPF30 Korumalı Nemlendirici Yüz Kremi 40 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-hyaluronik-asit-iceren-dolgunlastirici-hafif-yapili-spf30-korumali-nemlendirici-yuz-kremi-40-ml-p-10216467",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "She Vec Just Protected From Sun Nemlendirici, Onarıcı ve Aydınlatıcı 50+SPF Güneş Kremi 50 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/she-vec-just-protected-from-sun-nemlendirici-onarici-ve-aydinlatici-50-spf-gunes-kremi-50-ml-p-10215119",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "Simple Güneş Koruyucu SPF15 Nemlendirici Krem 125 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/simple-gunes-koruyucu-spf15-nemlendirici-krem-125-ml-p-10214911",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "Neutrogena Hydro Boost SPF 50 Güneş Koruyucu Nemlendirici 50 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-hydro-boost-spf-50-gunes-koruyucu-nemlendirici-50-ml-p-10203087",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "Neutrogena Collagen Bank Nemlendirici Gündüz Kremi 30SPF 50 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-collagen-bank-nemlendirici-gunduz-kremi-30spf-50-ml-p-10213281",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "The Ceel Pirinç Sütü Nemlendirici Aydınlatıcı ve Leke Karşıtı Ton Eşitleyici 50+SPF Yüz Güneş Kremi",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/the-ceel-pirinc-sutu-nemlendirici-aydinlatici-ve-leke-karsiti-ton-esitleyici-50-spf-yuz-gunes-kremi-p-10218676",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "Ziaja Satin Glow Nemlendirici SPF30 Gündüz Kremi 50 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/ziaja-satin-glow-nemlendirici-spf30-gunduz-kremi-50-ml-p-10219228",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    }
+  ],
+  "teslim": {
+    "zaman": "2026-11-29T00:55:24+03:00",
+    "sonuc": "gecti",
+    "dosya": "data/ajan1-cikti.csv",
+    "md5": "728c538dfec1ac0ec9fedbe170649f8f",
+    "satir": 483,
+    "tekil_urun": 475,
+    "cok_islevli": {
+      "https://www.gratis.com/yuz-gunes-kremleri/the-purest-solutions-gorunmez-uv-korumasi-gunluk-yogun-nemlendirici-spf-50-50-ml-p-10072927": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-hyaluronik-asit-iceren-dolgunlastirici-hafif-yapili-spf30-korumali-nemlendirici-yuz-kremi-40-ml-p-10216467": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/she-vec-just-protected-from-sun-nemlendirici-onarici-ve-aydinlatici-50-spf-gunes-kremi-50-ml-p-10215119": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/simple-gunes-koruyucu-spf15-nemlendirici-krem-125-ml-p-10214911": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-hydro-boost-spf-50-gunes-koruyucu-nemlendirici-50-ml-p-10203087": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-collagen-bank-nemlendirici-gunduz-kremi-30spf-50-ml-p-10213281": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/the-ceel-pirinc-sutu-nemlendirici-aydinlatici-ve-leke-karsiti-ton-esitleyici-50-spf-yuz-gunes-kremi-p-10218676": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/ziaja-satin-glow-nemlendirici-spf30-gunduz-kremi-50-ml-p-10219228": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    "elenmeyen_satir": 364,
+    "urun_basina": {
+      "Nemlendirici": 32,
+      "Şampuan": 78,
+      "Parfüm": 99,
+      "Güneş Kremi": 87,
+      "Ruj": 94,
+      "Masa Lambası": 93
+    },
+    "en_eski_cekilme": "2026-11-29T00:52:30+03:00",
+    "ajan1_tazelik_sonu": "2026-11-30T00:52:30+03:00",
+    "ajan2_ajan3_72_saat_sonu": "2026-12-02T00:52:30+03:00",
+    "eksik_urunler": [],
+    "sorunlar": []
+  }
+}
