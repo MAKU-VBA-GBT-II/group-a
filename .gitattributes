@@ -1,0 +1,3 @@
+# Veri dosyaları her işletim sisteminde LF ile çıkarılır; MD5 kontrolleri satır sonuna bağlı (#131)
+*.csv text eol=lf
+*.json text eol=lf
