@@ -145,6 +145,30 @@ class SemaninOnayNotlari(unittest.TestCase):
         self.assertEqual([s for _, s in ortak.bas_isimler(
             "Orien Men 2'si 1 Arada Dökülme Karşıtı Şampuan & Duş Jeli 400 ml", self.S)], ["Şampuan", "başka"])
 
+    def test_bagractan_once_urun_adi(self):
+        # Sema'nın #129 notu: bağlaçtan önceki parça ürün adıyla bitiyorsa iki ürün vardır
+        for ad in ["X Şampuan ve Canlandırıcı Duş Jeli 400 ml", "X Şampuan & Erkek Duş Jeli 400 ml"]:
+            self.assertEqual(self.e("Şampuan", ad), ("dahil", True))
+        # "-ıcı" ile biten ad sıfat olabilir; bu ad bölünmez, bir güneş kremidir
+        ad = "X Nemlendirici ve Aydınlatıcı Güneş Kremi 50 ml"
+        self.assertEqual(self.e("Nemlendirici", ad), ("haric", "baş isim: güneş"))
+        self.assertEqual(self.e("Güneş Kremi", ad), ("dahil", True))
+
+    def test_adet_coklu_paket(self):
+        g = lambda ad: ortak.eleme_gerekcesi("Şampuan", ad, 300, 300, "var")
+        self.assertEqual(g("Old Spice 2 si 1 Arada Captain 400 ml 6 Adet Duş Jeli ve Şampuan"), "çoklu paket")
+        self.assertEqual(g("X Şampuan 12 Adet"), "çoklu paket")
+        self.assertEqual(g("X Şampuan 400 ml 1 Adet"), "")                   # tek ürün
+
+    def test_hediye_karsilastirmayi_etkilemez(self):
+        # Hilal'in #129 kararı: hediye ürünün fiyatı ve türü asıl ürünün kategorisini etkilemez
+        self.assertEqual(self.e("Şampuan", "X Şampuan 400 ml Duş Jeli Hediyeli"), ("dahil", True))
+        self.assertEqual(self.e("Şampuan", "X Şampuan 400 ml + Saç Kremi Hediyeli"), ("dahil", True))
+        self.assertEqual(self.e("Şampuan", "X ŞAMPUAN 400 ML (DUŞ JELİ HEDİYELİ)"), ("dahil", True))
+        g = lambda ad: ortak.eleme_gerekcesi("Parfüm", ad, 300, 300, "var")
+        self.assertEqual(g("X Parfüm EDP 50 ml + 10 ml Hediye"), "")           # set değil
+        self.assertEqual(g("Illusione Lumiere Gift Set (EDP Parfüm 50 ml + Duş Jeli 200 ml)"), "çoklu paket")
+
 
 class ElemeVeBirim(unittest.TestCase):
     def test_coklu_paket(self):
