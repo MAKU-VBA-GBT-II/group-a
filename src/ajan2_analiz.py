@@ -133,6 +133,19 @@ def csv_oku(yol):
 
 def alma(girdi, katalog_yolu, referans):
     """Ajan 1 CSV'sini kontrol eder. Uymazsa Red, uyarsa satırları döner."""
+    satirlar = _girdi_oku(girdi)
+    katalog = {s["urun"]: s for s in csv_oku(katalog_yolu)[1]}
+    sorunlar = []
+    gorulen = {}  # (bizim_urun, urun_url) → ilk satır; eşleşme tanımları karar 9
+    for no, satir in enumerate(satirlar, 2):
+        sorunlar += _satir_sorunlari(satir, f"satir[{no}]", no, katalog, gorulen, referans)
+    if sorunlar:
+        raise Red(_red_gerekcesi(sorunlar, referans), sorunlar)
+    return satirlar, katalog
+
+
+def _girdi_oku(girdi):
+    """Dosya okunur, başlık 19 sütunlu sözleşmeyle aynı ve en az bir satır olmalı."""
     try:
         baslik, satirlar = csv_oku(girdi)
     except (OSError, UnicodeDecodeError, csv.Error) as hata:
@@ -141,69 +154,96 @@ def alma(girdi, katalog_yolu, referans):
         raise Red("Başlık 19 sütunlu sözleşme sırasıyla eşleşmiyor.", ["girdi"])
     if not satirlar:
         raise Red("Girdide hiç rakip satırı yok.", ["girdi"])
-    katalog = {s["urun"]: s for s in csv_oku(katalog_yolu)[1]}
+    return satirlar
 
+
+def _satir_sorunlari(satir, yol, no, katalog, gorulen, referans):
+    """Bir satırın sorunlu alanları, sözleşmedeki kontrol sırasıyla."""
+    if None in satir or any(v is None for v in satir.values()):
+        return [yol]  # sütun sayısı tutmuyor; alan alan bakılamaz
+    sorunlar = _alan_sorunlari(satir, yol, katalog)
+    sorunlar += _fiyat_sorunlari(satir, yol)
+    if satir["elendi"].strip() and satir["elendi"].strip() not in ELENDI_GEREKCELERI:
+        sorunlar.append(f"{yol}.elendi")
+    sorunlar += _adres_sorunlari(satir, yol, no, gorulen)
+    if satir["bulma_yolu"] and not BULMA_YOLU.match(satir["bulma_yolu"]):
+        sorunlar.append(f"{yol}.bulma_yolu")
+    if not _ham_fiyat_tutarli(satir):
+        sorunlar.append(f"{yol}.ham_fiyat_metni")
+    if satir["cekilme_zamani"] and not _zaman_gecerli(satir["cekilme_zamani"], referans):
+        sorunlar.append(f"{yol}.cekilme_zamani")
+    return sorunlar
+
+
+def _alan_sorunlari(satir, yol, katalog):
+    """Zorunlu alanlar dolu, değerler izinli kümede, ürün katalogda ve kategorisi aynı."""
+    sorunlar = [f"{yol}.{alan}" for alan in ALANLAR
+                if alan not in ISTEGE_BAGLI and not satir[alan].strip()]
+    sorunlar += [f"{yol}.{alan}" for alan, izinli in DEGER_KUMELERI.items()
+                 if satir[alan] and satir[alan] not in izinli]
+    urun = katalog.get(satir["bizim_urun"])
+    if satir["bizim_urun"] and (urun is None or urun["kategori"] != satir["kategori"]):
+        sorunlar.append(f"{yol}.bizim_urun")
+    return sorunlar
+
+
+def _fiyat_sorunlari(satir, yol):
+    """Liste fiyatı sayı; indirimli fiyat sayı, listeden düşük ve fiyat türü liste değil."""
     sorunlar = []
-    gorulen = {}  # (bizim_urun, urun_url) → ilk satır; eşleşme tanımları karar 9
-    for no, satir in enumerate(satirlar, 2):
-        yol = f"satir[{no}]"
-        if None in satir or any(v is None for v in satir.values()):
-            sorunlar.append(f"{yol}")
-            continue
-        for alan in ALANLAR:
-            if alan not in ISTEGE_BAGLI and not satir[alan].strip():
-                sorunlar.append(f"{yol}.{alan}")
-        for alan, izinli in DEGER_KUMELERI.items():
-            if satir[alan] and satir[alan] not in izinli:
-                sorunlar.append(f"{yol}.{alan}")
-        urun = katalog.get(satir["bizim_urun"])
-        if satir["bizim_urun"] and (urun is None or urun["kategori"] != satir["kategori"]):
-            sorunlar.append(f"{yol}.bizim_urun")
-        liste = _fiyat(satir["liste_fiyati"])
-        if satir["liste_fiyati"] and liste is None:
-            sorunlar.append(f"{yol}.liste_fiyati")
-        if satir["indirimli_fiyat"]:
-            indirim = _fiyat(satir["indirimli_fiyat"])
-            if indirim is None or (liste is not None and indirim >= liste) or satir["fiyat_turu"] == "liste":
-                sorunlar.append(f"{yol}.indirimli_fiyat")
-        if satir["elendi"].strip() and satir["elendi"].strip() not in ELENDI_GEREKCELERI:
-            sorunlar.append(f"{yol}.elendi")
-        if satir["urun_url"] and (not _urun_sayfasi(satir["urun_url"])
-                                  or not _site_uyumlu(satir["urun_url"], satir["rakip_site"],
-                                                      satir["arac"] == SENTETIK_ARAC)):
-            sorunlar.append(f"{yol}.urun_url")
-        if satir["urun_url"]:
-            # Aynı adres farklı ürünümüzle geçebilir (çok işlevli); aynı ürünümüzle tekrarı
-            # medyana iki kez girer, hatadır.
-            anahtar = (satir["bizim_urun"], satir["urun_url"].strip())
-            if anahtar in gorulen and f"{yol}.urun_url" not in sorunlar:
-                sorunlar.append(f"{yol}.urun_url")
-            gorulen.setdefault(anahtar, no)
-        if satir["bulma_yolu"] and not BULMA_YOLU.match(satir["bulma_yolu"]):
-            sorunlar.append(f"{yol}.bulma_yolu")
-        karsilastirma = _fiyat(satir["indirimli_fiyat"]) if satir["indirimli_fiyat"] else liste
-        if satir["ham_fiyat_metni"] and karsilastirma is not None \
-                and _ham_fiyat(satir["ham_fiyat_metni"]) != karsilastirma:
-            sorunlar.append(f"{yol}.ham_fiyat_metni")
-        if satir["cekilme_zamani"]:
-            try:
-                zaman = datetime.fromisoformat(satir["cekilme_zamani"])
-                if zaman.utcoffset() != timedelta(hours=3):
-                    raise ValueError("saat dilimi +03:00 değil")
-                if not timedelta() <= referans - zaman <= BAYATLIK:
-                    raise ValueError("72 saatten eski ya da gelecekte")
-            except (TypeError, ValueError):
-                sorunlar.append(f"{yol}.cekilme_zamani")
+    liste = _fiyat(satir["liste_fiyati"])
+    if satir["liste_fiyati"] and liste is None:
+        sorunlar.append(f"{yol}.liste_fiyati")
+    if satir["indirimli_fiyat"]:
+        indirim = _fiyat(satir["indirimli_fiyat"])
+        if indirim is None or (liste is not None and indirim >= liste) or satir["fiyat_turu"] == "liste":
+            sorunlar.append(f"{yol}.indirimli_fiyat")
+    return sorunlar
 
-    if sorunlar:
-        bayat = [a for a in sorunlar if a.endswith(".cekilme_zamani")]
-        if bayat and len(bayat) == len(sorunlar):
-            gerekce = (f"{len(bayat)} satırda çekilme zamanı geçersiz, gelecekte ya da "
-                       f"referans zamanından ({referans.isoformat()}) 72 saatten eski.")
-        else:
-            gerekce = f"{len(sorunlar)} alan sözleşmeye uymuyor (eksik, bozuk ya da izinli değer dışı)."
-        raise Red(gerekce, sorunlar)
-    return satirlar, katalog
+
+def _adres_sorunlari(satir, yol, no, gorulen):
+    """Adres doğrudan ürün sayfası ve rakip siteye ait; aynı ürünümüzle tekrar etmiyor."""
+    adres = satir["urun_url"]
+    if not adres:
+        return []
+    gecersiz = not _urun_sayfasi(adres) or not _site_uyumlu(adres, satir["rakip_site"],
+                                                           satir["arac"] == SENTETIK_ARAC)
+    # Aynı adres farklı ürünümüzle geçebilir (çok işlevli); aynı ürünümüzle tekrarı
+    # medyana iki kez girer, hatadır.
+    anahtar = (satir["bizim_urun"], adres.strip())
+    tekrar = anahtar in gorulen
+    gorulen.setdefault(anahtar, no)
+    return [f"{yol}.urun_url"] if gecersiz or tekrar else []
+
+
+def _ham_fiyat_tutarli(satir):
+    """Ham fiyat metni, karşılaştırma fiyatıyla (indirimli varsa o, yoksa liste) aynı mı?"""
+    if satir["indirimli_fiyat"]:
+        karsilastirma = _fiyat(satir["indirimli_fiyat"])
+    else:
+        karsilastirma = _fiyat(satir["liste_fiyati"])
+    if not satir["ham_fiyat_metni"] or karsilastirma is None:
+        return True
+    return _ham_fiyat(satir["ham_fiyat_metni"]) == karsilastirma
+
+
+def _zaman_gecerli(metin, referans):
+    """Çekilme zamanı +03:00 ile yazılmış, gelecekte değil ve 72 saatten eski değil."""
+    try:
+        zaman = datetime.fromisoformat(metin)
+        if zaman.utcoffset() != timedelta(hours=3):
+            return False
+        return timedelta() <= referans - zaman <= BAYATLIK
+    except (TypeError, ValueError):
+        return False
+
+
+def _red_gerekcesi(sorunlar, referans):
+    """Tüm sorunlar çekilme zamanıysa bayatlık gerekçesi, değilse genel sözleşme gerekçesi."""
+    bayat = [a for a in sorunlar if a.endswith(".cekilme_zamani")]
+    if bayat and len(bayat) == len(sorunlar):
+        return (f"{len(bayat)} satırda çekilme zamanı geçersiz, gelecekte ya da "
+                f"referans zamanından ({referans.isoformat()}) 72 saatten eski.")
+    return f"{len(sorunlar)} alan sözleşmeye uymuyor (eksik, bozuk ya da izinli değer dışı)."
 
 
 def _urun_sayfasi(adres):
