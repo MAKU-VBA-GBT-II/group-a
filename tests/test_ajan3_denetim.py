@@ -349,6 +349,23 @@ class Ajan3Test(unittest.TestCase):
         self.assertIn(a3.CANLI_KAYDI, rapor["gecen_kontroller"])
         self.assertEqual(rapor["urunler"][0]["canli_kontrol"][0]["sayfa_fiyati_tl"], 239.0)
 
+    def test_maliyet_yokken_gecerli_canli_kayit_ara_raporda_gorunur(self):
+        simdi = self.gercek_veri()
+        self.assertEqual(self.calistir(None, fiyat=[("Şampuan", "250.00")],
+                                       canli=[self.sampuan_kontrolu(simdi)]), 3)
+        rapor = self.oku("rapor.json")
+        self.assertIn(a3.CANLI_KAYDI, rapor["gecen_kontroller"])
+        self.assertEqual(rapor["yapilmayan_kontroller"], ["kâr eşiği (bütün kapsam için)"])
+        self.assertEqual(rapor["canli_kontrol"]["Şampuan"][0]["sayfa_fiyati_tl"], 239.0)
+
+    def test_maliyet_yokken_eksik_canli_kayit_da_yazilir(self):
+        self.gercek_veri()
+        self.beklemede_bekle("Şampuan için geçerli elle canlı fiyat kontrol kaydı yok", referans=None,
+                             fiyat=[("Şampuan", "250.00")])
+        rapor = self.oku("rapor.json")
+        self.assertIn(a3.CANLI, rapor["yapilmayan_kontroller"])
+        self.assertNotIn("canli_kontrol", rapor)
+
     def test_gecersiz_canli_kontrol_kaydi_onay_uretmez(self):
         simdi = self.gercek_veri()
         durumlar = {
