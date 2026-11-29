@@ -18,7 +18,7 @@ description: Ajan 3'ün (denetim) son aşaması. Denetim sonucunu nihai rapor ve
 
 Her onay, red ve beklemede çalıştırması `runs/ajan3/` altına komut, referans zamanı ve MD5'li iz bırakır.
 
-Gerçek veride onay için `--canli_kontrol <dosya>` gerekir (`ajan3-isleme`); rapor kaydı ürün altında taşır. Kayıt yoksa (sentetik örnekler) rapor `yapilmayan_kontroller` altında canlı fiyat doğrulamasını yazar.
+Gerçek veride onay için `--canli_kontrol <dosya>` gerekir (`ajan3-isleme`); rapor kaydı ürün altında taşır. Maliyet eksik olsa da kayıt yeterliyse beklemede raporu kaydı `canli_kontrol` altında taşır. Kayıt yoksa (sentetik örnekler) rapor `yapilmayan_kontroller` altında canlı fiyat doğrulamasını yazar.
 
 ## Çalıştırma (sentetik örnekler)
 
@@ -61,3 +61,5 @@ Test: `python3 -m unittest discover -s tests -p 'test_ajan3_denetim.py'`
 28 Kasım 2026: canlı kontrol için kampanya notu Claude ile eklendi, Claude'un bulut ortamında sentetik veriyle test edildi. Prompt özeti: canlı kontrolde fiyatı uyuşmayan `kampanya` satırının red gerekçesine kampanyanın bitmiş olabileceğini ve yeniden toplama gerektiğini ekle; skill'e koşulsuz fiyat kuralını yaz, testini ekle.
 
 28 Kasım 2026: #120 veri kalitesi incelemesi Claude ile uygulandı, Claude'un bulut ortamında sentetik veriyle test edildi. Prompt özeti: onayda karara bağlanmayan ürünleri nihai raporda ve zarf gerekçesinde listele; gerçek veride onay için ürün başına en az 3 farklı rakip sayfasının (azsa hepsinin) canlı kontrol kaydını iste; testlerini, skill metinlerini ve örnek onay çıktısını güncelle.
+
+29 Kasım 2026: Claude ile düzeltildi, Claude'un bulut ortamında test edildi. Prompt özeti: maliyet yokken de canlı fiyat kontrol kaydının yeterliliğini denetle ve ara raporda göster; testini ekle.
