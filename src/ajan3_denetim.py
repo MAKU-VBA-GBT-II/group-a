@@ -515,7 +515,9 @@ def calistir(arg, referans, argv):
         urunler, iliskiler = isleme(satirlar, veri, arg.urun_listesi, arg.siparisler, set(maliyetler or {}))
         oneriler = {u["urun"]: (u["eylem"], Decimal(str(u["sayilar"]["bizim_liste_fiyati"]))) for u in urunler}
         kalemler, eksikler = kar_denetimi(oneriler, fiyatlar, fiyat_sorunlari, maliyetler, maliyet_sorunlari)
-        sayfa = {k["urun"]: canli_sayisi(k["urun"], oneriler[k["urun"]][1], satirlar, canli) for k in kalemler}
+        # Canlı kontrol maliyetten bağımsızdır: fiyat önerilen her ürün (veri_topla dışında) sayılır.
+        sayfa = {ad: canli_sayisi(ad, oneriler[ad][1], satirlar, canli)
+                 for ad in (fiyatlar or {}) if oneriler[ad][0] != "veri_topla"}
         if veri["veri_turu"] != "sentetik_test":  # gerçek veride yeterli elle kontrol kaydı olmadan onay yok
             for ad, (gereken, bakilan) in sayfa.items():
                 if not bakilan:
@@ -531,20 +533,22 @@ def calistir(arg, referans, argv):
     else:
         ortak = {"veri_turu": veri["veri_turu"], "denetim_zamani": referans.isoformat(),
                  "ajan1_csv": {"yol": goreli(arg.ajan1), "md5": arg.ajan1_md5}}
+        canli_tam = bool(sayfa) and all(bakilan >= gereken for gereken, bakilan in sayfa.values())
         if eksikler:
             yaz_json(arg.rapor, {
                 "durum": "beklemede",
                 "bekleme_nedeni": "; ".join(eksikler) + ". Onay verilmedi.",
                 **ortak,
-                "gecen_kontroller": GECEN_KONTROLLER,
-                "yapilmayan_kontroller": ["kâr eşiği (bütün kapsam için)", CANLI],
+                **({"canli_kontrol_dosyasi": goreli(arg.canli_kontrol),
+                    "canli_kontrol": {ad: canli[ad] for ad in sayfa}} if canli_tam and canli else {}),
+                "gecen_kontroller": GECEN_KONTROLLER + ([CANLI_KAYDI] if canli_tam else []),
+                "yapilmayan_kontroller": ["kâr eşiği (bütün kapsam için)"] + ([] if canli_tam else [CANLI]),
                 "urunler": urunler,
                 "iliskiler": iliskiler,
             })
             durum, kod, ciktilar = "beklemede", 3, [arg.rapor]
             print(f"BEKLEMEDE: veri kontrolleri geçti, onay yok: {'; '.join(eksikler)}.")
         else:
-            canli_tam = all(bakilan >= gereken for gereken, bakilan in sayfa.values())
             for k in kalemler:
                 if k["urun"] in canli:
                     k["canli_kontrol"] = canli[k["urun"]]
