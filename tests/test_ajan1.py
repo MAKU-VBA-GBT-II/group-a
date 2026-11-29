@@ -169,6 +169,12 @@ class SemaninOnayNotlari(unittest.TestCase):
         self.assertEqual(g("X Parfüm EDP 50 ml + 10 ml Hediye"), "")           # set değil
         self.assertEqual(g("Illusione Lumiere Gift Set (EDP Parfüm 50 ml + Duş Jeli 200 ml)"), "çoklu paket")
 
+    def test_lip_balm_ruj_degil(self):
+        # Tuana'nın etiketlemesi (29 Kasım geliştirme seti): renkli dudak balmı ruj değildir
+        self.assertEqual(self.e("Ruj", "Golden Rose Glow Kiss Tinted Lip Balm Ruj 02 Strawberry"), ("haric", "lip balm"))
+        self.assertEqual(self.e("Ruj", "Loreal Paris Glow Paradise Balm in Lipstick Işıltı Veren Ruj 112 Pastel Exaltation"),
+                         ("dahil", True))                                    # ruj, balm değil
+
 
 class ElemeVeBirim(unittest.TestCase):
     def test_coklu_paket(self):

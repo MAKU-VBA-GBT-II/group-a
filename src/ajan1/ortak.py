@@ -397,8 +397,11 @@ def eslestir(ad, tanim, site_kategorisi=None, sozluk=None, markalar=(), urun=Non
     """
     ad = hediyesiz(ad)
     okumalar = _iki_kucuk(ad)
+    # Tireden sonraki açıklama ürünü değil kullanımını anlatır ("Lipstick Balm 09 - Moisturizing
+    # Lip Balm"); hariç listesi baş isimde olduğu gibi yalnız asıl ada bakar.
+    asil = {re.split(r"\s[-–]\s", o)[0] for o in okumalar}
     for h in tanim["haric"]:
-        if _var(h, okumalar):
+        if _var(h, asil):
             return "haric", h
     dahil = any(_var(d, okumalar) for d in tanim["dahil"])
     kategori = bool(tanim.get("gratis_kategori") and site_kategorisi == tanim["gratis_kategori"])
