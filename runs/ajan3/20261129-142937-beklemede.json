@@ -1,0 +1,21 @@
+{
+  "arac": "src/ajan3_denetim.py",
+  "komut": "python src/ajan3_denetim.py --girdi data/ajan2-cikti.json --zarf data/ajan2-zarf.json --ajan1 data/ajan1-cikti.csv --ajan1_md5 728c538dfec1ac0ec9fedbe170649f8f --fiyat data/ajan2-onerilen-fiyat.csv --canli_kontrol data/ajan3-canli-kontrol.csv",
+  "baslangic": "2026-11-29T14:29:37+03:00",
+  "referans_zamani": "2026-11-29T14:29:37+03:00",
+  "girdiler": {
+    "data/ajan2-cikti.json": "6b562e403cc6c11083bdbd1936d15548",
+    "data/ajan2-zarf.json": "e2e466ca517c3a27fab1d1aece6ef7ee",
+    "data/ajan1-cikti.csv": "728c538dfec1ac0ec9fedbe170649f8f",
+    "data/urun-listesi-web.csv": "9cabd5a99ae9e0597999b7d494791105",
+    "data/siparisler-web.csv": "628b4351250b4065b9669baf233449e7",
+    "data/ajan2-onerilen-fiyat.csv": "029e762f8b3eddeab4bd75b0b17e30a8",
+    "data/ajan3-canli-kontrol.csv": "91aed77ef87a089731f2b6ec54af3a12"
+  },
+  "sonuc": "beklemede",
+  "cikis_kodu": 3,
+  "cikti": {
+    "data/ajan3-ara-rapor.json": "fa257b30a39e1793ac211085730aaab9"
+  },
+  "bitis": "2026-11-29T14:29:37+03:00"
+}
