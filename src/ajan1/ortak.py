@@ -244,6 +244,7 @@ BASKA_URUNLER = ["pudra", "duş jeli", "allık", "maskara", "oje", "tonik", "yü
                  "conditioner", "bronzer", "bronzlaştırıcı"]
 BIRIMLER = {"ml", "gr", "g", "cm", "mm", "lt", "l", "kg", "adet", "spf", "w", "mah", "x"}
 BAGLAC = re.compile(r"\s(?:&|ve|\+|and)\s|2'?si\s*1\s*arada", re.I)
+ARADA = re.compile(r"2'?si\s*1\s*arada", re.I)
 
 
 def bas_isim_sozlugu(tanimlar, kategori=None):
@@ -286,13 +287,13 @@ def _genel_mi(kelime):
     return any(re.fullmatch(_kelime_deseni(g, g not in INGILIZCE), kelime) for g in GENEL_ISIMLER)
 
 
-def _bas_isim_parca(kelimeler, sozluk):
+def _bas_isim_konum(kelimeler, sozluk):
     """Kelimeleri sondan başa okur; ilk ürün adı baş isimdir (karar 11, adım 3–5).
 
     Genel isimler (krem, serum, sprey...) tek başına baş isim sayılmaz, tür önündeki
     tamlayandan gelir: "Güneş Serumu" → güneş, "Nemlendirici Gündüz Kremi" → nemlendirici.
     Çok kelimeli ifadeler önce denenir ("saç kremi", "night cream").
-    Döner: (ifade, sahibi) ya da None (belirsiz).
+    Döner: (ifade, sahibi, başladığı kelimenin sırası) ya da None (belirsiz).
     """
     ifadeler = sorted(sozluk, key=lambda x: -len(x.split()))
     j = len(kelimeler)
@@ -302,23 +303,42 @@ def _bas_isim_parca(kelimeler, sozluk):
             if n > j or (n == 1 and _genel_mi(kelimeler[j - 1])):
                 continue
             if ifade_deseni(ifade).fullmatch(" ".join(kelimeler[j - n:j])):
-                return ifade, sozluk[ifade]
+                return ifade, sozluk[ifade], j - n
         j -= 1
     return None
 
 
+def _bas_isim_parca(kelimeler, sozluk):
+    b = _bas_isim_konum(kelimeler, sozluk)
+    return b[:2] if b else None
+
+
 def bas_isimler(ad, sozluk, markalar=()):
     """Ürün adının baş isim(ler)i. Bağlaçla birleşen iki baş isim (karar 11, adım 6) çok
-    işlevli ürün demektir; her parça ayrı okunur."""
+    işlevli ürün demektir; her parça ayrı okunur.
+
+    Bağlaçtan sonraki parçada baş ismin önünde bir sıfat varsa bağlaç iki ürünü değil iki
+    sıfatı bağlıyordur: "Nemlendirici, Onarıcı ve Aydınlatıcı Güneş Kremi" bir güneş kremidir
+    ("nemlendirici" onu niteler). Böyle adlar bölünmeden bir bütün olarak okunur. "Şampuan &
+    Duş Jeli"de bağlaçtan sonraki parça doğrudan baş isimle başlar; iki ürün sayılır."""
     en_iyi = []
     for okuma in sorted(_iki_kucuk(ad)):   # "LIPSTICK" hem "lıpstıck" hem "lipstick" okunur
         okuma = re.split(r"\s[-–]\s", okuma)[0]   # "Ad - açıklama": açıklama baş isim taşımaz
-        parcalar = BAGLAC.split(" " + okuma + " ")
+        metin = " " + okuma + " "
+        ayraclar = [m.group(0) for m in BAGLAC.finditer(metin)]
+        parcalar = BAGLAC.split(metin)
         sonuc = []
+        sifat_baglaci = False
         for i, parca in enumerate(parcalar):
-            b = _bas_isim_parca(_sadelestir(parca, markalar if i == 0 else ()), sozluk)
+            b = _bas_isim_konum(_sadelestir(parca, markalar if i == 0 else ()), sozluk)
             if b:
-                sonuc.append(b)
+                sonuc.append(b[:2])
+                # "2'si 1 arada" iki ürünü bağlamaz, çok işlevliliği duyurur; bu kurala girmez
+                if i > 0 and b[2] > 0 and not ARADA.search(ayraclar[i - 1]):
+                    sifat_baglaci = True
+        if sifat_baglaci:
+            b = _bas_isim_parca(_sadelestir(okuma, markalar), sozluk)
+            sonuc = [b] if b else []
         if len(sonuc) > len(en_iyi):
             en_iyi = sonuc
     return en_iyi
@@ -366,11 +386,15 @@ def guven(dahil_ifadesi, birim_ok, karsilastirma, makul):
     return "yuksek" if (dahil_ifadesi and birim_ok) else "orta"
 
 
-# Çoklu paket: "3'lü", "3x", "2x400 ml", "400 ml x 2", "set", "paket".
+# Çoklu paket: "3'lü", "3x", "2x400 ml", "400 ml x 2", "set", "kit", "paket".
 # "x" ile sayı yan yana olması tek başına yetmez: "Lazer X3", "X5 Max" ürün adıdır;
 # "60x20 cm" ölçüdür (28 Kasım, Nemlendirici'de tek krem yanlışlıkla eleniyordu).
+# "+" ile birleşen, her biri kendi miktarını taşıyan iki ürün settir: "Parfüm 50 ml + Vücut
+# Losyonu 100 ml". Miktarsız "+" bir niteliktir: "Kepek + Saç Dökülmesine Karşı Şampuan"
+# (Sema'nın #126 onay notu).
 COKLU = re.compile(r"\b(\d+\s*'?\s*(li|lı|lu|lü)|\d+\s*x\s*\d+\s*(ml|gr|g|adet)|\d+\s*x\b"
-                   r"|(ml|gr|g|adet)\s*x\s*\d+|set|paket|ikili|üçlü)\b")
+                   r"|(ml|gr|g|adet)\s*x\s*\d+|set|kit(i|leri)?|paket|ikili|üçlü"
+                   r"|\d+\s*(ml|gr|g)\b[^+]*\+[^+]*\d+\s*(ml|gr|g))\b")
 
 
 def eleme_gerekcesi(urun, ad, karsilastirma, liste, stok):

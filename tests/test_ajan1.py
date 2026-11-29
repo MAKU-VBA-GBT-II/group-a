@@ -118,6 +118,34 @@ class YeniKurallar(unittest.TestCase):
         self.assertEqual(ek2, [])   # karar 9: aynı ürün aynı ürünümüzde iki kez yazılmaz
 
 
+class SemaninOnayNotlari(unittest.TestCase):
+    """Sema'nın #126 DQ onayındaki üç not (sonraki toplama için)."""
+    @classmethod
+    def setUpClass(cls):
+        cls.T = ortak.eslesme_tanimlari()
+        cls.S = ortak.bas_isim_sozlugu(cls.T, "Kozmetik")
+
+    def e(self, urun, ad):
+        return ortak.eslestir(ad, self.T[urun], None, self.S, (), urun)
+
+    def test_set_ve_kit_elenir(self):
+        g = lambda urun, ad: ortak.eleme_gerekcesi(urun, ad, 500, 500, "var")
+        self.assertEqual(g("Parfüm", "Aryene Blushing Rose Extrait de Parfüm 50 ml + El ve Vücut Losyonu 100 ml"),
+                         "çoklu paket")                                        # CSV satır 173
+        self.assertEqual(g("Ruj", "Beaulis Must Have It Mini Mat Ruj Kiti 227 Favourites"), "çoklu paket")  # 291
+        self.assertEqual(g("Şampuan", "Bioblas Men Kepek + Saç Dökülmesine Karşı Şampuan 360 ml"), "")      # nitelik
+
+    def test_sifatlari_baglayan_ve(self):
+        ad = "She Vec Just Protected From Sun Nemlendirici, Onarıcı ve Aydınlatıcı 50+SPF Güneş Kremi 50 ml"
+        self.assertEqual(self.e("Güneş Kremi", ad), ("dahil", True))            # 244: asıl kategori
+        self.assertEqual(self.e("Nemlendirici", ad), ("haric", "baş isim: güneş"))   # 479 (Hilal'in kararı)
+        # İki ürünü bağlayan bağlaç değişmedi
+        self.assertEqual([s for _, s in ortak.bas_isimler("Clear Men 3 in 1 Şampuan & Duş Jeli 350 ml", self.S)],
+                         ["Şampuan", "başka"])
+        self.assertEqual([s for _, s in ortak.bas_isimler(
+            "Orien Men 2'si 1 Arada Dökülme Karşıtı Şampuan & Duş Jeli 400 ml", self.S)], ["Şampuan", "başka"])
+
+
 class ElemeVeBirim(unittest.TestCase):
     def test_coklu_paket(self):
         e = lambda ad: ortak.eleme_gerekcesi("Şampuan", ad, 300, 269, "var")
