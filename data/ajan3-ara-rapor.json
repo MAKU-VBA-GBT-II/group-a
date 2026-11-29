@@ -1,0 +1,211 @@
+{
+  "durum": "beklemede",
+  "bekleme_nedeni": "Nemlendirici için geçerli birim maliyet yok; Şampuan için geçerli birim maliyet yok; Parfüm için geçerli birim maliyet yok; Güneş Kremi için geçerli birim maliyet yok; Ruj için geçerli birim maliyet yok. Onay verilmedi.",
+  "veri_turu": "web_ve_sentetik_siparis",
+  "denetim_zamani": "2026-11-29T14:29:37+03:00",
+  "ajan1_csv": {
+    "yol": "data/ajan1-cikti.csv",
+    "md5": "728c538dfec1ac0ec9fedbe170649f8f"
+  },
+  "canli_kontrol_dosyasi": "data/ajan3-canli-kontrol.csv",
+  "canli_kontrol": {
+    "Nemlendirici": [
+      {
+        "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/loreal-paris-yas-uzmani-55-kirisiklik-karsiti-yenileyici-gece-kremi-50-ml-p-10754249",
+        "sayfa_fiyati_tl": 569.5,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 10",
+        "uretim_zamani": "2026-11-29T01:32:50+03:00"
+      },
+      {
+        "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/nivea-q10-energyc-vitamini-kirisiklik-karsiti-nemlendirici-gece-bakim-kremi-50-ml-p-10574767",
+        "sayfa_fiyati_tl": 672.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 11",
+        "uretim_zamani": "2026-11-29T01:30:26+03:00"
+      },
+      {
+        "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/maruderm-retinol-03-yaslanma-karsiti-gece-kremi-50-ml-p-10218625",
+        "sayfa_fiyati_tl": 540.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 21",
+        "uretim_zamani": "2026-11-29T01:30:32+03:00"
+      }
+    ],
+    "Şampuan": [
+      {
+        "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-klasik-bakim-kepege-karsi-etkili-sampuan-330-ml-p-10014695",
+        "sayfa_fiyati_tl": 279.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 30",
+        "uretim_zamani": "2026-11-29T01:30:39+03:00"
+      },
+      {
+        "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/pantene-onarici-koruyucu-sampuan-400-ml-p-10207311",
+        "sayfa_fiyati_tl": 266.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 42",
+        "uretim_zamani": "2026-11-29T01:30:45+03:00"
+      },
+      {
+        "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/elidor-brezilya-keratin-terapisi-sac-bakim-sampuani-400-ml-p-10779716",
+        "sayfa_fiyati_tl": 269.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 58",
+        "uretim_zamani": "2026-11-29T01:30:53+03:00"
+      }
+    ],
+    "Parfüm": [
+      {
+        "urun_url": "https://www.gratis.com/kadin-parfum/avon-imari-naturelle-edt-kadin-parfum-50-ml-p-10218439",
+        "sayfa_fiyati_tl": 899.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 119",
+        "uretim_zamani": "2026-11-29T01:31:21+03:00"
+      },
+      {
+        "urun_url": "https://www.gratis.com/kadin-parfum/illusione-mirage-edp-kadin-parfum-50-ml-p-10207750",
+        "sayfa_fiyati_tl": 899.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 135",
+        "uretim_zamani": "2026-11-29T01:31:28+03:00"
+      },
+      {
+        "urun_url": "https://www.gratis.com/kadin-parfum/jeanne-arthes-cassandra-rose-intense-edp-kadin-parfum-100-ml-p-10211665",
+        "sayfa_fiyati_tl": 899.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 156",
+        "uretim_zamani": "2026-11-29T01:31:34+03:00"
+      }
+    ],
+    "Güneş Kremi": [
+      {
+        "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/maruderm-50-spf-leke-karsiti-yuz-gunes-kremi-50-ml-p-10200174",
+        "sayfa_fiyati_tl": 540.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 220",
+        "uretim_zamani": "2026-11-29T01:31:40+03:00"
+      },
+      {
+        "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-ultra-sheer-yaglanma-karsiti-50-spf-fluid-gunes-koruyucu-krem-50-ml-p-10216953",
+        "sayfa_fiyati_tl": 630.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 236",
+        "uretim_zamani": "2026-11-29T01:31:47+03:00"
+      },
+      {
+        "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/garnierc-vitamini-wonder-tint-3-etki-1-arada-50-spf-renkli-nemlendirici-yuz-gunes-kremi-40-ml-acik-ton-p-10216465",
+        "sayfa_fiyati_tl": 659.5,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 240",
+        "uretim_zamani": "2026-11-29T01:31:53+03:00"
+      }
+    ],
+    "Ruj": [
+      {
+        "urun_url": "https://www.gratis.com/ruj/golden-rose-velvet-matte-lipstick-ruj-no-16-p-10019971",
+        "sayfa_fiyati_tl": 379.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 302",
+        "uretim_zamani": "2026-11-29T01:32:00+03:00"
+      },
+      {
+        "urun_url": "https://www.gratis.com/ruj/pastel-profashion-matte-lipstick-572-desert-p-10029386",
+        "sayfa_fiyati_tl": 425.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 305",
+        "uretim_zamani": "2026-11-29T01:32:06+03:00"
+      },
+      {
+        "urun_url": "https://www.gratis.com/ruj/flormar-sheer-up-nemlendirici-etkili-yari-transparan-ruj-013-gaia-p-10208183",
+        "sayfa_fiyati_tl": 798.0,
+        "kaynak": "urun sayfasi, Claude Chrome ile okudu (kosulsuz fiyat); ajan1 satir 297",
+        "uretim_zamani": "2026-11-29T01:32:11+03:00"
+      }
+    ]
+  },
+  "gecen_kontroller": [
+    "Ajan 1 CSV özeti (MD5)",
+    "72 saat",
+    "fiyat izi",
+    "ürün adresi alan adı",
+    "Ajan 2 zarfı",
+    "sayıların bağımsız yeniden hesabı",
+    "kaynak kayıtları",
+    "elle canlı fiyat kontrol kaydı"
+  ],
+  "yapilmayan_kontroller": [
+    "kâr eşiği (bütün kapsam için)"
+  ],
+  "urunler": [
+    {
+      "urun": "Nemlendirici",
+      "eylem": "fiyati_koru",
+      "sayilar": {
+        "bizim_liste_fiyati": 559.0,
+        "rakip_medyan_fiyati": 569.5,
+        "fiyat_farki_yuzde": -1.84,
+        "kullanilan_rakip_sayisi": 31,
+        "elenen_rakip_sayisi": 1,
+        "satis_adedi": 576,
+        "ciro": 314450.51
+      }
+    },
+    {
+      "urun": "Şampuan",
+      "eylem": "fiyati_koru",
+      "sayilar": {
+        "bizim_liste_fiyati": 269.0,
+        "rakip_medyan_fiyati": 264.0,
+        "fiyat_farki_yuzde": 1.89,
+        "kullanilan_rakip_sayisi": 76,
+        "elenen_rakip_sayisi": 2,
+        "satis_adedi": 516,
+        "ciro": 135773.81
+      }
+    },
+    {
+      "urun": "Parfüm",
+      "eylem": "kampanya_test_et",
+      "sayilar": {
+        "bizim_liste_fiyati": 1199.0,
+        "rakip_medyan_fiyati": 899.0,
+        "fiyat_farki_yuzde": 33.37,
+        "kullanilan_rakip_sayisi": 62,
+        "elenen_rakip_sayisi": 37,
+        "satis_adedi": 537,
+        "ciro": 629812.38
+      }
+    },
+    {
+      "urun": "Güneş Kremi",
+      "eylem": "fiyati_koru",
+      "sayilar": {
+        "bizim_liste_fiyati": 619.0,
+        "rakip_medyan_fiyati": 655.0,
+        "fiyat_farki_yuzde": -5.5,
+        "kullanilan_rakip_sayisi": 84,
+        "elenen_rakip_sayisi": 3,
+        "satis_adedi": 587,
+        "ciro": 355928.74
+      }
+    },
+    {
+      "urun": "Ruj",
+      "eylem": "fiyati_koru",
+      "sayilar": {
+        "bizim_liste_fiyati": 379.0,
+        "rakip_medyan_fiyati": 379.0,
+        "fiyat_farki_yuzde": 0.0,
+        "kullanilan_rakip_sayisi": 91,
+        "elenen_rakip_sayisi": 3,
+        "satis_adedi": 597,
+        "ciro": 221673.93
+      }
+    },
+    {
+      "urun": "Masa Lambası",
+      "eylem": "veri_topla",
+      "sayilar": {
+        "bizim_liste_fiyati": 399.0,
+        "rakip_medyan_fiyati": 874.0,
+        "fiyat_farki_yuzde": -54.35,
+        "kullanilan_rakip_sayisi": 20,
+        "elenen_rakip_sayisi": 73,
+        "satis_adedi": 524,
+        "ciro": 205723.88
+      }
+    }
+  ],
+  "iliskiler": {
+    "urun_sayisi": 6,
+    "pearson_fark_adet": 0.16858,
+    "pearson_fark_ciro": 0.637248
+  }
+}
