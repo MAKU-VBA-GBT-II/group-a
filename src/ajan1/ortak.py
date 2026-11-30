@@ -373,12 +373,16 @@ def hediyesiz(ad):
     oncekiler = [q for q in miktarlar if once[q:].strip()]
     if oncekiler and max(oncekiler) > bas:
         bas = max(oncekiler)
-    if bitisik and bas == 0:
+    # önünde ayraç ya da miktar yoksa hediyenin sınırı bilinmez; yalnız kelime atılır
+    # ("Maybelline Mat Ruj Ayna Hediyeli"), adın tamamı silinmez (Sema, #129)
+    if bas == 0 and (bitisik or not oncekiler):
         bas = m.start()
     son = m.end()
     if not m.group(1):   # "Hediye Duş Jeli": hediye önde, sonraki ayraca kadar
         sonraki = re.search(r"[,()+]|\s-\s", ad[son:])
-        son += sonraki.start() if sonraki else len(ad) - son
+        # önünde ürün yoksa ("Sevgiliye Hediye Kadın Parfüm") "hediye" sıfattır, yalnız kelime atılır
+        onde_urun = bool(miktarlar) or any(c in once for c in ",+(") or " - " in once
+        son += sonraki.start() if sonraki else (len(ad) - son if onde_urun else 0)
     kalan = ad[son:]
     if "(" in ad[bas - 1:bas] and kalan.lstrip().startswith(")"):
         kalan = kalan.lstrip()[1:]
@@ -397,11 +401,12 @@ def eslestir(ad, tanim, site_kategorisi=None, sozluk=None, markalar=(), urun=Non
     """
     ad = hediyesiz(ad)
     okumalar = _iki_kucuk(ad)
-    # Tireden sonraki açıklama ürünü değil kullanımını anlatır ("Lipstick Balm 09 - Moisturizing
-    # Lip Balm"); hariç listesi baş isimde olduğu gibi yalnız asıl ada bakar.
+    # "lip balm" tireden sonraki açıklamada ürünü değil kullanımını anlatır ("Lipstick Balm 09 -
+    # Moisturizing Lip Balm"); bu ifade yalnız asıl ada bakar. Diğer hariç ifadeleri tireden
+    # sonrasına da bakar ("EDP 100 ml - Tester" elenir; Sema, #129).
     asil = {re.split(r"\s[-–]\s", o)[0] for o in okumalar}
     for h in tanim["haric"]:
-        if _var(h, asil):
+        if _var(h, asil if h == "lip balm" else okumalar):
             return "haric", h
     dahil = any(_var(d, okumalar) for d in tanim["dahil"])
     kategori = bool(tanim.get("gratis_kategori") and site_kategorisi == tanim["gratis_kategori"])

@@ -175,6 +175,17 @@ class SemaninOnayNotlari(unittest.TestCase):
         self.assertEqual(self.e("Ruj", "Loreal Paris Glow Paradise Balm in Lipstick Işıltı Veren Ruj 112 Pastel Exaltation"),
                          ("dahil", True))                                    # ruj, balm değil
 
+    def test_sema_431261e_notlari(self):
+        # Sema'nın #129 incelemesi: tireden sonrasını yalnız "lip balm" görmez, diğer hariçler görür
+        self.assertEqual(self.e("Parfüm", "X Kadın EDP 100 ml - Tester")[0], "haric")
+        self.assertEqual(self.e("Parfüm", "X Parfüm 50 ml - Deodorant Sprey")[0], "haric")
+        self.assertEqual(self.e("Güneş Kremi", "X SPF50 Güneş Kremi - Güneş Sonrası Losyon")[0], "haric")
+        # Önünde ayraç ya da miktar yoksa yalnız "hediye" kelimesi atılır, ad silinmez
+        self.assertEqual(self.e("Ruj", "Maybelline Mat Ruj Ayna Hediyeli"), ("dahil", True))
+        self.assertEqual(self.e("Şampuan", "Elidor Şampuan Tarak Hediyeli"), ("dahil", True))
+        self.assertEqual(self.e("Parfüm", "Sevgiliye Hediye Kadın Parfüm 50 ml"), ("dahil", True))
+        self.assertEqual(self.e("Parfüm", "Hediye Kutulu Kadın Parfüm 50 ml"), ("dahil", True))
+
 
 class ElemeVeBirim(unittest.TestCase):
     def test_coklu_paket(self):
