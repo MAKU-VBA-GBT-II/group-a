@@ -244,6 +244,8 @@ BASKA_URUNLER = ["pudra", "duş jeli", "allık", "maskara", "oje", "tonik", "yü
                  "conditioner", "bronzer", "bronzlaştırıcı"]
 BIRIMLER = {"ml", "gr", "g", "cm", "mm", "lt", "l", "kg", "adet", "spf", "w", "mah", "x"}
 BAGLAC = re.compile(r"\s(?:&|ve|\+|and)\s|2'?si\s*1\s*arada", re.I)
+ARADA = re.compile(r"2'?si\s*1\s*arada", re.I)
+SIFAT_EKI = re.compile(r"(ıcı|ici|ucu|ücü)$")   # nemlendirici, onarıcı: sıfat da olabilir
 
 
 def bas_isim_sozlugu(tanimlar, kategori=None):
@@ -286,13 +288,13 @@ def _genel_mi(kelime):
     return any(re.fullmatch(_kelime_deseni(g, g not in INGILIZCE), kelime) for g in GENEL_ISIMLER)
 
 
-def _bas_isim_parca(kelimeler, sozluk):
+def _bas_isim_konum(kelimeler, sozluk):
     """Kelimeleri sondan başa okur; ilk ürün adı baş isimdir (karar 11, adım 3–5).
 
     Genel isimler (krem, serum, sprey...) tek başına baş isim sayılmaz, tür önündeki
     tamlayandan gelir: "Güneş Serumu" → güneş, "Nemlendirici Gündüz Kremi" → nemlendirici.
     Çok kelimeli ifadeler önce denenir ("saç kremi", "night cream").
-    Döner: (ifade, sahibi) ya da None (belirsiz).
+    Döner: (ifade, sahibi, başladığı kelimenin sırası) ya da None (belirsiz).
     """
     ifadeler = sorted(sozluk, key=lambda x: -len(x.split()))
     j = len(kelimeler)
@@ -302,26 +304,89 @@ def _bas_isim_parca(kelimeler, sozluk):
             if n > j or (n == 1 and _genel_mi(kelimeler[j - 1])):
                 continue
             if ifade_deseni(ifade).fullmatch(" ".join(kelimeler[j - n:j])):
-                return ifade, sozluk[ifade]
+                return ifade, sozluk[ifade], j - n
         j -= 1
     return None
 
 
+def _bas_isim_parca(kelimeler, sozluk):
+    b = _bas_isim_konum(kelimeler, sozluk)
+    return b[:2] if b else None
+
+
 def bas_isimler(ad, sozluk, markalar=()):
     """Ürün adının baş isim(ler)i. Bağlaçla birleşen iki baş isim (karar 11, adım 6) çok
-    işlevli ürün demektir; her parça ayrı okunur."""
+    işlevli ürün demektir; her parça ayrı okunur.
+
+    Bağlaçtan sonraki parçada baş ismin önünde bir sıfat varsa bağlaç iki ürünü değil iki
+    sıfatı bağlıyordur: "Nemlendirici, Onarıcı ve Aydınlatıcı Güneş Kremi" bir güneş kremidir
+    ("nemlendirici" onu niteler). Böyle adlar bölünmeden bir bütün olarak okunur. "Şampuan &
+    Duş Jeli"de bağlaçtan sonraki parça doğrudan baş isimle başlar; iki ürün sayılır.
+    Bağlaçtan önceki parça bir ürün adıyla bitiyorsa da bağlaç iki ürünü bağlar: "Şampuan ve
+    Canlandırıcı Duş Jeli" iki üründür. "-ıcı/-ici" ile biten ad (nemlendirici) burada sıfat
+    olabileceği için bu sayılmaz: "Nemlendirici ve Aydınlatıcı Güneş Kremi" bir güneş kremidir."""
     en_iyi = []
     for okuma in sorted(_iki_kucuk(ad)):   # "LIPSTICK" hem "lıpstıck" hem "lipstick" okunur
         okuma = re.split(r"\s[-–]\s", okuma)[0]   # "Ad - açıklama": açıklama baş isim taşımaz
-        parcalar = BAGLAC.split(" " + okuma + " ")
+        metin = " " + okuma + " "
+        ayraclar = [m.group(0) for m in BAGLAC.finditer(metin)]
+        parcalar = BAGLAC.split(metin)
         sonuc = []
+        sifat_baglaci = False
+        onceki_urunle_biter = False
         for i, parca in enumerate(parcalar):
-            b = _bas_isim_parca(_sadelestir(parca, markalar if i == 0 else ()), sozluk)
+            kelimeler = _sadelestir(parca, markalar if i == 0 else ())
+            b = _bas_isim_konum(kelimeler, sozluk)
             if b:
-                sonuc.append(b)
+                sonuc.append(b[:2])
+                # "2'si 1 arada" iki ürünü bağlamaz, çok işlevliliği duyurur; bu kurala girmez
+                if (i > 0 and b[2] > 0 and not ARADA.search(ayraclar[i - 1])
+                        and not onceki_urunle_biter):
+                    sifat_baglaci = True
+            onceki_urunle_biter = bool(b) and b[2] + len(b[0].split()) == len(kelimeler) \
+                and not SIFAT_EKI.search(kelimeler[-1])
+        if sifat_baglaci:
+            b = _bas_isim_parca(_sadelestir(okuma, markalar), sozluk)
+            sonuc = [b] if b else []
         if len(sonuc) > len(en_iyi):
             en_iyi = sonuc
     return en_iyi
+
+
+# Hediye ürünün fiyatı ve türü karşılaştırmayı etkilemez (Hilal, #129): "Duş Jeli 500 ml,
+# Banyo Lifi Hediyeli", "Şampuan 400 ml + Saç Kremi Hediyeli" asıl ürünüyle okunur. Hediye
+# kısmı en yakın ayraçtan (virgül, "+", parantez, " - ") ya da miktardan ("400 ml") başlar.
+# İngilizce "Gift Set" hediye değil, settir; o çoklu paket kuralına kalır.
+HEDIYE = re.compile(r"\b[hH][eE][dD][iİ][yY][eE]([lL][iİıI]|[sS][iİıI])?\b")
+
+
+def hediyesiz(ad):
+    m = HEDIYE.search(ad)
+    if not m:
+        return ad
+    once = ad[:m.start()]
+    bas = max([once.rfind(c) for c in ",+("] + [once.rfind(" - ")])
+    bas = bas + 1 if bas >= 0 else 0
+    miktarlar = [x.end() for x in re.finditer(r"\d+\s*(ml|gr|g|lt|l)\b", once, re.I)]
+    # hemen önündeki miktar hediyenin kendisidir ("+ 10 ml Hediye"); ayraç yoksa yalnız kelime atılır
+    bitisik = bool(miktarlar) and not once[miktarlar[-1]:].strip()
+    oncekiler = [q for q in miktarlar if once[q:].strip()]
+    if oncekiler and max(oncekiler) > bas:
+        bas = max(oncekiler)
+    # önünde ayraç ya da miktar yoksa hediyenin sınırı bilinmez; yalnız kelime atılır
+    # ("Maybelline Mat Ruj Ayna Hediyeli"), adın tamamı silinmez (Sema, #129)
+    if bas == 0 and (bitisik or not oncekiler):
+        bas = m.start()
+    son = m.end()
+    if not m.group(1):   # "Hediye Duş Jeli": hediye önde, sonraki ayraca kadar
+        sonraki = re.search(r"[,()+]|\s-\s", ad[son:])
+        # önünde ürün yoksa ("Sevgiliye Hediye Kadın Parfüm") "hediye" sıfattır, yalnız kelime atılır
+        onde_urun = bool(miktarlar) or any(c in once for c in ",+(") or " - " in once
+        son += sonraki.start() if sonraki else (len(ad) - son if onde_urun else 0)
+    kalan = ad[son:]
+    if "(" in ad[bas - 1:bas] and kalan.lstrip().startswith(")"):
+        kalan = kalan.lstrip()[1:]
+    return hediyesiz(re.sub(r"\s+", " ", ad[:bas] + " " + kalan).strip(" ,+(-"))
 
 
 SPF = re.compile(r"\d+\s*\+?\s*spf|spf\s*\d+|güneş\s+koru(?:yucu|malı|ma)|uv\s+koruma", re.I)
@@ -334,9 +399,14 @@ def eslestir(ad, tanim, site_kategorisi=None, sozluk=None, markalar=(), urun=Non
     Kelime listeleri ürünü bulur, baş isim kuralı doğrular (karar 11.7). sozluk verilmezse
     baş isim kuralı uygulanmaz (eski davranış, testler için).
     """
+    ad = hediyesiz(ad)
     okumalar = _iki_kucuk(ad)
+    # "lip balm" tireden sonraki açıklamada ürünü değil kullanımını anlatır ("Lipstick Balm 09 -
+    # Moisturizing Lip Balm"); bu ifade yalnız asıl ada bakar. Diğer hariç ifadeleri tireden
+    # sonrasına da bakar ("EDP 100 ml - Tester" elenir; Sema, #129).
+    asil = {re.split(r"\s[-–]\s", o)[0] for o in okumalar}
     for h in tanim["haric"]:
-        if _var(h, okumalar):
+        if _var(h, asil if h == "lip balm" else okumalar):
             return "haric", h
     dahil = any(_var(d, okumalar) for d in tanim["dahil"])
     kategori = bool(tanim.get("gratis_kategori") and site_kategorisi == tanim["gratis_kategori"])
@@ -366,18 +436,23 @@ def guven(dahil_ifadesi, birim_ok, karsilastirma, makul):
     return "yuksek" if (dahil_ifadesi and birim_ok) else "orta"
 
 
-# Çoklu paket: "3'lü", "3x", "2x400 ml", "400 ml x 2", "set", "paket".
+# Çoklu paket: "3'lü", "3x", "2x400 ml", "400 ml x 2", "set", "kit", "paket".
 # "x" ile sayı yan yana olması tek başına yetmez: "Lazer X3", "X5 Max" ürün adıdır;
 # "60x20 cm" ölçüdür (28 Kasım, Nemlendirici'de tek krem yanlışlıkla eleniyordu).
+# "+" ile birleşen, her biri kendi miktarını taşıyan iki ürün settir: "Parfüm 50 ml + Vücut
+# Losyonu 100 ml". Miktarsız "+" bir niteliktir: "Kepek + Saç Dökülmesine Karşı Şampuan"
+# (Sema'nın #126 onay notu).
+# "6 Adet" çoklu pakettir, "1 Adet" tek üründür (Hilal, #129).
 COKLU = re.compile(r"\b(\d+\s*'?\s*(li|lı|lu|lü)|\d+\s*x\s*\d+\s*(ml|gr|g|adet)|\d+\s*x\b"
-                   r"|(ml|gr|g|adet)\s*x\s*\d+|set|paket|ikili|üçlü)\b")
+                   r"|(ml|gr|g|adet)\s*x\s*\d+|([2-9]|[1-9]\d+)\s*adet|set|kit(i|leri)?|paket|ikili|üçlü"
+                   r"|\d+\s*(ml|gr|g)\b[^+]*\+[^+]*\d+\s*(ml|gr|g))\b")
 
 
 def eleme_gerekcesi(urun, ad, karsilastirma, liste, stok):
     """eslesme-tanimlari kural 2, 5, 6; bant web fiyatlı listeye göre, katı."""
     if not (0.3 * liste <= karsilastirma <= 3 * liste):
         return "fiyat bandı dışı"
-    if urun != "Saklama Kabı Seti" and COKLU.search(_kucuk(ad)):
+    if urun != "Saklama Kabı Seti" and COKLU.search(_kucuk(hediyesiz(ad))):
         return "çoklu paket"
     if stok == "yok":
         return "stok yok"
