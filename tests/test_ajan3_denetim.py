@@ -349,6 +349,46 @@ class Ajan3Test(unittest.TestCase):
         self.assertIn(a3.CANLI_KAYDI, rapor["gecen_kontroller"])
         self.assertEqual(rapor["urunler"][0]["canli_kontrol"][0]["sayfa_fiyati_tl"], 239.0)
 
+    def test_maliyet_yokken_gecerli_canli_kayit_ara_raporda_gorunur(self):
+        simdi = self.gercek_veri()
+        self.assertEqual(self.calistir(None, fiyat=[("Şampuan", "250.00")],
+                                       canli=[self.sampuan_kontrolu(simdi)]), 3)
+        rapor = self.oku("rapor.json")
+        self.assertIn(a3.CANLI_KAYDI, rapor["gecen_kontroller"])
+        self.assertEqual(rapor["yapilmayan_kontroller"], ["kâr eşiği (bütün kapsam için)"])
+        self.assertEqual(rapor["canli_kontrol"]["Şampuan"][0]["sayfa_fiyati_tl"], 239.0)
+
+    def test_maliyet_yokken_eksik_canli_kayit_da_yazilir(self):
+        self.gercek_veri()
+        self.beklemede_bekle("Şampuan için geçerli elle canlı fiyat kontrol kaydı yok", referans=None,
+                             fiyat=[("Şampuan", "250.00")])
+        rapor = self.oku("rapor.json")
+        self.assertIn(a3.CANLI, rapor["yapilmayan_kontroller"])
+        self.assertNotIn("canli_kontrol", rapor)
+
+    def test_gercek_veride_sentetik_maliyet_onayda_belirtilir(self):
+        simdi = self.gercek_veri()
+        self.assertEqual(self.calistir(None, fiyat=[("Şampuan", "250.00")], maliyet=[("Şampuan", "220.00")],
+                                       canli=[self.sampuan_kontrolu(simdi)]), 0)
+        self.assertIn(a3.SENTETIK_MALIYET, self.oku("nihai.json")["maliyet_notu"])
+        self.assertIn("En duyarlı ürün Şampuan", self.oku("nihai.json")["maliyet_notu"])
+        self.assertIn(a3.SENTETIK_MALIYET, self.oku("zarf.json")["gerekce"])
+
+    def test_gercek_veride_sentetik_maliyet_red_ve_beklemede_belirtilir(self):
+        self.gercek_veri()
+        self.red_bekle("ajan2", "fiyat.satir[2].onerilen_fiyat_tl", referans=None,
+                       fiyat=[("Şampuan", "250.00")], maliyet=[("Şampuan", "250.00")])
+        self.assertIn(a3.SENTETIK_MALIYET, self.oku("zarf.json")["gerekce"])
+        self.assertEqual(self.calistir(None, fiyat=[("Şampuan", "250.00")], maliyet=[("Şampuan", "220.00")]), 3)
+        self.assertEqual(self.oku("rapor.json")["maliyet_notu"], a3.SENTETIK_MALIYET)
+
+    def test_sentetik_olmayan_maliyette_not_yazilmaz(self):
+        simdi = self.gercek_veri()
+        self.assertEqual(self.calistir(None, fiyat=[("Şampuan", "250.00")],
+                                       maliyet=[("Şampuan", "220.00", "tedarikci:fatura-1", URETIM)],
+                                       canli=[self.sampuan_kontrolu(simdi)]), 0)
+        self.assertNotIn("maliyet_notu", self.oku("nihai.json"))
+
     def test_gecersiz_canli_kontrol_kaydi_onay_uretmez(self):
         simdi = self.gercek_veri()
         durumlar = {

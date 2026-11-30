@@ -58,6 +58,8 @@ URUN_ALANLARI = ("urun kategori bizim_liste_fiyati rakip_medyan_fiyati fiyat_far
 EYLEMLER = {"fiyati_koru", "kampanya_test_et", "veri_topla"}
 PARA = re.compile(r"[0-9]+(\.[0-9]{1,2})?")
 KAR_ESIGI = Decimal(0)  # birim kâr kesin olarak bu değerin üstünde olmalı
+SENTETIK_KAYNAK = "sentetik_test"
+SENTETIK_MALIYET = "Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez."
 GECEN_KONTROLLER = ["Ajan 1 CSV özeti (MD5)", "72 saat", "fiyat izi", "ürün adresi alan adı",
                     "Ajan 2 zarfı", "sayıların bağımsız yeniden hesabı", "kaynak kayıtları"]
 CANLI = "sayfadan canlı fiyat doğrulaması"
@@ -507,15 +509,22 @@ def calistir(arg, referans, argv):
         "referans_zamani": referans.isoformat(),
         "girdiler": {goreli(p): md5(p) for p in girdiler if p and Path(p).is_file()},
     }
+    sentetik_notu = {}
     try:
         satirlar, veri, canli, canli_eksik = alma(arg.girdi, arg.zarf, arg.ajan1, arg.ajan1_md5, referans,
                                                   arg.canli_kontrol, arg.urun_listesi)
         fiyatlar, fiyat_sorunlari = girdi_tablosu(arg.fiyat, "fiyat", "onerilen_fiyat_tl", False)
         maliyetler, maliyet_sorunlari = girdi_tablosu(arg.maliyet, "maliyet", "birim_maliyet_tl", True)
+        # Gerçek veride sentetik maliyet, sonuç ne olursa olsun çıktıda belirtilir.
+        if (veri["veri_turu"] != "sentetik_test"
+                and any(m["kaynak"].startswith(SENTETIK_KAYNAK) for m in (maliyetler or {}).values())):
+            sentetik_notu = {"maliyet_notu": SENTETIK_MALIYET}
         urunler, iliskiler = isleme(satirlar, veri, arg.urun_listesi, arg.siparisler, set(maliyetler or {}))
         oneriler = {u["urun"]: (u["eylem"], Decimal(str(u["sayilar"]["bizim_liste_fiyati"]))) for u in urunler}
         kalemler, eksikler = kar_denetimi(oneriler, fiyatlar, fiyat_sorunlari, maliyetler, maliyet_sorunlari)
-        sayfa = {k["urun"]: canli_sayisi(k["urun"], oneriler[k["urun"]][1], satirlar, canli) for k in kalemler}
+        # Canlı kontrol maliyetten bağımsızdır: fiyat önerilen her ürün (veri_topla dışında) sayılır.
+        sayfa = {ad: canli_sayisi(ad, oneriler[ad][1], satirlar, canli)
+                 for ad in (fiyatlar or {}) if oneriler[ad][0] != "veri_topla"}
         if veri["veri_turu"] != "sentetik_test":  # gerçek veride yeterli elle kontrol kaydı olmadan onay yok
             for ad, (gereken, bakilan) in sayfa.items():
                 if not bakilan:
@@ -524,27 +533,31 @@ def calistir(arg, referans, argv):
                     eksikler.append(f"{ad} için {CANLI_KAYDI} yetersiz: {bakilan}/{gereken} farklı rakip sayfası")
         eksikler += canli_eksik
     except Red as red:
-        yaz_json(arg.cikis_zarf, {"durum": "red", "hedef_ajan": red.hedef, "gerekce": red.gerekce,
+        gerekce = " ".join([red.gerekce, *sentetik_notu.values()])
+        yaz_json(arg.cikis_zarf, {"durum": "red", "hedef_ajan": red.hedef, "gerekce": gerekce,
                                   "sorunlu_alanlar": red.alanlar})
         durum, kod, ciktilar = "red", 2, [arg.cikis_zarf]
         print(f"RED → {red.hedef}: {red.gerekce}")
     else:
         ortak = {"veri_turu": veri["veri_turu"], "denetim_zamani": referans.isoformat(),
                  "ajan1_csv": {"yol": goreli(arg.ajan1), "md5": arg.ajan1_md5}}
+        canli_tam = bool(sayfa) and all(bakilan >= gereken for gereken, bakilan in sayfa.values())
         if eksikler:
             yaz_json(arg.rapor, {
                 "durum": "beklemede",
                 "bekleme_nedeni": "; ".join(eksikler) + ". Onay verilmedi.",
                 **ortak,
-                "gecen_kontroller": GECEN_KONTROLLER,
-                "yapilmayan_kontroller": ["kâr eşiği (bütün kapsam için)", CANLI],
+                **sentetik_notu,
+                **({"canli_kontrol_dosyasi": goreli(arg.canli_kontrol),
+                    "canli_kontrol": {ad: canli[ad] for ad in sayfa}} if canli_tam and canli else {}),
+                "gecen_kontroller": GECEN_KONTROLLER + ([CANLI_KAYDI] if canli_tam else []),
+                "yapilmayan_kontroller": ["kâr eşiği (bütün kapsam için)"] + ([] if canli_tam else [CANLI]),
                 "urunler": urunler,
                 "iliskiler": iliskiler,
             })
             durum, kod, ciktilar = "beklemede", 3, [arg.rapor]
             print(f"BEKLEMEDE: veri kontrolleri geçti, onay yok: {'; '.join(eksikler)}.")
         else:
-            canli_tam = all(bakilan >= gereken for gereken, bakilan in sayfa.values())
             for k in kalemler:
                 if k["urun"] in canli:
                     k["canli_kontrol"] = canli[k["urun"]]
@@ -556,14 +569,22 @@ def calistir(arg, referans, argv):
             ozet = "Karara bağlanmadı: " + ", ".join(
                 f"{k['urun']} ({'veri_topla' if k['eylem'] == 'veri_topla' else 'önerilen fiyat yok'})"
                 for k in kararsiz) + "." if kararsiz else ""
+            gerekce = f"Raporda listelenen {len(kalemler)} ürün kaynak, hesap ve kâr kontrollerini geçti. {ozet}".strip()
+            if sentetik_notu:  # birim maliyet liste fiyatının hangi oranına ulaşırsa ilk red çıkar
+                k = min(kalemler, key=lambda x: Decimal(str(x["onerilen_fiyat_tl"])) / oneriler[x["urun"]][1])
+                oran = yuvarla(Decimal(str(k["onerilen_fiyat_tl"])) / oneriler[k["urun"]][1] * 100)
+                sentetik_notu["maliyet_notu"] += (f" En duyarlı ürün {k['urun']}: birim maliyet liste fiyatının "
+                                                  f"%{oran} üstüne çıkarsa red.")
+                gerekce += " " + SENTETIK_MALIYET
             zarf = {"durum": "onay", "hedef_ajan": None,
-                    "gerekce": f"Raporda listelenen {len(kalemler)} ürün kaynak, hesap ve kâr kontrollerini geçti. {ozet}".strip(),
+                    "gerekce": gerekce,
                     "sorunlu_alanlar": []}
             yaz_json(arg.nihai_rapor, {
                 "durum": "onay",
                 **ortak,
                 "fiyat_dosyasi": goreli(arg.fiyat),
                 "maliyet_dosyasi": goreli(arg.maliyet),
+                **sentetik_notu,
                 **({"canli_kontrol_dosyasi": goreli(arg.canli_kontrol)} if arg.canli_kontrol else {}),
                 "gecen_kontroller": GECEN_KONTROLLER + ["kâr eşiği"] + ([CANLI_KAYDI] if canli_tam else []),
                 "yapilmayan_kontroller": [] if canli_tam else [CANLI],

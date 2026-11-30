@@ -34,6 +34,15 @@ Kaynak ve hesap kontrolleri geçtikten sonra yalnız `--fiyat` dosyasındaki ür
 | Listedeki bir ürünün Ajan 2 eylemi `veri_topla` (ör. Masa Lambası), kâr eşiğin üstünde olsa da | Beklemede |
 | Listedeki bütün ürünler geçti | Onay (yalnız listelenen ürünler); kalan ürünler nihai raporda `karara_baglanmayan_urunler` altında ve zarf gerekçesinde |
 
+### Gerçek ürünlerin maliyeti (sentetik)
+
+PM kararı (#116, 29 Kasım): gerçek şirket maliyeti yok; maliyet sentetiktir. Dosya `data/ajan3-maliyet-gercek-urunler.csv`.
+
+- Kural: `birim_maliyet_tl` = Ajan 2 çıktısındaki `bizim_liste_fiyati` × 0,70 (iki hane); `kaynak` = `sentetik_test`; her satırın `kural` sütunu hesabı gösterir. Ajan 2 liste fiyatı değişirse dosya yeniden hesaplanır.
+- %70 bir varsayımdır. Karşılaştırma için (#128 notu): Ulta Beauty 2024 mali yılı brüt marjı %38,8 (maliyet ≈ %61), Migros 2025 brüt marjı %24,3 (maliyet ≈ %76).
+- Parfüm kararı maliyet oranına duyarlı; %75 ve üstünde red (899 TL öneri, 1.199 TL liste).
+- Sunumda maliyetin sentetik olduğu açıkça söylenir.
+
 Tutar biçimi: nokta ondalık, en çok iki hane. Ürün fiyat ve maliyet dosyasında tek satır. Zaman saat dilimli ISO 8601.
 
 Fiyat ve maliyet kayıtlarının yaşı kodla denetlenmiyor (bilinen sınırlama): **gerçek veride elle bakılır**; eski kayıtla onay komutu çalıştırılmaz.
