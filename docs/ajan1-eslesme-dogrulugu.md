@@ -8,7 +8,7 @@ Etiketler: `data/ajan1-eslesme-etiket-29kasim.csv`. Kaynak veri: `data/ajan1-cik
 
 - **Kapsam:** 29 Kasım verisinin elenmemiş 364 satırının tamamı (tam sayım; örneklem hatası yok). Ruj 91, Güneş Kremi 84, Şampuan 76, Parfüm 62, Nemlendirici 31, Masa Lambası 20.
 - **Etiketleyen:** Tuana (Ajan 2). Kendi verimi doğrulamamak için etiketlemeyi ben yapmadım. Etiketleme tablosunda ajanın güven derecesi gizliydi, satır sırası sabit bir tohumla (20261129) karıştırıldı.
-- **Ön doldurma:** Etiketleri Claude, ürün adlarına göre ön doldurdu; Tuana tek tek inceledi ve **hiçbirini değiştirmedi**. Claude'un "Emin değilim" bıraktığı 3 ton eşitleyici kremi (158, 189, 358) Tuana ürün sayfalarına bakarak "Yanlış" olarak belirledi.
+- **Ön doldurma:** Etiketleri Claude, ürün adlarına göre ön doldurdu. Tuana ön etiketlerin **hiçbirini değiştirmedi**, 41 satırı ürün sayfasından doğruladı; kalan 323 satır (`dogrulama = ad`) Claude'un ad taramasına dayanıyor. Claude'un "Emin değilim" bıraktığı 3 ton eşitleyici kremi (158, 189, 358) Tuana ürün sayfalarına bakarak "Yanlış" olarak belirledi.
 - **Sayfadan doğrulanan satırlar (41):**
   - Ürün başına rastgele seçilen 30 satır (notsuz 317 satır arasından; Şampuan 6, Güneş Kremi 6, Ruj 6, Parfüm 5, Nemlendirici 4, Masa Lambası 3),
   - IKEA'daki 8 "abajur" satırı,
@@ -36,7 +36,7 @@ Doğruluk = Doğru / (Doğru + Yanlış). Köşeli parantez: %95 Wilson güven a
 ## Bu sonuç neden iyimser
 
 1. Eşleştirme kuralları bu veriyle geliştirildi (overfitting).
-2. Ön etiketler Claude tarafından, büyük olasılıkla bizim kurallarımıza yakın bir mantıkla dolduruldu ve hiçbiri değişmedi. Bu yüzden 364 satırın sonucu kısmen "kurala uyuyor mu" sorusunu ölçer. Bağımsız kanıt yalnız sayfadan doğrulanan 41 satırdır.
+2. Ön etiketler Claude tarafından, büyük olasılıkla bizim kurallarımıza yakın bir mantıkla dolduruldu ve hiçbiri değişmedi. Bu yüzden 364 satırın sonucu kısmen "kurala uyuyor mu" sorusunu ölçer. Sayfadan doğrulanan 41 satırın 30'u rastgele, 11'i seçilmiş (IKEA 8, sınırdaki 3 krem); rastgele ölçüm yalnız o 30 satırdır.
 
 Asıl doğruluk 2 Aralık test setiyle ölçülecek.
 
@@ -62,7 +62,7 @@ Notlar: Golden Rose satırlarındaki ön doldurma notu, "lip balm"ın o tarihte 
 ## Karar süreci
 
 - Hilal: Fiyatlar karşılaştırılmadan önce eşleştirme doğruluğunun ölçülmesini istedim. Kendi verimi doğrulamamak için ("terzi kendi söküğünü dikemez") etiketlemeyi Tuana'ya bıraktım. Rastgele küçük bir örneklemin şans eseri lehimize çıkabileceğini belirttim. Overfitting riskini sordum, geliştirme setindekilerin test setinde kullanılmamasını istedim. Geliştirme setinde bulunan hatanın kurallar donmadan düzeltilmesine, ön doldurmanın raporda açıkça yazılmasına ve test setinin ön doldurma olmadan etiketlenmesine karar verdim.
-- Tuana: 364 satırı inceledi, 41 satırı ürün sayfasından doğruladı. Sınırda kalan kremler için ölçütü belirledi: ürün kendini güneş koruyucu olarak tanıtıyorsa Doğru, renkli/CC/ton eşitleyici krem olarak tanıtıyorsa Yanlış.
+- Tuana: Ön etiketlerin hiçbirini değiştirmedi, 41 satırı sayfadan doğruladı ve sınırdaki kremler için ölçütü belirledi: ürün kendini güneş koruyucu olarak tanıtıyorsa Doğru, renkli/CC/ton eşitleyici krem olarak tanıtıyorsa Yanlış.
 - Claude: Tam sayımı, geliştirme/test ayrımını ve kuralların dondurulmasını önerdi. Ön doldurmanın etiketleri kurallarımıza yaklaştırmış olabileceğini fark etti; sayfadan doğrulanan rastgele 30 satırın ayrı raporlanmasını önerdi.
 
 (Claude yardımıyla hazırlandı.)
