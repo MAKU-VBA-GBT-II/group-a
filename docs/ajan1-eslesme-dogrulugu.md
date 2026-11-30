@@ -8,18 +8,18 @@ Etiketler: `data/ajan1-eslesme-etiket-29kasim.csv`. Kaynak veri: `data/ajan1-cik
 
 - **Kapsam:** 29 Kasım verisinin elenmemiş 364 satırının tamamı (tam sayım; örneklem hatası yok). Ruj 91, Güneş Kremi 84, Şampuan 76, Parfüm 62, Nemlendirici 31, Masa Lambası 20.
 - **Etiketleyen:** Tuana (Ajan 2). Kendi verimi doğrulamamak için etiketlemeyi ben yapmadım. Etiketleme tablosunda ajanın güven derecesi gizliydi, satır sırası sabit bir tohumla (20261129) karıştırıldı.
-- **Ön doldurma:** Etiketleri Claude, ürün adlarına göre ön doldurdu. Tuana ön etiketlerin **hiçbirini değiştirmedi**, 41 satırı ürün sayfasından doğruladı; kalan 323 satır (`dogrulama = ad`) Claude'un ad taramasına dayanıyor. Claude'un "Emin değilim" bıraktığı 3 ton eşitleyici kremi (158, 189, 358) Tuana ürün sayfalarına bakarak "Yanlış" olarak belirledi.
+- **Ön doldurma:** Etiketleri Claude, ürün adlarına göre ön doldurdu. Tuana ön etiketlerin **hiçbirini değiştirmedi**, 41 satırı ürün sayfasından doğruladı; kalan 323 satır (`dogrulama = ad`) Claude'un ad taramasına dayanıyor. Claude'un "Emin değilim" bıraktığı 3 ton eşitleyici kremi (`no` 158, 189, 358; CSV satırı 270, 235, 245) Tuana ürün sayfalarına bakarak "Yanlış" olarak belirledi.
 - **Sayfadan doğrulanan satırlar (41):**
   - Ürün başına rastgele seçilen 30 satır (notsuz 317 satır arasından; Şampuan 6, Güneş Kremi 6, Ruj 6, Parfüm 5, Nemlendirici 4, Masa Lambası 3),
   - IKEA'daki 8 "abajur" satırı,
   - 3 ton eşitleyici krem.
 
   `dogrulama` sütunu her satırın nasıl doğrulandığını gösterir: `sayfa_rastgele`, `sayfa_ikea`, `sayfa_sinirda` ya da `ad`.
-- **Ölçüt (sınırda kalan kremler için):** Ürün kendini güneş koruyucu olarak tanıtıyorsa Doğru, renkli/CC/ton eşitleyici krem olarak tanıtıyorsa Yanlış. 158 sınırdadır.
+- **Ölçüt (sınırda kalan kremler için):** Ürün kendini güneş koruyucu olarak tanıtıyorsa Doğru, renkli/CC/ton eşitleyici krem olarak tanıtıyorsa Yanlış. `no` 158 (CSV satırı 270) sınırdadır.
 
 ## Sonuç
 
-Doğruluk = Doğru / (Doğru + Yanlış). Köşeli parantez: %95 Wilson güven aralığı.
+Doğruluk = Doğru / (Doğru + Yanlış). Köşeli parantez: %95 Wilson güven aralığı. Raporda `no`, etiket dosyasındaki sıra numarasıdır; tablolardaki satır numaraları `data/ajan1-cikti.csv` satırıdır.
 
 | Ürün | Doğru / satır | Doğruluk |
 |---|---|---|
@@ -51,7 +51,7 @@ Asıl doğruluk 2 Aralık test setiyle ölçülecek.
 
 Bu 12 hatanın 9'unu #129 düzeltiyor. Kurallar bu sete bakılarak düzeltildiği için düzeltme sonrası oran (352/355) bir ölçüm sayılmaz; raporlanacak sayı yukarıdaki 352/364'tür.
 
-Notlar: Golden Rose satırlarındaki ön doldurma notu, "lip balm"ın o tarihte hariç listesinde olduğunu yanlış belirtiyordu; not düzeltildi, etiket aynı. STORSEGEL (182) satırındaki "bir kez bakılmalı" notu kapatıldı (Tuana, 30 Kasım: kesin, tam lamba).
+Notlar: Golden Rose satırlarındaki ön doldurma notu, "lip balm"ın o tarihte hariç listesinde olduğunu yanlış belirtiyordu; not düzeltildi, etiket aynı. STORSEGEL (`no` 182, CSV satırı 423) satırındaki "bir kez bakılmalı" notu kapatıldı (Tuana, 30 Kasım: kesin, tam lamba).
 
 ## 2 Aralık test seti
 
