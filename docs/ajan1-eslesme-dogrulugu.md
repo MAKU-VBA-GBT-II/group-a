@@ -1,0 +1,68 @@
+# Ajan 1 eşleştirme doğruluğu: 29 Kasım geliştirme seti
+
+Ajan 1'in rakip ürünü bizim ürünümüzle doğru eşleştirip eşleştirmediğini ölçtüm. Fiyat karşılaştırması ancak eşleşme doğruysa anlamlıdır; Ajan 2'nin fiyat yorumu bu doğruluğa göre tartılacak (2. hafta).
+
+Etiketler: `data/ajan1-eslesme-etiket-29kasim.csv`. Kaynak veri: `data/ajan1-cikti.csv` (29 Kasım, MD5 728c538d…).
+
+## Yöntem
+
+- **Kapsam:** 29 Kasım verisinin elenmemiş 364 satırının tamamı (tam sayım; örneklem hatası yok). Ruj 91, Güneş Kremi 84, Şampuan 76, Parfüm 62, Nemlendirici 31, Masa Lambası 20.
+- **Etiketleyen:** Tuana (Ajan 2). Kendi verimi doğrulamamak için etiketlemeyi ben yapmadım. Etiketleme tablosunda ajanın güven derecesi gizliydi, satır sırası sabit bir tohumla (20261129) karıştırıldı.
+- **Ön doldurma:** Etiketleri Claude, ürün adlarına göre ön doldurdu. Tuana ön etiketlerin **hiçbirini değiştirmedi**, 41 satırı ürün sayfasından doğruladı; kalan 323 satır (`dogrulama = ad`) Claude'un ad taramasına dayanıyor. Claude'un "Emin değilim" bıraktığı 3 ton eşitleyici kremi (`no` 158, 189, 358; CSV satırı 270, 235, 245) Tuana ürün sayfalarına bakarak "Yanlış" olarak belirledi.
+- **Sayfadan doğrulanan satırlar (41):**
+  - Ürün başına rastgele seçilen 30 satır (notsuz 317 satır arasından; Şampuan 6, Güneş Kremi 6, Ruj 6, Parfüm 5, Nemlendirici 4, Masa Lambası 3),
+  - IKEA'daki 8 "abajur" satırı,
+  - 3 ton eşitleyici krem.
+
+  `dogrulama` sütunu her satırın nasıl doğrulandığını gösterir: `sayfa_rastgele`, `sayfa_ikea`, `sayfa_sinirda` ya da `ad`.
+- **Ölçüt (sınırda kalan kremler için):** Ürün kendini güneş koruyucu olarak tanıtıyorsa Doğru, renkli/CC/ton eşitleyici krem olarak tanıtıyorsa Yanlış. `no` 158 (CSV satırı 270) sınırdadır.
+
+## Sonuç
+
+Doğruluk = Doğru / (Doğru + Yanlış). Köşeli parantez: %95 Wilson güven aralığı. Raporda `no`, etiket dosyasındaki sıra numarasıdır; tablolardaki satır numaraları `data/ajan1-cikti.csv` satırıdır.
+
+| Ürün | Doğru / satır | Doğruluk |
+|---|---|---|
+| Ruj | 85 / 91 | %93,4 [86,4–96,9] |
+| Güneş Kremi | 81 / 84 | %96,4 [90,0–98,8] |
+| Şampuan | 76 / 76 | %100 [95,2–100] |
+| Parfüm | 61 / 62 | %98,4 [91,4–99,7] |
+| Nemlendirici | 29 / 31 | %93,5 [79,3–98,2] |
+| Masa Lambası | 20 / 20 | %100 [83,9–100] |
+| **Toplam** | **352 / 364** | **%96,7 [94,3–98,1]** |
+
+**Bağımsız doğrulama:** Sayfadan kontrol edilen rastgele 30 satırın 30'unda da etiket doğru çıktı: %100 [88,6–100]. Bu, ön doldurmadan bağımsız tek ölçümdür; küçük olduğu için aralığı geniştir.
+
+## Bu sonuç neden iyimser
+
+1. Eşleştirme kuralları bu veriyle geliştirildi (overfitting).
+2. Ön etiketler Claude tarafından, büyük olasılıkla bizim kurallarımıza yakın bir mantıkla dolduruldu ve hiçbiri değişmedi. Bu yüzden 364 satırın sonucu kısmen "kurala uyuyor mu" sorusunu ölçer. Sayfadan doğrulanan 41 satırın 30'u rastgele, 11'i seçilmiş (IKEA 8, sınırdaki 3 krem); rastgele ölçüm yalnız o 30 satırdır.
+
+Asıl doğruluk 2 Aralık test setiyle ölçülecek.
+
+## Yanlışlar (12)
+
+| Neden | Satır (CSV) | Durum |
+|---|---|---|
+| Set / kit | 173 (Aryene parfüm + losyon), 291 (Beaulis mini ruj kiti) | #129 eliyor |
+| Sıfatları bağlayan "ve" | 479 (She Vec), 483 (The Ceel), Nemlendirici'de | #129 düzeltiyor |
+| Renkli dudak balmı | 308, 327, 332, 348, 351 (Golden Rose "Tinted Lip Balm Ruj") | #129: "lip balm" Ruj'un hariç listesine eklendi |
+| Ton eşitleyici krem | 235, 245, 270, Güneş Kremi'nde | Addan ayrılamıyor; 2. hafta |
+
+Bu 12 hatanın 9'unu #129 düzeltiyor. Kurallar bu sete bakılarak düzeltildiği için düzeltme sonrası oran (352/355) bir ölçüm sayılmaz; raporlanacak sayı yukarıdaki 352/364'tür.
+
+Notlar: Golden Rose satırlarındaki ön doldurma notu, "lip balm"ın o tarihte hariç listesinde olduğunu yanlış belirtiyordu; not düzeltildi, etiket aynı. STORSEGEL (`no` 182, CSV satırı 423) satırındaki "bir kez bakılmalı" notu kapatıldı (Tuana, 30 Kasım: kesin, tam lamba).
+
+## 2 Aralık test seti
+
+- 2 Aralık verisinde **daha önce görülmemiş ürün aileleri** (Gratis ürün numarası ve renk kodu ile ml atılmış ad üzerinden). Geliştirme setindeki ürünler ve aynı serinin başka renkleri girmez.
+- 30–60 satır; Tuana **ön doldurma olmadan** etiketler.
+- Eşleştirme kuralları #129 birleştikten sonra donar; test sonucuna bakılarak kural değiştirilmez, bulunan hatalar 2. haftaya kalır.
+
+## Karar süreci
+
+- Hilal: Fiyatlar karşılaştırılmadan önce eşleştirme doğruluğunun ölçülmesini istedim. Kendi verimi doğrulamamak için ("terzi kendi söküğünü dikemez") etiketlemeyi Tuana'ya bıraktım. Rastgele küçük bir örneklemin şans eseri lehimize çıkabileceğini belirttim. Overfitting riskini sordum, geliştirme setindekilerin test setinde kullanılmamasını istedim. Geliştirme setinde bulunan hatanın kurallar donmadan düzeltilmesine, ön doldurmanın raporda açıkça yazılmasına ve test setinin ön doldurma olmadan etiketlenmesine karar verdim.
+- Tuana: Ön etiketlerin hiçbirini değiştirmedi, 41 satırı sayfadan doğruladı ve sınırdaki kremler için ölçütü belirledi: ürün kendini güneş koruyucu olarak tanıtıyorsa Doğru, renkli/CC/ton eşitleyici krem olarak tanıtıyorsa Yanlış.
+- Claude: Tam sayımı, geliştirme/test ayrımını ve kuralların dondurulmasını önerdi. Ön doldurmanın etiketleri kurallarımıza yaklaştırmış olabileceğini fark etti; sayfadan doğrulanan rastgele 30 satırın ayrı raporlanmasını önerdi.
+
+(Claude yardımıyla hazırlandı.)
