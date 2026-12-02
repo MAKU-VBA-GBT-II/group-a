@@ -1,4 +1,4 @@
-# Ajan 1 eşleştirme doğruluğu: 29 Kasım geliştirme seti
+# Ajan 1 eşleştirme doğruluğu: 29 Kasım geliştirme seti ve 2 Aralık test seti
 
 Ajan 1'in rakip ürünü bizim ürünümüzle doğru eşleştirip eşleştirmediğini ölçtüm. Fiyat karşılaştırması ancak eşleşme doğruysa anlamlıdır; Ajan 2'nin fiyat yorumu bu doğruluğa göre tartılacak (2. hafta).
 
@@ -38,7 +38,7 @@ Doğruluk = Doğru / (Doğru + Yanlış). Köşeli parantez: %95 Wilson güven a
 1. Eşleştirme kuralları bu veriyle geliştirildi (overfitting).
 2. Ön etiketler Claude tarafından, büyük olasılıkla bizim kurallarımıza yakın bir mantıkla dolduruldu ve hiçbiri değişmedi. Bu yüzden 364 satırın sonucu kısmen "kurala uyuyor mu" sorusunu ölçer. Sayfadan doğrulanan 41 satırın 30'u rastgele, 11'i seçilmiş (IKEA 8, sınırdaki 3 krem); rastgele ölçüm yalnız o 30 satırdır.
 
-Asıl doğruluk 2 Aralık test setiyle ölçülecek.
+Asıl doğruluk 2 Aralık test setiyle ölçüldü (aşağıda).
 
 ## Yanlışlar (12)
 
@@ -53,16 +53,36 @@ Bu 12 hatanın 9'unu #129 düzeltiyor. Kurallar bu sete bakılarak düzeltildiğ
 
 Notlar: Golden Rose satırlarındaki ön doldurma notu, "lip balm"ın o tarihte hariç listesinde olduğunu yanlış belirtiyordu; not düzeltildi, etiket aynı. STORSEGEL (`no` 182, CSV satırı 423) satırındaki "bir kez bakılmalı" notu kapatıldı (Tuana, 30 Kasım: kesin, tam lamba).
 
-## 2 Aralık test seti
+## 2 Aralık test seti: asıl sonuç
 
-- 2 Aralık verisinde **daha önce görülmemiş ürün aileleri** (Gratis ürün numarası ve renk kodu ile ml atılmış ad üzerinden). Geliştirme setindeki ürünler ve aynı serinin başka renkleri girmez.
-- 30–60 satır; Tuana **ön doldurma olmadan** etiketler.
-- Eşleştirme kuralları #129 birleştikten sonra donar; test sonucuna bakılarak kural değiştirilmez, bulunan hatalar 2. haftaya kalır.
+Etiketler: `data/ajan1-eslesme-etiket-2aralik-test.csv`. Kaynak veri: `data/ajan1-cikti.csv` (2 Aralık, MD5 396697c0…, #136).
+
+- **Seçim:** 2 Aralık verisinin elenmemiş 344 satırından, 29 Kasım geliştirme setinde hiç görülmemiş ürün aileleri: Gratis ürün numarası da, renk kodu ve ml'si atılmış adı da 29 Kasım'da yok. Bu tanıma uyan 43 satırın tamamı alındı (Şampuan 24, Parfüm 10, Ruj 4, Güneş Kremi 3, Nemlendirici 2). Sıra sabit tohumla (20261202) karıştırıldı.
+- **Etiketleme:** Tuana **ön doldurma olmadan**, ajanın güven derecesini görmeden etiketledi.
+- **Kural sürümü:** #129'daki eşleştirme kuralları. Test sonucuna bakılarak kural değiştirilmedi. 2 Aralık toplamasından önce yalnız Gratis'in ad okuması düzeltildi (#136: site adı `<h5>`'ten `<h3>`'e taşımıştı); bu bir eşleştirme kuralı değil, sayfa okuma düzeltmesidir.
+
+| Ürün | Doğru / satır |
+|---|---|
+| Şampuan | 24 / 24 |
+| Parfüm | 10 / 10 |
+| Ruj | 4 / 4 |
+| Güneş Kremi | 3 / 3 |
+| Nemlendirici | 2 / 2 |
+| **Toplam** | **43 / 43: %100 [%95 aralık 91,8–100]** |
+
+**Sınırlar**
+1. Set küçük: 43 satırda hata çıkmaması, gerçek doğruluğun %95 güvenle en az %91,8 olduğunu söyler; daha fazlasını değil. Ürün başına satır sayısı (Nemlendirici 2, Güneş Kremi 3) ürün bazında yorum için yetersiz.
+2. Masa Lambası sette yok: IKEA'da 29 Kasım'dan beri yeni ürün yok.
+3. Sette geliştirme setindeki zor örnekler (set/kit, dudak balmı, ton eşitleyici krem) yer almadı; bu yüzden geliştirme setinden yüksek çıkması beklenen bir durumdur.
+4. Sınırda kalan ürünler Tuana'nın ölçütüyle Doğru sayıldı: "2'si 1 arada" şampuanlar (Clear Men 3in1 Şampuan & Duş Jeli, Elidor Şampuan ve Saç Bakım Kremi) Gratis'in şampuan kategorisinde satıldığı için şampuandır.
 
 ## Karar süreci
 
 - Hilal: Fiyatlar karşılaştırılmadan önce eşleştirme doğruluğunun ölçülmesini istedim. Kendi verimi doğrulamamak için ("terzi kendi söküğünü dikemez") etiketlemeyi Tuana'ya bıraktım. Rastgele küçük bir örneklemin şans eseri lehimize çıkabileceğini belirttim. Overfitting riskini sordum, geliştirme setindekilerin test setinde kullanılmamasını istedim. Geliştirme setinde bulunan hatanın kurallar donmadan düzeltilmesine, ön doldurmanın raporda açıkça yazılmasına ve test setinin ön doldurma olmadan etiketlenmesine karar verdim.
 - Tuana: Ön etiketlerin hiçbirini değiştirmedi, 41 satırı sayfadan doğruladı ve sınırdaki kremler için ölçütü belirledi: ürün kendini güneş koruyucu olarak tanıtıyorsa Doğru, renkli/CC/ton eşitleyici krem olarak tanıtıyorsa Yanlış.
 - Claude: Tam sayımı, geliştirme/test ayrımını ve kuralların dondurulmasını önerdi. Ön doldurmanın etiketleri kurallarımıza yaklaştırmış olabileceğini fark etti; sayfadan doğrulanan rastgele 30 satırın ayrı raporlanmasını önerdi.
+- Hilal (2 Aralık): Teslim kontrolü düşen ilk toplamayı göndermemeye, nedeni bulunup düzeltilene kadar beklemeye karar verdim.
+- Tuana (2 Aralık): Test setini ön doldurma olmadan etiketledi; "2'si 1 arada" şampuanları Gratis'in şampuan kategorisinde satıldığı için Doğru saydı.
+- Claude (2 Aralık): Test setini "görülmemiş ürün ailesi" tanımıyla seçti; Gratis ad okuma hatasını teşhis etti.
 
 (Claude yardımıyla hazırlandı.)
