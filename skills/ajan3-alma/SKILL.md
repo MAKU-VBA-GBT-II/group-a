@@ -15,7 +15,7 @@ description: Ajan 3'ün (denetim) ilk aşaması. Ajan 2'nin JSON çıktısını,
 | `--ajan1`, `--ajan1_md5` | Ajan 2'nin kullandığı 19 sütunlu CSV'nin yolu ve devirde bildirilen MD5'i (ikisi de zorunlu) |
 | `--fiyat` (isteğe bağlı) | `urun,onerilen_fiyat_tl,kaynak,uretim_zamani` |
 | `--maliyet` (isteğe bağlı) | `urun,birim_maliyet_tl,kaynak,uretim_zamani` |
-| `--canli_kontrol` (gerçek veride onay için) | `urun,urun_url,sayfa_fiyati_tl,kaynak,uretim_zamani`; elle yapılan sayfa kontrolü |
+| `--canli_kontrol` (gerçek veride onay için) | `urun,urun_url,sayfa_fiyati_tl,kaynak,uretim_zamani`; tarayıcıda Claude ile yapılan sayfa kontrolü |
 
 Biçim: `docs/mesaj-bicimi.md`. Fiyat dosyasının sütunları sözleşmede henüz yazmıyor; bu skill'deki biçim geçerlidir. Fiyat ve maliyet aynı birim ve KDV esasında olmalı (kod bunu denetleyemez, dosyayı hazırlayan kontrol eder). Maliyet uydurulmaz; deneme verisinin kaynağı `sentetik_test:...` diye yazılır.
 
