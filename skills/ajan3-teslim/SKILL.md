@@ -67,3 +67,5 @@ Test: `python3 -m unittest discover -s tests -p 'test_ajan3_denetim.py'`
 29 Kasım 2026: Claude ile düzeltildi, Claude'un bulut ortamında test edildi. Prompt özeti: maliyet yokken de canlı fiyat kontrol kaydının yeterliliğini denetle ve ara raporda göster; testini ekle.
 
 29 Kasım 2026: Claude ile eklendi, Claude'un bulut ortamında test edildi ve gerçek veriyle çalıştırıldı. Prompt özeti: #116'daki PM kararına göre 5 ürün için liste fiyatının %70'i olan sentetik maliyet dosyasını hazırla; gerçek veride çıktılarda maliyetin sentetik olduğunu yaz; testlerini ve skill metinlerini güncelle.
+
+2 Aralık 2026: Claude ile düzeltildi ve 2 Aralık verisiyle çalıştırıldı, Claude'un bulut ortamında test edildi. Prompt özeti: #128 incelemesindeki üç notu uygula (kırmızı eşik ifadesi, skill ile rapor tutarlılığı, canlı kontrol kaydının tarayıcıda Claude ile hazırlandığının yazılması); Ajan 3'ü 2 Aralık Ajan 1 ve Ajan 2 çıktılarıyla yeniden çalıştır.

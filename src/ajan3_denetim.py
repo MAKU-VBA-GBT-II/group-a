@@ -63,7 +63,7 @@ SENTETIK_MALIYET = "Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu ger
 GECEN_KONTROLLER = ["Ajan 1 CSV özeti (MD5)", "72 saat", "fiyat izi", "ürün adresi alan adı",
                     "Ajan 2 zarfı", "sayıların bağımsız yeniden hesabı", "kaynak kayıtları"]
 CANLI = "sayfadan canlı fiyat doğrulaması"
-CANLI_KAYDI = "elle canlı fiyat kontrol kaydı"
+CANLI_KAYDI = "canlı fiyat kontrol kaydı"
 CANLI_ALANLARI = ["urun", "urun_url", "sayfa_fiyati_tl", "kaynak", "uretim_zamani"]
 CANLI_ASGARI = 3  # ürün başına bakılacak farklı rakip sayfası; medyana giren sayfa azsa hepsi
 
@@ -168,7 +168,7 @@ def canli_kontrol_oku(yol, satirlar, katalog_yolu, referans):
         for n, s in eslesen:
             alan = "indirimli_fiyat" if s["indirimli_fiyat"] else "liste_fiyati"
             if deger != Decimal(s[alan]):
-                neden = f"{ad}: elle canlı kontrolde sayfa {deger} TL, tabloda {s[alan]} TL"
+                neden = f"{ad}: canlı kontrolde sayfa {deger} TL, tabloda {s[alan]} TL"
                 if s.get("fiyat_turu") == "kampanya":
                     neden += "; kampanya bitmiş olabilir, Ajan 1 yeniden toplamalı"
                 uyusmazliklar.append((f"satir[{n}].{alan}", neden))
@@ -574,7 +574,7 @@ def calistir(arg, referans, argv):
                 k = min(kalemler, key=lambda x: Decimal(str(x["onerilen_fiyat_tl"])) / oneriler[x["urun"]][1])
                 oran = yuvarla(Decimal(str(k["onerilen_fiyat_tl"])) / oneriler[k["urun"]][1] * 100)
                 sentetik_notu["maliyet_notu"] += (f" En duyarlı ürün {k['urun']}: birim maliyet liste fiyatının "
-                                                  f"%{oran} üstüne çıkarsa red.")
+                                                  f"%{oran} oranına ulaşırsa red.")
                 gerekce += " " + SENTETIK_MALIYET
             zarf = {"durum": "onay", "hedef_ajan": None,
                     "gerekce": gerekce,
@@ -594,7 +594,7 @@ def calistir(arg, referans, argv):
             })
             yaz_json(arg.cikis_zarf, zarf)
             durum, kod, ciktilar = "onay", 0, [arg.nihai_rapor, arg.cikis_zarf]
-            not_canli = ("Elle canlı fiyat kontrol kaydı denetlendi; kod sayfaya istek atmadı." if canli_tam
+            not_canli = ("Canlı fiyat kontrol kaydı denetlendi; kayıt tarayıcıda Claude ile okunarak hazırlandı, kod sayfaya istek atmadı." if canli_tam
                          else "Canlı fiyat doğrulaması bu kodda yapılmadı.")
             print(f"ONAY: {', '.join(k['urun'] for k in kalemler)}. {ozet + ' ' if ozet else ''}{not_canli}")
     iz.update(sonuc=durum, cikis_kodu=kod, cikti={goreli(c): md5(c) for c in ciktilar},
