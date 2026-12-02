@@ -236,6 +236,16 @@ class Isleme(unittest.TestCase):
         self.assertEqual(satirlar[0]["urun_url"], "https://www.gratis.com/a-p-1")
         self.assertEqual(satirlar[0]["eslesme_guveni"], "yuksek")
 
+    def test_adi_okunamayan_kart_sayilir(self):
+        # 2 Aralık: Gratis adı <h5>'ten <h3>'e taşıdı, kartlar iz bırakmadan kayboluyordu
+        kartlar = [kart("", ["Elseve Şampuan 400 ml", "149,00 TL"], "/a-p-1"),
+                   kart("Dove Şampuan 400 ml", ["Dove Şampuan 400 ml", "189,00 TL"], None)]
+        satirlar, rapor = self.isle(kartlar)
+        self.assertEqual((len(satirlar), rapor["ad_ya_da_adres_yok"]), (0, 2))
+
+    def test_kart_js_basligi_etiket_duzeyine_bakmaz(self):
+        self.assertIn("h1, h2, h3, h4, h5, h6", gratis.KART_JS)
+
     def test_fiyat_degisimi_onceki_taramayla(self):
         onceki = {("Şampuan", "Gratis"): {"medyan": "266", "n": "1"}}   # aynı büyüklükte örneklem
         k = lambda f: [kart("Elseve Şampuan 400 ml", ["Elseve Şampuan 400 ml", f], "/a-p-1")]

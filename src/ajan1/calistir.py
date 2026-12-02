@@ -29,9 +29,11 @@ def isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, site, modul=g
              "kosullu_fiyat": Counter(), "kosullu_ornek": [], "bilinmeyen_fiyat_etiketi": [],
              "rozet": Counter(), "taninmayan_rozet": [], "fiyat_okunamadi": [], "stokta_yok_fiyatsiz": [],
              "ustu_cizili_dogrulanamadi": [], "tekrar": 0, "elendi": Counter(),
-             "kampanya_bitisleri": []}
+             "kampanya_bitisleri": [], "ad_ya_da_adres_yok": 0}
     for k in kartlar:
         if not k.get("url") or not k.get("ad"):
+            # Sessizce atlanmaz: 2 Aralık'ta site yapısı değişince 430 kart iz bırakmadan kayboldu.
+            rapor["ad_ya_da_adres_yok"] += 1
             continue
         url = (k["url"] if k["url"].startswith("http") else modul.ALAN + k["url"]).split("?")[0]
         if url in gorulen:
