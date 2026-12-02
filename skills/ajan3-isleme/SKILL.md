@@ -40,14 +40,14 @@ PM kararı (#116, 29 Kasım): gerçek şirket maliyeti yok; maliyet sentetiktir.
 
 - Kural: `birim_maliyet_tl` = Ajan 2 çıktısındaki `bizim_liste_fiyati` × 0,70 (iki hane); `kaynak` = `sentetik_test`; her satırın `kural` sütunu hesabı gösterir. Ajan 2 liste fiyatı değişirse dosya yeniden hesaplanır.
 - %70 bir varsayımdır. Karşılaştırma için (#128 notu): Ulta Beauty 2024 mali yılı brüt marjı %38,8 (maliyet ≈ %61), Migros 2025 brüt marjı %24,3 (maliyet ≈ %76).
-- Parfüm kararı maliyet oranına duyarlı; %75 ve üstünde red (899 TL öneri, 1.199 TL liste).
+- Parfüm kararı maliyet oranına duyarlı; maliyet 899 TL'ye (liste fiyatının %74,98'i) ulaşırsa red (899 TL öneri, 1.199 TL liste).
 - Sunumda maliyetin sentetik olduğu açıkça söylenir.
 
 Tutar biçimi: nokta ondalık, en çok iki hane. Ürün fiyat ve maliyet dosyasında tek satır. Zaman saat dilimli ISO 8601.
 
-Fiyat ve maliyet kayıtlarının yaşı kodla denetlenmiyor (bilinen sınırlama): **gerçek veride elle bakılır**; eski kayıtla onay komutu çalıştırılmaz.
+Fiyat ve maliyet kayıtlarının yaşı kodla denetlenmiyor (bilinen sınırlama): **gerçek veride kayıtlar sayfadan yeniden okunur**; eski kayıtla onay komutu çalıştırılmaz.
 
-## Canlı fiyat doğrulaması (kontrol elle, kayıt kodda denetlenir)
+## Canlı fiyat doğrulaması (sayfayı tarayıcıda Claude okur, kayıt kodda denetlenir)
 
 Gerçek Ajan 1 verisinde onay komutundan **önce**: denetlenen her ürün için medyana giren en az 3 farklı rakip satırının (3'ten azsa hepsinin) `urun_url` adresini tarayıcıda aç ve görünen fiyatı `runs/ajan3/` altında bir CSV'ye yaz: `urun,urun_url,sayfa_fiyati_tl,kaynak,uretim_zamani` (`uretim_zamani` = kontrol anı; `kaynak` = kontrolün nasıl yapıldığı). Dosyayı `--canli_kontrol` ile ver. Sayfayı açmadan kayıt yazılmaz.
 
