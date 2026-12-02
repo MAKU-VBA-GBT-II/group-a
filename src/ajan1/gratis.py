@@ -26,11 +26,16 @@ KATEGORILER = {  # bizim ürün -> (Gratis kategori adı, adres); ajan1-alma kay
 
 KART_SECICI = "div[data-page] .grid > div"
 
+# Ürün adı başlık etiketinden okunur. 2 Aralık'ta Gratis adı <h5>'ten <h3>'e taşıdı ve 430 kartın
+# hiçbirinin adı okunamadı; artık etiket düzeyine bakılmaz, başlık yoksa ürün görselinin alt
+# yazısına düşülür (rozet görselleri "Badge" ile başlar, atlanır).
+
 KART_JS = """
 () => [...document.querySelectorAll('%s')].map(c => {
   const a = c.querySelector('a[href*="-p-"]');
   return {
-    ad: (c.querySelector('h5')?.innerText || '').trim(),
+    ad: (c.querySelector('h1, h2, h3, h4, h5, h6')?.innerText
+         || c.querySelector('img[alt]:not([alt^="Badge"])')?.getAttribute('alt') || '').trim(),
     url: a ? a.getAttribute('href') : null,
     satirlar: c.innerText.split('\\n').map(s => s.trim()).filter(Boolean),
     rozet: [...c.querySelectorAll('img[alt^="Badge"]')].map(i => i.src.split('/').pop().split('_')[0]),

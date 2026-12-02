@@ -66,7 +66,13 @@ def basarisiz_gerekceleri(rapor_yolu):
     if not rapor_yolu:
         return {}
     veri = json.loads(Path(rapor_yolu).read_text(encoding="utf-8"))
-    return {b.get("urun"): b.get("gerekce", "") for b in veri.get("basarisiz", [])}
+    gerekce = {b.get("urun"): b.get("gerekce", "") for b in veri.get("basarisiz", [])}
+    for anahtar, k in veri.get("kategori", {}).items():
+        urun = anahtar.split("/", 1)[-1]
+        if urun not in gerekce and k.get("ad_ya_da_adres_yok"):
+            gerekce[urun] = (f"{k['okunan_kart']} kartın {k['ad_ya_da_adres_yok']}'inde ad ya da adres "
+                             "okunamadı; site sayfa yapısını değiştirmiş olabilir")
+    return gerekce
 
 
 def bayat_urunler(satirlar, referans):

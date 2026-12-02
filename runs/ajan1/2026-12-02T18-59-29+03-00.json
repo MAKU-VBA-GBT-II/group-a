@@ -1,0 +1,455 @@
+{
+  "baslangic": "2026-12-02T18:59:29+03:00",
+  "site": {
+    "Gratis": {
+      "robots_okundu": "2026-12-02T18:59:31+03:00",
+      "robots_durum": 200,
+      "crawl_delay": null
+    },
+    "IKEA": {
+      "robots_okundu": "2026-12-02T19:02:00+03:00",
+      "robots_durum": 200,
+      "crawl_delay": null
+    }
+  },
+  "kategori": {
+    "Gratis/Nemlendirici": {
+      "site_kategorisi": "Yüz Nemlendirici Gece Kremleri",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/cilt-bakim/yuz-nemlendirici-gece-kremleri-c-5020132",
+          "zaman": "2026-12-02T18:59:31+03:00",
+          "robots": true,
+          "bekleme_sn": 4.7,
+          "durum": 200,
+          "marka_sayisi": 18,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/cilt-bakim/yuz-nemlendirici-gece-kremleri-c-5020132?page=2",
+          "zaman": "2026-12-02T18:59:40+03:00",
+          "robots": true,
+          "bekleme_sn": 4.0,
+          "durum": 200,
+          "okunan": 6
+        }
+      ],
+      "okunan_kart": 30,
+      "haric": {},
+      "kararsiz": [],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {},
+      "kampanya_bitisleri": [],
+      "satir": 0,
+      "medyan_indirimli": null,
+      "medyan_normal": null,
+      "liste_fiyatimiz": 559.0,
+      "fiyat_degisimi": null
+    },
+    "Gratis/Şampuan": {
+      "site_kategorisi": "Şampuanlar",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301",
+          "zaman": "2026-12-02T18:59:45+03:00",
+          "robots": true,
+          "bekleme_sn": 3.6,
+          "durum": 200,
+          "marka_sayisi": 56,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=2",
+          "zaman": "2026-12-02T18:59:49+03:00",
+          "robots": true,
+          "bekleme_sn": 3.2,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=3",
+          "zaman": "2026-12-02T18:59:53+03:00",
+          "robots": true,
+          "bekleme_sn": 4.0,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=4",
+          "zaman": "2026-12-02T18:59:58+03:00",
+          "robots": true,
+          "bekleme_sn": 4.1,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=5",
+          "zaman": "2026-12-02T19:00:04+03:00",
+          "robots": true,
+          "bekleme_sn": 3.1,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {},
+      "kararsiz": [],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {},
+      "kampanya_bitisleri": [],
+      "satir": 0,
+      "medyan_indirimli": null,
+      "medyan_normal": null,
+      "liste_fiyatimiz": 269.0,
+      "fiyat_degisimi": null
+    },
+    "Gratis/Parfüm": {
+      "site_kategorisi": "Parfüm",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401",
+          "zaman": "2026-12-02T19:00:16+03:00",
+          "robots": true,
+          "bekleme_sn": 4.0,
+          "durum": 200,
+          "marka_sayisi": 61,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=2",
+          "zaman": "2026-12-02T19:00:20+03:00",
+          "robots": true,
+          "bekleme_sn": 4.1,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=3",
+          "zaman": "2026-12-02T19:00:25+03:00",
+          "robots": true,
+          "bekleme_sn": 3.8,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=4",
+          "zaman": "2026-12-02T19:00:30+03:00",
+          "robots": true,
+          "bekleme_sn": 4.3,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=5",
+          "zaman": "2026-12-02T19:00:43+03:00",
+          "robots": true,
+          "bekleme_sn": 3.7,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {},
+      "kararsiz": [],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {},
+      "kampanya_bitisleri": [],
+      "satir": 0,
+      "medyan_indirimli": null,
+      "medyan_normal": null,
+      "liste_fiyatimiz": 1199.0,
+      "fiyat_degisimi": null
+    },
+    "Gratis/Güneş Kremi": {
+      "site_kategorisi": "Güneş Ürünleri",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516",
+          "zaman": "2026-12-02T19:00:54+03:00",
+          "robots": true,
+          "bekleme_sn": 4.7,
+          "durum": 200,
+          "marka_sayisi": 58,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=2",
+          "zaman": "2026-12-02T19:01:00+03:00",
+          "robots": true,
+          "bekleme_sn": 4.4,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=3",
+          "zaman": "2026-12-02T19:01:07+03:00",
+          "robots": true,
+          "bekleme_sn": 4.7,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=4",
+          "zaman": "2026-12-02T19:01:14+03:00",
+          "robots": true,
+          "bekleme_sn": 4.5,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=5",
+          "zaman": "2026-12-02T19:01:24+03:00",
+          "robots": true,
+          "bekleme_sn": 3.6,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {},
+      "kararsiz": [],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {},
+      "kampanya_bitisleri": [],
+      "satir": 0,
+      "medyan_indirimli": null,
+      "medyan_normal": null,
+      "liste_fiyatimiz": 619.0,
+      "fiyat_degisimi": null
+    },
+    "Gratis/Ruj": {
+      "site_kategorisi": "Ruj",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101",
+          "zaman": "2026-12-02T19:01:29+03:00",
+          "robots": true,
+          "bekleme_sn": 3.6,
+          "durum": 200,
+          "marka_sayisi": 25,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=2",
+          "zaman": "2026-12-02T19:01:36+03:00",
+          "robots": true,
+          "bekleme_sn": 3.9,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=3",
+          "zaman": "2026-12-02T19:01:42+03:00",
+          "robots": true,
+          "bekleme_sn": 3.5,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=4",
+          "zaman": "2026-12-02T19:01:47+03:00",
+          "robots": true,
+          "bekleme_sn": 4.3,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=5",
+          "zaman": "2026-12-02T19:01:53+03:00",
+          "robots": true,
+          "bekleme_sn": 4.5,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {},
+      "kararsiz": [],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {},
+      "kampanya_bitisleri": [],
+      "satir": 0,
+      "medyan_indirimli": null,
+      "medyan_normal": null,
+      "liste_fiyatimiz": 379.0,
+      "fiyat_degisimi": null
+    },
+    "IKEA/Masa Lambası": {
+      "site_kategorisi": "Masa Lambaları",
+      "iz": [
+        {
+          "adres": "https://www.ikea.com.tr/kategori/masa-lambalari",
+          "zaman": "2026-12-02T19:02:00+03:00",
+          "robots": true,
+          "bekleme_sn": 3.9,
+          "durum": 200,
+          "yuklemeler": [
+            {
+              "kart": 24,
+              "zaman": "2026-12-02T19:02:08+03:00",
+              "sonraki_bekleme_sn": 3.6
+            },
+            {
+              "kart": 72,
+              "zaman": "2026-12-02T19:02:16+03:00",
+              "sonraki_bekleme_sn": 3.2
+            },
+            {
+              "kart": 94,
+              "zaman": "2026-12-02T19:02:20+03:00",
+              "sonraki_bekleme_sn": 4.4
+            }
+          ],
+          "okunan": 94
+        }
+      ],
+      "okunan_kart": 94,
+      "haric": {},
+      "kararsiz": [],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 74
+      },
+      "kampanya_bitisleri": [
+        {
+          "ad": "STOCKHOLM 2025 abajur, 35 cm",
+          "url": "https://www.ikea.com.tr/urun/stockholm-2025-cok-renkli-35-cm-abajur-40585938",
+          "bitis": "2027-01-03",
+          "liste": 4299.0,
+          "indirimli": 3499.0
+        },
+        {
+          "ad": "VINDKRAFT abajur, 46 cm",
+          "url": "https://www.ikea.com.tr/urun/vindkraft-beyaz-46-cm-abajur-20492803",
+          "bitis": "2027-01-03",
+          "liste": 2399.0,
+          "indirimli": 1999.0
+        },
+        {
+          "ad": "STÄNKREGN çalışma lambası",
+          "url": "https://www.ikea.com.tr/urun/stankregn-turkuaz-calisma-lambasi-00542154",
+          "bitis": "2027-01-03",
+          "liste": 799.0,
+          "indirimli": 599.0
+        }
+      ],
+      "satir": 94,
+      "medyan_indirimli": 2649.0,
+      "medyan_normal": 1999.0,
+      "liste_fiyatimiz": 399.0,
+      "uyari": "medyan liste fiyatımızdan %50'den fazla sapıyor",
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 4,
+        "normal": 90,
+        "liste_fiyati_medyani": 1999.0,
+        "onceki_medyan": 1699.0,
+        "onceki_n": 52,
+        "degisim_yuzde": 17.7,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 1699.00 → 1999.00 TL; örneklem farklı (önceki 52, bugün 94 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    }
+  },
+  "basarisiz": [],
+  "kismi_toplama": [
+    "Güneş Kremi",
+    "Masa Lambası",
+    "Nemlendirici",
+    "Parfüm",
+    "Ruj",
+    "Şampuan"
+  ],
+  "bitis": "2026-12-02T19:02:30+03:00",
+  "korunan_satir": 0,
+  "cok_islevli": [],
+  "teslim": {
+    "zaman": "2026-12-02T19:02:30+03:00",
+    "sonuc": "dustu",
+    "dosya": "data/ajan1-cikti.csv",
+    "md5": "6223c73d5f1c1810db5f8099f8b51ed0",
+    "satir": 94,
+    "tekil_urun": 94,
+    "cok_islevli": {},
+    "elenmeyen_satir": 20,
+    "urun_basina": {
+      "Masa Lambası": 94
+    },
+    "en_eski_cekilme": "2026-12-02T19:02:29+03:00",
+    "ajan1_tazelik_sonu": "2026-12-03T19:02:29+03:00",
+    "ajan2_ajan3_72_saat_sonu": "2026-12-05T19:02:29+03:00",
+    "eksik_urunler": [
+      "Güneş Kremi",
+      "Nemlendirici",
+      "Parfüm",
+      "Ruj",
+      "Şampuan"
+    ],
+    "sorunlar": [
+      "eksik ürün: Güneş Kremi (hiç satır yok; hepsi elenmiş ya da kararsız olabilir)",
+      "eksik ürün: Nemlendirici (hiç satır yok; hepsi elenmiş ya da kararsız olabilir)",
+      "eksik ürün: Parfüm (hiç satır yok; hepsi elenmiş ya da kararsız olabilir)",
+      "eksik ürün: Ruj (hiç satır yok; hepsi elenmiş ya da kararsız olabilir)",
+      "eksik ürün: Şampuan (hiç satır yok; hepsi elenmiş ya da kararsız olabilir)"
+    ],
+    "yeniden_toplama": {
+      "urunler": [
+        "Güneş Kremi",
+        "Masa Lambası",
+        "Nemlendirici",
+        "Parfüm",
+        "Ruj",
+        "Şampuan"
+      ],
+      "zaman": "2026-12-02T18:59:28+03:00",
+      "calistir_cikis": 0
+    }
+  }
+}
