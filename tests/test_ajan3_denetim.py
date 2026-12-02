@@ -337,7 +337,7 @@ class Ajan3Test(unittest.TestCase):
 
     def test_gercek_veride_canli_kontrol_kaydi_yoksa_beklemede(self):
         self.gercek_veri()
-        self.beklemede_bekle("Şampuan için geçerli elle canlı fiyat kontrol kaydı yok", referans=None,
+        self.beklemede_bekle("Şampuan için geçerli canlı fiyat kontrol kaydı yok", referans=None,
                              fiyat=[("Şampuan", "250.00")], maliyet=[("Şampuan", "220.00")])
 
     def test_gercek_veride_gecerli_canli_kontrol_kaydiyla_onay(self):
@@ -360,7 +360,7 @@ class Ajan3Test(unittest.TestCase):
 
     def test_maliyet_yokken_eksik_canli_kayit_da_yazilir(self):
         self.gercek_veri()
-        self.beklemede_bekle("Şampuan için geçerli elle canlı fiyat kontrol kaydı yok", referans=None,
+        self.beklemede_bekle("Şampuan için geçerli canlı fiyat kontrol kaydı yok", referans=None,
                              fiyat=[("Şampuan", "250.00")])
         rapor = self.oku("rapor.json")
         self.assertIn(a3.CANLI, rapor["yapilmayan_kontroller"])
@@ -408,7 +408,7 @@ class Ajan3Test(unittest.TestCase):
 
     def test_bir_urunun_canli_kaydi_eksikse_kismi_onay_yok(self):
         simdi = self.gercek_veri()
-        self.beklemede_bekle("Saklama Kabı Seti için geçerli elle canlı fiyat kontrol kaydı yok", referans=None,
+        self.beklemede_bekle("Saklama Kabı Seti için geçerli canlı fiyat kontrol kaydı yok", referans=None,
                              fiyat=[("Şampuan", "250.00"), ("Saklama Kabı Seti", "639.00")],
                              maliyet=[("Şampuan", "220.00"), ("Saklama Kabı Seti", "300.00")],
                              canli=[self.sampuan_kontrolu(simdi)])
@@ -428,7 +428,7 @@ class Ajan3Test(unittest.TestCase):
         girdi = dict(referans=None, fiyat=[("Saklama Kabı Seti", "639.00")],
                      maliyet=[("Saklama Kabı Seti", "300.00")])
         for canli in (kontroller[:1], kontroller[:1] * 2):  # aynı sayfa iki kez sayılmaz
-            self.beklemede_bekle("Saklama Kabı Seti için elle canlı fiyat kontrol kaydı yetersiz: 1/2",
+            self.beklemede_bekle("Saklama Kabı Seti için canlı fiyat kontrol kaydı yetersiz: 1/2",
                                  canli=canli, **girdi)
         self.assertEqual(self.calistir(canli=kontroller, **girdi), 0)
         self.assertEqual(self.oku("nihai.json")["yapilmayan_kontroller"], [])
