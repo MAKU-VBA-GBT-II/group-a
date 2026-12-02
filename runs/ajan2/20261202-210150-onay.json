@@ -1,0 +1,50 @@
+{
+  "arac": "src/ajan2_analiz.py",
+  "komut": "python src/ajan2_analiz.py --girdi data/ajan1-cikti.csv",
+  "baslangic": "2026-12-02T21:01:50+03:00",
+  "referans_zamani": "2026-12-02T21:01:50+03:00",
+  "girdiler": {
+    "data/ajan1-cikti.csv": "396697c066cfda5bcddb5d8164ba259f",
+    "data/urun-listesi-web.csv": "9cabd5a99ae9e0597999b7d494791105",
+    "data/siparisler-web.csv": "628b4351250b4065b9669baf233449e7"
+  },
+  "asama": "teslim",
+  "sonuc": {
+    "durum": "onay",
+    "hedef_ajan": "ajan3",
+    "gerekce": "483 rakip satırı alındı, 6 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (5 ürün).",
+    "sorunlu_alanlar": []
+  },
+  "ozet": {
+    "Masa Lambası": {
+      "fark": -54.35,
+      "eylem": "veri_topla"
+    },
+    "Nemlendirici": {
+      "fark": -16.82,
+      "eylem": "fiyati_koru"
+    },
+    "Şampuan": {
+      "fark": 0.56,
+      "eylem": "fiyati_koru"
+    },
+    "Parfüm": {
+      "fark": 33.37,
+      "eylem": "kampanya_test_et"
+    },
+    "Güneş Kremi": {
+      "fark": -10.55,
+      "eylem": "fiyati_koru"
+    },
+    "Ruj": {
+      "fark": -2.82,
+      "eylem": "fiyati_koru"
+    }
+  },
+  "cikti": {
+    "data/ajan2-cikti.json": "9c51420a584eb97867bb73f8bf0f0af9",
+    "data/ajan2-onerilen-fiyat.csv": "b2f6de7a1e519b12e6003a4a1b51144b",
+    "data/ajan2-zarf.json": "e2e466ca517c3a27fab1d1aece6ef7ee"
+  },
+  "bitis": "2026-12-02T21:01:50+03:00"
+}
