@@ -107,14 +107,16 @@ def dosya_zamani(yol):
     """Sürümlenmiş ve değişmemiş dosyada son commit zamanı, yoksa dosya zamanı."""
     yol = Path(yol).resolve()
     try:
-        degisik = subprocess.run(["git", "status", "--porcelain", "--", str(yol)], cwd=KOK,
+        # macOS NFD klasör adlarında mutlak yol git pathspec ile çakışabildiği için göreli yol kullan.
+        git_yol = yol.relative_to(KOK).as_posix()
+        degisik = subprocess.run(["git", "status", "--porcelain", "--", git_yol], cwd=KOK,
                                  capture_output=True, text=True, check=True).stdout.strip()
-        zaman = subprocess.run(["git", "log", "-1", "--format=%cI", "--", str(yol)], cwd=KOK,
+        zaman = subprocess.run(["git", "log", "-1", "--format=%cI", "--", git_yol], cwd=KOK,
                                capture_output=True, text=True, check=True).stdout.strip()
         if zaman and not degisik:
             # Git 2.45+ UTC'yi "Z" ile yazar; sözleşmedeki biçim "+00:00".
             return datetime.fromisoformat(zaman.replace("Z", "+00:00")).isoformat()
-    except (OSError, subprocess.CalledProcessError):
+    except (ValueError, OSError, subprocess.CalledProcessError):
         pass
     return datetime.fromtimestamp(yol.stat().st_mtime, TR).isoformat(timespec="seconds")
 
