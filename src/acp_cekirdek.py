@@ -71,6 +71,9 @@ def trace_command(value):
         if (index == 1 and program in {"python", "python3"}
                 and re.fullmatch(r"(?:src|tests)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.py", word)):
             safe.append(word)
+        elif (index == 2 and program in {"python", "python3"} and words[1] == "-m"
+              and re.fullmatch(r"(?:src|tests)(?:\.[A-Za-z0-9_]+)+", word)):
+            safe.append(word)
         elif word.startswith(("https://", "http://")):
             safe.append(trace_url(word))
         elif word in {"-m", "-c", "-l", "--version", "status", "diff", "log", "show", "unittest", "discover"}:
@@ -116,11 +119,15 @@ def choose_permission(tool, options, timeout):
 
 
 class ACPClient:
-    def __init__(self, process, timeout, record, permission=choose_permission):
+    def __init__(self, process, timeout, record, permission=choose_permission,
+                 on_text=None, on_tool=None, stream_stdout=True):
         self.process = process
         self.timeout = timeout
         self.record = record
         self.permission = permission
+        self.on_text = on_text
+        self.on_tool = on_tool
+        self.stream_stdout = stream_stdout
         self.frames = queue.Queue(maxsize=256)
         self.session = None
         self.request_id = 0
@@ -252,7 +259,11 @@ class ACPClient:
             if isinstance(content, dict) and content.get("type") == "text":
                 value = content.get("text")
                 if isinstance(value, str):
-                    print(terminal_text(value), end="", flush=True)
+                    text = terminal_text(value)
+                    if self.on_text:
+                        self.on_text(text)
+                    if self.stream_stdout:
+                        print(text, end="", flush=True)
         elif update_type in ("tool_call", "tool_call_update"):
             tool_id = update.get("toolCallId")
             if not isinstance(tool_id, str) or not tool_id:
@@ -267,7 +278,10 @@ class ACPClient:
             tool.update(trace_input(update))
             title = update.get("title")
             label = terminal_text(title) if isinstance(title, str) else tool.get("tur", "araç")
-            print(f"\n[Araç {tool['sira']}] {label} · {tool.get('durum', 'güncellendi')}", flush=True)
+            if self.on_tool:
+                self.on_tool({**tool, "etiket": label})
+            if self.stream_stdout:
+                print(f"\n[Araç {tool['sira']}] {label} · {tool.get('durum', 'güncellendi')}", flush=True)
             self.record(update_type, **tool)
 
     def run(self, cwd, prompt):
@@ -288,8 +302,61 @@ class ACPClient:
         if reason not in ("end_turn", "max_tokens", "max_turn_requests", "refusal", "cancelled"):
             raise ACPError("Ajan geçerli bir durma nedeni döndürmedi.")
         self.record("oturum_sonu", neden=reason)
-        print(f"\n[Oturum sonucu] {reason}")
+        if self.stream_stdout:
+            print(f"\n[Oturum sonucu] {reason}")
         return reason
+
+
+def _valid_command(command):
+    return (
+        isinstance(command, list)
+        and bool(command)
+        and all(isinstance(arg, str) and arg and "\0" not in arg for arg in command)
+    )
+
+
+def _valid_timeout(timeout):
+    return type(timeout) in (int, float) and math.isfinite(timeout) and timeout > 0
+
+
+def load_chain_config(path, selected_agent=None):
+    """Zincir ayarlarını, mevcut ajanları, rol zaman aşımlarını ve geri gönderme üst sınırını doğrula."""
+    try:
+        config = json.loads(Path(path).read_text(encoding="utf-8"))
+        agents = config["ajanlar"]
+        if not isinstance(agents, dict) or not agents:
+            raise ValueError
+        chosen = selected_agent or config["ajan"]
+        if chosen not in agents:
+            raise ValueError
+        for spec in agents.values():
+            if not isinstance(spec, dict) or not _valid_command(spec.get("komut")):
+                raise ValueError
+        timeout = config["zaman_asimi_saniye"]
+        if not _valid_timeout(timeout):
+            raise ValueError
+        max_retries = config.get("max_geri_gonderme", 2)
+        if type(max_retries) is not int or not 0 <= max_retries <= 10:
+            raise ValueError
+        raw_roles = config.get("rol_zaman_asimi_saniye", {})
+        if not isinstance(raw_roles, dict):
+            raise ValueError
+        role_timeouts = {}
+        for role in ("ajan1", "ajan2", "ajan3"):
+            val = raw_roles.get(role, timeout)
+            if not _valid_timeout(val):
+                raise ValueError
+            role_timeouts[role] = val
+    except (OSError, ValueError, TypeError, KeyError, OverflowError):
+        raise ACPError("Ayar dosyasını, seçili ajanı, komutu, zaman aşımlarını ve geri gönderme sınırını kontrol edin.") from None
+    return {
+        "ajan": chosen,
+        "ajanlar": list(agents.keys()),
+        "komut": agents[chosen]["komut"],
+        "zaman_asimi_saniye": timeout,
+        "rol_zaman_asimi_saniye": role_timeouts,
+        "max_geri_gonderme": max_retries,
+    }
 
 
 def load_agent(path):
@@ -347,11 +414,41 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("config.example.json"))
     parser.add_argument("--cwd", type=Path, default=Path.cwd())
-    parser.add_argument("--log", type=Path, required=True)
+    parser.add_argument("--log", type=Path)
+    parser.add_argument("--gorev", help="--zincir için görev metni")
+    parser.add_argument("--oturum-klasoru", type=Path, help="--zincir için isteğe bağlı çıktı klasörü")
+    parser.add_argument("--ajan", help="--config içinden kullanılacak ACP aracı adı")
+    parser.add_argument("--host", default="127.0.0.1", help="--web için dinleme adresi")
+    parser.add_argument("--port", type=int, default=8765, help="--web için port")
     task = parser.add_mutually_exclusive_group(required=True)
     task.add_argument("--prompt")
     task.add_argument("--demo", action="store_true")
+    task.add_argument("--zincir", action="store_true")
+    task.add_argument("--web", action="store_true")
     args = parser.parse_args()
+
+    if args.zincir:
+        if not args.gorev or not args.gorev.strip():
+            parser.error("--zincir için --gorev zorunludur")
+        from src.acp_zincir import run_chain_cli
+        return run_chain_cli(
+            config_path=args.config,
+            cwd=args.cwd,
+            gorev=args.gorev.strip(),
+            oturum_klasoru=args.oturum_klasoru,
+            selected_agent=args.ajan,
+        )
+    if args.web:
+        from src.acp_web import serve_web
+        return serve_web(
+            config_path=args.config,
+            cwd=args.cwd,
+            host=args.host,
+            port=args.port,
+        )
+    if not args.log:
+        parser.error("--demo ve --prompt için --log zorunludur")
+
     try:
         command, timeout = load_agent(args.config)
         with open(args.log, "x", encoding="utf-8", opener=private_log) as log:
@@ -388,4 +485,7 @@ def main():
 
 
 if __name__ == "__main__":
+    _repo_root = str(Path(__file__).resolve().parent.parent)
+    if _repo_root not in sys.path:
+        sys.path.insert(0, _repo_root)
     sys.exit(main())
