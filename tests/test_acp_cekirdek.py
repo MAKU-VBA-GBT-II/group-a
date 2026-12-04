@@ -7,7 +7,14 @@ import sys
 import unittest
 from unittest.mock import patch
 
-from src.acp_cekirdek import ACPClient, ACPError, DEMO_COMMAND, local_login_environment, trace_command
+from src.acp_cekirdek import (
+    ACPClient,
+    ACPError,
+    DEMO_COMMAND,
+    local_login_environment,
+    parse_envelope,
+    trace_command,
+)
 
 AGENT = """
 import json
@@ -175,6 +182,14 @@ class ACPPipeTest(unittest.TestCase):
         with self.assertRaisesRegex(ACPError, "JSON-RPC kodu: -32603\\)\\.$") as error:
             client.run(Path.cwd(), "görev")
         self.assertNotIn("PRIVATE_VALUE", str(error.exception))
+
+    def test_parse_red_envelope(self):
+        envelope = parse_envelope(
+            'Yanıt: {"durum":"red","hedef_ajan":"ajan1",'
+            '"gerekce":"72 saat aşılmış.","sorunlu_alanlar":["satir[2].cekilme_zamani"]}'
+        )
+        self.assertEqual(envelope["hedef_ajan"], "ajan1")
+        self.assertEqual(envelope["sorunlu_alanlar"], ["satir[2].cekilme_zamani"])
 
     def test_local_login_environment(self):
         with patch.dict("os.environ", {"ANTHROPIC_API_KEY": "test", "GEMINI_API_KEY": "test"}):

@@ -107,6 +107,8 @@ def choose_permission(tool, options, timeout):
         action = {"allow_once": "Bir kez izin ver", "reject_once": "Bir kez reddet"}
         print(f"  {number}. {action[option['kind']]}", file=sys.stderr)
     print("  0. İptal (varsayılan)\nSeçim> ", end="", flush=True, file=sys.stderr)
+    if os.name == "nt":
+        return None
     ready, _, _ = select.select([sys.stdin], [], [], timeout)
     if ready:
         answer = sys.stdin.readline().strip()
@@ -125,9 +127,11 @@ class ACPClient:
         self.session = None
         self.request_id = 0
         self.tools = {}
+        self.response_parts = []
         self.closed = threading.Event()
         self.reader = threading.Thread(target=self.read_frames, daemon=True)
-        os.set_blocking(process.stdin.fileno(), False)
+        if os.name != "nt":
+            os.set_blocking(process.stdin.fileno(), False)
         self.reader.start()
 
     def queue_frame(self, item):
@@ -143,7 +147,10 @@ class ACPClient:
         stop_process(self.process)
         self.reader.join(timeout=2)
         if not self.reader.is_alive():
-            self.process.stdout.close()
+            try:
+                self.process.stdout.close()
+            except OSError:
+                pass
 
     def read_frames(self):
         try:
@@ -163,6 +170,25 @@ class ACPClient:
     def send(self, deadline, **message):
         data = json.dumps({"jsonrpc": "2.0", **message}, ensure_ascii=False)
         pending = memoryview(data.encode("utf-8") + b"\n")
+        if os.name == "nt":
+            writer_error = []
+
+            def write_windows():
+                try:
+                    self.process.stdin.write(pending)
+                    self.process.stdin.flush()
+                except (OSError, BrokenPipeError) as error:
+                    writer_error.append(error)
+
+            writer = threading.Thread(target=write_windows, daemon=True)
+            writer.start()
+            remaining = max(0, deadline - time.monotonic())
+            writer.join(timeout=remaining)
+            if writer.is_alive():
+                raise ACPError("ACP sürecine yazma zaman aşımı.")
+            if writer_error:
+                raise ACPError("ACP sürecine yazılamadı.") from None
+            return
         stream = self.process.stdin.fileno()
         while pending:
             remaining = max(0, deadline - time.monotonic())
@@ -252,6 +278,7 @@ class ACPClient:
             if isinstance(content, dict) and content.get("type") == "text":
                 value = content.get("text")
                 if isinstance(value, str):
+                    self.response_parts.append(value)
                     print(terminal_text(value), end="", flush=True)
         elif update_type in ("tool_call", "tool_call_update"):
             tool_id = update.get("toolCallId")
@@ -292,12 +319,13 @@ class ACPClient:
         return reason
 
 
-def load_agent(path):
+def load_agent(path, agent_name=None):
     try:
         config = json.loads(path.read_text(encoding="utf-8"))
-        agent = config["ajanlar"][config["ajan"]]
+        selected = agent_name or config["ajan"]
+        agent = config["ajanlar"][selected]
         command = agent["komut"]
-        timeout = config["zaman_asimi_saniye"]
+        timeout = agent.get("zaman_asimi_saniye", config["zaman_asimi_saniye"])
         if not isinstance(command, list) or not command or not all(
             isinstance(arg, str) and arg and "\0" not in arg for arg in command
         ):
@@ -319,28 +347,115 @@ def local_login_environment():
 
 
 def stop_process(process):
-    try:
-        os.killpg(process.pid, signal.SIGTERM)
-    except ProcessLookupError:
-        pass
-    except PermissionError:
-        # macOS, çıkmış fakat henüz beklenmemiş grup liderinde EPERM döndürebilir.
+    if os.name == "nt":
         process.terminate()
+    else:
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except (ProcessLookupError, AttributeError):
+            pass
+        except PermissionError:
+            process.terminate()
     try:
         process.wait(timeout=2)
     except subprocess.TimeoutExpired:
-        try:
-            os.killpg(process.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        except PermissionError:
+        if os.name == "nt":
             process.kill()
+        else:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except (ProcessLookupError, AttributeError):
+                process.kill()
+            except PermissionError:
+                process.kill()
         process.wait()
-    process.stdin.close()
+    try:
+        process.stdin.close()
+    except (AttributeError, OSError):
+        pass
 
 
 def private_log(path, flags):
     return os.open(path, flags, 0o600)
+
+
+def parse_envelope(text):
+    """ACP yanıtındaki ilk JSON onay/red zarfını ayrıştırır."""
+    for match in re.finditer(r"\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}", text, re.DOTALL):
+        try:
+            value = json.loads(match.group(0))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(value, dict) and value.get("durum") in {"onay", "red"}:
+            return value
+    return None
+
+
+def run_agent_chain(cwd, prompt, config_path, log_path, permission=choose_permission):
+    """Ajan 1 → Ajan 2 → Ajan 3 zincirini en fazla iki red turuyla çalıştırır."""
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    ajanlar = config.get("ajanlar", {})
+    missing = [name for name in ("ajan1", "ajan2", "ajan3") if name not in ajanlar]
+    if missing:
+        raise ACPError("Zincir için ajan1, ajan2 ve ajan3 kayıtları gereklidir.")
+
+    session_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    output_dir = log_path.parent / session_id
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    with open(log_path, "x", encoding="utf-8", opener=private_log) as log:
+        def record(event, **fields):
+            row = {"zaman": datetime.now(timezone.utc).isoformat(), "oturum_id": session_id,
+                   "olay": event, **fields}
+            print(json.dumps(row, ensure_ascii=False), file=log, flush=True)
+
+        record("baslangic", gorev="ajan_zinciri")
+        current_prompt = prompt
+        for agent_name in ("ajan1", "ajan2", "ajan3"):
+            record("ajan_basladi", ajan=agent_name)
+            red_turlari = 0
+            while True:
+                command, timeout = load_agent(config_path, agent_name)
+                process = subprocess.Popen(
+                    command, cwd=cwd.resolve(), env=local_login_environment(),
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                    start_new_session=True,
+                )
+                client = ACPClient(process, timeout, record, permission)
+                try:
+                    reason = client.run(cwd.resolve(), current_prompt)
+                finally:
+                    client.close()
+                response = "".join(client.response_parts)
+                envelope = parse_envelope(response)
+                if envelope and envelope["durum"] == "red":
+                    hedef = envelope.get("hedef_ajan")
+                    gerekce = str(envelope.get("gerekce", "Gerekçe belirtilmedi"))
+                    record("geri_gonderme", ajan=agent_name, hedef=hedef,
+                           tur=red_turlari + 1, gerekce=gerekce,
+                           sorunlu_alanlar=envelope.get("sorunlu_alanlar", []))
+                    if red_turlari >= 2:
+                        record("zincir_durumu", durum="red",
+                               neden="Geri gönderme turu üst sınırı aşılmak istenildi.",
+                               gerekce=gerekce)
+                        print(f"\n[Zincir durdu] {gerekce}")
+                        return {"durum": "red", "gerekce": gerekce,
+                                "oturum_id": session_id, "tur": red_turlari + 1}
+                    red_turlari += 1
+                    current_prompt = (
+                        f"{gerekce}\nÖnceki ajandan gelen red zarfına göre çıktıyı düzelt: "
+                        f"{json.dumps(envelope, ensure_ascii=False)}"
+                    )
+                    continue
+                record("ajan_tamamlandi", ajan=agent_name, neden=reason)
+                current_prompt = (
+                    f"Bir önceki ajan çıktılarını ve ara dosyaları doğrula:\n{response}"
+                )
+                break
+
+    record("zincir_tamamlandi", durum="onay")
+    print("\n[Zincir sonucu] Ajan 1 → Ajan 2 → Ajan 3 tamamlandı")
+    return {"durum": "onay", "oturum_id": session_id}
 
 
 def main():
@@ -348,11 +463,23 @@ def main():
     parser.add_argument("--config", type=Path, default=Path("config.example.json"))
     parser.add_argument("--cwd", type=Path, default=Path.cwd())
     parser.add_argument("--log", type=Path, required=True)
-    task = parser.add_mutually_exclusive_group(required=True)
+    parser.add_argument("--chain", action="store_true",
+                        help="Ajan 1 -> Ajan 2 -> Ajan 3 zincirini çalıştır")
+    task = parser.add_mutually_exclusive_group(required=False)
     task.add_argument("--prompt")
     task.add_argument("--demo", action="store_true")
     args = parser.parse_args()
+    if not args.chain and not args.prompt and not args.demo:
+        parser.error("--chain, --prompt veya --demo seçeneklerinden biri gerekir")
     try:
+        if args.chain:
+            print("1. İş girişi ve araç seçimi")
+            print("2. Canlı ilerleme: Ajan 1 → Ajan 2 → Ajan 3")
+            print("3. İzin onay/red akışı")
+            print("4. Son sonuç görünümü")
+            prompt = args.prompt or "Ajan 1 → Ajan 2 → Ajan 3 uçtan uca zinciri çalıştır."
+            result = run_agent_chain(args.cwd, prompt, args.config, args.log)
+            return 0 if result["durum"] == "onay" else 1
         command, timeout = load_agent(args.config)
         with open(args.log, "x", encoding="utf-8", opener=private_log) as log:
             def record(event, **fields):

@@ -2,6 +2,18 @@
   "ajan": "claude",
   "zaman_asimi_saniye": 120,
   "ajanlar": {
+    "ajan1": {
+      "komut": ["npx", "--yes", "@agentclientprotocol/claude-agent-acp@0.113.0"],
+      "zaman_asimi_saniye": 600
+    },
+    "ajan2": {
+      "komut": ["npx", "--yes", "@agentclientprotocol/claude-agent-acp@0.113.0"],
+      "zaman_asimi_saniye": 300
+    },
+    "ajan3": {
+      "komut": ["npx", "--yes", "@agentclientprotocol/claude-agent-acp@0.113.0"],
+      "zaman_asimi_saniye": 300
+    },
     "claude": {
       "komut": ["npx", "--yes", "@agentclientprotocol/claude-agent-acp@0.113.0"]
     }
