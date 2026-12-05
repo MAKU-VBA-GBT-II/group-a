@@ -69,3 +69,5 @@ Test: `python3 -m unittest discover -s tests -p 'test_ajan3_denetim.py'`
 29 Kasım 2026: Claude ile eklendi, Claude'un bulut ortamında test edildi ve gerçek veriyle çalıştırıldı. Prompt özeti: #116'daki PM kararına göre 5 ürün için liste fiyatının %70'i olan sentetik maliyet dosyasını hazırla; gerçek veride çıktılarda maliyetin sentetik olduğunu yaz; testlerini ve skill metinlerini güncelle.
 
 2 Aralık 2026: Claude ile düzeltildi ve 2 Aralık verisiyle çalıştırıldı, Claude'un bulut ortamında test edildi. Prompt özeti: #128 incelemesindeki üç notu uygula (kırmızı eşik ifadesi, skill ile rapor tutarlılığı, canlı kontrol kaydının tarayıcıda Claude ile hazırlandığının yazılması); Ajan 3'ü 2 Aralık Ajan 1 ve Ajan 2 çıktılarıyla yeniden çalıştır.
+
+5 Aralık 2026: Claude ile eklendi, Claude'un bulut ortamında test edildi ve 72 saati dolmuş Ajan 1 verisiyle çalıştırıldı (red, hedef_ajan ajan1, çıkış 2). Prompt özeti: Ajan 3'ün komutunu, çıktılarını ve çıkış kodlarını #146 çağrı sözleşmesiyle karşılaştır; ajan3-alma skill'ine Çekirdek üzerinden çalışma ve canlı kontrol yenileme adımını ekle; koddaki "elle yapılır" ifadelerini düzelt.
