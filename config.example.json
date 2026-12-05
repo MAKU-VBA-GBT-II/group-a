@@ -1,6 +1,12 @@
 {
   "ajan": "claude",
   "zaman_asimi_saniye": 120,
+  "max_geri_gonderme": 2,
+  "rol_zaman_asimi_saniye": {
+    "ajan1": 600,
+    "ajan2": 180,
+    "ajan3": 300
+  },
   "ajanlar": {
     "claude": {
       "komut": ["npx", "--yes", "@agentclientprotocol/claude-agent-acp@0.113.0"]

@@ -1,0 +1,368 @@
+"""Üç ajanlık ACP zinciri, geri gönderme döngüsü ve yerel web arayüzü testleri."""
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import unittest
+from unittest import mock
+import urllib.request
+
+from src.acp_cekirdek import (
+    ACPClient,
+    ACPError,
+    choose_permission,
+    load_chain_config,
+    stop_process,
+    trace_command,
+)
+from src.acp_web import create_web_server
+from src.acp_zincir import run_chain
+
+MOCK_AGENT = r"""
+import json
+from pathlib import Path
+import sys
+
+role = sys.argv[1]
+scenario = sys.argv[2]
+state_file = Path(sys.argv[3])
+cwd = Path(sys.argv[4])
+
+def recv():
+    return json.loads(sys.stdin.readline())
+
+def send(**msg):
+    print(json.dumps({"jsonrpc": "2.0", **msg}), flush=True)
+
+assert recv()["method"] == "initialize"
+send(id=1, result={"protocolVersion": 1})
+assert recv()["method"] == "session/new"
+send(id=2, result={"sessionId": f"s-{role}"})
+prompt_msg = recv()
+assert prompt_msg["method"] == "session/prompt"
+prompt_text = prompt_msg["params"]["prompt"][0]["text"]
+
+counts = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {}
+turn = counts.get(role, 0) + 1
+counts[role] = turn
+state_file.write_text(json.dumps(counts), encoding="utf-8")
+prompts_log = state_file.parent / f"prompts_{role}.json"
+prev_prompts = json.loads(prompts_log.read_text(encoding="utf-8")) if prompts_log.exists() else []
+prev_prompts.append(prompt_text)
+prompts_log.write_text(json.dumps(prev_prompts, ensure_ascii=False), encoding="utf-8")
+
+if scenario == "web_permission" and role == "ajan1":
+    send(id=3, method="session/request_permission", params={
+        "sessionId": f"s-{role}",
+        "toolCall": {"title": "Ajan 1 çalıştır", "rawInput": {"command": "python3 -m src.ajan1.calistir"}},
+        "options": [
+            {"kind": "allow_once", "optionId": "allow_1"},
+            {"kind": "reject_once", "optionId": "reject_1"},
+        ],
+    })
+    perm_reply = recv()
+    assert perm_reply["result"]["outcome"] == {"outcome": "selected", "optionId": "allow_1"}
+
+data_dir = cwd / "data"
+data_dir.mkdir(parents=True, exist_ok=True)
+(cwd / "runs" / role).mkdir(parents=True, exist_ok=True)
+(cwd / "runs" / role / f"iz-{turn}.json").write_text("{}", encoding="utf-8")
+
+if role == "ajan1":
+    (data_dir / "ajan1-cikti.csv").write_text(
+        "bizim_urun,kategori\nRuj,Kozmetik\n", encoding="utf-8"
+    )
+elif role == "ajan2":
+    if scenario == "red_2_to_1" and turn == 1:
+        (data_dir / "ajan2-zarf.json").write_text(json.dumps({
+            "durum": "red",
+            "hedef_ajan": "ajan1",
+            "gerekce": "72 saat kuralı düştü",
+            "sorunlu_alanlar": ["satir[2].cekilme_zamani"],
+        }, ensure_ascii=False), encoding="utf-8")
+    elif scenario == "max_retry":
+        (data_dir / "ajan2-zarf.json").write_text(json.dumps({
+            "durum": "red",
+            "hedef_ajan": "ajan1",
+            "gerekce": f"Sürekli red #{turn}",
+            "sorunlu_alanlar": ["satir[2].cekilme_zamani"],
+        }, ensure_ascii=False), encoding="utf-8")
+    else:
+        (data_dir / "ajan2-cikti.json").write_text('{"ok": true}\n', encoding="utf-8")
+        (data_dir / "ajan2-zarf.json").write_text(json.dumps({
+            "durum": "onay",
+            "hedef_ajan": "ajan3",
+            "gerekce": "Ajan 2 doğrulaması geçti.",
+            "sorunlu_alanlar": [],
+        }, ensure_ascii=False), encoding="utf-8")
+elif role == "ajan3":
+    if scenario == "red_3_to_2" and turn == 1:
+        (data_dir / "ajan3-zarf.json").write_text(json.dumps({
+            "durum": "red",
+            "hedef_ajan": "ajan2",
+            "gerekce": "Masa Lambası kar_durumu hatalı",
+            "sorunlu_alanlar": ["urunler[0].oneri.kar_durumu"],
+        }, ensure_ascii=False), encoding="utf-8")
+    elif scenario == "beklemede":
+        (data_dir / "ajan3-ara-rapor.json").write_text(json.dumps({
+            "durum": "beklemede",
+            "bekleme_nedeni": "canlı kontrol kaydı eksik",
+        }, ensure_ascii=False), encoding="utf-8")
+    else:
+        (data_dir / "ajan3-nihai-rapor.json").write_text('{"durum": "onay"}\n', encoding="utf-8")
+        (data_dir / "ajan3-zarf.json").write_text(json.dumps({
+            "durum": "onay",
+            "hedef_ajan": None,
+            "gerekce": "Tüm denetimler geçti.",
+            "sorunlu_alanlar": [],
+        }, ensure_ascii=False), encoding="utf-8")
+
+send(method="session/update", params={
+    "sessionId": f"s-{role}",
+    "update": {"sessionUpdate": "agent_message_chunk", "content": {"type": "text", "text": f"{role} tamam"}},
+})
+send(id=prompt_msg["id"], result={"stopReason": "end_turn"})
+"""
+
+
+class ACPChainTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.state_file = self.root / "mock_counts.json"
+        self.config = {
+            "ajan": "mock",
+            "ajanlar": ["mock"],
+            "komut": [sys.executable, "-c", "pass"],
+            "zaman_asimi_saniye": 10,
+            "rol_zaman_asimi_saniye": {"ajan1": 15, "ajan2": 12, "ajan3": 14},
+            "max_geri_gonderme": 2,
+        }
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def make_spawner(self, scenario):
+        def spawn(role, _config, cwd):
+            return subprocess.Popen(
+                [sys.executable, "-u", "-c", MOCK_AGENT, role, scenario, str(self.state_file), str(cwd)],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                start_new_session=True,
+            )
+        return spawn
+
+    def test_1_happy_path_end_to_end(self):
+        ozet = run_chain(
+            cwd=self.root,
+            config=self.config,
+            gorev="Tam akışı çalıştır",
+            stream_stdout=False,
+            spawn_agent=self.make_spawner("happy"),
+        )
+        self.assertEqual(ozet["durum"], "onay")
+        self.assertEqual(ozet["geri_gonderme_sayisi"], 0)
+        self.assertEqual([a["rol"] for a in ozet["adimlar"]], ["ajan1", "ajan2", "ajan3"])
+        self.assertTrue((self.root / ozet["nihai_rapor_yolu"]).is_file())
+        session_dir = self.root / ozet["oturum_klasoru"]
+        self.assertTrue((session_dir / "oturum.jsonl").is_file())
+        self.assertTrue((session_dir / "ozet.json").is_file())
+
+        expected_md5 = hashlib.md5((self.root / "data/ajan1-cikti.csv").read_bytes()).hexdigest()
+        prompts_3 = json.loads((self.root / "prompts_ajan3.json").read_text(encoding="utf-8"))
+        self.assertIn(f"--ajan1_md5 {expected_md5}", prompts_3[0])
+
+    def test_2_red_loop_ajan2_to_ajan1_then_onay(self):
+        ozet = run_chain(
+            cwd=self.root,
+            config=self.config,
+            gorev="Red sonrası düzeltme",
+            stream_stdout=False,
+            spawn_agent=self.make_spawner("red_2_to_1"),
+        )
+        self.assertEqual(ozet["durum"], "onay")
+        self.assertEqual(ozet["geri_gonderme_sayisi"], 1)
+        self.assertEqual([a["rol"] for a in ozet["adimlar"]], ["ajan1", "ajan2", "ajan1", "ajan2", "ajan3"])
+        prompts_1 = json.loads((self.root / "prompts_ajan1.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(prompts_1), 2)
+        self.assertIn("72 saat kuralı düştü", prompts_1[1])
+        self.assertIn("satir[2].cekilme_zamani", prompts_1[1])
+        self.assertIn("tur-2-red-ajan2-to-ajan1.json", prompts_1[1])
+
+    def test_3_red_loop_ajan3_to_ajan2_skips_ajan1(self):
+        ozet = run_chain(
+            cwd=self.root,
+            config=self.config,
+            gorev="Ajan 3'ten Ajan 2'ye red",
+            stream_stdout=False,
+            spawn_agent=self.make_spawner("red_3_to_2"),
+        )
+        self.assertEqual(ozet["durum"], "onay")
+        self.assertEqual(ozet["geri_gonderme_sayisi"], 1)
+        self.assertEqual([a["rol"] for a in ozet["adimlar"]], ["ajan1", "ajan2", "ajan3", "ajan2", "ajan3"])
+        prompts_2 = json.loads((self.root / "prompts_ajan2.json").read_text(encoding="utf-8"))
+        self.assertIn("Masa Lambası kar_durumu hatalı", prompts_2[1])
+        self.assertIn("urunler[0].oneri.kar_durumu", prompts_2[1])
+
+    def test_4_max_retry_cap_stops_cleanly(self):
+        ozet = run_chain(
+            cwd=self.root,
+            config=self.config,
+            gorev="Sınır testi",
+            stream_stdout=False,
+            spawn_agent=self.make_spawner("max_retry"),
+        )
+        self.assertEqual(ozet["durum"], "red_ust_sinir")
+        self.assertEqual(ozet["geri_gonderme_sayisi"], 2)
+        self.assertEqual([a["rol"] for a in ozet["adimlar"]], ["ajan1", "ajan2", "ajan1", "ajan2", "ajan1", "ajan2"])
+        self.assertIn("Sürekli red #3", ozet["son_zarf"]["gerekce"])
+
+    def test_5_ajan3_beklemede_stops_without_retry(self):
+        ozet = run_chain(
+            cwd=self.root,
+            config=self.config,
+            gorev="Beklemede testi",
+            stream_stdout=False,
+            spawn_agent=self.make_spawner("beklemede"),
+        )
+        self.assertEqual(ozet["durum"], "beklemede")
+        self.assertEqual(ozet["geri_gonderme_sayisi"], 0)
+        self.assertTrue((self.root / ozet["ara_rapor_yolu"]).is_file())
+
+    def test_6_trace_command_allows_safe_python_modules(self):
+        self.assertEqual(
+            trace_command("python3 -m src.ajan1.calistir --urun Ruj"),
+            "python3 -m src.ajan1.calistir [maskeli] [maskeli]",
+        )
+        self.assertEqual(
+            trace_command("python3 -m src.ajan1.teslim"),
+            "python3 -m src.ajan1.teslim",
+        )
+        self.assertEqual(
+            trace_command("python3 -m os.system"),
+            "python3 -m [maskeli]",
+        )
+
+    def test_7_load_chain_config_and_legacy_fallback(self):
+        cfg_path = self.root / "cfg.json"
+        cfg_path.write_text(json.dumps({
+            "ajan": "claude",
+            "zaman_asimi_saniye": 120,
+            "ajanlar": {"claude": {"komut": ["echo", "ok"]}},
+        }), encoding="utf-8")
+        loaded = load_chain_config(cfg_path)
+        self.assertEqual(loaded["max_geri_gonderme"], 2)
+        self.assertEqual(loaded["rol_zaman_asimi_saniye"], {"ajan1": 120, "ajan2": 120, "ajan3": 120})
+
+        cfg_path.write_text(json.dumps({
+            "ajan": "claude",
+            "zaman_asimi_saniye": 120,
+            "max_geri_gonderme": 2,
+            "rol_zaman_asimi_saniye": {"ajan1": 600, "ajan2": 180, "ajan3": 300},
+            "ajanlar": {"claude": {"komut": ["echo", "ok"]}},
+        }), encoding="utf-8")
+        loaded2 = load_chain_config(cfg_path)
+        self.assertEqual(loaded2["rol_zaman_asimi_saniye"], {"ajan1": 600, "ajan2": 180, "ajan3": 300})
+
+        with self.assertRaises(ACPError):
+            load_chain_config(cfg_path, selected_agent="yok")
+
+    def test_8_web_ui_end_to_end_with_permission(self):
+        cfg_path = self.root / "cfg.json"
+        cfg_path.write_text(json.dumps({
+            "ajan": "mock",
+            "zaman_asimi_saniye": 10,
+            "max_geri_gonderme": 2,
+            "rol_zaman_asimi_saniye": {"ajan1": 15, "ajan2": 15, "ajan3": 15},
+            "ajanlar": {"mock": {"komut": [sys.executable, "-c", "pass"]}},
+        }), encoding="utf-8")
+        server = create_web_server(cfg_path, self.root, port=0, spawn_agent=self.make_spawner("web_permission"))
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            base = f"http://127.0.0.1:{port}"
+            html = urllib.request.urlopen(f"{base}/").read().decode("utf-8")
+            self.assertIn("Sepetix Analitik", html)
+
+            cfg_json = json.loads(urllib.request.urlopen(f"{base}/api/config").read().decode("utf-8"))
+            self.assertEqual(cfg_json["ajan"], "mock")
+
+            req = urllib.request.Request(
+                f"{base}/api/start",
+                data=json.dumps({"gorev": "Web testi", "ajan": "mock"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req) as resp:
+                self.assertEqual(resp.status, 202)
+
+            approved = False
+            final_state = None
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline:
+                st = json.loads(urllib.request.urlopen(f"{base}/api/state").read().decode("utf-8"))
+                if st.get("bekleyen_izin") and not approved:
+                    perm_req = urllib.request.Request(
+                        f"{base}/api/permission",
+                        data=json.dumps({
+                            "istek_id": st["bekleyen_izin"]["istek_id"],
+                            "option_id": "allow_1",
+                        }).encode("utf-8"),
+                        headers={"Content-Type": "application/json"},
+                        method="POST",
+                    )
+                    with urllib.request.urlopen(perm_req) as presp:
+                        self.assertEqual(presp.status, 200)
+                    approved = True
+                if st.get("durum") not in ("hazir", "calisiyor"):
+                    final_state = st
+                    break
+                time.sleep(0.05)
+
+            self.assertTrue(approved)
+            self.assertIsNotNone(final_state)
+            self.assertEqual(final_state["durum"], "onay")
+            self.assertEqual(final_state["ozet"]["durum"], "onay")
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+
+    def test_9_windows_compat_send_stop_and_permission(self):
+        with mock.patch("src.acp_cekirdek.os.name", "nt"), \
+             mock.patch("src.acp_cekirdek.sys.stdin.isatty", return_value=True), \
+             mock.patch("src.acp_cekirdek.select.select") as mock_select:
+            res = choose_permission(
+                {"title": "Test"},
+                [{"kind": "allow_once", "optionId": "a1"}],
+                5,
+            )
+            self.assertIsNone(res)
+            mock_select.assert_not_called()
+
+        fake_stdin = io.BytesIO()
+        fake_stdout = io.BytesIO(b"")
+        fake_proc = mock.MagicMock()
+        fake_proc.stdin = fake_stdin
+        fake_proc.stdout = fake_stdout
+        fake_proc.pid = 12345
+
+        with mock.patch("src.acp_cekirdek.os.name", "nt"):
+            client = ACPClient(fake_proc, 5, lambda *args, **kwargs: None)
+            client.send(time.monotonic() + 2, id=1, method="initialize", params={})
+            sent = json.loads(fake_stdin.getvalue().decode("utf-8"))
+            self.assertEqual(sent["method"], "initialize")
+            stop_process(fake_proc)
+            fake_proc.terminate.assert_called_once()
+            client.closed.set()
+            client.reader.join(timeout=1)
+
+
+if __name__ == "__main__":
+    unittest.main()
