@@ -13,7 +13,7 @@ maliyet verilirse fiyatın Ajan 2 eylemiyle uyumunu ve kâr eşiğini (birim kâ
     isleme  → skills/ajan3-isleme/SKILL.md
     teslim  → skills/ajan3-teslim/SKILL.md
 
-Kod sayfalara istek atmaz. Canlı fiyat kontrolü elle yapılır ve --canli_kontrol dosyasıyla
+Kod sayfalara istek atmaz. Canlı fiyat kontrolü kod dışında, tarayıcıda yapılır ve --canli_kontrol dosyasıyla
 verilir; gerçek veride bu kayıt yoksa onay çıkmaz (beklemede). Kaydı olmayan sentetik
 çalıştırmada raporda "yapılmayan" olarak yazılır.
 
@@ -138,7 +138,7 @@ def alan_adi_uyumlu(satir):
 # ---------------------------------------------------------------- 1. alma
 
 def canli_kontrol_oku(yol, satirlar, katalog_yolu, referans):
-    """Elle yapılan canlı fiyat kontrolü: (ürün → geçerli kayıtlar, eksikler, uyuşmazlıklar).
+    """Tarayıcıda yapılan canlı fiyat kontrolü: (ürün → geçerli kayıtlar, eksikler, uyuşmazlıklar).
 
     Geçerli kayıt, ürünün medyana giren bir satırının adresini gösterir; çekimden sonra ve
     son 72 saat içinde yapılmıştır.
@@ -525,7 +525,7 @@ def calistir(arg, referans, argv):
         # Canlı kontrol maliyetten bağımsızdır: fiyat önerilen her ürün (veri_topla dışında) sayılır.
         sayfa = {ad: canli_sayisi(ad, oneriler[ad][1], satirlar, canli)
                  for ad in (fiyatlar or {}) if oneriler[ad][0] != "veri_topla"}
-        if veri["veri_turu"] != "sentetik_test":  # gerçek veride yeterli elle kontrol kaydı olmadan onay yok
+        if veri["veri_turu"] != "sentetik_test":  # gerçek veride yeterli canlı kontrol kaydı olmadan onay yok
             for ad, (gereken, bakilan) in sayfa.items():
                 if not bakilan:
                     eksikler.append(f"{ad} için geçerli {CANLI_KAYDI} yok")
