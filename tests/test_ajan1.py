@@ -363,3 +363,103 @@ class _Ctx:
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RedDongusu(unittest.TestCase):
+    """#142: Ajan 2 / Ajan 3 red zarfına göre yeniden toplama ve red yanıt raporu."""
+
+    def setUp(self):
+        import json, tempfile
+        from src.ajan1 import red
+        self.red = red
+        self.gecici = Path(tempfile.mkdtemp())
+        self.satirlar = [
+            {"bizim_urun": "Şampuan", "urun_url": "https://www.gratis.com/a-p-1", "liste_fiyati": "239.00",
+             "cekilme_zamani": "2026-12-02T19:02:29+03:00"},
+            {"bizim_urun": "Ruj", "urun_url": "https://www.gratis.com/b-p-2", "liste_fiyati": "399.00",
+             "cekilme_zamani": "2026-12-02T19:02:29+03:00"},
+            {"bizim_urun": "Parfüm", "urun_url": "https://www.gratis.com/c-p-3", "liste_fiyati": "899.00",
+             "cekilme_zamani": "2026-12-02T19:02:29+03:00"},
+        ]
+        self.bilinen = {"Şampuan", "Ruj", "Parfüm", "Nemlendirici", "Güneş Kremi", "Masa Lambası"}
+        self.json = json
+
+    def zarf(self, alanlar, ad="tur-1-red-ajan3-to-ajan1.json", **ek):
+        yol = self.gecici / ad
+        yol.write_text(self.json.dumps({"durum": "red", "hedef_ajan": "ajan1", "gerekce": "test",
+                                        "sorunlu_alanlar": alanlar, **ek}), encoding="utf-8")
+        return yol
+
+    def test_ajan1e_gitmeyen_ya_da_bos_zarf_reddedilir(self):
+        yol = self.gecici / "z.json"
+        yol.write_text(self.json.dumps({"durum": "red", "hedef_ajan": "ajan2", "gerekce": "x",
+                                        "sorunlu_alanlar": ["a"]}), encoding="utf-8")
+        with self.assertRaises(self.red.GecersizZarf):
+            self.red.zarf_oku(yol)
+        with self.assertRaises(self.red.GecersizZarf):
+            self.red.zarf_oku(self.zarf([]))
+
+    def test_plan_satirlari_urune_baglar(self):
+        z = self.red.zarf_oku(self.zarf(["satir[2].cekilme_zamani", "satir[4].liste_fiyati",
+                                         "urunler[0].kaynaklar", "satir[9].liste_fiyati"]))
+        plan = self.red.plan_cikar(z, self.satirlar, self.bilinen)
+        self.assertEqual((plan["tam"], plan["urunler"]), (False, {"Şampuan", "Parfüm"}))
+        self.assertEqual([a["karar"] for a in plan["alanlar"]],
+                         ["yeniden_toplama", "yeniden_toplama", "ajan1_disi", "ele_alinamadi"])
+
+    def test_dosya_sorunu_tam_toplama_ister(self):
+        plan = self.red.plan_cikar(self.red.zarf_oku(self.zarf(["ajan1_csv.md5"])), self.satirlar, self.bilinen)
+        self.assertTrue(plan["tam"])
+
+    def test_yanit_degismeyen_fiyati_kaynak_ajana_iletir(self):
+        # Ajan 3: "sayfa 249 TL, tabloda 239 TL"; yeniden toplamada fiyat yine 239 TL çıkarsa
+        # sorun Ajan 1 verisinde değil, canlı kontrol kaydındadır.
+        yol = self.zarf(["satir[2].liste_fiyati", "satir[3].cekilme_zamani"])
+        z = self.red.zarf_oku(yol)
+        plan = self.red.plan_cikar(z, self.satirlar, self.bilinen)
+        yeni = [dict(self.satirlar[0], cekilme_zamani="2026-12-05T19:10:00+03:00"),
+                dict(self.satirlar[1], cekilme_zamani="2026-12-05T19:10:00+03:00")]
+        toplama = {"kategori": {"Gratis/Şampuan": {"site_kategorisi": "Şampuanlar"},
+                                "Gratis/Ruj": {"site_kategorisi": "Ruj"}}, "basarisiz": []}
+        y = self.red.yanit_raporu(z, yol, plan, yeni, toplama)
+        self.assertEqual([a["sonuc"] for a in y["alanlar"]], ["degismedi", "duzeltildi"])
+        self.assertEqual((y["kaynak_ajan"], y["iletilmesi_onerilen"]), ("ajan3", ["ajan3"]))
+
+    def test_yanit_degisen_fiyat_ve_kaybolan_urun(self):
+        yol = self.zarf(["satir[2].liste_fiyati", "satir[4].urun_url"], ad="tur-1-red-ajan2-to-ajan1.json")
+        z = self.red.zarf_oku(yol)
+        plan = self.red.plan_cikar(z, self.satirlar, self.bilinen)
+        yeni = [dict(self.satirlar[0], liste_fiyati="249.00")]   # Parfüm sayfadan kalktı
+        toplama = {"kategori": {"Gratis/Şampuan": {"site_kategorisi": "x"},
+                                "Gratis/Parfüm": {"site_kategorisi": "y"}}, "basarisiz": []}
+        y = self.red.yanit_raporu(z, yol, plan, yeni, toplama)
+        self.assertEqual([a["sonuc"] for a in y["alanlar"]], ["duzeltildi", "satir_cikti"])
+        self.assertEqual(y["iletilmesi_onerilen"], [])
+
+    def test_toplanamayan_urun_ve_cikis_kodu(self):
+        yol = self.zarf(["satir[3].cekilme_zamani"])
+        z = self.red.zarf_oku(yol)
+        plan = self.red.plan_cikar(z, self.satirlar, self.bilinen)
+        y = self.red.yanit_raporu(z, yol, plan, [], {"kategori": {}, "basarisiz": [{"urun": "Ruj"}]})
+        self.assertEqual(y["alanlar"][0]["sonuc"], "toplanamadi")
+        eski = calistir.RAPOR_KLASORU
+        calistir.RAPOR_KLASORU = self.gecici
+        try:
+            self.assertEqual(calistir._red_yanit_yaz(y, "2026-12-05T19:10:00+03:00"), 2)
+            y["ozet"] = {"duzeltildi": 1}
+            self.assertEqual(calistir._red_yanit_yaz(y, "2026-12-05T19:11:00+03:00"), 0)
+        finally:
+            calistir.RAPOR_KLASORU = eski
+        self.assertTrue((self.gecici / "2026-12-05T19-10-00+03-00-red-yanit.json").exists())
+
+    def test_ajan1in_duzeltemeyecegi_zarf_toplama_yapmaz(self):
+        # Yalnız Ajan 2 çıktısına ait alanlar: toplama yok, yanıt "iletilmeli" der, çıkış 2.
+        yol = self.zarf(["urunler[0].kaynaklar"], ad="tur-1-red-ajan3-to-ajan1.json")
+        eski = calistir.RAPOR_KLASORU
+        calistir.RAPOR_KLASORU = self.gecici
+        try:
+            self.assertEqual(calistir.main(["--red", str(yol)]), 2)
+        finally:
+            calistir.RAPOR_KLASORU = eski
+        yanit = self.json.loads(next(self.gecici.glob("*-red-yanit.json")).read_text(encoding="utf-8"))
+        self.assertEqual(yanit["iletilmesi_onerilen"], ["ajan3"])

@@ -47,7 +47,25 @@ Her fiyatın kaynağı `urun_url`, üretim zamanı `cekilme_zamani` alanında ta
 ## 4. Devir
 - Tablo ve çalışma raporu **hem Ajan 2'ye hem Ajan 3'e** gider. Ajan 3, fiyatları sayfadan yeniden doğrularken raporu okuyarak kampanyanın bitmesinden kaynaklanan farkı hata sanmaz.
 - #115 ve #116'ya yorum yazılır: dosya yolları, dosyanın MD5'i, commit, çekilme zamanı ve 72 saatlik sürenin ne zaman dolacağı (Ajan 2 ve Ajan 3 için).
-- Ajan 2'den **ya da Ajan 3'ten** red zarfı gelirse, zarftaki satır listesine göre yalnızca o ürünler yeniden toplanır (`--urun`).
+- Ajan 2'den **ya da Ajan 3'ten** red zarfı gelirse, zarftaki satır listesine göre yalnızca o ürünler yeniden toplanır (aşağıda §5).
+
+## 5. Red zarfı gelince (#142)
+Çekirdek, `hedef_ajan: "ajan1"` red zarfını `runs/<oturum>/tur-<n>-red-<kaynak>-to-ajan1.json` olarak arşivleyip Ajan 1'i çağırır (`docs/cagri-sozlesmesi.md` §3). Ajan 1 şunu çalıştırır:
+
+```
+python3 -m src.ajan1.calistir --red runs/<oturum>/tur-<n>-red-<kaynak>-to-ajan1.json
+python3 -m src.ajan1.teslim
+```
+
+1. **Plan:** Zarftaki her `sorunlu_alanlar` öğesi tabloya bağlanır. `satir[N].<alan>` → CSV'nin N. satırındaki ürün (başlık 1. satır) yeniden toplanır. Dosyanın tamamını ilgilendiren alanlar (`girdi`, `ajan1_csv.md5`, `ajan1_csv.yol`) tam toplama ister. Ajan 1 tablosuna ait olmayan alanlar (ör. `urunler[0].kaynaklar`) Ajan 1'in düzeltemeyeceği sorunlardır; onlar için toplama yapılmaz.
+2. **Yeniden toplama:** Yalnız plandaki ürünler toplanır; diğer ürünlerin satırları olduğu gibi kalır (`--urun` ile aynı yol).
+3. **Red yanıt raporu:** `runs/ajan1/<zaman>-red-yanit.json`. Her sorunlu alan için sonuç yazılır:
+   - `duzeltildi`: alan yeniden toplamada değişti (ör. yeni çekilme zamanı, sayfanın yeni fiyatı).
+   - `degismedi`: yeniden toplanan fiyat tablodakiyle aynı. Sorun Ajan 1 verisinde görünmüyor; karşılaştırılan kayıt (ör. Ajan 3'ün canlı kontrolü) yenilenmeli. Zarfı üreten ajan `iletilmesi_onerilen` listesine yazılır.
+   - `satir_cikti`: ürün sayfada artık yok ya da elendi; satır tablodan çıktı.
+   - `toplanamadi`: site açılmadı ya da kategori okunamadı; ayrıntı toplama raporunda.
+   - `iletilmeli` / `ele_alinamadi`: alan Ajan 1'e ait değil ya da tabloda öyle bir satır yok.
+4. **Çıkış kodu:** Her alan `duzeltildi` ise `0`; başka bir sonuç varsa `2` (kısmi). Ajan 1 başka ajana doğrudan mesaj göndermez: yanıtı dosyaya yazar, Çekirdek taşır. Böylece sorun Ajan 1'de değilse zincir aynı redle boşuna dönmez.
 
 ## Karar kaydı (28 Kasım 2026)
 
@@ -59,3 +77,7 @@ Her fiyatın kaynağı `urun_url`, üretim zamanı `cekilme_zamani` alanında ta
 - **Eksik ürün (Hilal, #126 incelemesi):** Sema, bir ürün hiç toplanamadığında teslimin yine "geçti" dediğini buldu. Eksik ürünün yalnız uyarı olarak görünmesi yerine teslimin düşmesini seçtim; eksik ürün bir kez yeniden toplanır, yine gelmezse dosya gönderilmez.
 - **Skill ile kod uyumu (Hilal, 28 Kasım akşamı):** Skill'de yazan "bir kez yeniden toplama" kodda yoktu. Skill işleyişi tanımladığı için kod skill'e uyduruldu: `teslim.py` bayat ürünleri bir kez yeniden toplar.
 - *Claude'un katkısı:* Dur noktasının veri Ajan 1'den çıkmadan önce kurulmasını önerdi. Kapının kilitlenmesini önlemek için yeniden toplamanın bir kez denenmesini ekledi. Kuralların Ajan 2'nin kontrol fonksiyonuyla ortak tutulmasını; Ajan 3'ün de 72 saat kontrolü yaptığı için devirde iki ajanın süresinin yazılmasını; raporun ve dosya MD5'inin Ajan 3'e de iletilmesini önerdi. Kademeli düzenle sadece kendi eşiğimizi düşürmek arasındaki farkı çıkardı. Yeniden toplamanın yalnız bayat ürünlerde yapılmasını ve toplanamayan ürünün eski satırlarının silinmemesini önerdi. Sema'nın 28 Kasım değişikliklerinden CSV'nin repoda bulunması ve MD5 şartını, Ali'nin Çekirdeğinin artık adresleri kaydettiğini fark edip notu güncelledi.
+
+## Karar kaydı (5 Aralık 2026, #142)
+- **Red yanıtı (Hilal):** Ajan 1 red zarfına göre yalnız yeniden toplamakla kalmasın, hataları ilgili ajanlara rapor olarak da göndersin. Uygulamada Ajan 1 başka ajana doğrudan yazmaz: çağrı sözleşmesinde mesajları Çekirdek taşıdığı için yanıt `runs/ajan1/<zaman>-red-yanit.json` dosyasına yazılır ve sorun Ajan 1'de görünmüyorsa iletilmesi gereken ajan raporda belirtilir.
+- *Claude'un katkısı:* Yeniden toplanan fiyat değişmediğinde sorunun karşılaştırılan kayıtta olduğunu ayırt etmeyi ve yanıtı Çekirdeğin taşıyacağı bir dosya olarak yazmayı önerdi.

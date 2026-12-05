@@ -12,7 +12,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import gratis, ikea, ortak
+from . import gratis, ikea, ortak, red
 
 SITELER = [gratis, ikea]   # yeni site: ajan1-kaynak-ekleme
 
@@ -216,12 +216,36 @@ def fiyat_degisimi(urun, site, satirlar, onceki):
     return not_
 
 
+def _red_yanit_yaz(yanit, zaman, rapor_yolu=None):
+    """Red yanıt raporunu runs/ajan1/<zaman>-red-yanit.json olarak yazar.
+
+    Çıkış kodu: her sorunlu alan düzeldiyse 0; ele alınamayan, toplanamayan, değişmeyen ya da
+    başka ajana iletilmesi gereken alan varsa 2 (cagri-sozlesmesi.md: 2 = kısmi)."""
+    if rapor_yolu is not None:
+        yanit["toplama_raporu"] = str(Path(rapor_yolu).relative_to(ortak.KOK).as_posix())
+    RAPOR_KLASORU.mkdir(parents=True, exist_ok=True)
+    yol = RAPOR_KLASORU / (zaman.replace(":", "-") + "-red-yanit.json")
+    yol.write_text(json.dumps(yanit, ensure_ascii=False, indent=2), encoding="utf-8")
+    if rapor_yolu is not None:
+        # Çekirdek runs/ajan1/ altındaki en son raporu oturum özetine bağlar; yanıt oradan bulunur.
+        toplama = json.loads(Path(rapor_yolu).read_text(encoding="utf-8"))
+        toplama["red_yanit"] = yol.relative_to(ortak.KOK).as_posix()
+        Path(rapor_yolu).write_text(json.dumps(toplama, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(red.ozet_satiri(yanit))
+    print(f"Red yanıtı: {yol}")
+    return 0 if set(yanit["ozet"]) <= {"duzeltildi"} else 2
+
+
 def secenekler(argv=None):
     import argparse
     p = argparse.ArgumentParser(description="Ajan 1: rakip fiyatlarını toplar (skills/ajan1-*)")
     p.add_argument("--urun", action="append", metavar="ÜRÜN",
                    help="Yalnız bu ürünü yeniden topla (birden çok kez verilebilir). Tablodaki diğer "
                         "ürünlerin satırları olduğu gibi kalır. Tazelik kapısı ve red zarfı için (ajan1-teslim).")
+    p.add_argument("--red", metavar="ZARF",
+                   help="Ajan 2 ya da Ajan 3'ün Ajan 1'e gönderdiği red zarfı (Çekirdeğin "
+                        "runs/<oturum>/tur-<n>-red-*.json arşivi). Sorunlu ürünler yeniden toplanır ve "
+                        "runs/ajan1/ altına red yanıt raporu yazılır (#142).")
     return p.parse_args(argv)
 
 
@@ -229,7 +253,6 @@ def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # Windows konsolunda Türkçe harfler
     arg = secenekler(argv)
-    from playwright.sync_api import sync_playwright
 
     tanim = ortak.eslesme_tanimlari()
     liste_fiyatlari = ortak.web_liste_fiyatlari()
@@ -238,9 +261,29 @@ def main(argv=None):
     sozluk = {k: ortak.bas_isim_sozlugu(tanim, k) for k in {t["kategori"] for t in tanim.values()}}  # karar 11
     sadece = set(arg.urun or [])
     bilinen = {u for m in SITELER for u in m.KATEGORILER}
+    zarf = plan = None
+    if arg.red:
+        import csv
+        try:
+            zarf = red.zarf_oku(arg.red)
+        except red.GecersizZarf as e:
+            print(f"Red zarfı kullanılamadı: {e}")
+            return 1
+        mevcut = []
+        if CIKTI.exists():
+            with open(CIKTI, encoding="utf-8", newline="") as f:
+                mevcut = list(csv.DictReader(f))
+        plan = red.plan_cikar(zarf, mevcut, bilinen)
+        print(f"Red zarfı: {zarf.get('gerekce', '')}")
+        if not plan["tam"] and not plan["urunler"]:
+            # Ajan 1'in düzeltebileceği bir alan yok: toplama yapılmaz, yalnız yanıt yazılır.
+            yanit = red.yanit_raporu(zarf, arg.red, plan, mevcut, {})
+            return _red_yanit_yaz(yanit, ortak.simdi())
+        sadece |= set() if plan["tam"] else plan["urunler"]
     if sadece - bilinen:
         print(f"Bilinmeyen ürün: {', '.join(sorted(sadece - bilinen))}. Bilinenler: {', '.join(sorted(bilinen))}")
         return 1
+    from playwright.sync_api import sync_playwright   # red yanıtı toplamasız yazılırken gerekmez
     baslangic = ortak.simdi()
     rapor = {"baslangic": baslangic, "site": {}, "kategori": {}, "basarisiz": []}
     if sadece:
@@ -323,6 +366,9 @@ def main(argv=None):
     rapor_yolu = RAPOR_KLASORU / (baslangic.replace(":", "-") + ".json")
     rapor_yolu.write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Tablo: {CIKTI}\nRapor: {rapor_yolu}")
+    if zarf is not None:
+        yanit = red.yanit_raporu(zarf, arg.red, plan, tum_satirlar, rapor)
+        return _red_yanit_yaz(yanit, baslangic, rapor_yolu)
     if rapor["basarisiz"]:
         print("BAŞARISIZ KATEGORİLER:", rapor["basarisiz"])
         return 2
