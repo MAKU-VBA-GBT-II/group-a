@@ -12,6 +12,13 @@ import unittest
 KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / "src"))
 import ajan2_analiz as a2  # noqa: E402
+import subprocess  # noqa: E402
+
+# Sığ klonda (git clone --depth 1) son commit zamanı gerçek değişiklik zamanı değildir;
+# kaynak zamanını sabit değerle karşılaştıran testler tam geçmiş ister (#143).
+SIG_KLON = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=KOK,
+                          capture_output=True, text=True).stdout.strip() == "true"
+TAM_GECMIS = unittest.skipIf(SIG_KLON, "sığ klon: kaynak zamanları için tam Git geçmişi gerekir (git fetch --unshallow)")
 
 ORNEK = KOK / "data/ornek-ajan1.csv"
 REFERANS = "2026-11-29T18:00:00+03:00"
@@ -39,6 +46,7 @@ class Ajan2Test(unittest.TestCase):
         cikti = json.loads(cikti_yolu.read_text(encoding="utf-8")) if cikti_yolu.exists() else None
         return kod, zarf, cikti
 
+    @TAM_GECMIS
     def test_ornek_girdi_sozlesme_ornegini_uretir(self):
         kod, zarf, cikti = self.calistir()
         self.assertEqual(kod, 0)
@@ -127,6 +135,7 @@ class Ajan2Test(unittest.TestCase):
         kod, zarf, _ = self.calistir(satirlar)
         self.assertEqual((kod, zarf["durum"]), (0, "onay"), zarf)
 
+    @TAM_GECMIS
     def test_git_z_zaman_bicimi_normalize_edilir(self):
         from unittest import mock
         gercek = a2.subprocess.run
@@ -285,6 +294,107 @@ class Ajan2Test(unittest.TestCase):
     def test_kar_iddiasi_yok(self):
         _, _, cikti = self.calistir()
         self.assertTrue(all(u["oneri"]["kar_durumu"] == "maliyet_eksik" for u in cikti["urunler"]))
+
+
+
+class Ajan3RedTest(unittest.TestCase):
+    """Ajan 3'ten hedef_ajan: ajan2 red → --red_zarfi ile düzeltilmiş çıktı (#143)."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def ajan2(self, red=None):
+        argv = ["--girdi", str(ORNEK), "--referans", REFERANS, "--cikti", str(self.tmp / "cikti.json"),
+                "--zarf", str(self.tmp / "zarf.json"), "--fiyat", str(self.tmp / "fiyat.csv"),
+                "--iz_klasoru", str(self.tmp / "runs")]
+        if red is not None:
+            argv += ["--red_zarfi", str(red)]
+        kod = a2.main(argv)
+        oku = lambda ad: json.loads((self.tmp / ad).read_text(encoding="utf-8"))  # noqa: E731
+        with (self.tmp / "fiyat.csv").open(encoding="utf-8", newline="") as f:
+            fiyat = {s["urun"]: s for s in csv.DictReader(f)}
+        return kod, oku("zarf.json"), oku("cikti.json"), fiyat
+
+    def red_yaz(self, ad, alanlar, hedef="ajan2"):
+        yol = self.tmp / ad
+        yol.write_text(json.dumps({"durum": "red", "hedef_ajan": hedef, "gerekce": "Şampuan: birim kâr eşik altı",
+                                   "sorunlu_alanlar": alanlar}, ensure_ascii=False), encoding="utf-8")
+        return yol
+
+    def eylem(self, cikti, ad):
+        return next(u["oneri"] for u in cikti["urunler"] if u["urun"] == ad)
+
+    def test_kampanya_reddi_liste_fiyatina_doner_sonra_geri_cekilir(self):
+        _, _, cikti, fiyat = self.ajan2()
+        self.assertEqual(self.eylem(cikti, "Şampuan")["eylem"], "kampanya_test_et")
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "239.00")
+        # Ajan 3 satır numarası: başlık 1, Saklama Kabı Seti 2, Şampuan 3
+        kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-1.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
+        self.assertEqual((kod, zarf["durum"], zarf["hedef_ajan"]), (0, "onay", "ajan3"))
+        oneri = self.eylem(cikti, "Şampuan")
+        self.assertEqual(oneri["eylem"], "fiyati_koru")
+        self.assertTrue(oneri["gerekce"].startswith(a2.RED_ISARETI))
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "269.00")
+        self.assertIn("liste_fiyati", fiyat["Şampuan"]["kaynak"])
+        self.assertIn("Şampuan kampanya_test_et → fiyati_koru", zarf["gerekce"])
+        self.assertEqual(fiyat["Saklama Kabı Seti"]["onerilen_fiyat_tl"], "639.00")  # dokunulmadı
+        # 2. tur: liste fiyatı da reddedildi → öneri geri çekilir
+        kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-2.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
+        self.assertEqual(kod, 0)
+        self.assertNotIn("Şampuan", fiyat)
+        self.assertIn("Saklama Kabı Seti", fiyat)
+        self.assertTrue(self.eylem(cikti, "Şampuan")["gerekce"].startswith(a2.RED_ISARETI))
+        iz = json.loads(sorted((self.tmp / "runs").glob("*-onay.json"))[-1].read_text(encoding="utf-8"))
+        self.assertEqual(iz["ajan3_reddi"]["sorunlu_alanlar"], ["fiyat.satir[3].onerilen_fiyat_tl"])
+        self.assertEqual(iz["ajan3_reddi"]["duzeltmeler"][0]["karar"], "geri_cek")
+
+    def test_onceki_tur_duzeltmesi_baska_urunun_reddinde_korunur(self):
+        self.ajan2()
+        self.ajan2(self.red_yaz("tur-1.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))  # Şampuan → koru
+        _, _, cikti, fiyat = self.ajan2(self.red_yaz("tur-2.json", ["fiyat.satir[2].onerilen_fiyat_tl"]))
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "269.00")  # 1. tur kararı kaldı
+        self.assertNotIn("Saklama Kabı Seti", fiyat)  # liste fiyatı reddedildi → geri çekildi
+
+    def test_fiyat_disi_red_yeniden_hesaplar_oneri_degismez(self):
+        _, _, ilk, ilk_fiyat = self.ajan2()
+        kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-1.json", ["urunler[0].ciro", "iliskiler.urun_sayisi"]))
+        self.assertEqual(kod, 0)
+        self.assertEqual(cikti, ilk)
+        self.assertEqual(fiyat, ilk_fiyat)
+        self.assertIn("fiyat önerisinde değişiklik yok", zarf["gerekce"])
+
+    def test_hedefi_ajan2_olmayan_ya_da_bozuk_zarf_kullanim_hatasi(self):
+        for yol in (self.red_yaz("a1.json", ["girdi"], hedef="ajan1"), self.red_yaz("bos.json", []),
+                    self.tmp / "yok.json"):
+            with self.subTest(yol=yol.name), self.assertRaises(SystemExit) as cm:
+                self.ajan2(yol)
+            self.assertEqual(cm.exception.code, 1)
+
+    def test_ajan3_ile_uctan_uca_red_ve_duzeltme(self):
+        """Gerçek Ajan 3 betiği: kampanya fiyatı maliyetin altında → red ajan2 → düzeltme → onay."""
+        maliyet = self.tmp / "maliyet.csv"
+        maliyet.write_text("urun,birim_maliyet_tl,kaynak,uretim_zamani\n"
+                           "Saklama Kabı Seti,400.00,sentetik_test,2026-11-29T17:00:00+03:00\n"
+                           "Şampuan,250.00,sentetik_test,2026-11-29T17:00:00+03:00\n", encoding="utf-8")
+
+        def ajan3():
+            komut = [sys.executable, str(KOK / "src/ajan3_denetim.py"), "--girdi", str(self.tmp / "cikti.json"),
+                     "--zarf", str(self.tmp / "zarf.json"), "--ajan1", str(ORNEK), "--ajan1_md5", a2.md5(ORNEK),
+                     "--fiyat", str(self.tmp / "fiyat.csv"), "--maliyet", str(maliyet),
+                     "--referans", "2026-11-29T18:30:00+03:00", "--rapor", str(self.tmp / "ara.json"),
+                     "--nihai_rapor", str(self.tmp / "nihai.json"), "--cikis_zarf", str(self.tmp / "z3.json"),
+                     "--iz_klasoru", str(self.tmp / "runs3")]
+            kod = subprocess.run(komut, cwd=KOK, capture_output=True, text=True).returncode
+            return kod, json.loads((self.tmp / "z3.json").read_text(encoding="utf-8"))
+
+        self.ajan2()
+        kod, z3 = ajan3()
+        self.assertEqual((kod, z3["durum"], z3["hedef_ajan"]), (2, "red", "ajan2"))
+        arsiv = self.tmp / "tur-1-red-ajan3-to-ajan2.json"
+        arsiv.write_text((self.tmp / "z3.json").read_text(encoding="utf-8"), encoding="utf-8")
+        self.assertEqual(self.ajan2(arsiv)[0], 0)
+        kod, z3 = ajan3()
+        self.assertEqual((kod, z3["durum"]), (0, "onay"))
 
 
 if __name__ == "__main__":

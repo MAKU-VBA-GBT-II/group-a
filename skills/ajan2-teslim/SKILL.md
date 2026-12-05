@@ -31,6 +31,23 @@ description: Ajan 2'nin (analiz) son aşaması. Analiz sonucunu docs/mesaj-bicim
 - **Onay:** #116'ya Ajan 3 için şunlarla yorum yazılır: çıktı, önerilen fiyat ve zarf yolları, commit hash'i, iz dosyası. Ajan 3 kâr ve doğruluk denetimini yapar, gerekirse `ajan1` ya da `ajan2` hedefli red döner.
 - **Red:** Zarf #114'e Ajan 1 için yazılır (bkz. `ajan2-alma`).
 
+## Ajan 3'ten red (`hedef_ajan: ajan2`, İnşa Haftası 2, #143)
+
+Çekirdek, Ajan 3'ün red zarfını `runs/<oturum-id>/tur-<n>-red-ajan3-to-ajan2.json` olarak arşivler ve prompt'taki "Zarf dosyası" satırında bu yolu verir. Ajan 2 aynı komutu bu yolla bir kez daha çalıştırır:
+
+`python3 src/ajan2_analiz.py <her zamanki argümanlar> --red_zarfi <Zarf dosyası>`
+
+1. Zarf okunur: `durum = red`, `hedef_ajan = ajan2`, boş olmayan `gerekce` ve `sorunlu_alanlar` şart. Uymuyorsa betik hiçbir şey yazmadan 1 ile çıkar; zarf elle düzeltilmez, Çekirdek'e hata olarak döner.
+2. Önceki turun çıktısı (`--cikti`, `--fiyat`) silinmeden okunur. Ajan 3'ün `fiyat.satir[N]` numarası bu fiyat dosyasına göredir (başlık 1).
+3. Analiz baştan yapılır; sayı ya da kaynak hataları (`urunler[i].…`, `iliskiler.…`) yeniden hesapla düzelir.
+4. `fiyat.satir[N].onerilen_fiyat_tl` ile işaretlenen ürünlerde (kâr eşiği altı ya da eylemle uyumsuz fiyat):
+   - `kampanya_test_et` → `fiyati_koru`, önerilen fiyat liste fiyatı olur.
+   - Liste fiyatı da reddedildiyse öneri geri çekilir: eylem `fiyati_koru` kalır, fiyat satırı yazılmaz. Ajan 3 bu ürünü "önerilen fiyat yok" diye karara bağlamaz.
+   - Düzeltilen önerinin gerekçesi `[Ajan 3 reddi]` ile başlar; sonraki turda bu işaretli ürünlerin kararı korunur.
+5. Zarf yine `onay → ajan3` olur, gerekçesine hangi ürünün nasıl değiştiği eklenir. `runs/ajan2/` izinde `ajan3_reddi` alanı (zarf yolu, MD5, gerekçe, sorunlu alanlar, düzeltmeler, eşlenemeyen alanlar) bulunur.
+
+Ajan 2 maliyeti görmez ve fiyatı maliyetin üstüne kendisi çıkarmaz; liste fiyatını aşan bir öneri yapmaz. Geri gönderme en fazla 2 tur sürer (Çekirdek, `max_geri_gonderme`); kampanya → koru → geri çek sırası en fazla iki turda biter.
+
 ## Örnek dosyalar (sentetik)
 
 | Durum | Komut | Dosyalar |
@@ -55,3 +72,4 @@ Test: `python3 -m unittest discover -s tests -p 'test_ajan2_analiz.py'`
 
 27 Kasım 2026: Eski `ajan2-analiz` skill'inin 6. adımından, #115 için Claude (Claude Code) ile yazıldı; Tuğba Tuana Kaygısız'ın incelemesine sunuldu.
 28 Kasım 2026: Önerilen fiyat dosyası (`--fiyat`) #120'deki karardan sonra Claude (Claude Code) ile eklendi; Tuğba Tuana Kaygısız'ın incelemesine sunuldu.
+5 Aralık 2026: Ajan 3'ten red (`--red_zarfi`) #143 için Claude (Claude Code) ile eklendi; Tuğba Tuana Kaygısız'ın incelemesine sunuldu.
