@@ -60,7 +60,7 @@ Varsayılan simülasyon (`data/siparisler-g2.csv`, betikteki 25 ürün) değişm
 ## Dikkat edilecek tuzaklar
 
 - **Klavye:** "klavye" müzik aletini (elektronik klavye/org) de yakalar; hariç listesinde.
-- **Nemlendirici:** "hava/ortam nemlendirici" cihazları 189 TL'lik kremle karışır; hariç listesinde.
+- **Nemlendirici:** "hava/ortam nemlendirici" cihazları 559 TL'lik yüz kremiyle karışır; hariç listesinde.
 - **Nemlendirici (28 Kasım, Hilal önerisi #115):** Gratis'in "Yüz Nemlendirici Gece Kremleri" kategorisindeki gece kremlerinin çoğunun adında "nemlendirici" geçmez; ad kuralıyla eşleşmeden düşmesinler diye Kitap'taki "D&R kategori" kuralı gibi kategori kuralı eklendi. Eşleşme işleve göre yapılır: gece kremi de bir yüz nemlendiricisidir. Göz kremi, göz çevresi ürünleri, serum ve maske hariç.
 - **Deneme:** "deneme" kelimesi sınav deneme kitaplarını yakalar; bu yüzden Kitap kategorisi + sınav kelimeleri hariç.
 - **Ders Kitabı:** MEB ders kitapları satışta değil; piyasada karşılığı "konu anlatımlı / yardımcı ders kitabı". Eşleşme zayıf kalabilir, güven en fazla `orta` önerilir.
