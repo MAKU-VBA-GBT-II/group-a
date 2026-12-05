@@ -21,7 +21,7 @@ from src.acp_cekirdek import (
     trace_command,
 )
 from src.acp_web import create_web_server
-from src.acp_zincir import run_chain
+from src.acp_zincir import build_prompt, run_chain, validate_ajan1_output
 
 MOCK_AGENT = r"""
 import json
@@ -362,6 +362,50 @@ class ACPChainTests(unittest.TestCase):
             fake_proc.terminate.assert_called_once()
             client.closed.set()
             client.reader.join(timeout=1)
+
+    def test_10_ajan1_teslim_gate_blocks_failed_report(self):
+        (self.root / "data").mkdir(parents=True, exist_ok=True)
+        (self.root / "data" / "ajan1-cikti.csv").write_text(
+            "bizim_urun,kategori\nRuj,Kozmetik\n", encoding="utf-8"
+        )
+        runs_dir = self.root / "runs" / "ajan1"
+        runs_dir.mkdir(parents=True, exist_ok=True)
+        rapor = runs_dir / "2026-12-05T20-00-00+03-00.json"
+        rapor.write_text(json.dumps({
+            "teslim": {"sonuc": "dustu", "sorunlar": ["eksik ürün: Ruj"]},
+        }, ensure_ascii=False), encoding="utf-8")
+
+        with self.assertRaisesRegex(ACPError, "teslim kapısı geçemedi"):
+            validate_ajan1_output(self.root)
+
+        rapor.write_text(json.dumps({
+            "teslim": {"sonuc": "gecti", "sorunlar": []},
+        }, ensure_ascii=False), encoding="utf-8")
+        red_yanit = runs_dir / "2026-12-05T20-01-00+03-00-red-yanit.json"
+        red_yanit.write_text(json.dumps({
+            "teslim": {"sonuc": "dustu", "sorunlar": ["yok sayilmali"]},
+        }), encoding="utf-8")
+        info = validate_ajan1_output(self.root)
+        self.assertEqual(info["satir"], 1)
+
+    def test_11_red_prompts_include_red_cli_flags(self):
+        red1 = {
+            "kaynak_ajan": "ajan2",
+            "zarf_yolu": "runs/x/tur-2-red-ajan2-to-ajan1.json",
+            "gerekce": "72 saat kuralı düştü",
+            "sorunlu_alanlar": ["satir[2].cekilme_zamani"],
+        }
+        p1 = build_prompt("ajan1", "Görev", red_info=red1)
+        self.assertIn("--red runs/x/tur-2-red-ajan2-to-ajan1.json", p1)
+
+        red2 = {
+            "kaynak_ajan": "ajan3",
+            "zarf_yolu": "runs/x/tur-3-red-ajan3-to-ajan2.json",
+            "gerekce": "Fiyat farkı uyumsuz",
+            "sorunlu_alanlar": ["fiyat.satir[2].onerilen_fiyat_tl"],
+        }
+        p2 = build_prompt("ajan2", "Görev", red_info=red2)
+        self.assertIn("--red_zarfi runs/x/tur-3-red-ajan3-to-ajan2.json", p2)
 
 
 if __name__ == "__main__":

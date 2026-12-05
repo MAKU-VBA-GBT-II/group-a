@@ -43,8 +43,19 @@ def _relative_posix(path, cwd):
         return str(path)
 
 
+def _latest_ajan1_collection_report(cwd):
+    folder = Path(cwd) / "runs" / "ajan1"
+    if not folder.is_dir():
+        return None
+    reports = sorted(
+        (p for p in folder.glob("*.json") if not p.name.endswith("-red-yanit.json")),
+        key=lambda item: item.stat().st_mtime,
+    )
+    return reports[-1] if reports else None
+
+
 def validate_ajan1_output(cwd):
-    """Ajan 1 CSV çıktısını doğrula ve devir bilgisini döndür."""
+    """Ajan 1 CSV çıktısını ve varsa son teslim kapısı sonucunu doğrula."""
     csv_path = Path(cwd) / AJAN1_CSV
     if not csv_path.is_file():
         raise ACPError("Ajan 1 beklenen çıktı dosyasını (data/ajan1-cikti.csv) üretmedi.")
@@ -55,6 +66,19 @@ def validate_ajan1_output(cwd):
         raise ACPError("Ajan 1 çıktısı (data/ajan1-cikti.csv) UTF-8 CSV olarak okunamadı.") from None
     if not rows:
         raise ACPError("Ajan 1 çıktısı (data/ajan1-cikti.csv) hiç veri satırı içermiyor.")
+    rapor_path = _latest_ajan1_collection_report(cwd)
+    if rapor_path is not None:
+        try:
+            rapor = json.loads(rapor_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            rapor = None
+        if isinstance(rapor, dict) and isinstance(rapor.get("teslim"), dict):
+            teslim = rapor["teslim"]
+            sonuc = teslim.get("sonuc")
+            if sonuc is not None and sonuc != "gecti":
+                sorunlar = [str(s) for s in teslim.get("sorunlar", [])[:3]]
+                detay = "; ".join(sorunlar) if sorunlar else f"sonuc={sonuc}"
+                raise ACPError(f"Ajan 1 teslim kapısı geçemedi ({detay}).")
     return {
         "yol": AJAN1_CSV.as_posix(),
         "md5": file_md5(csv_path),
@@ -118,20 +142,30 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
         )
 
     if role == "ajan1":
+        if red_info:
+            toplama_komutu = (
+                f"1) Red zarfıyla yeniden toplama için `python3 -m src.ajan1.calistir --red {red_info['zarf_yolu']}` "
+                "(gerekirse seçili ürünler için `--urun <ÜRÜN> ...`)\n"
+            )
+        else:
+            toplama_komutu = (
+                "1) Tam toplama için `python3 -m src.ajan1.calistir` (veya seçili/bayat ürünler için "
+                "`python3 -m src.ajan1.calistir --urun <ÜRÜN> ...`)\n"
+            )
         return (
             f"Görev: {gorev}\n"
             "Rolün: Ajan 1 (Toplama).\n"
             "skills/ajan1-alma/SKILL.md, skills/ajan1-isleme/SKILL.md, skills/ajan1-teslim/SKILL.md "
             "ve docs/cagri-sozlesmesi.md kurallarına uy.\n"
             "Komutlar (göreceli yollarla repo kökünden çalıştır):\n"
-            "1) Tam toplama için `python3 -m src.ajan1.calistir` (veya yalnız red/bayat ürünler için "
-            "`python3 -m src.ajan1.calistir --urun <ÜRÜN> ...`)\n"
+            f"{toplama_komutu}"
             "2) Teslim kapısı için `python3 -m src.ajan1.teslim`\n"
             "Beklenen çıktı: `data/ajan1-cikti.csv` (19 sütun) ve `runs/ajan1/` altında çalışma raporu."
             f"{red_block}"
         )
 
     if role == "ajan2":
+        red_flag = f" --red_zarfi {red_info['zarf_yolu']}" if red_info else ""
         return (
             f"Görev: {gorev}\n"
             "Rolün: Ajan 2 (Analiz).\n"
@@ -141,7 +175,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
             "python3 src/ajan2_analiz.py --girdi data/ajan1-cikti.csv "
             "--urun_listesi data/urun-listesi-web.csv --siparisler data/siparisler-web.csv "
             "--cikti data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
-            "--fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2\n"
+            f"--fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2{red_flag}\n"
             "Beklenen çıktılar: Onayda `data/ajan2-cikti.json`, `data/ajan2-onerilen-fiyat.csv` ve "
             "`data/ajan2-zarf.json`; redde yalnız `data/ajan2-zarf.json` (`durum: red`, `hedef_ajan: ajan1`)."
             f"{red_block}"
