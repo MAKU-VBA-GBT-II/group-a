@@ -286,6 +286,12 @@ class Ajan2Test(unittest.TestCase):
         _, _, cikti = self.calistir()
         self.assertTrue(all(u["oneri"]["kar_durumu"] == "maliyet_eksik" for u in cikti["urunler"]))
 
+    def test_dosya_zamani_repo_ici_goreli_yol_ve_depo_disi_mtime(self):
+        self.assertEqual(a2.dosya_zamani(KOK / "data/urun-listesi-web.csv"), "2026-11-24T12:25:43+00:00")
+        dis = self.tmp / "dis.csv"
+        dis.write_text("x\n", encoding="utf-8")
+        self.assertRegex(a2.dosya_zamani(dis), r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+03:00$")
+
 
 if __name__ == "__main__":
     unittest.main()
