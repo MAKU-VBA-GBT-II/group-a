@@ -216,20 +216,34 @@ def fiyat_degisimi(urun, site, satirlar, onceki):
     return not_
 
 
+def korunan_satirlar(okunan, toplanan):
+    """Kısmi toplamada tablodan olduğu gibi kalan satırlar ve atılan bozuk satırların numaraları.
+
+    Sütun sayısı tutmayan satır korunmaz: sütunları kaymış olabilir, bizim_urun'una bile
+    güvenilemez; ürünü red planında adresinden bulunup yeniden toplanır (C kuralı, #150).
+    """
+    bozuk = [no for no, r in enumerate(okunan, 2) if red.bozuk_mu(r)]
+    eski = [r for r in okunan if not red.bozuk_mu(r) and r["bizim_urun"] not in toplanan]
+    return eski, bozuk
+
+
 def _red_yanit_yaz(yanit, zaman, rapor_yolu=None):
     """Red yanıt raporunu runs/ajan1/<zaman>-red-yanit.json olarak yazar.
 
     Çıkış kodu: her sorunlu alan düzeldiyse 0; ele alınamayan, toplanamayan, değişmeyen ya da
     başka ajana iletilmesi gereken alan varsa 2 (cagri-sozlesmesi.md: 2 = kısmi)."""
     if rapor_yolu is not None:
-        yanit["toplama_raporu"] = str(Path(rapor_yolu).relative_to(ortak.KOK).as_posix())
+        rapor_yolu = Path(rapor_yolu)
+        # Rapor klasörü repo dışındaysa (deneme ortamı) tam yol yazılır, çökülmez (Ali, #150).
+        yanit["toplama_raporu"] = (rapor_yolu.relative_to(ortak.KOK).as_posix()
+                                   if rapor_yolu.is_relative_to(ortak.KOK) else str(rapor_yolu))
     RAPOR_KLASORU.mkdir(parents=True, exist_ok=True)
     yol = RAPOR_KLASORU / (zaman.replace(":", "-") + "-red-yanit.json")
     yol.write_text(json.dumps(yanit, ensure_ascii=False, indent=2), encoding="utf-8")
     if rapor_yolu is not None:
         # Çekirdek runs/ajan1/ altındaki en son raporu oturum özetine bağlar; yanıt oradan bulunur.
         toplama = json.loads(Path(rapor_yolu).read_text(encoding="utf-8"))
-        toplama["red_yanit"] = yol.relative_to(ortak.KOK).as_posix()
+        toplama["red_yanit"] = yol.relative_to(ortak.KOK).as_posix() if yol.is_relative_to(ortak.KOK) else str(yol)
         Path(rapor_yolu).write_text(json.dumps(toplama, ensure_ascii=False, indent=2), encoding="utf-8")
     print(red.ozet_satiri(yanit))
     print(f"Red yanıtı: {yol}")
@@ -273,13 +287,15 @@ def main(argv=None):
         if CIKTI.exists():
             with open(CIKTI, encoding="utf-8", newline="") as f:
                 mevcut = list(csv.DictReader(f))
-        plan = red.plan_cikar(zarf, mevcut, bilinen)
+        site_urunleri = {m.ALAN.split("://www.", 1)[-1]: set(m.KATEGORILER) for m in SITELER}
+        plan = red.plan_cikar(zarf, mevcut, bilinen, tanim, site_urunleri)
         print(f"Red zarfı: {zarf.get('gerekce', '')}")
         if not plan["tam"] and not plan["urunler"]:
             # Ajan 1'in düzeltebileceği bir alan yok: toplama yapılmaz, yalnız yanıt yazılır.
             yanit = red.yanit_raporu(zarf, arg.red, plan, mevcut, {})
             return _red_yanit_yaz(yanit, ortak.simdi())
-        sadece |= set() if plan["tam"] else plan["urunler"]
+        # Tam toplamada --urun ile verilen kısıt da kalkar; yoksa "hepsi" isteği kısmi kalırdı (Ali, #150).
+        sadece = set() if plan["tam"] else sadece | plan["urunler"]
     if sadece - bilinen:
         print(f"Bilinmeyen ürün: {', '.join(sorted(sadece - bilinen))}. Bilinenler: {', '.join(sorted(bilinen))}")
         return 1
@@ -355,7 +371,10 @@ def main(argv=None):
                 # Toplanamayan ürünün eski satırları silinmez: veri sessizce kaybolmasın,
                 # bayatsa tazelik kapısı yakalar.
                 toplanan = {k.split("/", 1)[1] for k, v in rapor["kategori"].items() if "site_kategorisi" in v}
-                eski = [r for r in csv.DictReader(f) if r["bizim_urun"] not in toplanan]
+                okunan = list(csv.DictReader(f))
+            eski, bozuk = korunan_satirlar(okunan, toplanan)
+            if bozuk:
+                rapor["atilan_bozuk_satirlar"] = bozuk
         rapor["korunan_satir"] = len(eski)
         tum_satirlar = eski + tum_satirlar
     ek, cok_islevli = cok_islevli_satirlar(tum_satirlar, tanim, liste_fiyatlari, sozluk["Kozmetik"])

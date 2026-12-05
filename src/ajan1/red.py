@@ -14,10 +14,18 @@ Ajan 1 başka ajana doğrudan mesaj göndermez: yanıt raporunu dosyaya yazar, �
 """
 import json
 import re
+import statistics
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-SATIR = re.compile(r"^satir\[(\d+)\]\.(\w+)$")
+from . import ortak
+
+# satir[N].alan ya da yalnız satir[N]: Ajan 2, sütun sayısı tutmayan satırı alan adı olmadan
+# gönderir (ajan2_analiz._satir_sorunlari: "sütun sayısı tutmuyor; alan alan bakılamaz").
+SATIR = re.compile(r"^satir\[(\d+)\](?:\.(\w+))?$")
+ADRES = re.compile(r"https://www\.[a-z.]+/[^\s,\"]+")
+URUN_NO = re.compile(r"-(?:p-)?(\d{5,})/?$")     # Gratis ...-p-10019034, IKEA ...-80499199
+FIYAT_IPUCU = re.compile(r"^\d+(?:[.,]\d{1,2})?$")
 
 # Yeniden toplanınca değişmesi beklenen, sayfadan okunan alanlar.
 VERI_ALANLARI = {"cekilme_zamani", "liste_fiyati", "indirimli_fiyat", "ham_fiyat_metni", "fiyat_turu",
@@ -45,10 +53,12 @@ def zarf_oku(yol):
     return zarf
 
 
-def plan_cikar(zarf, satirlar, bilinen_urunler):
+def plan_cikar(zarf, satirlar, bilinen_urunler, tanimlar=None, site_urunleri=None):
     """Sorunlu alanları ürünlere bağlar.
 
     satirlar: tablodaki satırlar (csv.DictReader sırası; satir[N] = CSV'nin N. satırı, başlık 1).
+    tanimlar: docs/eslesme-tanimlari.md (bozuk satırın ürününü adresinden bulmak için).
+    site_urunleri: site alan adı -> o siteden toplanan ürünlerimiz (ör. IKEA -> Masa Lambası).
     Dönüş: {"tam": bool, "urunler": set, "alanlar": [...] (her alan için karar)}.
     """
     plan = {"tam": False, "urunler": set(), "alanlar": []}
@@ -62,6 +72,8 @@ def plan_cikar(zarf, satirlar, bilinen_urunler):
             no, ad = int(m.group(1)), m.group(2)
             if not 2 <= no < len(satirlar) + 2:
                 kayit.update(karar="ele_alinamadi", neden=f"tabloda {no}. satır yok ({len(satirlar) + 1} satır)")
+            elif ad is None:
+                _bozuk_satir(kayit, no, satirlar, bilinen_urunler, tanimlar or {}, site_urunleri or {}, plan)
             else:
                 satir = satirlar[no - 2]
                 urun = satir["bizim_urun"]
@@ -82,9 +94,122 @@ def plan_cikar(zarf, satirlar, bilinen_urunler):
     return plan
 
 
+def bozuk_mu(satir):
+    """csv.DictReader'ın sütun sayısı tutmayan satırı: fazla değerler None anahtarında,
+    eksik sütunlar None değerinde (Ajan 2'nin aynı kontrolü)."""
+    return None in satir or any(v is None for v in satir.values())
+
+
+def _degerler(satir):
+    for k, v in satir.items():
+        if isinstance(v, list):
+            yield from v
+        elif v is not None:
+            yield v
+
+
+def _katla(metin):
+    """Türkçe harfleri adres yazımına indirger: adresler 'sampuan', tanımlar 'şampuan' yazar."""
+    tablo = str.maketrans("şŞıİğĞüÜöÖçÇ", "ssiigguuoocc")
+    return " " + re.sub(r"[^a-z0-9]+", " ", metin.translate(tablo).lower()).strip() + " "
+
+
+def _adresten_ad(adres):
+    son = adres.rstrip("/").rsplit("/", 1)[-1]
+    return URUN_NO.sub("", son).replace("-", " ")
+
+
+def _adresten_urunler(adres, tanimlar, bilinen):
+    """Adresteki ürün adını eşleşme tanımlarının dahil/hariç ifadeleriyle karşılaştırır."""
+    ad = _katla(_adresten_ad(adres))
+    bulunan = set()
+    for urun in bilinen:
+        t = tanimlar.get(urun)
+        if not t:
+            continue
+        if any(_katla(h) in ad for h in t.get("haric", [])):
+            continue
+        if any(_katla(d) in ad for d in t.get("dahil", [])):
+            bulunan.add(urun)
+    return bulunan
+
+
+def _fiyat_ipucu(satir, satirlar, bilinen):
+    """Hilal'in önerisi (6 Aralık): bozuk satırdaki fiyat hangi ürünlerimizin fiyat aralığına
+    düşüyor? Yalnız rapora yazılır; karar adresle verilir, çünkü aralıklar örtüşür ve bozuk
+    satırda fiyat da kaymış olabilir."""
+    araliklar = {}
+    for r in satirlar:
+        if bozuk_mu(r) or r.get("bizim_urun") not in bilinen:
+            continue
+        f = _sayi(r.get("indirimli_fiyat") or r.get("liste_fiyati"))
+        if f is not None:
+            araliklar.setdefault(r["bizim_urun"], []).append(f)
+    fiyatlar = [_sayi(v) for v in _degerler(satir) if FIYAT_IPUCU.match(str(v).strip())]
+    fiyatlar = [f for f in fiyatlar if f]
+    if not fiyatlar:
+        return None
+    f = max(fiyatlar)
+    uyan = sorted(u for u, l in araliklar.items() if min(l) <= f <= max(l))
+    medyan = {u: float(statistics.median(l)) for u, l in araliklar.items() if u in uyan}
+    return {"fiyat": float(f), "araligina_dusen_urunler": uyan, "medyanlar": medyan,
+            "not": "yalnız ipucu; aralıklar örtüşür, karar adresten verilir"}
+
+
+def _bozuk_satir(kayit, no, satirlar, bilinen, tanimlar, site_urunleri, plan):
+    """Sütun sayısı tutmayan satır (Ali'nin #150 incelemesi, 2. bulgu; C kuralı).
+
+    Sütunlar kaymış olabileceği için bizim_urun sütununa güvenilmez. Sıra:
+    1. satırdaki ürün adresinin numarası, tablonun sağlam satırlarında aranır;
+    2. bulunamazsa adresin sitesi tek ürünümüze aitse o ürün (IKEA → Masa Lambası);
+    3. o da olmazsa adresteki ürün adı eşleşme tanımlarıyla karşılaştırılır;
+    4. hiçbiri sonuç vermezse ya da adres yoksa her şey yeniden toplanır.
+    Fiyat aralığı yalnız ipucu olarak rapora yazılır.
+    """
+    satir = satirlar[no - 2]
+    kayit.update(satir=no, bozuk=True)
+    ipucu = _fiyat_ipucu(satir, satirlar, bilinen)
+    if ipucu:
+        kayit["fiyat_ipucu"] = ipucu
+    adres = next((m.group(0) for v in _degerler(satir) for m in [ADRES.search(str(v))] if m), None)
+    urunler, yol = set(), None
+    if adres:
+        kayit["urun_url"] = adres.split("?")[0]
+        no_ = URUN_NO.search(kayit["urun_url"])
+        if no_:
+            urunler = {r["bizim_urun"] for r in satirlar
+                       if not bozuk_mu(r) and r.get("bizim_urun") in bilinen
+                       and (URUN_NO.search(r.get("urun_url", "")) or [None, None])[1] == no_.group(1)}
+            yol = "ürün numarası tablonun sağlam satırlarında bulundu"
+        if not urunler:
+            alan = re.match(r"https://(?:www\.)?([^/]+)", adres).group(1)
+            tek = next((u for a, u in site_urunleri.items() if alan.endswith(a) and len(u) == 1), None)
+            if tek:
+                urunler, yol = set(tek), "site yalnız bu ürünümüz için taranıyor"
+        if not urunler:
+            urunler, yol = _adresten_urunler(adres, tanimlar, bilinen), "adresteki ürün adı eşleşme tanımlarına uydu"
+    if urunler:
+        plan["urunler"] |= urunler
+        kayit.update(karar="yeniden_toplama", urun=sorted(urunler)[0] if len(urunler) == 1 else sorted(urunler),
+                     neden=f"sütun sayısı tutmuyor; ürün {yol}")
+    else:
+        plan["tam"] = True
+        kayit.update(karar="tam_toplama",
+                     neden="sütun sayısı tutmuyor ve satırın hangi ürüne ait olduğu adresinden bulunamadı; "
+                           "hepsi yeniden toplanır")
+
+
 def _sayi(deger):
+    """Tablodaki '239.50' de, ham metindeki '239,00 TL' ya da '₺1.299,90' da okunur
+    (Ali'nin #150 incelemesi, 3. bulgu)."""
+    metin = str(deger or "").strip()
+    if not metin:
+        return None
+    if re.fullmatch(r"\d+(?:\.\d+)?", metin):
+        return Decimal(metin)
+    sayi = ortak.fiyat_oku(metin)
     try:
-        return Decimal(str(deger).replace(",", ".")) if str(deger).strip() else None
+        return Decimal(str(sayi)).quantize(Decimal("0.01")) if sayi is not None else None
     except InvalidOperation:
         return None
 
@@ -103,7 +228,7 @@ def yanit_raporu(zarf, zarf_yolu, plan, yeni_satirlar, toplama_raporu):
 
     yeni_satirlar: yeniden toplamadan sonraki tablo. toplama_raporu: calistir'ın raporu.
     """
-    yeni_url = {(r["bizim_urun"], r["urun_url"]): r for r in yeni_satirlar}
+    yeni_url = {(r["bizim_urun"], r["urun_url"]): r for r in yeni_satirlar if not bozuk_mu(r)}
     toplanan = {k.split("/", 1)[1] for k, v in toplama_raporu.get("kategori", {}).items()
                 if "site_kategorisi" in v}
     basarisiz = {b.get("urun") for b in toplama_raporu.get("basarisiz", [])}
@@ -119,9 +244,15 @@ def yanit_raporu(zarf, zarf_yolu, plan, yeni_satirlar, toplama_raporu):
             s["sonuc"] = "ele_alinamadi"
         elif k["karar"] == "tam_toplama":
             s["sonuc"] = "duzeltildi" if not toplama_raporu.get("basarisiz") else "kismen"
-        elif k["urun"] in basarisiz or k["urun"] not in toplanan:
+        elif any(u in basarisiz or u not in toplanan for u in _liste(k["urun"])):
             s["sonuc"] = "toplanamadi"
             s["neden"] = "ürün yeniden toplanamadı; ayrıntı toplama raporunda"
+        elif k.get("bozuk"):
+            # Ürün yeniden toplandı, bozuk satır tablodan atıldı; ürün sayfadaysa satırı yeniden yazıldı.
+            yeni = [yeni_url.get((u, k.get("urun_url"))) for u in _liste(k["urun"])]
+            s["sonuc"] = "duzeltildi" if any(yeni) else "satir_cikti"
+            if not any(yeni):
+                s["neden"] = "bozuk satır atıldı; ürün yeniden toplamada sayfada bulunamadı ya da elendi"
         else:
             ad = k["alan"].split(".", 1)[1]
             yeni = yeni_url.get((k["urun"], k["urun_url"]))
@@ -155,6 +286,10 @@ def yanit_raporu(zarf, zarf_yolu, plan, yeni_satirlar, toplama_raporu):
         "iletilmesi_onerilen": sorted(iletilecek),
         "alanlar": sonuclar,
     }
+
+
+def _liste(urun):
+    return urun if isinstance(urun, list) else [urun]
 
 
 def ozet_satiri(rapor):

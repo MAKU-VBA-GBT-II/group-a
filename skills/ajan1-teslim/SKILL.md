@@ -58,14 +58,17 @@ python3 -m src.ajan1.teslim
 ```
 
 1. **Plan:** Zarftaki her `sorunlu_alanlar` öğesi tabloya bağlanır. `satir[N].<alan>` → CSV'nin N. satırındaki ürün (başlık 1. satır) yeniden toplanır. Dosyanın tamamını ilgilendiren alanlar (`girdi`, `ajan1_csv.md5`, `ajan1_csv.yol`) tam toplama ister. Ajan 1 tablosuna ait olmayan alanlar (ör. `urunler[0].kaynaklar`) Ajan 1'in düzeltemeyeceği sorunlardır; onlar için toplama yapılmaz.
-2. **Yeniden toplama:** Yalnız plandaki ürünler toplanır; diğer ürünlerin satırları olduğu gibi kalır (`--urun` ile aynı yol).
+   - **Bozuk satır (yalnız `satir[N]`, alan adı yok):** Ajan 2 sütun sayısı tutmayan satırı böyle gönderir. Sütunlar kaymış olabileceği için `bizim_urun` sütununa güvenilmez. Satırın ürünü sırayla şuradan bulunur: (1) satırdaki ürün adresinin numarası (Gratis `-p-10019034`, IKEA `-80499199`) tablonun sağlam satırlarında aranır; (2) adres yalnız tek ürünümüzü taradığımız bir sitedeyse o ürün (IKEA → Masa Lambası); (3) adresteki ürün adı eşleşme tanımlarının dahil/hariç ifadeleriyle karşılaştırılır. Hiçbiri sonuç vermezse ya da satırda adres yoksa her şey yeniden toplanır. Satırdaki fiyatın hangi ürünlerimizin fiyat aralığına düştüğü yalnız ipucu olarak plana yazılır (`fiyat_ipucu`); karar fiyattan verilmez, çünkü aralıklar örtüşür ve bozuk satırda fiyat da kaymış olabilir.
+   - Kısmi toplamada bozuk satır tabloda tutulmaz; atılan satır numaraları toplama raporuna `atilan_bozuk_satirlar` olarak yazılır.
+2. **Yeniden toplama:** Yalnız plandaki ürünler toplanır; diğer ürünlerin satırları olduğu gibi kalır (`--urun` ile aynı yol). Plan tam toplama isterse `--urun` kısıtı da kalkar, her şey toplanır.
 3. **Red yanıt raporu:** `runs/ajan1/<zaman>-red-yanit.json`. Her sorunlu alan için sonuç yazılır:
    - `duzeltildi`: alan yeniden toplamada değişti (ör. yeni çekilme zamanı, sayfanın yeni fiyatı).
-   - `degismedi`: yeniden toplanan fiyat tablodakiyle aynı. Sorun Ajan 1 verisinde görünmüyor; karşılaştırılan kayıt (ör. Ajan 3'ün canlı kontrolü) yenilenmeli. Zarfı üreten ajan `iletilmesi_onerilen` listesine yazılır.
+   - `degismedi`: yeniden toplanan fiyat tablodakiyle aynı (`239.00`, `239,00 TL` ve `₺239,00` aynı sayı olarak okunur). Sorun Ajan 1 verisinde görünmüyor; karşılaştırılan kayıt (ör. Ajan 3'ün canlı kontrolü) yenilenmeli. Zarfı üreten ajan `iletilmesi_onerilen` listesine yazılır.
    - `satir_cikti`: ürün sayfada artık yok ya da elendi; satır tablodan çıktı.
    - `toplanamadi`: site açılmadı ya da kategori okunamadı; ayrıntı toplama raporunda.
    - `iletilmeli` / `ele_alinamadi`: alan Ajan 1'e ait değil ya da tabloda öyle bir satır yok.
-4. **Çıkış kodu:** Her alan `duzeltildi` ise `0`; başka bir sonuç varsa `2` (kısmi). Ajan 1 başka ajana doğrudan mesaj göndermez: yanıtı dosyaya yazar, Çekirdek taşır. Böylece sorun Ajan 1'de değilse zincir aynı redle boşuna dönmez.
+4. **Teslim:** `teslim` en son *toplama* raporuna yazar; `-red-yanit.json` dosyaları atlanır.
+5. **Çıkış kodu:** Her alan `duzeltildi` ise `0`; başka bir sonuç varsa `2` (kısmi). Ajan 1 başka ajana doğrudan mesaj göndermez: yanıtı dosyaya yazar, Çekirdek taşır. Böylece sorun Ajan 1'de değilse zincir aynı redle boşuna dönmez.
 
 ## Karar kaydı (28 Kasım 2026)
 
@@ -81,3 +84,7 @@ python3 -m src.ajan1.teslim
 ## Karar kaydı (5 Aralık 2026, #142)
 - **Red yanıtı (Hilal):** Ajan 1 red zarfına göre yalnız yeniden toplamakla kalmasın, hataları ilgili ajanlara rapor olarak da göndersin. Uygulamada Ajan 1 başka ajana doğrudan yazmaz: çağrı sözleşmesinde mesajları Çekirdek taşıdığı için yanıt `runs/ajan1/<zaman>-red-yanit.json` dosyasına yazılır ve sorun Ajan 1'de görünmüyorsa iletilmesi gereken ajan raporda belirtilir.
 - *Claude'un katkısı:* Yeniden toplanan fiyat değişmediğinde sorunun karşılaştırılan kayıtta olduğunu ayırt etmeyi ve yanıtı Çekirdeğin taşıyacağı bir dosya olarak yazmayı önerdi.
+
+## Karar kaydı (6 Aralık 2026, #150 incelemesi)
+- **Bozuk satır (Hilal):** Bozuk satırın ürünü bulunamazsa yine de bir yol aranmalı: koca kataloğu yeniden taramak yerine, örneğin aynı fiyattaki ürünlerin kategorileri incelenebilir. Ürün, adresiyle bulunamazsa her şey yeniden toplanır (C seçeneği).
+- *Claude'un katkısı:* Fiyat aralıklarının örtüştüğünü (Ruj medyanı 390, Şampuan 269 TL) ve bozuk satırda fiyatın da kaymış olabileceğini gösterdi; kararın önce adresteki ürün numarasından, sonra adresteki ürün adından verilmesini, fiyatın yalnız ipucu olarak yazılmasını önerdi.
