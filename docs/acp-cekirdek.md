@@ -24,6 +24,8 @@ python3 src/acp_cekirdek.py --chain --prompt "Sepetix için uçtan uca kontrolü
 
 Çekirdek `Ajan 1 → Ajan 2 → Ajan 3` sırasını izler. Her ajan için `config.example.json` içindeki `zaman_asimi_saniye` kullanılır; Ajan 1 için varsayılan üst sınır 600 saniyedir. `durum: red` zarfı geldiğinde hedef ajan gerekçe ve sorunlu alanlarla yeniden çalıştırılır. Kırmızı tur sayısı en fazla 2'dir; sınırda sonuç programın çökmesine yol açmadan son gerekçe ve red durumuyla gösterilir.
 
+`runs/acp-simulasyon-basarili.jsonl` ve `runs/acp-simulasyon-red.jsonl` dosyaları yalnızca otomatik mock zincir kanıtıdır. Gerçek ACP oturumu için Claude oturumunun yerel olarak açılmış olması gerekir; API anahtarı, `.env` veya kişisel oturum belirteci repoya eklenmez.
+
 Demo Claude'dan `docs/oneri.md` içindeki satırları gerçekten saymasını ister. Kendi göreviniz için `--demo` yerine `--prompt "sorunuz"` kullanın. Çalışma dizinini `--cwd` ile seçebilirsiniz. Her çalıştırma için yeni bir kayıt yolu kullanın. İşlem kodu `0` ACP turunun `end_turn` ile bittiğini gösterir. Aracın çalıştığına dair kanıt, ilgili çağrının `completed` durumudur.
 
 Araç değiştirmek için `config.example.json` dosyasının yerel bir kopyasında `ajanlar` altına yeni kayıt ekleyin, `ajan` ile seçin ve `--config` ile kopyayı verin. `komut` program ve argümanların JSON dizisidir. Yeni bir kabuk üzerinden yorumlanmaz. `zaman_asimi_saniye` her protokol isteğinin toplam süresidir, izin için bekleme de buna dâhildir. Seçilen araç ACP v1 ve bu istemciyle uyumlu yerel giriş akışı sunmalıdır. Bu teslimde gerçek uçtan uca deneme Claude ile yapıldı.

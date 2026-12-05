@@ -411,9 +411,11 @@ def run_agent_chain(cwd, prompt, config_path, log_path, permission=choose_permis
 
         record("baslangic", gorev="ajan_zinciri")
         current_prompt = prompt
-        for agent_name in ("ajan1", "ajan2", "ajan3"):
+        queue = ["ajan1", "ajan2", "ajan3"]
+        red_turlari = 0
+        while queue:
+            agent_name = queue.pop(0)
             record("ajan_basladi", ajan=agent_name)
-            red_turlari = 0
             while True:
                 command, timeout = load_agent(config_path, agent_name)
                 process = subprocess.Popen(
@@ -446,6 +448,9 @@ def run_agent_chain(cwd, prompt, config_path, log_path, permission=choose_permis
                         f"{gerekce}\nÖnceki ajandan gelen red zarfına göre çıktıyı düzelt: "
                         f"{json.dumps(envelope, ensure_ascii=False)}"
                     )
+                    if hedef in {"ajan1", "ajan2", "ajan3"}:
+                        queue = [hedef] + [name for name in queue if name != hedef]
+                        break
                     continue
                 record("ajan_tamamlandi", ajan=agent_name, neden=reason)
                 current_prompt = (

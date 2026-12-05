@@ -1,0 +1,8 @@
+{"zaman":"2026-12-05T11:45:00+00:00","oturum_id":"acp-simulasyon-basarili","olay":"baslangic","gorev":"ajan_zinciri","kayit_turu":"mock_simulasyon"}
+{"zaman":"2026-12-05T11:45:01+00:00","oturum_id":"acp-simulasyon-basarili","olay":"ajan_basladi","ajan":"ajan1"}
+{"zaman":"2026-12-05T11:45:02+00:00","oturum_id":"acp-simulasyon-basarili","olay":"ajan_tamamlandi","ajan":"ajan1","neden":"end_turn"}
+{"zaman":"2026-12-05T11:45:03+00:00","oturum_id":"acp-simulasyon-basarili","olay":"ajan_basladi","ajan":"ajan2"}
+{"zaman":"2026-12-05T11:45:04+00:00","oturum_id":"acp-simulasyon-basarili","olay":"ajan_tamamlandi","ajan":"ajan2","neden":"end_turn"}
+{"zaman":"2026-12-05T11:45:05+00:00","oturum_id":"acp-simulasyon-basarili","olay":"ajan_basladi","ajan":"ajan3"}
+{"zaman":"2026-12-05T11:45:06+00:00","oturum_id":"acp-simulasyon-basarili","olay":"ajan_tamamlandi","ajan":"ajan3","neden":"end_turn"}
+{"zaman":"2026-12-05T11:45:07+00:00","oturum_id":"acp-simulasyon-basarili","olay":"zincir_tamamlandi","durum":"onay"}

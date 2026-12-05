@@ -1,0 +1,7 @@
+{"zaman":"2026-12-05T11:46:00+00:00","oturum_id":"acp-simulasyon-red","olay":"baslangic","gorev":"ajan_zinciri","kayit_turu":"mock_simulasyon"}
+{"zaman":"2026-12-05T11:46:01+00:00","oturum_id":"acp-simulasyon-red","olay":"ajan_basladi","ajan":"ajan2"}
+{"zaman":"2026-12-05T11:46:02+00:00","oturum_id":"acp-simulasyon-red","olay":"geri_gonderme","ajan":"ajan2","hedef_ajan":"ajan1","tur":1,"gerekce":"Ortak cekim zamani 72 saati asti.","sorunlu_alanlar":["satir[2].cekilme_zamani"]}
+{"zaman":"2026-12-05T11:46:03+00:00","oturum_id":"acp-simulasyon-red","olay":"ajan_basladi","ajan":"ajan1"}
+{"zaman":"2026-12-05T11:46:04+00:00","oturum_id":"acp-simulasyon-red","olay":"ajan_tamamlandi","ajan":"ajan1","neden":"end_turn"}
+{"zaman":"2026-12-05T11:46:05+00:00","oturum_id":"acp-simulasyon-red","olay":"ajan_basladi","ajan":"ajan2"}
+{"zaman":"2026-12-05T11:46:06+00:00","oturum_id":"acp-simulasyon-red","olay":"zincir_durumu","durum":"onay"}

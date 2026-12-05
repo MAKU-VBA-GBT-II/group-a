@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+import json
 from unittest.mock import patch
 
 from src.acp_cekirdek import (
@@ -190,6 +191,12 @@ class ACPPipeTest(unittest.TestCase):
         )
         self.assertEqual(envelope["hedef_ajan"], "ajan1")
         self.assertEqual(envelope["sorunlu_alanlar"], ["satir[2].cekilme_zamani"])
+
+    def test_chain_config_has_per_agent_timeouts(self):
+        config = json.loads(Path("config.example.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(config["ajanlar"]["ajan1"]["zaman_asimi_saniye"], 600)
+        self.assertIn("ajan2", config["ajanlar"])
+        self.assertIn("ajan3", config["ajanlar"])
 
     def test_local_login_environment(self):
         with patch.dict("os.environ", {"ANTHROPIC_API_KEY": "test", "GEMINI_API_KEY": "test"}):
