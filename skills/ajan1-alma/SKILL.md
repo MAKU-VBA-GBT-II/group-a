@@ -41,7 +41,7 @@ Kaynak seçimi ve robots.txt / kullanım şartları kontrolü: `docs/oneri.md` �
 
 Bir kategori sayfası şu durumlarda **başarısız** sayılır ve o kategori boş tabloyla geçilmez:
 - Sayfa açılmadı ya da hata döndü.
-- Sayfada hiç ürün kartı bulunamadı (site tasarımı değişmiş olabilir).
+- Sayfada hiç ürün kartı bulunamadı (site tasarımı değişmiş olabilir). Gratis'te kartlar 15 saniyede gelmezse sayfa, bekleme kuralına uyularak bir kez yeniden yüklenir; yine gelmezse kategori başarısız sayılır (#142, sayfa gecikmesi).
 - IKEA'da kaydırma bitti ama ürün sayısı ham HTML'deki 3–4 üründen fazla değil. Bu kontrol, Playwright'ın sayfayı gerçekten kaydırıp JavaScript ile yüklenen listeyi aldığını doğrular.
 
 Başarısız kategori `runs/ajan1/` kaydına gerekçesiyle yazılır ve kullanıcıya bildirilir. **Sessizce boş veri üretilmez.** Çalışma yarıda kalsa da o ana kadar okunan kategoriler tabloya ve rapora yazılır; bir kategorinin hatası diğerlerinin verisini kaybettirmez.

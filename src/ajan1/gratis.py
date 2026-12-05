@@ -127,8 +127,15 @@ def kategori_oku(sayfa, urun, robots, bekleyici, iz):
         try:
             sayfa.wait_for_selector(KART_SECICI, timeout=15000)
         except Exception:
-            kayit["sonuc"] = "ürün kartı bulunamadı"
-            break
+            # Sayfa geç çizilebilir (#142): bekleme kuralına uyarak bir kez yeniden yüklenir.
+            kayit["kart_bekleme_tekrar"] = True
+            try:
+                kayit["tekrar_bekleme_sn"] = bekleyici.bekle()
+                sayfa.reload(wait_until="domcontentloaded", timeout=45000)
+                sayfa.wait_for_selector(KART_SECICI, timeout=30000)
+            except Exception:
+                kayit["sonuc"] = "ürün kartı bulunamadı (yeniden yüklemede de)"
+                break
         yeni = sayfa.evaluate(KART_JS)
         if n == 1:
             markalar = sayfa.evaluate(MARKA_JS)
