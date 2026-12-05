@@ -606,5 +606,139 @@ class AlininIncelemesi(unittest.TestCase):
         self.assertEqual({b["urun"] for b in veri["basarisiz"]}, self.bilinen)
 
 
+
+class Guvenilirlik(unittest.TestCase):
+    """6 Aralık: güvenli tablo yazma, önceki teslimle karşılaştırma, hata nedeni."""
+
+    def setUp(self):
+        import json, tempfile
+        self.json = json
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def satir(self, urun="Ruj", url="https://www.gratis.com/a-p-1", liste="390.00", tur="liste", ad="X Ruj"):
+        return {k: "" for k in ortak.SUTUNLAR} | {"bizim_urun": urun, "urun_url": url, "liste_fiyati": liste,
+                                                  "fiyat_turu": tur, "rakip_urun_adi": ad}
+
+    # Güvenli yazma
+    def test_tablo_yazilir_ve_kontrolden_gecer(self):
+        yol = self.tmp / "t.csv"
+        ortak.tablo_yaz([self.satir(ad='Ad, virgüllü "tırnaklı"\nsatır')], yol)
+        self.assertIsNone(ortak.tablo_kontrol(yol, 1))
+        self.assertFalse((self.tmp / "t.csv.yaziliyor").exists())
+
+    def test_kontrolden_gecmeyen_tablo_eskisinin_yerine_konmaz(self):
+        yol = self.tmp / "t.csv"
+        ortak.tablo_yaz([self.satir()], yol)
+        eski = yol.read_bytes()
+        gercek = ortak.tablo_kontrol
+        ortak.tablo_kontrol = lambda y, n=None: "satir[2] 20 sütun (beklenen 19)"
+        try:
+            with self.assertRaises(ortak.TabloBozuk):
+                ortak.tablo_yaz([self.satir(), self.satir(url="b")], yol)
+        finally:
+            ortak.tablo_kontrol = gercek
+        self.assertEqual(yol.read_bytes(), eski)
+        self.assertFalse((self.tmp / "t.csv.yaziliyor").exists())
+
+    def test_tablo_kontrol_kayan_satiri_bulur(self):
+        yol = self.tmp / "t.csv"
+        yol.write_text(",".join(ortak.SUTUNLAR) + "\n" + ",".join(["a"] * 19) + "\n" + ",".join(["a"] * 20) + "\n",
+                       encoding="utf-8")
+        self.assertEqual(ortak.tablo_kontrol(yol), "satir[3] 20 sütun (beklenen 19)")
+
+    # Önceki teslimle karşılaştırma
+    def test_taban_son_gecen_teslimdir(self):
+        (self.tmp / "2026-12-01T10-00-00+03-00.json").write_text(self.json.dumps(
+            {"teslim": {"sonuc": "gecti", "urun_basina": {"Ruj": 90}}}), encoding="utf-8")
+        (self.tmp / "2026-12-02T10-00-00+03-00.json").write_text(self.json.dumps(
+            {"teslim": {"sonuc": "dustu", "urun_basina": {"Ruj": 20}}}), encoding="utf-8")
+        (self.tmp / "2026-12-03T10-00-00+03-00-red-yanit.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(calistir.kiyas_tabani(self.tmp), ({"Ruj": 90}, "2026-12-01T10-00-00+03-00.json"))
+
+    def test_yariya_dusen_urun_supheli(self):
+        yeni = [self.satir(url=f"u{i}") for i in range(30)] + [self.satir("Parfüm", url=f"p{i}") for i in range(4)]
+        dusus, _ = calistir.onceki_ile_karsilastir({"Ruj", "Parfüm"}, yeni, {"Ruj": 90, "Parfüm": 6}, [])
+        self.assertTrue(dusus["Ruj"]["supheli"])
+        self.assertFalse(dusus["Parfüm"]["supheli"])   # 6 satırlık üründe 2 ürünün çıkması şüphe değil
+
+    def test_etiketsiz_fiyat_sicramasi_yalniz_not(self):
+        onceki = [self.satir(liste="390.00"), self.satir(url="k", liste="390.00")]
+        yeni = [self.satir(liste="39.00"), self.satir(url="k", liste="39.00", tur="kampanya")]
+        _, sicrama = calistir.onceki_ile_karsilastir({"Ruj"}, yeni, {}, onceki)
+        self.assertEqual([s["url"] for s in sicrama], ["https://www.gratis.com/a-p-1"])  # kampanyalı olan değil
+
+    def test_supheli_dusus_teslimi_dusurur_kabul_edilirse_gecer(self):
+        rapor = self.tmp / "r.json"
+        rapor.write_text(self.json.dumps({"onceki_karsilastirma": {"taban": "x.json", "urunler": {
+            "Ruj": {"onceki": 90, "simdi": 30, "supheli": True},
+            "Şampuan": {"onceki": 75, "simdi": 74, "supheli": False}}}}), encoding="utf-8")
+        self.assertEqual(len(teslim.supheli_dususler(rapor)), 1)
+        self.assertIn("--dusus-kabul", teslim.supheli_dususler(rapor)[0])
+        self.assertEqual(teslim.supheli_dususler(rapor, ["Ruj"]), [])
+        self.assertEqual(teslim.supheli_urunler(rapor), ["Ruj"])
+
+    # Hata nedeni
+    def neden(self, gerekce, *iz):
+        return ortak.hata_nedeni(gerekce, list(iz))["neden"]
+
+    def test_hata_nedenleri(self):
+        self.assertEqual(self.neden("robots.txt okunamadı (403); site açılmadı"), "erisim_engeli")
+        self.assertEqual(self.neden("robots.txt okunamadı (bağlantı hatası: net::ERR_NAME_NOT_RESOLVED); site açılmadı"),
+                         "baglanti")
+        self.assertEqual(self.neden("site bırakıldı (ikinci 429: https://x)"), "hiz_siniri")
+        self.assertEqual(self.neden("site bırakıldı (ikinci zaman aşımı: https://x)",
+                                    {"zaman_asimi": ["Timeout 45000ms exceeded."]}), "zaman_asimi")
+        self.assertEqual(self.neden("site bırakıldı (ikinci zaman aşımı: https://x)",
+                                    {"zaman_asimi": ["net::ERR_INTERNET_DISCONNECTED at https://x"]}), "baglanti")
+        self.assertEqual(self.neden("sayfa açılmadı (HTTP 503)", {"durum": 503}), "site_hatasi")
+        self.assertEqual(self.neden("sayfa açılmadı (HTTP 404)", {"durum": 404}), "adres_degisti")
+        self.assertEqual(self.neden("robots.txt yasaklıyor, açılmadı"), "robots_yasagi")
+        self.assertEqual(self.neden("beklenmeyen hata: KeyError 'ad'"), "kod_hatasi")
+
+    def test_sayfa_icerigine_gore_neden(self):
+        kart_yok = "ürün kartı bulunamadı (yeniden yüklemede de)"
+        teshis = lambda **k: {"durum": 200, "sayfa_teshisi": {"urun_baglantisi": 0, "bot_isareti": False,
+                                                               "sonuc_yok_yazisi": False} | k}
+        self.assertEqual(self.neden(kart_yok, teshis(bot_isareti=True)), "bot_dogrulamasi")
+        # Sayfada ürün varken (ör. bülten formundaki captcha) doğrulama sayılmaz: tasarım değişmiş
+        self.assertEqual(self.neden(kart_yok, teshis(bot_isareti=True, urun_baglantisi=24)), "tasarim_degisti")
+        self.assertEqual(self.neden(kart_yok, teshis(sonuc_yok_yazisi=True)), "sonuc_yok")
+        self.assertEqual(self.neden(kart_yok, teshis()), "belirlenemedi")
+
+    def test_sayfa_teshisi_metni_rapora_yazmaz(self):
+        import types
+        sayfa = types.SimpleNamespace(evaluate=lambda js: {"baslik": "Just a moment...", "metin": "Checking your browser",
+                                                           "iframe": "", "urun_baglantisi": 0})
+        t = ortak.sayfa_teshisi(sayfa)
+        self.assertEqual((t["bot_isareti"], "metin" in t), (True, False))
+
+    def test_basarisiz_kategoriye_neden_ve_oneri_yazilir(self):
+        eski = calistir.CIKTI, calistir.RAPOR_KLASORU
+        calistir.CIKTI, calistir.RAPOR_KLASORU = self.tmp / "c.csv", self.tmp / "r"
+        sys.modules["playwright.sync_api"] = _sahte_tarayici(403)
+        try:
+            self.assertEqual(calistir.main(["--urun", "Ruj"]), 2)
+        finally:
+            calistir.CIKTI, calistir.RAPOR_KLASORU = eski
+            sys.modules.pop("playwright.sync_api", None)
+        rapor = next((self.tmp / "r").glob("*.json"))
+        b = self.json.loads(rapor.read_text(encoding="utf-8"))["basarisiz"][0]
+        self.assertEqual(b["neden"], "erisim_engeli")
+        self.assertIn("Öneri:", teslim.basarisiz_gerekceleri(rapor)["Ruj"])
+
+    def test_red_yanitinda_toplanamama_nedeni(self):
+        from src.ajan1 import red
+        yol = self.tmp / "tur-1-red-ajan2-to-ajan1.json"
+        yol.write_text(self.json.dumps({"durum": "red", "hedef_ajan": "ajan1", "gerekce": "x",
+                                        "sorunlu_alanlar": ["satir[2].cekilme_zamani"]}), encoding="utf-8")
+        z = red.zarf_oku(yol)
+        plan = red.plan_cikar(z, [self.satir()], {"Ruj"})
+        b = {"urun": "Ruj", **ortak.hata_nedeni("site bırakıldı (ikinci 429: x)")}
+        y = red.yanit_raporu(z, yol, plan, [], {"kategori": {}, "basarisiz": [b]})
+        self.assertEqual(y["alanlar"][0]["sonuc"], "toplanamadi")
+        self.assertIn("429", y["alanlar"][0]["neden"])
+        self.assertIn("bekleyip", y["alanlar"][0]["oneri"])
+
+
 if __name__ == "__main__":
     unittest.main()

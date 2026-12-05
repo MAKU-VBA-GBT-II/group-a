@@ -52,6 +52,7 @@ Her ürün için rapora yazılır:
 - **Fiyat nedenleri:** Her ürün için karşılaştırmaya girmeyen fiyatlar ve nedeni yazılır: kart/üyelik, kupon, çoklu alım, koşullu sepette indirim, taksit, kargo eşiği. Sepette indirim kategori sayfasında görünmüyorsa "sepette indirim olup olmadığı bilinmiyor" yazılır.
 - **Kategori ve ürün sayfası farkı:** Fiyat kategori sayfasından okunur. Ajan 3 onaydan önce ürün sayfasındaki fiyatı elle kontrol ettiği için raporda "fiyat kategori sayfasından okundu; ürün sayfasında sepette ya da kartla ek indirim görünebilir" notu bulunur.
 - Medyan önceki taramadan **%50'den fazla** saparsa uyarı verilir (öneri: Claude · onay: Hilal). *(Bu kadar büyük bir fark genellikle fiyatın yanlış okunduğunu gösterir.)*
+- **Aynı ürünün fiyatı (6 Aralık):** Aynı adres hem önceki tabloda hem bu toplamada etiketsiz (`fiyat_turu = liste`) ve liste fiyatı %50'den fazla değişmişse rapora `supheli_fiyat_degisimi` notu düşülür; satır elenmez. Kampanya ve indirim zaten etiketli olduğu için bu not yalnız yanlış fiyat öğesinin (taksit, birim fiyat) okunmasını yakalamaya yöneliktir.
 
 Bu notlar 19 sütunlu tabloya eklenmez; tablo ortak sözleşmeye (#117) bağlı. Notlar `runs/ajan1/` raporunda durur, Ajan 2 ve 3 oradan okur.
 

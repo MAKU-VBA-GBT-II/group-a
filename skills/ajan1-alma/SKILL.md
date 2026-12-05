@@ -46,6 +46,29 @@ Bir kategori sayfası şu durumlarda **başarısız** sayılır ve o kategori bo
 
 Başarısız kategori `runs/ajan1/` kaydına gerekçesiyle yazılır ve kullanıcıya bildirilir. **Sessizce boş veri üretilmez.** Çalışma yarıda kalsa da o ana kadar okunan kategoriler tabloya ve rapora yazılır; bir kategorinin hatası diğerlerinin verisini kaybettirmez.
 
+## Hata nedeni (kullanıcıya "hata" deyip geçilmez)
+
+Başarısız her kategoriye, çalışma raporunda ve ekranda **neden** ve **öneri** yazılır (`ortak.hata_nedeni`). Kategori sayfasında ürün okunamazsa sayfaya ayrıca bakılır (`sayfa_teshisi`): başlık, ürün bağlantısı sayısı ve doğrulama/"sonuç yok" yazısı var mı. Sayfanın metni rapora yazılmaz, yalnız bu işaretler yazılır.
+
+| Neden | Nasıl anlaşılır | Öneri |
+|---|---|---|
+| `robots_yasagi` | robots.txt sayfayı yasaklıyor | İzinli bir kategori adresi seç |
+| `bot_dogrulamasi` | Sayfada ürün yok, doğrulama işareti var ("robot değilim", "Just a moment", captcha) | Elle açıp bak; bekleyip tekrar dene, sık çalıştırma |
+| `erisim_engeli` | HTTP 403 (sayfa ya da robots.txt) | Bekleyip tekrar dene; sürerse erişim kurallarına bak |
+| `hiz_siniri` | İkinci 429 | Birkaç dakika bekle |
+| `baglanti` | Adres çözülemedi, bağlantı koptu (`net::ERR_...`) | İnternet bağlantısını kontrol et |
+| `zaman_asimi` | İkinci zaman aşımı | Biraz sonra tekrar dene |
+| `site_hatasi` | HTTP 5xx | Biraz sonra tekrar dene |
+| `adres_degisti` | HTTP 404 | Kategori adresini site parçasında güncelle |
+| `sonuc_yok` | Site "sonuç bulunamadı" yazıyor | Kategori adresini kontrol et |
+| `tasarim_degisti` | Sayfada ürün bağlantıları var ama kartlar okunamadı | Kart seçicisini güncelle (2 Aralık Gratis vakası) |
+| `kod_hatasi` | Ajan 1 kodunda beklenmeyen hata | Hata metnine bak, kodu düzelt |
+| `belirlenemedi` | Hiçbiri | Sayfayı elle aç, iz kaydına bak |
+
+**Bot doğrulaması aşılmaz.** Ajan doğrulamayı çözmeye, gizlenmeye ya da tarayıcı kimliğini değiştirmeye çalışmaz; yalnız tespit edip bildirir. Sayfada ürün bağlantıları varken görülen captcha (ör. bülten formu) doğrulama sayılmaz.
+
+Neden, red yanıt raporunda da `toplanamadi` sonucunun yanında yazılır; böylece Ajan 2 ve Ajan 3 sorunun sitede mi, Ajan 1'de mi olduğunu görür.
+
 ## İz
 
 Açılan her sayfanın adresi, zamanı, robots.txt kontrolünün sonucu ve kaç ürün okunduğu `runs/ajan1/` altındaki çalışma kaydına yazılır.
@@ -60,3 +83,7 @@ Açılan her sayfanın adresi, zamanı, robots.txt kontrolünün sonucu ve kaç 
 - **Kontrollerin zenginleştirilmesi (Hilal):** Skill'lerin tekdüze kaldığını fark edip zenginleştirilmesini istedim. Claude'un önerdiği beş kontrolden robots.txt'nin her çalıştırmada kontrolünü (bu skill), önceki taramayla karşılaştırmayı ve tekrar ayıklamayı (`ajan1-isleme`) bu hafta için seçtim.
 - **Zaman aşımı da bir işarettir (Hilal):** Bekleme süresini sitenin belirlemesi gerektiği fikrinden yola çıkarak sayfanın hiç cevap vermemesinin de sitenin "yavaşla" demesi olduğunu söyledim; Claude ilk başta bunu gerekli görmemişti; 28 Kasım'daki Ruj zaman aşımında gerekli olduğu ortaya çıktı ve kural eklendi.
 - *Claude'un katkısı:* Rastgele beklemenin hız kazandırmadığını, gerekçenin isteklerin düzenli görünmemesi olduğunu belirtti. Uyarlanabilir beklemede "düşük hacim" sözünü korumak için alt sınırın 3 saniyede sabit kalmasını önerdi. Sayfanın gerçekten yüklendiğini doğrulayan girdi kontrolünü ekledi.
+
+## Karar kaydı (6 Aralık 2026)
+- **Hata nedeni (Hilal):** Ajan bir bot doğrulamasından geçemez ve veri çekemezse bunun sebebini belirtmeli; karşılaşılan zorluklarda "hata" deyip geçmek yerine hatanın neyden kaynaklandığı kullanıcıya bildirilmeli. Böylece yalnız bot tespiti değil, her başarısızlık nedeniyle birlikte yazılıyor.
+- *Claude'un katkısı:* Nedenleri sitenin açıkça söylediklerinden (doğrulama sayfası, 403, 429) ağ hatasına ve sayfa içeriğine doğru sıralı bir listeye çevirdi. Doğrulamanın aşılmayıp yalnız bildirilmesini, sayfa metninin rapora yazılmamasını ve ürün bağlantısı olan sayfadaki captcha işaretinin doğrulama sayılmamasını önerdi.

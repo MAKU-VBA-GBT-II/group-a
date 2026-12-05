@@ -116,6 +116,7 @@ def kategori_oku(sayfa, urun, robots, bekleyici, iz):
     # Girdi kontrolü: kaydırma/yükleme gerçekten çalıştı mı? (ajan1-alma)
     if len(kartlar) <= 4:
         kayit["sonuc"] = f"liste yüklenmedi: yalnız {len(kartlar)} kart (JavaScript listesi gelmedi)"
+        kayit["sayfa_teshisi"] = ortak.sayfa_teshisi(sayfa)
         return kat_adi, []
     zaman = ortak.simdi()
     for i, k in enumerate(kartlar):

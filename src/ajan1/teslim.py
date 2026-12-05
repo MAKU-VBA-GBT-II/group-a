@@ -66,7 +66,10 @@ def basarisiz_gerekceleri(rapor_yolu):
     if not rapor_yolu:
         return {}
     veri = json.loads(Path(rapor_yolu).read_text(encoding="utf-8"))
-    gerekce = {b.get("urun"): b.get("gerekce", "") for b in veri.get("basarisiz", [])}
+    # Neden ve öneri varsa gerekçeye eklenir: kullanıcı "ne oldu"yu değil "neden oldu, ne yapmalı"yı görür.
+    gerekce = {b.get("urun"): b.get("gerekce", "") + (f" — {b['aciklama']} Öneri: {b['oneri']}"
+                                                       if b.get("aciklama") else "")
+               for b in veri.get("basarisiz", [])}
     for anahtar, k in veri.get("kategori", {}).items():
         urun = anahtar.split("/", 1)[-1]
         if urun not in gerekce and k.get("ad_ya_da_adres_yok"):
@@ -107,7 +110,31 @@ def son_rapor():
     return raporlar[-1] if raporlar else None
 
 
-def kontrol_et(referans):
+def supheli_urunler(rapor_yolu, kabul=()):
+    if not rapor_yolu:
+        return []
+    veri = json.loads(Path(rapor_yolu).read_text(encoding="utf-8")).get("onceki_karsilastirma", {})
+    return sorted(u for u, d in veri.get("urunler", {}).items() if d.get("supheli") and u not in kabul)
+
+
+def supheli_dususler(rapor_yolu, kabul=()):
+    """Toplama raporundaki şüpheli düşüşler (calistir.onceki_ile_karsilastir): teslimi düşürür.
+
+    Düşüş gerçekse (site o kategoride gerçekten daha az ürün satıyorsa) kullanıcı ürünü
+    --dusus-kabul ile onaylar; onaylanan teslim bir sonraki karşılaştırmanın tabanı olur."""
+    if not rapor_yolu:
+        return []
+    veri = json.loads(Path(rapor_yolu).read_text(encoding="utf-8")).get("onceki_karsilastirma", {})
+    sorunlar = []
+    for urun, d in veri.get("urunler", {}).items():
+        if d.get("supheli") and urun not in kabul:
+            sorunlar.append(f"şüpheli düşüş: {urun} {d['onceki']} → {d['simdi']} satır (taban {veri.get('taban')}); "
+                            "site sayfa yapısını değiştirmiş ya da kategori yarım okunmuş olabilir. Düşüş gerçekse: "
+                            f"python -m src.ajan1.teslim --dusus-kabul \"{urun}\"")
+    return sorunlar
+
+
+def kontrol_et(referans, kabul=()):
     """Üç kapının kontrolleri: (sorunlar, satırlar, url -> ürünler)."""
     sorunlar, satirlar = ajan2_kapisi(CIKTI, referans)
     if satirlar is None:  # Ajan 2 kapısı dosyayı okuyamadıysa diğer kontroller için yine oku
@@ -120,6 +147,7 @@ def kontrol_et(referans):
         sorunlar.append("tablo boş: hiç satır yok")
     # Hiç satırı olmayan ürün varsa dosya gönderilmez; sessizce eksik veri üretilmez
     # (ajan1-alma; Sema'nın #126 incelemesi, Hilal'in kararı: düşsün).
+    sorunlar += supheli_dususler(son_rapor(), kabul)
     gerekce = basarisiz_gerekceleri(son_rapor())
     for urun in eksik_urunler(satirlar):
         sorunlar.append(f"eksik ürün: {urun} ({gerekce.get(urun, 'hiç satır yok; hepsi elenmiş ya da kararsız olabilir')})")
@@ -133,23 +161,28 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Ajan 1 teslim kontrolü (skills/ajan1-teslim)")
     p.add_argument("--yeniden-toplama-yok", action="store_true",
                    help="Bayat satır varsa yeniden toplamadan dur (çevrimdışı deneme için)")
+    p.add_argument("--dusus-kabul", action="append", default=[], metavar="ÜRÜN",
+                   help="Bu üründeki satır düşüşü gerçek (site daha az ürün satıyor); şüpheli sayma")
     arg = p.parse_args(argv)
     referans = datetime.now(ortak.TR).replace(microsecond=0)
     if not CIKTI.exists():
         print(f"Tablo yok: {CIKTI}")
         return 1
 
-    sorunlar, satirlar, gorulen = kontrol_et(referans)
-    yeniden = sorted(set(bayat_urunler(satirlar, referans)) | set(eksik_urunler(satirlar)))
+    sorunlar, satirlar, gorulen = kontrol_et(referans, arg.dusus_kabul)
+    # Şüpheli düşüş de bir kez yeniden toplanır: sayfa o an yarım yüklenmiş olabilir.
+    yeniden = sorted(set(bayat_urunler(satirlar, referans)) | set(eksik_urunler(satirlar))
+                     | set(supheli_urunler(son_rapor(), arg.dusus_kabul)))
     yeniden_toplama = None
     if yeniden and not arg.yeniden_toplama_yok:
         # Tazelik kapısı: bayat ürünler bir kez yeniden toplanır, sonra kontroller tekrarlanır.
-        print(f"24 saati geçen ya da hiç satırı olmayan ürünler var; bir kez yeniden toplanıyor: {', '.join(yeniden)}")
+        print(f"24 saati geçen, hiç satırı olmayan ya da satır sayısı şüpheli düşen ürünler var; "
+              f"bir kez yeniden toplanıyor: {', '.join(yeniden)}")
         from . import calistir
         cikis = calistir.main([x for u in yeniden for x in ("--urun", u)])
         yeniden_toplama = {"urunler": yeniden, "zaman": referans.isoformat(), "calistir_cikis": cikis}
         referans = datetime.now(ortak.TR).replace(microsecond=0)
-        sorunlar, satirlar, gorulen = kontrol_et(referans)
+        sorunlar, satirlar, gorulen = kontrol_et(referans, arg.dusus_kabul)
 
     md5 = hashlib.md5(CIKTI.read_bytes()).hexdigest()
     en_eski = min((datetime.fromisoformat(s["cekilme_zamani"]) for s in satirlar), default=None)
@@ -173,6 +206,8 @@ def main(argv=None):
     }
     if yeniden_toplama:
         ozet["yeniden_toplama"] = yeniden_toplama
+    if arg.dusus_kabul:
+        ozet["kabul_edilen_dusus"] = sorted(arg.dusus_kabul)
 
     rapor = son_rapor()
     if rapor:

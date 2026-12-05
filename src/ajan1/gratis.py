@@ -135,6 +135,7 @@ def kategori_oku(sayfa, urun, robots, bekleyici, iz):
                 sayfa.wait_for_selector(KART_SECICI, timeout=30000)
             except Exception:
                 kayit["sonuc"] = "ürün kartı bulunamadı (yeniden yüklemede de)"
+                kayit["sayfa_teshisi"] = ortak.sayfa_teshisi(sayfa)   # neden: doğrulama mı, tasarım mı?
                 break
         yeni = sayfa.evaluate(KART_JS)
         if n == 1:

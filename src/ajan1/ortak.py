@@ -6,6 +6,7 @@ bekleme, robots.txt, fiyat okuma, eşleştirme, eleme ve tablo burada.
 """
 import csv
 from functools import lru_cache
+import os
 import random
 import re
 import time
@@ -466,11 +467,162 @@ def rozet_sozlugu(yol=KOK / "data" / "ajan1-rozet-sozlugu.csv"):
 
 
 # ---------------------------------------------------------------- tablo
+class TabloBozuk(Exception):
+    """Yazılan tablo kendi kontrolünden geçmedi; eski tablo yerinde bırakıldı."""
+
+
+def tablo_kontrol(yol, beklenen_satir=None):
+    """Yazılmış tabloyu yeniden okur: başlık sözleşmedeki 19 sütun mu, her satır 19 sütun mu,
+    satır sayısı yazılanla aynı mı? Sorun yoksa None, varsa ilk sorunun açıklaması."""
+    with open(yol, encoding="utf-8", newline="") as f:
+        okuyucu = csv.reader(f)
+        baslik = next(okuyucu, None)
+        if baslik != SUTUNLAR:
+            return "başlık 19 sütunlu sözleşmeyle aynı değil"
+        say = 0
+        for no, satir in enumerate(okuyucu, 2):
+            say += 1
+            if len(satir) != len(SUTUNLAR):
+                return f"satir[{no}] {len(satir)} sütun (beklenen {len(SUTUNLAR)})"
+    if beklenen_satir is not None and say != beklenen_satir:
+        return f"{say} satır okundu, {beklenen_satir} yazılmıştı"
+    return None
+
+
 def tablo_yaz(satirlar, yol):
+    """Tabloyu önce yanındaki geçici dosyaya yazar, kontrol eder, sonra tek adımda yerine koyar.
+
+    Yazma yarıda kalırsa (elektrik, disk, kapanan pencere) eski tablo bozulmaz; kontrolden
+    geçmeyen tablo hiç yerine konmaz (TabloBozuk). Böylece Ajan 2'ye yarım ya da sütunları
+    kaymış satır gitmez.
+    """
     yol = Path(yol)
     yol.parent.mkdir(parents=True, exist_ok=True)
-    with open(yol, "w", encoding="utf-8", newline="") as f:
+    gecici = yol.with_name(yol.name + ".yaziliyor")
+    with open(gecici, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SUTUNLAR, lineterminator="\n")
         w.writeheader()
         for s in satirlar:
             w.writerow({k: s.get(k, "") for k in SUTUNLAR})
+        f.flush()
+        os.fsync(f.fileno())
+    sorun = tablo_kontrol(gecici, len(satirlar))
+    if sorun:
+        gecici.unlink()
+        raise TabloBozuk(sorun)
+    os.replace(gecici, yol)
+
+
+def tablo_say(yol):
+    """Tablodaki sağlam satırların ürünlerimize göre sayısı (önceki tabloyla karşılaştırma için)."""
+    from collections import Counter
+    try:
+        with open(yol, encoding="utf-8", newline="") as f:
+            return dict(Counter(r["bizim_urun"] for r in csv.DictReader(f)
+                                if None not in r and None not in r.values()))
+    except OSError:
+        return {}
+
+
+# ---------------------------------------------------------------- hata nedeni
+# Hilal'in önerisi (6 Aralık): ajan bir sayfayı okuyamadığında "hata" deyip geçmesin; nedenini
+# ve kullanıcının ne yapabileceğini söylesin. Bot doğrulaması yalnız tespit edilir, aşılmaz.
+NEDENLER = {
+    "robots_yasagi": ("robots.txt bu sayfayı yasaklıyor; sayfa açılmadı.",
+                      "Bu adres kullanılamaz; izinli bir kategori adresi seç."),
+    "bot_dogrulamasi": ("Site bot doğrulaması gösterdi (ör. 'robot değilim' ya da bekleme sayfası). "
+                        "Ajan bu doğrulamayı aşmaz.",
+                        "Sayfayı tarayıcıda elle açıp bak; bir süre bekleyip tekrar dene, sık çalıştırma."),
+    "erisim_engeli": ("Site isteği reddetti (HTTP 403); otomatik erişimi engelliyor olabilir.",
+                      "Bir süre bekleyip tekrar dene; sürerse sitenin erişim kurallarını kontrol et."),
+    "hiz_siniri": ("Site çok sık istek yapıldığını söyledi (HTTP 429); ikinci kez gelince site bırakıldı.",
+                   "En az birkaç dakika bekleyip tekrar dene."),
+    "baglanti": ("Siteye bağlanılamadı (adres çözülemedi ya da bağlantı koptu).",
+                 "İnternet bağlantını kontrol et, sonra tekrar dene."),
+    "zaman_asimi": ("Sayfa süresinde yüklenmedi; site yavaş ya da yoğun.",
+                    "Biraz sonra tekrar dene."),
+    "site_hatasi": ("Site sunucu hatası verdi (HTTP 5xx); sorun sitede.",
+                    "Biraz sonra tekrar dene."),
+    "adres_degisti": ("Kategori sayfası bulunamadı (HTTP 404); site adresi değiştirmiş olabilir.",
+                      "Kategoriyi sitede bulup adresi site parçasında güncelle (ajan1-kaynak-ekleme)."),
+    "sonuc_yok": ("Sayfa açıldı ama site bu kategoride ürün olmadığını yazıyor.",
+                  "Kategori adresinin doğru olduğunu tarayıcıda kontrol et."),
+    "tasarim_degisti": ("Sayfa açıldı ve ürün bağlantıları var ama ürün kartları okunamadı; "
+                        "site sayfa yapısını değiştirmiş olabilir.",
+                        "Kart seçicisini site parçasında güncelle (2 Aralık'taki Gratis başlık değişikliği gibi)."),
+    "kod_hatasi": ("Ajan 1 kodunda beklenmeyen bir hata oluştu.",
+                   "Hata metnini toplama raporunda incele; gerekirse kodu düzelt."),
+    "belirlenemedi": ("Sayfa açıldı ama ürün okunamadı ve neden belirlenemedi.",
+                      "Sayfayı tarayıcıda açıp bak; toplama raporundaki iz kaydını incele."),
+}
+
+BOT = re.compile(r"just a moment|checking your browser|verify you are human|are you a robot|"
+                 r"robot de[ğg]il|captcha|attention required|access denied|eri[şs]im engellendi|"
+                 r"g[üu]venlik do[ğg]rulamas", re.I)
+SONUC_YOK = re.compile(r"sonu[çc] bulunamad|[üu]r[üu]n bulunamad|no results|hi[çc] [üu]r[üu]n yok", re.I)
+BAGLANTI = re.compile(r"net::ERR_(?:NAME_NOT_RESOLVED|INTERNET_DISCONNECTED|CONNECTION|NETWORK|ADDRESS|PROXY|TUNNEL)"
+                      r"|bağlantı hatası|getaddrinfo|Name or service not known", re.I)
+ZAMAN_ASIMI = re.compile(r"timeout|timed out|zaman aşımı|ERR_TIMED_OUT", re.I)
+
+TESHIS_JS = """
+() => ({
+  baslik: document.title || '',
+  metin: (document.body ? document.body.innerText : '').slice(0, 4000),
+  iframe: [...document.querySelectorAll('iframe')].map(f => f.src).join(' '),
+  urun_baglantisi: document.querySelectorAll('a[href*="-p-"], a[href*="/urun/"]').length,
+})
+"""
+
+
+def sayfa_teshisi(sayfa):
+    """Ürün okunamayan sayfaya bakar; sayfa metni rapora yazılmaz, yalnız işaretler."""
+    try:
+        v = sayfa.evaluate(TESHIS_JS)
+    except Exception as e:
+        return {"okunamadi": str(e).splitlines()[0][:120]}
+    tum = f"{v['baslik']} {v['metin']} {v['iframe']}"
+    return {"baslik": v["baslik"][:120], "urun_baglantisi": v["urun_baglantisi"],
+            "bot_isareti": bool(BOT.search(tum)), "sonuc_yok_yazisi": bool(SONUC_YOK.search(v["metin"]))}
+
+
+def hata_nedeni(gerekce, iz=()):
+    """Başarısız bir kategorinin nedeni: {"neden", "aciklama", "oneri"}.
+
+    gerekce: rapordaki kısa metin; iz: o kategorinin sayfa kayıtları (HTTP durumu, zaman aşımı
+    metinleri, sayfa teşhisi). Sıra önemlidir: önce sitenin açıkça söylediği (doğrulama sayfası,
+    403, 429), sonra ağ, sonra sayfanın içeriği.
+    """
+    gerekce = gerekce or ""
+    durumlar = [k.get("durum") for k in iz if isinstance(k.get("durum"), int)]
+    asimlar = " ".join(m for k in iz for m in k.get("zaman_asimi", []))
+    teshis = next((k["sayfa_teshisi"] for k in reversed(list(iz)) if k.get("sayfa_teshisi")), {})
+    robots = re.search(r"robots\.txt okunamadı \((\d{3})\)", gerekce)
+    durum = durumlar[-1] if durumlar else (int(robots.group(1)) if robots else None)
+    urunsuz = not teshis.get("urun_baglantisi")
+
+    if "yasaklıyor" in gerekce or any("yasaklıyor" in str(k.get("sonuc", "")) for k in iz):
+        kod = "robots_yasagi"
+    elif teshis.get("bot_isareti") and urunsuz:
+        kod = "bot_dogrulamasi"
+    elif durum == 403:
+        kod = "erisim_engeli"
+    elif durum == 429 or "ikinci 429" in gerekce:
+        kod = "hiz_siniri"
+    elif BAGLANTI.search(gerekce) or BAGLANTI.search(asimlar):
+        kod = "baglanti"
+    elif ZAMAN_ASIMI.search(gerekce) or asimlar:
+        kod = "zaman_asimi"
+    elif durum and durum >= 500:
+        kod = "site_hatasi"
+    elif durum == 404:
+        kod = "adres_degisti"
+    elif teshis.get("sonuc_yok_yazisi"):
+        kod = "sonuc_yok"
+    elif teshis and not urunsuz:
+        kod = "tasarim_degisti"
+    elif gerekce.startswith("beklenmeyen hata"):
+        kod = "kod_hatasi"
+    else:
+        kod = "belirlenemedi"
+    aciklama, oneri = NEDENLER[kod]
+    return {"neden": kod, "aciklama": aciklama, "oneri": oneri}
