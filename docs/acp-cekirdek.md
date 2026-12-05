@@ -72,6 +72,15 @@ Ebru'nun Windows ortamında `python -m unittest discover -s tests -p 'test_acp_c
 
 Kurulum ve gerçek ret/onay tekrarı da tamamlanamadı: ortamda Node.js/`npx` ve Claude CLI yok; WSL komutu mevcut olsa da Linux dağıtımı kurulu değil. `claude auth status` çalıştırılamadı ve bu ortamda Claude oturumu doğrulanamadı. Mevcut başarılı Claude oturum kayıtları [Ali'nin 27 Kasım kayıtlarıdır](../runs/insa1-claude-demo-onay.jsonl); bunlar Ebru'nun bağımsız tekrarı değildir. Windows doğrulaması için ayrıca Windows pipe/süreç desteği gerekir; gerçek tekrar bu belgedeki macOS/Linux, Python 3.10+, Node.js 22+ ve yetkili, oturum açmış Claude Code hesabı önkoşullarıyla yapılmalıdır.
 
+### Bağımsız Windows doğrulaması — 5 Aralık 2026
+
+Güncel `main` (`d0b353c`, ACP zinciri ve web arayüzü dahil) üzerinde Windows 11 Pro 10.0.26300 ve Python 3.15.0 ile:
+
+- `python -m unittest discover -s tests -p "test_acp_*.py" -v` — **23 test geçti**.
+- `python src/acp_cekirdek.py --web --port 8765` — yerel sunucu `http://127.0.0.1:8765` adresinde başladı ve arayüz tarayıcıda açıldı. İş girişi/ACP aracı, canlı ilerleme ve son sonuç bölümleri görüntülendi.
+
+Bu kontrol web arayüzünün Windows'ta başlatılıp tarayıcıda yüklendiğini doğrular; Claude ACP oturumu başlatılmadığından gerçek ajan zinciri, izin isteği ve uçtan uca oturum kaydı doğrulaması değildir. Gerçek ACP koşuları için yerel Claude oturumu ve Node.js/`npx` gereklidir.
+
 Resmî kaynaklar: [Zed ACP v1](https://agentclientprotocol.com/protocol/v1/overview), [araç ve izin istekleri](https://agentclientprotocol.com/protocol/v1/tool-calls), [Claude Agent ACP](https://github.com/agentclientprotocol/claude-agent-acp).
 
 Üretim: Codex — prompt özeti: #118 incelemesine göre demo dışındaki araç çağrılarını hassas değerleri maskeleyerek izle ve Windows kapsamını açıkla.
