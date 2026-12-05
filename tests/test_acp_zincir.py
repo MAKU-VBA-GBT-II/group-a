@@ -1,5 +1,6 @@
 """Üç ajanlık ACP zinciri, geri gönderme döngüsü ve yerel web arayüzü testleri."""
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -8,9 +9,17 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 import urllib.request
 
-from src.acp_cekirdek import ACPError, load_chain_config, trace_command
+from src.acp_cekirdek import (
+    ACPClient,
+    ACPError,
+    choose_permission,
+    load_chain_config,
+    stop_process,
+    trace_command,
+)
 from src.acp_web import create_web_server
 from src.acp_zincir import run_chain
 
@@ -324,6 +333,35 @@ class ACPChainTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
             thread.join(timeout=2)
+
+    def test_9_windows_compat_send_stop_and_permission(self):
+        with mock.patch("src.acp_cekirdek.os.name", "nt"), \
+             mock.patch("src.acp_cekirdek.sys.stdin.isatty", return_value=True), \
+             mock.patch("src.acp_cekirdek.select.select") as mock_select:
+            res = choose_permission(
+                {"title": "Test"},
+                [{"kind": "allow_once", "optionId": "a1"}],
+                5,
+            )
+            self.assertIsNone(res)
+            mock_select.assert_not_called()
+
+        fake_stdin = io.BytesIO()
+        fake_stdout = io.BytesIO(b"")
+        fake_proc = mock.MagicMock()
+        fake_proc.stdin = fake_stdin
+        fake_proc.stdout = fake_stdout
+        fake_proc.pid = 12345
+
+        with mock.patch("src.acp_cekirdek.os.name", "nt"):
+            client = ACPClient(fake_proc, 5, lambda *args, **kwargs: None)
+            client.send(time.monotonic() + 2, id=1, method="initialize", params={})
+            sent = json.loads(fake_stdin.getvalue().decode("utf-8"))
+            self.assertEqual(sent["method"], "initialize")
+            stop_process(fake_proc)
+            fake_proc.terminate.assert_called_once()
+            client.closed.set()
+            client.reader.join(timeout=1)
 
 
 if __name__ == "__main__":

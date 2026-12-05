@@ -14,6 +14,7 @@ from src.acp_cekirdek import (
     choose_permission,
     load_chain_config,
     local_login_environment,
+    popen_session_kwargs,
     private_log,
 )
 
@@ -290,7 +291,7 @@ def run_chain(
                         stdin=subprocess.PIPE,
                         stdout=subprocess.PIPE,
                         stderr=subprocess.DEVNULL,
-                        start_new_session=True,
+                        **popen_session_kwargs(),
                     )
 
                 def handle_text(text, _step=step_no, _role=role):

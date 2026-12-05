@@ -110,6 +110,8 @@ def choose_permission(tool, options, timeout):
         action = {"allow_once": "Bir kez izin ver", "reject_once": "Bir kez reddet"}
         print(f"  {number}. {action[option['kind']]}", file=sys.stderr)
     print("  0. İptal (varsayılan)\nSeçim> ", end="", flush=True, file=sys.stderr)
+    if os.name == "nt":
+        return None
     ready, _, _ = select.select([sys.stdin], [], [], timeout)
     if ready:
         answer = sys.stdin.readline().strip()
@@ -134,7 +136,8 @@ class ACPClient:
         self.tools = {}
         self.closed = threading.Event()
         self.reader = threading.Thread(target=self.read_frames, daemon=True)
-        os.set_blocking(process.stdin.fileno(), False)
+        if os.name != "nt":
+            os.set_blocking(process.stdin.fileno(), False)
         self.reader.start()
 
     def queue_frame(self, item):
@@ -150,7 +153,10 @@ class ACPClient:
         stop_process(self.process)
         self.reader.join(timeout=2)
         if not self.reader.is_alive():
-            self.process.stdout.close()
+            try:
+                self.process.stdout.close()
+            except OSError:
+                pass
 
     def read_frames(self):
         try:
@@ -170,6 +176,25 @@ class ACPClient:
     def send(self, deadline, **message):
         data = json.dumps({"jsonrpc": "2.0", **message}, ensure_ascii=False)
         pending = memoryview(data.encode("utf-8") + b"\n")
+        if os.name == "nt":
+            writer_error = []
+
+            def write_windows():
+                try:
+                    self.process.stdin.write(pending)
+                    self.process.stdin.flush()
+                except (OSError, BrokenPipeError) as error:
+                    writer_error.append(error)
+
+            writer = threading.Thread(target=write_windows, daemon=True)
+            writer.start()
+            remaining = max(0, deadline - time.monotonic())
+            writer.join(timeout=remaining)
+            if writer.is_alive():
+                raise ACPError("ACP sürecine yazma zaman aşımı.")
+            if writer_error:
+                raise ACPError("ACP sürecine yazılamadı.") from None
+            return
         stream = self.process.stdin.fileno()
         while pending:
             remaining = max(0, deadline - time.monotonic())
@@ -385,25 +410,39 @@ def local_login_environment():
     return {key: value for key, value in os.environ.items() if key not in blocked}
 
 
+def popen_session_kwargs():
+    """Alt süreç oturum başlatma parametreleri (POSIX süreç grubu / Windows uyumlu)."""
+    return {"start_new_session": True} if os.name != "nt" else {}
+
+
 def stop_process(process):
-    try:
-        os.killpg(process.pid, signal.SIGTERM)
-    except ProcessLookupError:
-        pass
-    except PermissionError:
-        # macOS, çıkmış fakat henüz beklenmemiş grup liderinde EPERM döndürebilir.
+    if os.name == "nt":
         process.terminate()
+    else:
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except (ProcessLookupError, AttributeError):
+            pass
+        except PermissionError:
+            # macOS, çıkmış fakat henüz beklenmemiş grup liderinde EPERM döndürebilir.
+            process.terminate()
     try:
         process.wait(timeout=2)
     except subprocess.TimeoutExpired:
-        try:
-            os.killpg(process.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        except PermissionError:
+        if os.name == "nt":
             process.kill()
+        else:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except (ProcessLookupError, AttributeError):
+                process.kill()
+            except PermissionError:
+                process.kill()
         process.wait()
-    process.stdin.close()
+    try:
+        process.stdin.close()
+    except (AttributeError, OSError):
+        pass
 
 
 def private_log(path, flags):
@@ -461,7 +500,7 @@ def main():
                 process = subprocess.Popen(
                     command, cwd=args.cwd.resolve(), env=local_login_environment(),
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                    start_new_session=True,
+                    **popen_session_kwargs(),
                 )
                 client = ACPClient(process, timeout, record)
                 try:

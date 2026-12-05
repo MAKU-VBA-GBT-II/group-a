@@ -8,7 +8,7 @@
 
 macOS veya Linux terminalinde Python 3.10+ ve Node.js 22+ gerekir. Örnek ayar Claude Agent ACP adaptörünü `0.113.0` sürümüne sabitler. İlk `npx` çağrısı adaptörü indirebilir. Claude Code'daki yerel hesabınızla oturum açıp `claude auth status` ile kontrol edin. Çekirdek bilinen API anahtarı ve oturum belirteci ortam değişkenlerini alt sürece aktarmaz. Yerel oturumun erişebildiği komut ve dosyalar için adaptörün kendi izin kuralları geçerlidir.
 
-Yerel Windows konsolu bu sürümde desteklenmez. İzin okuma ve alt süreç borusuna yazma POSIX select, süreç kapatma POSIX süreç grubu kullanır. Windows üzerinde Linux ortamı (WSL) bir doğrulama seçeneğidir; bağımsız deneme sonucu #113'e yazılmalıdır. Demo bilgisayarının işletim sistemi henüz doğrulanmadı.
+Windows üzerinde boru yazımı (`threading` ile) ve süreç kapatma (`os.name == "nt"`) desteği PR `#147` katkısıyla eklendi. Etkileşimli terminal izin seçimi (`choose_permission`) POSIX `select` kullandığı için Windows'ta doğrudan `None` döner; Windows kullanıcıları etkileşimli izin onayı için yerel web arayüzünü (`python3 src/acp_cekirdek.py --web`) veya WSL ortamını kullanmalıdır. Node.js 22+ ve yerel oturum açılmış Claude Code CLI gereksinimleri tüm platformlar için geçerlidir.
 
 Repo kökünde çalıştırın.
 
