@@ -16,6 +16,7 @@ from src.acp_cekirdek import (
     local_login_environment,
     popen_session_kwargs,
     private_log,
+    resolve_command,
 )
 
 ROLES = ("ajan1", "ajan2", "ajan3")
@@ -49,13 +50,24 @@ def _latest_ajan1_collection_report(cwd):
         return None
     reports = sorted(
         (p for p in folder.glob("*.json") if not p.name.endswith("-red-yanit.json")),
-        key=lambda item: item.stat().st_mtime,
+        key=lambda item: (item.stat().st_mtime_ns, item.name),
     )
     return reports[-1] if reports else None
 
 
+def _latest_ajan1_red_reply(cwd):
+    folder = Path(cwd) / "runs" / "ajan1"
+    if not folder.is_dir():
+        return None
+    replies = sorted(
+        folder.glob("*-red-yanit.json"),
+        key=lambda item: (item.stat().st_mtime_ns, item.name),
+    )
+    return replies[-1] if replies else None
+
+
 def validate_ajan1_output(cwd):
-    """Ajan 1 CSV çıktısını ve varsa son teslim kapısı sonucunu doğrula."""
+    """Ajan 1 CSV çıktısını ve son toplama/teslim kapısı sonucunu doğrula."""
     csv_path = Path(cwd) / AJAN1_CSV
     if not csv_path.is_file():
         raise ACPError("Ajan 1 beklenen çıktı dosyasını (data/ajan1-cikti.csv) üretmedi.")
@@ -72,13 +84,16 @@ def validate_ajan1_output(cwd):
             rapor = json.loads(rapor_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             rapor = None
-        if isinstance(rapor, dict) and isinstance(rapor.get("teslim"), dict):
-            teslim = rapor["teslim"]
-            sonuc = teslim.get("sonuc")
-            if sonuc is not None and sonuc != "gecti":
-                sorunlar = [str(s) for s in teslim.get("sorunlar", [])[:3]]
-                detay = "; ".join(sorunlar) if sorunlar else f"sonuc={sonuc}"
-                raise ACPError(f"Ajan 1 teslim kapısı geçemedi ({detay}).")
+        if isinstance(rapor, dict):
+            teslim = rapor.get("teslim")
+            if "baslangic" in rapor and not isinstance(teslim, dict):
+                raise ACPError("Ajan 1 teslim kontrolü çalıştırılmadı veya rapora işlenmedi.")
+            if isinstance(teslim, dict):
+                sonuc = teslim.get("sonuc")
+                if sonuc is not None and sonuc != "gecti":
+                    sorunlar = [str(s) for s in teslim.get("sorunlar", [])[:3]]
+                    detay = "; ".join(sorunlar) if sorunlar else f"sonuc={sonuc}"
+                    raise ACPError(f"Ajan 1 teslim kapısı geçemedi ({detay}).")
     return {
         "yol": AJAN1_CSV.as_posix(),
         "md5": file_md5(csv_path),
@@ -121,7 +136,7 @@ def latest_run_trace(cwd, role):
     folder = Path(cwd) / "runs" / role
     if not folder.is_dir():
         return None
-    files = sorted(folder.glob("*.json"), key=lambda item: item.stat().st_mtime)
+    files = sorted(folder.glob("*.json"), key=lambda item: (item.stat().st_mtime_ns, item.name))
     if not files:
         return None
     return _relative_posix(files[-1], cwd)
@@ -234,9 +249,11 @@ def _copy_if_exists(src_path, dst_path):
 def _prepare_clean_outputs(cwd, role):
     if role == "ajan2":
         (Path(cwd) / AJAN2_ZARF).unlink(missing_ok=True)
+        (Path(cwd) / AJAN2_JSON).unlink(missing_ok=True)
     elif role == "ajan3":
         (Path(cwd) / AJAN3_ZARF).unlink(missing_ok=True)
         (Path(cwd) / AJAN3_ARA_RAPOR).unlink(missing_ok=True)
+        (Path(cwd) / AJAN3_NIHAI_RAPOR).unlink(missing_ok=True)
 
 
 def run_chain(
@@ -270,6 +287,7 @@ def run_chain(
         "durum": "calisiyor",
         "adimlar": [],
         "son_zarf": None,
+        "son_red_yanit": None,
         "nihai_rapor_yolu": None,
         "ara_rapor_yolu": None,
         "hata": None,
@@ -319,7 +337,7 @@ def run_chain(
                     process = spawn_agent(role, config, cwd_path)
                 else:
                     process = subprocess.Popen(
-                        config["komut"],
+                        resolve_command(config["komut"]),
                         cwd=cwd_path,
                         env=local_login_environment(),
                         stdin=subprocess.PIPE,
@@ -364,6 +382,11 @@ def run_chain(
                 if role == "ajan1":
                     ajan1_info = validate_ajan1_output(cwd_path)
                     step_record["cikti"] = ajan1_info
+                    red_yanit_path = _latest_ajan1_red_reply(cwd_path)
+                    if red_yanit_path is not None:
+                        rel_yanit = _relative_posix(red_yanit_path, cwd_path)
+                        step_record["red_yanit"] = rel_yanit
+                        ozet["son_red_yanit"] = rel_yanit
                     ozet["adimlar"].append(step_record)
                     emit("ajan_tamamlandi", adim=step_no, rol=role, sonuc="tamam", md5=ajan1_info["md5"])
                     red_info = None

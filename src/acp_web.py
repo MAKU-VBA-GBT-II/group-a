@@ -90,6 +90,7 @@ HTML_PAGE = """<!DOCTYPE html>
   <div class="card">
     <h2>4. Son Sonuç ve Birleşik Oturum Kaydı</h2>
     <div id="resultSummary" class="muted">Henüz bir koşu tamamlanmadı.</div>
+    <pre class="logbox" id="resultReport" style="height:130px; margin-top:10px;"></pre>
     <pre class="logbox" id="resultJson" style="height:170px; margin-top:10px;"></pre>
   </div>
 </div>
@@ -105,6 +106,7 @@ const permTitle = document.getElementById("permTitle");
 const permDetail = document.getElementById("permDetail");
 const permButtons = document.getElementById("permButtons");
 const resultSummary = document.getElementById("resultSummary");
+const resultReport = document.getElementById("resultReport");
 const resultJson = document.getElementById("resultJson");
 
 function appendLog(line) {
@@ -152,16 +154,31 @@ function renderState(st) {
   if (st.ozet) {
     resultSummary.textContent = "Durum: " + st.ozet.durum + " · Oturum: " + st.ozet.oturum_klasoru +
       " · Geri gönderme: " + st.ozet.geri_gonderme_sayisi;
+    if (st.nihai_rapor) {
+      resultReport.textContent = JSON.stringify(st.nihai_rapor, null, 2);
+    } else if (st.ozet.son_zarf) {
+      resultReport.textContent = JSON.stringify(st.ozet.son_zarf, null, 2);
+    }
     resultJson.textContent = JSON.stringify(st.ozet, null, 2);
+  } else if (st.durum === "hata" || st.hata) {
+    resultSummary.textContent = "Hata: " + (st.hata || "Zincir hatayla durdu.");
+    resultReport.textContent = "";
+    resultJson.textContent = JSON.stringify({ durum: st.durum, hata: st.hata }, null, 2);
   }
 }
 
 async function sendPermission(istekId, optionId) {
-  await fetch("/api/permission", {
+  for (const btn of permButtons.querySelectorAll("button")) btn.disabled = true;
+  const res = await fetch("/api/permission", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ istek_id: istekId, option_id: optionId })
   });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    appendLog("\\n[İzin hatası] " + (err.hata || res.status) + "\\n");
+    for (const btn of permButtons.querySelectorAll("button")) btn.disabled = false;
+  }
 }
 
 async function loadInitial() {
@@ -183,12 +200,17 @@ async function loadInitial() {
     else if (msg.tur === "metin") appendLog(msg.veri);
     else if (msg.tur === "log") appendLog("\\n" + msg.veri + "\\n");
   };
+  src.onerror = () => {
+    appendLog("\\n[Bağlantı uyarısı] Olay akışı kesildi, yeniden bağlanılıyor...\\n");
+  };
 }
 
 startBtn.onclick = async () => {
   const gorev = gorevEl.value.trim();
   if (!gorev) { alert("Lütfen bir görev girin."); return; }
+  startBtn.disabled = true;
   streamBox.textContent = "";
+  resultReport.textContent = "";
   resultJson.textContent = "";
   resultSummary.textContent = "Çalışıyor...";
   const res = await fetch("/api/start", {
@@ -197,7 +219,9 @@ startBtn.onclick = async () => {
     body: JSON.stringify({ gorev, ajan: ajanEl.value })
   });
   if (!res.ok) {
-    const err = await res.json();
+    const err = await res.json().catch(() => ({}));
+    startBtn.disabled = false;
+    resultSummary.textContent = "Başlatılamadı: " + (err.hata || res.status);
     alert(err.hata || "Başlatılamadı");
   }
 };
@@ -230,6 +254,7 @@ class ChainSessionManager:
             "tamamlanan_roller": [],
             "bekleyen_izin": None,
             "ozet": None,
+            "nihai_rapor": None,
             "hata": None,
         }
 
@@ -256,6 +281,12 @@ class ChainSessionManager:
             try:
                 q.put_nowait(msg)
             except queue.Full:
+                if kind == "durum":
+                    try:
+                        q.get_nowait()
+                        q.put_nowait(msg)
+                    except (queue.Empty, queue.Full):
+                        continue
                 continue
 
     def start(self, gorev, ajan=None):
@@ -276,6 +307,7 @@ class ChainSessionManager:
                 "tamamlanan_roller": [],
                 "bekleyen_izin": None,
                 "ozet": None,
+                "nihai_rapor": None,
                 "hata": None,
             }
         self._broadcast("durum", self.snapshot())
@@ -293,22 +325,28 @@ class ChainSessionManager:
         req_id = uuid.uuid4().hex[:12]
         waiter = threading.Event()
         title = terminal_text(str(tool.get("title", "Araç isteği")))
-        detail = trace_input(tool)
-        if not detail and isinstance(tool.get("rawInput"), dict):
-            detail = {k: str(v)[:160] for k, v in tool["rawInput"].items()}
+        detail = {}
+        if isinstance(tool.get("rawInput"), dict) and tool["rawInput"]:
+            detail = {
+                str(k): terminal_text(str(v))[:500]
+                for k, v in tool["rawInput"].items()
+            }
+        if not detail:
+            detail = trace_input(tool)
         with self._lock:
             self._pending_id = req_id
             self._pending_event = waiter
             self._pending_selection = None
+            aktif_rol = self._state["aktif_rol"]
             self._state["bekleyen_izin"] = {
                 "istek_id": req_id,
-                "rol": self._state["aktif_rol"],
+                "rol": aktif_rol,
                 "baslik": title,
                 "ayrinti": detail,
                 "secenekler": [{"kind": o["kind"], "optionId": o["optionId"]} for o in options],
             }
         self._broadcast("durum", self.snapshot())
-        self._broadcast("log", f"[İzin isteği · {self._state['aktif_rol']}] {title}")
+        self._broadcast("log", f"[İzin isteği · {aktif_rol}] {title}")
         waiter.wait(timeout=max(0.0, timeout))
         with self._lock:
             selected = self._pending_selection
@@ -342,21 +380,34 @@ class ChainSessionManager:
             self._broadcast("log", f"[Araç {ev.get('sira')}] {ev.get('etiket', 'araç')} · {ev.get('durum', '')}")
             return
         changed = False
+        log_line = None
         with self._lock:
             if olay == "ajan_basladi":
                 self._state["adim"] = ev.get("adim", self._state["adim"])
                 self._state["aktif_rol"] = ev.get("rol")
                 self._state["geri_gonderme"] = max(0, (ev.get("tur", 1) or 1) - 1)
                 changed = True
+                log_line = f"=== Adım {ev.get('adim')} · {ev.get('rol')} (Tur {ev.get('tur')}) ==="
             elif olay == "ajan_tamamlandi":
                 rol = ev.get("rol")
                 if rol and rol not in self._state["tamamlanan_roller"]:
                     self._state["tamamlanan_roller"].append(rol)
                 changed = True
             elif olay == "geri_gonderme":
-                self._broadcast("log", f"[Geri gönderme] {ev.get('kaynak')} → {ev.get('hedef')}: {ev.get('gerekce')}")
-        if olay == "ajan_basladi":
-            self._broadcast("log", f"=== Adım {ev.get('adim')} · {ev.get('rol')} (Tur {ev.get('tur')}) ===")
+                hedef = ev.get("hedef")
+                reset_map = {
+                    "ajan1": {"ajan1", "ajan2", "ajan3"},
+                    "ajan2": {"ajan2", "ajan3"},
+                    "ajan3": {"ajan3"},
+                }
+                temizle = reset_map.get(hedef, set())
+                self._state["tamamlanan_roller"] = [
+                    r for r in self._state["tamamlanan_roller"] if r not in temizle
+                ]
+                changed = True
+                log_line = f"[Geri gönderme] {ev.get('kaynak')} → {hedef}: {ev.get('gerekce')}"
+        if log_line:
+            self._broadcast("log", log_line)
         if changed:
             self._broadcast("durum", self.snapshot())
 
@@ -371,9 +422,17 @@ class ChainSessionManager:
                 stream_stdout=False,
                 spawn_agent=self.spawn_agent,
             )
+            nihai_rapor = None
+            nihai_yolu = ozet.get("nihai_rapor_yolu")
+            if nihai_yolu:
+                try:
+                    nihai_rapor = json.loads((self.cwd / nihai_yolu).read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    nihai_rapor = None
             with self._lock:
                 self._state["durum"] = ozet["durum"]
                 self._state["ozet"] = ozet
+                self._state["nihai_rapor"] = nihai_rapor
                 self._state["geri_gonderme"] = ozet["geri_gonderme_sayisi"]
                 self._state["bekleyen_izin"] = None
         except Exception as err:
@@ -387,12 +446,26 @@ class ChainSessionManager:
 
 def create_web_server(config_path, cwd, host="127.0.0.1", port=8765, spawn_agent=None):
     manager = ChainSessionManager(config_path, cwd, spawn_agent=spawn_agent)
+    stop_event = threading.Event()
+    allowed_hosts = {"127.0.0.1", "localhost", host}
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
         def log_message(self, format, *args):
             return
+
+        def _is_local_request(self):
+            host_hdr = (self.headers.get("Host") or "").split(":", 1)[0].strip().lower()
+            if host_hdr and host_hdr not in allowed_hosts:
+                return False
+            origin = (self.headers.get("Origin") or "").strip().lower()
+            if origin:
+                for allowed in allowed_hosts:
+                    if origin == f"http://{allowed}" or origin.startswith(f"http://{allowed}:"):
+                        return True
+                return False
+            return True
 
         def _send_json(self, code, payload):
             body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -404,17 +477,27 @@ def create_web_server(config_path, cwd, host="127.0.0.1", port=8765, spawn_agent
             self.wfile.write(body)
 
         def _read_json(self):
-            length = int(self.headers.get("Content-Length", "0") or 0)
+            ctype = (self.headers.get("Content-Type") or "").split(";", 1)[0].strip().lower()
+            if ctype != "application/json":
+                return "bad_ctype", None
+            try:
+                length = int(self.headers.get("Content-Length", "0") or 0)
+            except ValueError:
+                return "bad_json", None
             if length <= 0 or length > 1024 * 1024:
-                return None
+                return "bad_json", None
             raw = self.rfile.read(length)
             try:
-                return json.loads(raw.decode("utf-8"))
+                return "ok", json.loads(raw.decode("utf-8"))
             except (UnicodeDecodeError, ValueError):
-                return None
+                return "bad_json", None
 
         def do_GET(self):
-            if self.path == "/":
+            if not self._is_local_request():
+                self._send_json(HTTPStatus.FORBIDDEN, {"hata": "Yalnız yerel istekler kabul edilir."})
+                return
+            path = self.path.split("?", 1)[0]
+            if path == "/":
                 body = HTML_PAGE.encode("utf-8")
                 self.send_response(HTTPStatus.OK)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -422,17 +505,17 @@ def create_web_server(config_path, cwd, host="127.0.0.1", port=8765, spawn_agent
                 self.end_headers()
                 self.wfile.write(body)
                 return
-            if self.path == "/api/config":
+            if path == "/api/config":
                 try:
                     cfg = load_chain_config(manager.config_path)
                     self._send_json(HTTPStatus.OK, cfg)
                 except ACPError as err:
                     self._send_json(HTTPStatus.BAD_REQUEST, {"hata": str(err)})
                 return
-            if self.path == "/api/state":
+            if path == "/api/state":
                 self._send_json(HTTPStatus.OK, manager.snapshot())
                 return
-            if self.path == "/api/events":
+            if path == "/api/events":
                 self.send_response(HTTPStatus.OK)
                 self.send_header("Content-Type", "text/event-stream; charset=utf-8")
                 self.send_header("Cache-Control", "no-cache")
@@ -443,14 +526,19 @@ def create_web_server(config_path, cwd, host="127.0.0.1", port=8765, spawn_agent
                     init_msg = json.dumps({"tur": "durum", "veri": manager.snapshot()}, ensure_ascii=False)
                     self.wfile.write(f"data: {init_msg}\n\n".encode("utf-8"))
                     self.wfile.flush()
-                    while True:
+                    ticks = 0
+                    while not stop_event.is_set():
                         try:
-                            data = q.get(timeout=15)
+                            data = q.get(timeout=1)
                             self.wfile.write(f"data: {data}\n\n".encode("utf-8"))
                             self.wfile.flush()
+                            ticks = 0
                         except queue.Empty:
-                            self.wfile.write(b": ping\n\n")
-                            self.wfile.flush()
+                            ticks += 1
+                            if ticks >= 15:
+                                self.wfile.write(b": ping\n\n")
+                                self.wfile.flush()
+                                ticks = 0
                 except (BrokenPipeError, ConnectionResetError, OSError):
                     pass
                 finally:
@@ -459,8 +547,15 @@ def create_web_server(config_path, cwd, host="127.0.0.1", port=8765, spawn_agent
             self._send_json(HTTPStatus.NOT_FOUND, {"hata": "Bulunamadı"})
 
         def do_POST(self):
-            if self.path == "/api/start":
-                data = self._read_json()
+            if not self._is_local_request():
+                self._send_json(HTTPStatus.FORBIDDEN, {"hata": "Yalnız yerel istekler kabul edilir."})
+                return
+            path = self.path.split("?", 1)[0]
+            if path == "/api/start":
+                status_tag, data = self._read_json()
+                if status_tag == "bad_ctype":
+                    self._send_json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"hata": "Content-Type application/json olmalı."})
+                    return
                 gorev = (data or {}).get("gorev") if isinstance(data, dict) else None
                 if not isinstance(gorev, str) or not gorev.strip():
                     self._send_json(HTTPStatus.BAD_REQUEST, {"hata": "gorev alanı zorunludur."})
@@ -469,8 +564,11 @@ def create_web_server(config_path, cwd, host="127.0.0.1", port=8765, spawn_agent
                 ok, msg, status = manager.start(gorev.strip(), ajan=ajan)
                 self._send_json(status, {"ok": ok, "mesaj": msg} if ok else {"hata": msg})
                 return
-            if self.path == "/api/permission":
-                data = self._read_json()
+            if path == "/api/permission":
+                status_tag, data = self._read_json()
+                if status_tag == "bad_ctype":
+                    self._send_json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"hata": "Content-Type application/json olmalı."})
+                    return
                 if not isinstance(data, dict) or not isinstance(data.get("istek_id"), str):
                     self._send_json(HTTPStatus.BAD_REQUEST, {"hata": "istek_id zorunludur."})
                     return
@@ -483,7 +581,9 @@ def create_web_server(config_path, cwd, host="127.0.0.1", port=8765, spawn_agent
             self._send_json(HTTPStatus.NOT_FOUND, {"hata": "Bulunamadı"})
 
     server = ThreadingHTTPServer((host, port), Handler)
+    server.daemon_threads = True
     server.manager = manager
+    server.stop_event = stop_event
     return server
 
 
@@ -502,5 +602,6 @@ def serve_web(config_path, cwd, host="127.0.0.1", port=8765):
         print("\nWeb arayüzü kapatıldı.", flush=True)
         return 0
     finally:
+        server.stop_event.set()
         server.server_close()
     return 0
