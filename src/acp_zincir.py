@@ -28,6 +28,10 @@ AJAN2_FIYAT = Path("data/ajan2-onerilen-fiyat.csv")
 AJAN3_ARA_RAPOR = Path("data/ajan3-ara-rapor.json")
 AJAN3_NIHAI_RAPOR = Path("data/ajan3-nihai-rapor.json")
 AJAN3_ZARF = Path("data/ajan3-zarf.json")
+
+
+def _python_command():
+    return "python" if sys.platform.startswith("win") else "python3"
 AJAN3_MALIYET = Path("data/ajan3-maliyet-gercek-urunler.csv")
 AJAN3_CANLI = Path("data/ajan3-canli-kontrol.csv")
 
@@ -144,6 +148,7 @@ def latest_run_trace(cwd, role):
 
 def build_prompt(role, gorev, ajan1_info=None, red_info=None):
     """Rol, ortak sözleşme ve varsa geri gönderme zarfına göre ACP promptu kur."""
+    python = _python_command()
     red_block = ""
     if red_info:
         alanlar_txt = ", ".join(red_info["sorunlu_alanlar"])
@@ -159,13 +164,13 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
     if role == "ajan1":
         if red_info:
             toplama_komutu = (
-                f"1) Red zarfıyla yeniden toplama için `python3 -m src.ajan1.calistir --red {red_info['zarf_yolu']}` "
+                f"1) Red zarfıyla yeniden toplama için `{python} -m src.ajan1.calistir --red {red_info['zarf_yolu']}` "
                 "(gerekirse seçili ürünler için `--urun <ÜRÜN> ...`)\n"
             )
         else:
             toplama_komutu = (
-                "1) Tam toplama için `python3 -m src.ajan1.calistir` (veya seçili/bayat ürünler için "
-                "`python3 -m src.ajan1.calistir --urun <ÜRÜN> ...`)\n"
+                f"1) Tam toplama için `{python} -m src.ajan1.calistir` (veya seçili/bayat ürünler için "
+                f"`{python} -m src.ajan1.calistir --urun <ÜRÜN> ...`)\n"
             )
         return (
             f"Görev: {gorev}\n"
@@ -174,7 +179,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
             "ve docs/cagri-sozlesmesi.md kurallarına uy.\n"
             "Komutlar (göreceli yollarla repo kökünden çalıştır):\n"
             f"{toplama_komutu}"
-            "2) Teslim kapısı için `python3 -m src.ajan1.teslim`\n"
+            f"2) Teslim kapısı için `{python} -m src.ajan1.teslim`\n"
             "Beklenen çıktı: `data/ajan1-cikti.csv` (19 sütun) ve `runs/ajan1/` altında çalışma raporu."
             f"{red_block}"
         )
@@ -187,7 +192,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
             "skills/ajan2-alma/SKILL.md, skills/ajan2-isleme/SKILL.md, skills/ajan2-teslim/SKILL.md "
             "ve docs/cagri-sozlesmesi.md kurallarına uy.\n"
             "Komut (repo kökünden çalıştır):\n"
-            "python3 src/ajan2_analiz.py --girdi data/ajan1-cikti.csv "
+            f"{python} src/ajan2_analiz.py --girdi data/ajan1-cikti.csv "
             "--urun_listesi data/urun-listesi-web.csv --siparisler data/siparisler-web.csv "
             "--cikti data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
             f"--fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2{red_flag}\n"
@@ -207,7 +212,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
         "kayıtlarını kabul eder; bu dosya bayatsa veya eksikse denetim betiğinden önce canlı fiyatları "
         "kontrol edip `data/ajan3-canli-kontrol.csv` dosyasını güncelle.\n"
         "Komut (repo kökünden çalıştır):\n"
-        f"python3 src/ajan3_denetim.py --girdi data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
+        f"{python} src/ajan3_denetim.py --girdi data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
         f"--ajan1 data/ajan1-cikti.csv --ajan1_md5 {md5_val} "
         "--fiyat data/ajan2-onerilen-fiyat.csv --maliyet data/ajan3-maliyet-gercek-urunler.csv "
         "--canli_kontrol data/ajan3-canli-kontrol.csv --rapor data/ajan3-ara-rapor.json "
@@ -249,7 +254,6 @@ def _copy_if_exists(src_path, dst_path):
 def _prepare_clean_outputs(cwd, role):
     if role == "ajan2":
         (Path(cwd) / AJAN2_ZARF).unlink(missing_ok=True)
-        (Path(cwd) / AJAN2_JSON).unlink(missing_ok=True)
     elif role == "ajan3":
         (Path(cwd) / AJAN3_ZARF).unlink(missing_ok=True)
         (Path(cwd) / AJAN3_ARA_RAPOR).unlink(missing_ok=True)

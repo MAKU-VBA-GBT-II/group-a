@@ -22,7 +22,12 @@ from src.acp_cekirdek import (
     trace_command,
 )
 from src.acp_web import create_web_server
-from src.acp_zincir import build_prompt, run_chain, validate_ajan1_output
+from src.acp_zincir import (
+    _prepare_clean_outputs,
+    build_prompt,
+    run_chain,
+    validate_ajan1_output,
+)
 
 MOCK_AGENT = r"""
 import json
@@ -407,6 +412,23 @@ class ACPChainTests(unittest.TestCase):
         }
         p2 = build_prompt("ajan2", "Görev", red_info=red2)
         self.assertIn("--red_zarfi runs/x/tur-3-red-ajan3-to-ajan2.json", p2)
+
+    def test_11a_prompts_use_platform_python_and_preserve_previous_ajan2_output(self):
+        for role in ("ajan1", "ajan2", "ajan3"):
+            prompt = build_prompt(role, "Görev")
+            expected = "python" if sys.platform.startswith("win") else "python3"
+            self.assertIn(expected, prompt)
+
+        data_dir = self.root / "data"
+        data_dir.mkdir()
+        previous_output = data_dir / "ajan2-cikti.json"
+        previous_output.write_text('{"onceki": true}', encoding="utf-8")
+        (data_dir / "ajan2-zarf.json").write_text("eski zarf", encoding="utf-8")
+
+        _prepare_clean_outputs(self.root, "ajan2")
+
+        self.assertTrue(previous_output.is_file())
+        self.assertFalse((data_dir / "ajan2-zarf.json").exists())
 
     def test_12_web_ui_red_loop_no_deadlock_and_error_state(self):
         cfg_path = self.root / "cfg.json"
