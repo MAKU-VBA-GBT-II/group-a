@@ -295,6 +295,7 @@ class Ajan2Test(unittest.TestCase):
         _, _, cikti = self.calistir()
         self.assertTrue(all(u["oneri"]["kar_durumu"] == "maliyet_eksik" for u in cikti["urunler"]))
 
+    @TAM_GECMIS
     def test_dosya_zamani_repo_ici_goreli_yol_ve_depo_disi_mtime(self):
         self.assertEqual(a2.dosya_zamani(KOK / "data/urun-listesi-web.csv"), "2026-11-24T12:25:43+00:00")
         dis = self.tmp / "dis.csv"
@@ -360,6 +361,28 @@ class Ajan3RedTest(unittest.TestCase):
         _, _, cikti, fiyat = self.ajan2(self.red_yaz("tur-2.json", ["fiyat.satir[2].onerilen_fiyat_tl"]))
         self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "269.00")  # 1. tur kararı kaldı
         self.assertNotIn("Saklama Kabı Seti", fiyat)  # liste fiyatı reddedildi → geri çekildi
+
+    def test_cekirdek_onceki_cikti_json_u_silerse_fiyat_dosyasindan_okunur(self):
+        """Çekirdek Ajan 2 adımından önce ajan2-cikti.json'u siler (#152); fiyat CSV'si kalır."""
+        self.ajan2()
+        (self.tmp / "cikti.json").unlink()
+        kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-1.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
+        self.assertEqual(self.eylem(cikti, "Şampuan")["eylem"], "fiyati_koru")
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "269.00")
+        # 2. tur: JSON yine yok; Şampuan liste fiyatıyla yazılmıştı ve reddedildi → geri çekilir
+        (self.tmp / "cikti.json").unlink()
+        kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-2.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
+        self.assertEqual(kod, 0)
+        self.assertNotIn("Şampuan", fiyat)
+        self.assertIn("Saklama Kabı Seti", fiyat)
+        # başka ürünün reddinde 1. tur kararı JSON olmadan da korunur
+        self.ajan2()
+        (self.tmp / "cikti.json").unlink()
+        self.ajan2(self.red_yaz("tur-3.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
+        (self.tmp / "cikti.json").unlink()
+        _, _, _, fiyat = self.ajan2(self.red_yaz("tur-4.json", ["fiyat.satir[2].onerilen_fiyat_tl"]))
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "269.00")
+        self.assertNotIn("Saklama Kabı Seti", fiyat)
 
     def test_fiyat_disi_red_yeniden_hesaplar_oneri_degismez(self):
         _, _, ilk, ilk_fiyat = self.ajan2()
