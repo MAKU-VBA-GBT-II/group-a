@@ -3,6 +3,7 @@ import csv
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -142,8 +143,14 @@ def latest_run_trace(cwd, role):
     return _relative_posix(files[-1], cwd)
 
 
+def _python_command():
+    """Windows'ta python3 kısayol çökmesini önlemek için platforma uygun Python komutunu seç."""
+    return "python" if os.name == "nt" else "python3"
+
+
 def build_prompt(role, gorev, ajan1_info=None, red_info=None):
     """Rol, ortak sözleşme ve varsa geri gönderme zarfına göre ACP promptu kur."""
+    py_cmd = _python_command()
     red_block = ""
     if red_info:
         alanlar_txt = ", ".join(red_info["sorunlu_alanlar"])
@@ -159,13 +166,13 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
     if role == "ajan1":
         if red_info:
             toplama_komutu = (
-                f"1) Red zarfıyla yeniden toplama için `python3 -m src.ajan1.calistir --red {red_info['zarf_yolu']}` "
+                f"1) Red zarfıyla yeniden toplama için `{py_cmd} -m src.ajan1.calistir --red {red_info['zarf_yolu']}` "
                 "(gerekirse seçili ürünler için `--urun <ÜRÜN> ...`)\n"
             )
         else:
             toplama_komutu = (
-                "1) Tam toplama için `python3 -m src.ajan1.calistir` (veya seçili/bayat ürünler için "
-                "`python3 -m src.ajan1.calistir --urun <ÜRÜN> ...`)\n"
+                f"1) Tam toplama için `{py_cmd} -m src.ajan1.calistir` (veya seçili/bayat ürünler için "
+                f"`{py_cmd} -m src.ajan1.calistir --urun <ÜRÜN> ...`)\n"
             )
         return (
             f"Görev: {gorev}\n"
@@ -174,7 +181,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
             "ve docs/cagri-sozlesmesi.md kurallarına uy.\n"
             "Komutlar (göreceli yollarla repo kökünden çalıştır):\n"
             f"{toplama_komutu}"
-            "2) Teslim kapısı için `python3 -m src.ajan1.teslim`\n"
+            f"2) Teslim kapısı için `{py_cmd} -m src.ajan1.teslim`\n"
             "Beklenen çıktı: `data/ajan1-cikti.csv` (19 sütun) ve `runs/ajan1/` altında çalışma raporu."
             f"{red_block}"
         )
@@ -187,7 +194,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
             "skills/ajan2-alma/SKILL.md, skills/ajan2-isleme/SKILL.md, skills/ajan2-teslim/SKILL.md "
             "ve docs/cagri-sozlesmesi.md kurallarına uy.\n"
             "Komut (repo kökünden çalıştır):\n"
-            "python3 src/ajan2_analiz.py --girdi data/ajan1-cikti.csv "
+            f"{py_cmd} src/ajan2_analiz.py --girdi data/ajan1-cikti.csv "
             "--urun_listesi data/urun-listesi-web.csv --siparisler data/siparisler-web.csv "
             "--cikti data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
             f"--fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2{red_flag}\n"
@@ -207,7 +214,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
         "kayıtlarını kabul eder; bu dosya bayatsa veya eksikse denetim betiğinden önce canlı fiyatları "
         "kontrol edip `data/ajan3-canli-kontrol.csv` dosyasını güncelle.\n"
         "Komut (repo kökünden çalıştır):\n"
-        f"python3 src/ajan3_denetim.py --girdi data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
+        f"{py_cmd} src/ajan3_denetim.py --girdi data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
         f"--ajan1 data/ajan1-cikti.csv --ajan1_md5 {md5_val} "
         "--fiyat data/ajan2-onerilen-fiyat.csv --maliyet data/ajan3-maliyet-gercek-urunler.csv "
         "--canli_kontrol data/ajan3-canli-kontrol.csv --rapor data/ajan3-ara-rapor.json "

@@ -7,13 +7,17 @@ import sys
 import unittest
 from unittest.mock import patch
 
-from src.acp_cekirdek import ACPClient, ACPError, DEMO_COMMAND, local_login_environment, trace_command
+from src.acp_cekirdek import ACPClient, ACPError, DEMO_COMMAND, local_login_environment, popen_session_kwargs, trace_command
 
 AGENT = """
 import json
 import os
 import sys
 import time
+
+for _stream in (sys.stdin, sys.stdout):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8")
 
 def receive():
     msg = json.loads(sys.stdin.readline())
@@ -77,7 +81,7 @@ class ACPPipeTest(unittest.TestCase):
     def client(self, mode, timeout=3, permission=None):
         process = subprocess.Popen(
             [sys.executable, "-u", "-c", AGENT, mode, DEMO_COMMAND],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=True,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, **popen_session_kwargs(),
         )
         events = []
         kwargs = {"permission": permission} if permission else {}
@@ -116,6 +120,14 @@ class ACPPipeTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(trace_command("python " + path), "python [maskeli]")
         self.assertEqual(trace_command("python3 -c src/private.py"), "python3 -c [maskeli]")
+        self.assertEqual(
+            trace_command("/Users/private/.venv/bin/python3 -m src.ajan1.calistir"),
+            "python3 -m src.ajan1.calistir",
+        )
+        self.assertEqual(
+            trace_command("C:/Users/private/.venv/Scripts/python.exe src/ajan2_analiz.py"),
+            "python src/ajan2_analiz.py",
+        )
 
     def test_general_tool_trace(self):
         client, events = self.client("eof")
