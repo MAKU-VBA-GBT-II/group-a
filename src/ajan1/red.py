@@ -231,7 +231,7 @@ def yanit_raporu(zarf, zarf_yolu, plan, yeni_satirlar, toplama_raporu):
     yeni_url = {(r["bizim_urun"], r["urun_url"]): r for r in yeni_satirlar if not bozuk_mu(r)}
     toplanan = {k.split("/", 1)[1] for k, v in toplama_raporu.get("kategori", {}).items()
                 if "site_kategorisi" in v}
-    basarisiz = {b.get("urun") for b in toplama_raporu.get("basarisiz", [])}
+    basarisiz = {b.get("urun"): b for b in toplama_raporu.get("basarisiz", [])}
     sonuclar, iletilecek = [], set()
     kaynak = kaynak_ajan(zarf, zarf_yolu)
     for k in plan["alanlar"]:
@@ -246,7 +246,11 @@ def yanit_raporu(zarf, zarf_yolu, plan, yeni_satirlar, toplama_raporu):
             s["sonuc"] = "duzeltildi" if not toplama_raporu.get("basarisiz") else "kismen"
         elif any(u in basarisiz or u not in toplanan for u in _liste(k["urun"])):
             s["sonuc"] = "toplanamadi"
-            s["neden"] = "ürün yeniden toplanamadı; ayrıntı toplama raporunda"
+            b = next((basarisiz[u] for u in _liste(k["urun"]) if u in basarisiz), {})
+            # Neden ve öneri (hata_nedeni) zarfı üreten ajana da gider: sorun sitede mi, Ajan 1'de mi?
+            s["neden"] = b.get("aciklama") or "ürün yeniden toplanamadı; ayrıntı toplama raporunda"
+            if b.get("oneri"):
+                s["oneri"] = b["oneri"]
         elif k.get("bozuk"):
             # Ürün yeniden toplandı, bozuk satır tablodan atıldı; ürün sayfadaysa satırı yeniden yazıldı.
             yeni = [yeni_url.get((u, k.get("urun_url"))) for u in _liste(k["urun"])]

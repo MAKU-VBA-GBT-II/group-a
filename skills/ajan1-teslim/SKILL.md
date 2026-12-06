@@ -22,6 +22,8 @@ Ajan 2'nin `ajan2-alma` ve Ajan 3'ün `ajan3-alma` skill'lerinde dosyayı reddet
 
 11. Ajan 1'in topladığı her ürünün tabloda en az bir satırı var. Hiç satırı olmayan ürün (toplanamadı ya da bütün kartları elendi/kararsız kaldı) bir kez yeniden toplanır; yine yoksa dosya gönderilmez, eksik ürün gerekçesiyle ekrana ve rapora yazılır. Boş tablo da düşer.
 
+12. **Önceki teslimle karşılaştırma:** Toplanan her ürünün satır sayısı, teslimden geçmiş en son toplamanınkiyle karşılaştırılır. Yarıdan fazla düşmüşse (ve önceki sayı en az 10 ise) ürün şüphelidir: bir kez yeniden toplanır, yine düşükse teslim düşer. Düşüş gerçekse (site o kategoride gerçekten daha az ürün satıyorsa) kullanıcı onaylar: `python -m src.ajan1.teslim --dusus-kabul "Ruj"`. Taban son *yazılan* değil son *geçen* tablodur; yarım kalan bir toplama sonraki toplamanın tabanı olamaz. Teslim bu karşılaştırmayı toplama raporundan değil **tablonun kendisinden** yapar: şüpheli ürünün yeniden toplanması site hatasıyla biterse ürün o raporda hiç yer almaz, ama tablodaki düşük satır sayısı yine görülür (Ali, #154). İki hata birlikte tutulur: yeniden toplama da başarısız olduysa nedeni (ör. 403) düşüş mesajına eklenir ve teslim raporunda `yeniden_toplama.basarisiz` olarak saklanır. Böylece kullanıcı "sayfa yapısı değişti" sanıp kodu düzeltmeye girişmez; sitenin o an engellediğini görüp bekler (Hilal). *(2 Aralık'ta Gratis'in sayfa yapısı değişince kartlar toplama anında fark edilmeden kaybolmuştu.)*
+
 Bir kontrol düşerse dosya gönderilmez; hangi satırın, hangi kontrolden düştüğü rapora yazılır.
 
 Kod olarak (`src/ajan1/teslim.py`): Ajan 1 göndermeden önce kendi dosyasını Ajan 2'nin `src/ajan2_analiz.py` içindeki `alma()` fonksiyonundan doğrudan geçirir; kurallar kopyalanmadığı için iki kapı hiçbir zaman ayrışmaz. Ajan 3'ün Ajan 2'de olmayan kuralı (gerçek veride CSV repo içinde olmalı) ayrıca kontrol edilir.
@@ -39,6 +41,8 @@ Kod olarak (`src/ajan1/teslim.py`): Ajan 1 göndermeden önce kendi dosyasını 
 | `runs/ajan1/<zaman>.json` | Çalışma raporu: açılan sayfalar, okunan ürün sayıları, robots.txt kontrolü, başarısız kategoriler, fiyat değişimi ve kampanya notları, tazelik kapısı sonucu |
 
 Her fiyatın kaynağı `urun_url`, üretim zamanı `cekilme_zamani` alanında taşınır (sözleşme gereği).
+
+**Tablo güvenli yazılır** (`ortak.tablo_yaz`): önce yanındaki `ajan1-cikti.csv.yaziliyor` dosyasına yazılır, yeniden okunup kontrol edilir (başlık 19 sütunlu sözleşme, her satır 19 sütun, satır sayısı yazılanla aynı), sonra tek adımda eskisinin yerine konur. Yazma yarıda kalırsa, kontrol düşerse ya da tablo başka bir programda (ör. Excel) açık olduğu için yerine konamazsa eski tablo olduğu gibi kalır; çalışma raporuna "tablo yazılamadı" ve nedeni yazılır, çıkış kodu 1 olur. Teslim, yeniden toplama 1 koduyla biterse bunu sorun olarak yazar. Çekilme zamanı okunamayan satır kodu çökertmez: teslim "düştü" yazar ve ürünü yeniden toplar. Böylece Ajan 2'ye yarım ya da sütunları kaymış satır gitmez.
 
 **CSV repoya commit edilir ve sonra sessizce değiştirilmez.** Ajan 3, dosyanın repo içindeki yolunu ve ham baytlarının küçük harfli MD5'ini ister; dosyaya dokunulursa MD5 değişir ve denetim reddedilir. Her düzeltme yeni bir commit olur, yeni MD5 hesaplanır ve devir yeniden yapılır.
 
@@ -88,3 +92,10 @@ python3 -m src.ajan1.teslim
 ## Karar kaydı (6 Aralık 2026, #150 incelemesi)
 - **Bozuk satır (Hilal):** Bozuk satırın ürünü bulunamazsa yine de bir yol aranmalı: koca kataloğu yeniden taramak yerine, örneğin aynı fiyattaki ürünlerin kategorileri incelenebilir. Ürün, adresiyle bulunamazsa her şey yeniden toplanır (C seçeneği).
 - *Claude'un katkısı:* Fiyat aralıklarının örtüştüğünü (Ruj medyanı 390, Şampuan 269 TL) ve bozuk satırda fiyatın da kaymış olabileceğini gösterdi; kararın önce adresteki ürün numarasından, sonra adresteki ürün adından verilmesini, fiyatın yalnız ipucu olarak yazılmasını önerdi.
+
+## Karar kaydı (6 Aralık 2026, güvenilirlik)
+- **Önce güvenilirlik (Hilal):** Sonraki adımlara geçmeden Ajan 1'i daha güvenilir hale getirmek istedim. Önce çıktımızın Ajan 2 ve Ajan 3'ün yeni skill'lerine uygunluğunu kontrol ettirdim (iki ajanın kodu gerçek tablomuzla çalıştırıldı; uyumsuzluk çıkmadı), sonra işleri önceliğe göre sıralattım ve hepsinin aynı gün yapılmasını istedim.
+- **Fiyat sıçraması (Hilal):** Ayrı bir fiyat sıçraması uyarısına gerek olup olmadığını sorguladım: kampanya, indirim, zam ve Black Friday gibi bariz fiyat değişikliklerini Ajan 1 zaten `fiyat_turu` etiketiyle belirtiyor.
+- *Claude'un katkısı:* Etiketin yakalayamadığı tek durumun yanlış fiyat öğesinin (taksit, birim fiyat) okunması olduğunu gösterdi; bu yüzden ayrı bir iş yerine önceki tabloyla karşılaştırmaya, iki taramada da etiketsiz olan fiyatlar için tek satırlık bir not olarak eklenmesini önerdi. Tablonun geçici dosyaya yazılıp kontrol edildikten sonra yerine konmasını ve karşılaştırma tabanının son geçen teslim olmasını önerdi.
+- **İki hatanın birlikte tutulması (Hilal, #154 incelemesinden sonra):** Şüpheli düşüşten sonra yeniden toplama da site hatasıyla biterse yalnız son hataya bakılmamalı; ikisi de bellekte tutulmalı ki yarım okunmuş tablo onaylanmasın.
+- *Claude'un katkısı:* Tablonun kendisi sayıldığı için ilk sorunun zaten unutulmadığını, ama ikinci hatanın nedeni yazılmazsa mesajın kullanıcıyı yanlış işe (kodu düzeltmeye) yönlendirdiğini gösterdi; iki nedenin tek mesajda ve teslim raporunda birlikte yazılmasını önerdi.
