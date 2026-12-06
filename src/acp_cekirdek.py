@@ -66,7 +66,13 @@ def trace_command(value):
         return "[maskeli]"
     # Serbest argümanlar; kod, belirteç veya kişisel dosya yolu içerebilir.
     programs = {"python", "python3", "git", "curl", "node", "npm", "ls", "cat", "wc", "head", "grep", "playwright"}
-    program = words[0] if words[0] in programs else "[maskeli]"
+    raw_name = Path(words[0].replace("\\", "/")).name.lower()
+    if words[0] in programs:
+        program = words[0]
+    elif raw_name in {"python", "python.exe", "python3"}:
+        program = "python3" if raw_name == "python3" else "python"
+    else:
+        program = "[maskeli]"
     safe = [program]
     for index, word in enumerate(words[1:], 1):
         if (index == 1 and program in {"python", "python3"}
@@ -481,7 +487,15 @@ def private_log(path, flags):
     return os.open(path, flags, 0o600)
 
 
+def configure_utf8_streams():
+    """Windows cp1252/cp1254 konsollarında UTF-8/Türkçe ve → çıktısı için akışları ayarla."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
 def main():
+    configure_utf8_streams()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("config.example.json"))
     parser.add_argument("--cwd", type=Path, default=Path.cwd())
