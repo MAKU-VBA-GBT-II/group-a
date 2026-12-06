@@ -643,6 +643,9 @@ class _Ayristirici(argparse.ArgumentParser):
 
 
 def main(argv=None):
+    for akis in (sys.stdout, sys.stderr):  # Windows konsolunda → ve Türkçe harfler çökmesin (#158)
+        if hasattr(akis, "reconfigure"):
+            akis.reconfigure(encoding="utf-8")
     p = _Ayristirici(description=__doc__.split("\n\n")[0],
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--girdi", required=True, help="Ajan 1'in 19 sütunlu rakip CSV'si")

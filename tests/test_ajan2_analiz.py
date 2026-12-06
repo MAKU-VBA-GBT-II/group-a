@@ -403,5 +403,34 @@ class Ajan3RedTest(unittest.TestCase):
         self.assertEqual((kod, z3["durum"]), (0, "onay"))
 
 
+class KonsolKodlamaTest(unittest.TestCase):
+    """Windows konsolu UTF-8 değilken (cp1252) ekrana → yazmak çökmemeli (#158)."""
+
+    def calistir(self, girdi, referans, kodlama):
+        import os
+        import subprocess
+        tmp = Path(tempfile.mkdtemp())
+        env = dict(os.environ, PYTHONIOENCODING=kodlama)
+        return subprocess.run(
+            [sys.executable, str(KOK / "src/ajan2_analiz.py"), "--girdi", str(girdi), "--referans", referans,
+             "--cikti", str(tmp / "c.json"), "--zarf", str(tmp / "z.json"), "--fiyat", str(tmp / "f.csv"),
+             "--iz_klasoru", str(tmp / "r")], cwd=KOK, env=env, capture_output=True)
+
+    def test_onay_ve_red_satiri_dar_konsolda_dogru_cikis_koduyla_biter(self):
+        for kodlama in ("cp1252", "ascii"):
+            with self.subTest(kodlama=kodlama):
+                onay = self.calistir(ORNEK, REFERANS, kodlama)
+                self.assertEqual(onay.returncode, 0, onay.stderr.decode("utf-8", "replace"))
+                self.assertIn("ONAY → ajan3".encode("utf-8"), onay.stdout)
+                red = self.calistir(ORNEK, "2026-12-30T12:00:00+03:00", kodlama)  # 72 saat aşıldı
+                self.assertEqual(red.returncode, 2, red.stderr.decode("utf-8", "replace"))
+                self.assertIn("RED → ajan1".encode("utf-8"), red.stdout)
+
+    def test_kullanim_hatasi_turkce_harflerle_cokmeden_1_ile_cikar(self):
+        sonuc = self.calistir(ORNEK, "tarih-degil", "ascii")
+        self.assertEqual(sonuc.returncode, 1)
+        self.assertIn("saat dilimli ISO 8601".encode("utf-8"), sonuc.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
