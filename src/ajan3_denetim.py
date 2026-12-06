@@ -611,6 +611,9 @@ class Ayristirici(argparse.ArgumentParser):
 
 
 def main(argv=None):
+    for akis in (sys.stdout, sys.stderr):  # Windows konsolunda → ve Türkçe harfler çökmesin (#158)
+        if hasattr(akis, "reconfigure"):
+            akis.reconfigure(encoding="utf-8")
     argv = sys.argv[1:] if argv is None else argv
     p = Ayristirici(description="Ajan 3 denetimi: kaynak, hesap ve kâr eşiği")
     p.add_argument("--girdi", required=True, help="Ajan 2'nin JSON çıktısı")

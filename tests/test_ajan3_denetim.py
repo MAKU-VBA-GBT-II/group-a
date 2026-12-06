@@ -6,6 +6,8 @@ python3 -m unittest discover -s tests -p 'test_ajan3_denetim.py'
 import csv
 import hashlib
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -460,6 +462,56 @@ class Ajan3Test(unittest.TestCase):
         an = datetime.fromisoformat(URETIM)
         self.red_bekle("ajan1", "satir[6].liste_fiyati",
                        canli=[self.sampuan_kontrolu(an, sayfa_fiyati_tl="249.00")])
+
+
+class KonsolKodlamaTest(unittest.TestCase):
+    """Windows konsolu UTF-8 değilken (cp1252/ascii) ekrana → ve Türkçe yazmak çökmemeli (#158)."""
+
+    AJAN1 = KOK / "data/ornek-ajan1.csv"
+    MD5 = hashlib.md5(AJAN1.read_bytes()).hexdigest()
+
+    def calistir(self, kodlama, referans=REFERANS, md5=None, ek=()):
+        env = dict(os.environ, PYTHONIOENCODING=kodlama)
+        with tempfile.TemporaryDirectory() as gecici:
+            tmp = Path(gecici)
+            komut = [
+                sys.executable, str(KOK / "src/ajan3_denetim.py"),
+                "--girdi", str(KOK / "data/ajan2-cikti-ornek.json"),
+                "--zarf", str(KOK / "data/ajan2-zarf-ornek.json"),
+                "--ajan1", str(self.AJAN1),
+                "--ajan1_md5", md5 or self.MD5,
+                "--referans", referans,
+                "--rapor", str(tmp / "rapor.json"),
+                "--nihai_rapor", str(tmp / "nihai.json"),
+                "--cikis_zarf", str(tmp / "zarf.json"),
+                "--iz_klasoru", str(tmp / "runs"),
+                *ek,
+            ]
+            return subprocess.run(komut, cwd=KOK, env=env, capture_output=True)
+
+    def test_onay_beklemede_ve_red_satirlari_dar_konsolda_dogru_cikis_koduyla_biter(self):
+        fiyat_ve_maliyet = ["--fiyat", str(KOK / "data/ajan3-fiyat-ornek.csv"),
+                            "--maliyet", str(KOK / "data/ajan3-maliyet-ornek.csv")]
+        for kodlama in ("cp1252", "ascii"):
+            with self.subTest(kodlama=kodlama):
+                onay = self.calistir(kodlama, ek=fiyat_ve_maliyet)
+                self.assertEqual(onay.returncode, 0, onay.stderr.decode("utf-8", "replace"))
+                self.assertIn("ONAY: Şampuan.".encode("utf-8"), onay.stdout)
+
+                bekle = self.calistir(kodlama)
+                self.assertEqual(bekle.returncode, 3, bekle.stderr.decode("utf-8", "replace"))
+                self.assertIn("BEKLEMEDE: veri kontrolleri geçti".encode("utf-8"), bekle.stdout)
+
+                red = self.calistir(kodlama, md5="0" * 32)
+                self.assertEqual(red.returncode, 2, red.stderr.decode("utf-8", "replace"))
+                self.assertIn("RED → ajan1:".encode("utf-8"), red.stdout)
+
+    def test_kullanim_hatasi_turkce_harflerle_cokmeden_1_ile_cikar(self):
+        for kodlama in ("cp1252", "ascii"):
+            with self.subTest(kodlama=kodlama):
+                sonuc = self.calistir(kodlama, referans="tarih-degil")
+                self.assertEqual(sonuc.returncode, 1)
+                self.assertIn("Hata: --referans saat dilimli ISO 8601 olmalı".encode("utf-8"), sonuc.stderr)
 
 
 if __name__ == "__main__":
