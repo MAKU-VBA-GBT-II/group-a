@@ -216,6 +216,81 @@ def fiyat_degisimi(urun, site, satirlar, onceki):
     return not_
 
 
+DUSUS_ORANI = 0.5       # ürünün satır sayısı son geçen teslimin yarısının altına düşerse şüpheli
+DUSUS_ALT_SINIRI = 10   # az satırlı üründe birkaç ürünün çıkması şüphe sayılmaz
+FIYAT_SICRAMASI = 0.5   # aynı adreste etiketsiz %50'den büyük fiyat farkı rapora not düşülür
+
+
+def kiyas_tabani(klasor=None):
+    """Karşılaştırma tabanı: teslimden geçmiş en son toplamanın ürün başına satır sayısı.
+
+    Taban, son yazılan tablo değil son *geçen* tablodur: yarım kalmış bir toplama teslimden
+    geçmediği için sonraki toplamanın tabanı olamaz, düşüş böyle "aklanmaz".
+    Hiç geçen rapor yoksa mevcut tablo sayılır."""
+    klasor = Path(klasor or RAPOR_KLASORU)
+    for r in sorted(klasor.glob("*.json"), reverse=True):
+        if r.name.endswith("-red-yanit.json"):
+            continue
+        try:
+            t = json.loads(r.read_text(encoding="utf-8")).get("teslim", {})
+        except ValueError:
+            continue
+        if t.get("sonuc") == "gecti" and t.get("urun_basina"):
+            return t["urun_basina"], r.name
+    return ortak.tablo_say(CIKTI), CIKTI.name
+
+
+def onceki_ile_karsilastir(toplanan, yeni_satirlar, taban, onceki_satirlar):
+    """Toplama anında iki kontrol (6 Aralık):
+
+    1. Ürün başına satır sayısı tabana göre yarıdan fazla düştüyse ürün şüphelidir; teslim
+       bu ürün için düşer (2 Aralık'ta Gratis'in başlık değişikliği böyle bir düşüştü).
+    2. Aynı adreste iki taramada da etiketsiz (liste) fiyat %50'den fazla değiştiyse rapora not
+       düşülür; satır elenmez. Kampanya ve indirim fiyat_turu ile zaten etiketli olduğu için
+       bu not yalnız yanlış fiyat öğesinin okunmasını (taksit, birim fiyat) yakalamaya yöneliktir.
+    """
+    sayi = Counter(s["bizim_urun"] for s in yeni_satirlar)
+    dusus = {}
+    for urun in sorted(toplanan):
+        once = taban.get(urun)
+        if not once:
+            continue
+        simdi = sayi.get(urun, 0)
+        dusus[urun] = {"onceki": once, "simdi": simdi,
+                       "supheli": once >= DUSUS_ALT_SINIRI and simdi < once * DUSUS_ORANI}
+    eski = {(r["bizim_urun"], r["urun_url"]): r for r in onceki_satirlar if not red.bozuk_mu(r)}
+    sicrama = []
+    for s in yeni_satirlar:
+        e = eski.get((s["bizim_urun"], s["urun_url"]))
+        if s["bizim_urun"] not in toplanan or not e or not (e["fiyat_turu"] == s["fiyat_turu"] == "liste"):
+            continue
+        try:
+            a, b = float(e["liste_fiyati"]), float(s["liste_fiyati"])
+        except ValueError:
+            continue
+        if a and abs(b - a) / a > FIYAT_SICRAMASI:
+            sicrama.append({"urun": s["bizim_urun"], "ad": s["rakip_urun_adi"], "url": s["urun_url"],
+                            "onceki": a, "simdi": b,
+                            "not": "iki taramada da etiketsiz fiyat; yanlış fiyat öğesi okunmuş olabilir"})
+    return dusus, sicrama
+
+
+def nedenleri_yaz(rapor):
+    """Her başarısız kategoriye neden ve öneri yazar (ortak.hata_nedeni).
+
+    Site bırakılınca denenmeyen ürünler, bırakılmaya yol açan ürünün nedenini alır; kendi
+    izleri olmadığı için ayrı ayrı bakılırsa "belirlenemedi" çıkardı (Ali, #154)."""
+    birakilma = {}
+    for b in rapor["basarisiz"]:
+        if b.get("gerekce", "").startswith("denenmedi") and b.get("site") in birakilma:
+            b.update(birakilma[b["site"]])
+            continue
+        b.update(ortak.hata_nedeni(b.get("gerekce", ""),
+                                   rapor["kategori"].get(f"{b.get('site')}/{b.get('urun')}", {}).get("iz", [])))
+        if b.get("gerekce", "").startswith("site bırakıldı"):
+            birakilma[b.get("site")] = {k: b[k] for k in ("neden", "aciklama", "oneri")}
+
+
 def korunan_satirlar(okunan, toplanan):
     """Kısmi toplamada tablodan olduğu gibi kalan satırlar ve atılan bozuk satırların numaraları.
 
@@ -342,7 +417,7 @@ def main(argv=None):
                     except ortak.SiteBirakildi as e:
                         rapor["basarisiz"].append({"site": modul.SITE, "urun": urun, "gerekce": f"site bırakıldı ({e})"})
                         for kalan in urunler[i + 1:]:
-                            rapor["basarisiz"].append({"site": modul.SITE, "urun": kalan, "gerekce": "denenmedi: site bırakıldı"})
+                            rapor["basarisiz"].append({"site": modul.SITE, "urun": kalan, "gerekce": f"denenmedi: site bırakıldı ({e})"})
                         rapor["kategori"][f"{modul.SITE}/{urun}"] = {"iz": iz}
                         break   # bu site bırakılır, sıradaki siteye geçilir
                     except Exception as e:
@@ -362,36 +437,56 @@ def main(argv=None):
         rapor["basarisiz"].append({"urun": "-", "gerekce": f"çalışma yarıda kaldı: {str(e).splitlines()[0][:200]}"})
 
     rapor["bitis"] = ortak.simdi()
-    if sadece:
-        # Kısmi toplama: diğer ürünlerin satırları tablodan olduğu gibi alınır.
+    # Her başarısız kategoriye neden ve öneri (Hilal, 6 Aralık: "hata" deyip geçilmesin).
+    nedenleri_yaz(rapor)
+    toplanan = {k.split("/", 1)[1] for k, v in rapor["kategori"].items() if "site_kategorisi" in v}
+    onceki_satirlar = []
+    if CIKTI.exists():
         import csv
-        eski = []
-        if CIKTI.exists():
-            with open(CIKTI, encoding="utf-8", newline="") as f:
-                # Toplanamayan ürünün eski satırları silinmez: veri sessizce kaybolmasın,
-                # bayatsa tazelik kapısı yakalar.
-                toplanan = {k.split("/", 1)[1] for k, v in rapor["kategori"].items() if "site_kategorisi" in v}
-                okunan = list(csv.DictReader(f))
-            eski, bozuk = korunan_satirlar(okunan, toplanan)
-            if bozuk:
-                rapor["atilan_bozuk_satirlar"] = bozuk
+        with open(CIKTI, encoding="utf-8", newline="") as f:
+            onceki_satirlar = list(csv.DictReader(f))
+    if sadece:
+        # Kısmi toplama: diğer ürünlerin satırları tablodan olduğu gibi alınır. Toplanamayan
+        # ürünün eski satırları silinmez: veri sessizce kaybolmasın, bayatsa tazelik kapısı yakalar.
+        eski, bozuk = korunan_satirlar(onceki_satirlar, toplanan)
+        if bozuk:
+            rapor["atilan_bozuk_satirlar"] = bozuk
         rapor["korunan_satir"] = len(eski)
         tum_satirlar = eski + tum_satirlar
     ek, cok_islevli = cok_islevli_satirlar(tum_satirlar, tanim, liste_fiyatlari, sozluk["Kozmetik"])
     tum_satirlar += ek
     rapor["cok_islevli"] = cok_islevli
-    ortak.tablo_yaz(tum_satirlar, CIKTI)
+    taban, taban_kaynagi = kiyas_tabani()
+    dusus, sicrama = onceki_ile_karsilastir(toplanan, tum_satirlar, taban, onceki_satirlar)
+    rapor["onceki_karsilastirma"] = {"taban": taban_kaynagi, "urunler": dusus}
+    if sicrama:
+        rapor["supheli_fiyat_degisimi"] = sicrama
+    tablo_yazildi = True
+    try:
+        ortak.tablo_yaz(tum_satirlar, CIKTI)
+    except ortak.TabloBozuk as e:
+        tablo_yazildi = False
+        rapor["basarisiz"].append({"urun": "-", "gerekce": f"tablo yazılamadı: {e}; eski tablo yerinde bırakıldı",
+                                   "neden": e.neden, **dict(zip(("aciklama", "oneri"), ortak.NEDENLER[e.neden]))})
     RAPOR_KLASORU.mkdir(parents=True, exist_ok=True)
     rapor_yolu = RAPOR_KLASORU / (baslangic.replace(":", "-") + ".json")
     rapor_yolu.write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Tablo: {CIKTI}\nRapor: {rapor_yolu}")
+    for urun, d in dusus.items():
+        if d["supheli"]:
+            print(f"ŞÜPHELİ DÜŞÜŞ: {urun} {d['onceki']} → {d['simdi']} satır (taban: {taban_kaynagi})")
+    if sicrama:
+        print(f"Not: {len(sicrama)} üründe etiketsiz fiyat %50'den fazla değişti (rapor: supheli_fiyat_degisimi)")
+    if rapor["basarisiz"]:
+        print("BAŞARISIZ KATEGORİLER:")
+        for b in rapor["basarisiz"]:
+            print(f"  {b.get('site', '-')} / {b.get('urun')}: {b['aciklama']} Öneri: {b['oneri']}")
+    if not tablo_yazildi:
+        return 1
     if zarf is not None:
         yanit = red.yanit_raporu(zarf, arg.red, plan, tum_satirlar, rapor)
         return _red_yanit_yaz(yanit, baslangic, rapor_yolu)
-    if rapor["basarisiz"]:
-        print("BAŞARISIZ KATEGORİLER:", rapor["basarisiz"])
-        return 2
-    return 0
+    return 2 if rapor["basarisiz"] else 0
 
 
 if __name__ == "__main__":
