@@ -468,7 +468,11 @@ def rozet_sozlugu(yol=KOK / "data" / "ajan1-rozet-sozlugu.csv"):
 
 # ---------------------------------------------------------------- tablo
 class TabloBozuk(Exception):
-    """Yazılan tablo kendi kontrolünden geçmedi; eski tablo yerinde bırakıldı."""
+    """Yazılan tablo kendi kontrolünden geçmedi ya da yerine konamadı; eski tablo yerinde bırakıldı."""
+
+    def __init__(self, mesaj, neden="kod_hatasi"):
+        super().__init__(mesaj)
+        self.neden = neden
 
 
 def tablo_kontrol(yol, beklenen_satir=None):
@@ -510,7 +514,12 @@ def tablo_yaz(satirlar, yol):
     if sorun:
         gecici.unlink()
         raise TabloBozuk(sorun)
-    os.replace(gecici, yol)
+    try:
+        os.replace(gecici, yol)
+    except PermissionError:
+        # Windows'ta tablo Excel gibi bir programda açıkken yerine konamaz (Ali, #154).
+        gecici.unlink(missing_ok=True)
+        raise TabloBozuk(f"{yol.name} başka bir programda açık olabilir", neden="dosya_acik")
 
 
 def tablo_say(yol):
@@ -550,6 +559,9 @@ NEDENLER = {
     "tasarim_degisti": ("Sayfa açıldı ve ürün bağlantıları var ama ürün kartları okunamadı; "
                         "site sayfa yapısını değiştirmiş olabilir.",
                         "Kart seçicisini site parçasında güncelle (2 Aralık'taki Gratis başlık değişikliği gibi)."),
+    "dosya_acik": ("Tablo dosyası başka bir programda (ör. Excel) açık olduğu için yerine konamadı; "
+                   "eski tablo olduğu gibi kaldı.",
+                   "Dosyayı açan programı kapatıp tekrar çalıştır."),
     "kod_hatasi": ("Ajan 1 kodunda beklenmeyen bir hata oluştu.",
                    "Hata metnini toplama raporunda incele; gerekirse kodu düzelt."),
     "belirlenemedi": ("Sayfa açıldı ama ürün okunamadı ve neden belirlenemedi.",
@@ -591,6 +603,10 @@ def hata_nedeni(gerekce, iz=()):
     gerekce: rapordaki kısa metin; iz: o kategorinin sayfa kayıtları (HTTP durumu, zaman aşımı
     metinleri, sayfa teşhisi). Sıra önemlidir: önce sitenin açıkça söylediği (doğrulama sayfası,
     403, 429), sonra ağ, sonra sayfanın içeriği.
+
+    Zaman aşımı yalnız başarısızlığın kendisi zaman aşımıysa (gerekçede yazıyorsa) neden sayılır;
+    ilk denemede atlatılmış bir zaman aşımı sonraki gerçek hatayı (404, tasarım değişikliği)
+    örtmez (Ali, #154).
     """
     gerekce = gerekce or ""
     durumlar = [k.get("durum") for k in iz if isinstance(k.get("durum"), int)]
@@ -599,6 +615,7 @@ def hata_nedeni(gerekce, iz=()):
     robots = re.search(r"robots\.txt okunamadı \((\d{3})\)", gerekce)
     durum = durumlar[-1] if durumlar else (int(robots.group(1)) if robots else None)
     urunsuz = not teshis.get("urun_baglantisi")
+    zaman_asimiyla = bool(ZAMAN_ASIMI.search(gerekce))
 
     if "yasaklıyor" in gerekce or any("yasaklıyor" in str(k.get("sonuc", "")) for k in iz):
         kod = "robots_yasagi"
@@ -608,9 +625,9 @@ def hata_nedeni(gerekce, iz=()):
         kod = "erisim_engeli"
     elif durum == 429 or "ikinci 429" in gerekce:
         kod = "hiz_siniri"
-    elif BAGLANTI.search(gerekce) or BAGLANTI.search(asimlar):
+    elif BAGLANTI.search(gerekce) or (zaman_asimiyla and BAGLANTI.search(asimlar)):
         kod = "baglanti"
-    elif ZAMAN_ASIMI.search(gerekce) or asimlar:
+    elif zaman_asimiyla:
         kod = "zaman_asimi"
     elif durum and durum >= 500:
         kod = "site_hatasi"

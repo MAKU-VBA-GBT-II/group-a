@@ -667,15 +667,66 @@ class Guvenilirlik(unittest.TestCase):
         _, sicrama = calistir.onceki_ile_karsilastir({"Ruj"}, yeni, {}, onceki)
         self.assertEqual([s["url"] for s in sicrama], ["https://www.gratis.com/a-p-1"])  # kampanyalı olan değil
 
+    def _taban(self, sayilar):
+        (self.tmp / "2026-12-02T10-00-00+03-00.json").write_text(self.json.dumps(
+            {"teslim": {"sonuc": "gecti", "urun_basina": sayilar}}), encoding="utf-8")
+
     def test_supheli_dusus_teslimi_dusurur_kabul_edilirse_gecer(self):
-        rapor = self.tmp / "r.json"
-        rapor.write_text(self.json.dumps({"onceki_karsilastirma": {"taban": "x.json", "urunler": {
-            "Ruj": {"onceki": 90, "simdi": 30, "supheli": True},
-            "Şampuan": {"onceki": 75, "simdi": 74, "supheli": False}}}}), encoding="utf-8")
-        self.assertEqual(len(teslim.supheli_dususler(rapor)), 1)
-        self.assertIn("--dusus-kabul", teslim.supheli_dususler(rapor)[0])
-        self.assertEqual(teslim.supheli_dususler(rapor, ["Ruj"]), [])
-        self.assertEqual(teslim.supheli_urunler(rapor), ["Ruj"])
+        self._taban({"Ruj": 90, "Şampuan": 75})
+        satirlar = [self.satir(url=f"u{i}") for i in range(30)] + [self.satir("Şampuan", url=f"s{i}") for i in range(74)]
+        eski = teslim.RAPORLAR
+        teslim.RAPORLAR = self.tmp
+        try:
+            self.assertEqual(len(teslim.supheli_dususler(satirlar)), 1)
+            self.assertIn("--dusus-kabul", teslim.supheli_dususler(satirlar)[0])
+            self.assertEqual(teslim.supheli_dususler(satirlar, ["Ruj"]), [])
+            self.assertEqual(teslim.supheli_urunler(satirlar), ["Ruj"])
+        finally:
+            teslim.RAPORLAR = eski
+
+    def test_basarisiz_yeniden_toplamada_dusus_aklanmaz(self):
+        # Ali (#154, P0): şüpheli ürün yeniden toplanırken site hata verirse son rapordaki
+        # karşılaştırma boş kalır; teslim yine de tabloya bakıp düşüşü görmeli.
+        self._taban({"Ruj": 86})
+        (self.tmp / "2026-12-06T10-00-00+03-00.json").write_text(self.json.dumps(
+            {"onceki_karsilastirma": {"taban": "x", "urunler": {}},
+             "basarisiz": [{"urun": "Ruj", "gerekce": "site bırakıldı (ikinci 429: x)"}]}), encoding="utf-8")
+        eski = teslim.RAPORLAR
+        teslim.RAPORLAR = self.tmp
+        try:
+            satirlar = [self.satir(url=f"u{i}") for i in range(30)]
+            self.assertEqual(teslim.supheli_urunler(satirlar), ["Ruj"])
+            # Hilal: iki hata birlikte — düşüş ve yeniden toplamanın neden başarısız olduğu
+            gerekce = teslim.basarisiz_gerekceleri(teslim.son_rapor())
+            mesaj = teslim.supheli_dususler(satirlar, (), gerekce)[0]
+            self.assertIn("86 → 30", mesaj)
+            self.assertIn("Yeniden toplama da başarısız: site bırakıldı (ikinci 429", mesaj)
+            self.assertNotIn("sayfa yapısını", mesaj)
+        finally:
+            teslim.RAPORLAR = eski
+
+    def test_bozuk_tarih_cokertmez(self):
+        ref = datetime(2026, 12, 6, 12, 0, tzinfo=ortak.TR)
+        satirlar = [self.satir() | {"cekilme_zamani": "dün akşam", "arac": "playwright"},
+                    self.satir("Parfüm") | {"cekilme_zamani": "2026-12-06T10:00:00", "arac": "playwright"}]
+        self.assertEqual(teslim.bayat_urunler(satirlar, ref), ["Parfüm", "Ruj"])
+        sorunlar, _ = teslim.ajan1_kontrolleri(satirlar, ref)
+        self.assertEqual(sum("okunamadı" in x for x in sorunlar), 2)
+
+    def test_excelde_acik_tablo_yerine_konmaz(self):
+        yol = self.tmp / "t.csv"
+        ortak.tablo_yaz([self.satir()], yol)
+        eski, gercek = yol.read_bytes(), ortak.os.replace
+        def kilitli(a, b):
+            raise PermissionError("kilitli")
+        ortak.os.replace = kilitli
+        try:
+            with self.assertRaises(ortak.TabloBozuk) as h:
+                ortak.tablo_yaz([self.satir(), self.satir(url="b")], yol)
+        finally:
+            ortak.os.replace = gercek
+        self.assertEqual((h.exception.neden, yol.read_bytes()), ("dosya_acik", eski))
+        self.assertFalse((self.tmp / "t.csv.yaziliyor").exists())
 
     # Hata nedeni
     def neden(self, gerekce, *iz):
@@ -694,6 +745,21 @@ class Guvenilirlik(unittest.TestCase):
         self.assertEqual(self.neden("sayfa açılmadı (HTTP 404)", {"durum": 404}), "adres_degisti")
         self.assertEqual(self.neden("robots.txt yasaklıyor, açılmadı"), "robots_yasagi")
         self.assertEqual(self.neden("beklenmeyen hata: KeyError 'ad'"), "kod_hatasi")
+
+    def test_atlatilmis_zaman_asimi_gercek_hatayi_ortmez(self):
+        # Ali (#154, P1): ilk denemedeki zaman aşımı atlatıldı, sonra sayfa 404 döndü
+        iz = {"zaman_asimi": ["Timeout 45000ms exceeded."], "durum": 404}
+        self.assertEqual(self.neden("sayfa açılmadı (HTTP 404)", iz), "adres_degisti")
+        iz = {"zaman_asimi": ["net::ERR_CONNECTION_RESET"], "durum": 200,
+              "sayfa_teshisi": {"urun_baglantisi": 24, "bot_isareti": False, "sonuc_yok_yazisi": False}}
+        self.assertEqual(self.neden("ürün kartı bulunamadı (yeniden yüklemede de)", iz), "tasarim_degisti")
+
+    def test_denenmeyen_urun_birakilma_nedenini_alir(self):
+        rapor = {"kategori": {}, "basarisiz": [
+            {"site": "Gratis", "urun": "Ruj", "gerekce": "site bırakıldı (ikinci 429: x)"},
+            {"site": "Gratis", "urun": "Parfüm", "gerekce": "denenmedi: site bırakıldı (ikinci 429: x)"}]}
+        calistir.nedenleri_yaz(rapor)
+        self.assertEqual([b["neden"] for b in rapor["basarisiz"]], ["hiz_siniri", "hiz_siniri"])
 
     def test_sayfa_icerigine_gore_neden(self):
         kart_yok = "ürün kartı bulunamadı (yeniden yüklemede de)"

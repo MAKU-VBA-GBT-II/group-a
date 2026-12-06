@@ -42,7 +42,7 @@ def ajan3_kapisi(yol, satirlar):
     """Ajan 3'ün (PR #120) Ajan 1 tablosuna uyguladığı, Ajan 2'de olmayan kural:
     gerçek veride CSV repo içinde durmalı (MD5 yolu bu dosyaya göre doğrulanır)."""
     sorunlar = []
-    if any(s["arac"] != "sentetik-fixture" for s in satirlar):
+    if any(s.get("arac") != "sentetik-fixture" for s in satirlar):
         try:
             Path(yol).resolve().relative_to(ortak.KOK)
         except ValueError:
@@ -58,7 +58,7 @@ def beklenen_urunler():
 
 def eksik_urunler(satirlar):
     """Tabloda hiç satırı olmayan ürünlerimiz (toplanamadı ya da hepsi elendi)."""
-    return sorted(beklenen_urunler() - {s["bizim_urun"] for s in satirlar})
+    return sorted(beklenen_urunler() - {s.get("bizim_urun") for s in satirlar})
 
 
 def basarisiz_gerekceleri(rapor_yolu):
@@ -78,24 +78,37 @@ def basarisiz_gerekceleri(rapor_yolu):
     return gerekce
 
 
+def _zaman(satir):
+    """cekilme_zamani okunamıyorsa ya da saat dilimi yoksa None (Ali, #154: bozuk tarihte
+    kod çökmesin; teslim 'dustu' yazsın, sorunu Ajan 2 kapısı zaten adıyla bildirir)."""
+    try:
+        z = datetime.fromisoformat(satir.get("cekilme_zamani") or "")
+    except (TypeError, ValueError):
+        return None
+    return z if z.tzinfo else None
+
+
 def bayat_urunler(satirlar, referans):
-    """24 saati geçen satırı olan ürünlerimiz (yeniden toplanacaklar)."""
-    return sorted({s["bizim_urun"] for s in satirlar
-                   if referans - datetime.fromisoformat(s["cekilme_zamani"]) > TAZELIK})
+    """24 saati geçen ya da çekilme zamanı okunamayan satırı olan ürünlerimiz (yeniden toplanacaklar)."""
+    return sorted({s.get("bizim_urun") for s in satirlar
+                   if (z := _zaman(s)) is None or referans - z > TAZELIK} - {None, ""})
 
 
 def ajan1_kontrolleri(satirlar, referans):
     """Ajan 1'in kendi kuralları: gerçek araç ve 24 saatlik tazelik kapısı."""
     sorunlar = []
     for no, s in enumerate(satirlar, 2):
-        if s["arac"] != GERCEK_ARAC:
-            sorunlar.append(f"satir[{no}].arac: '{s['arac']}' (beklenen {GERCEK_ARAC})")
-        if referans - datetime.fromisoformat(s["cekilme_zamani"]) > TAZELIK:
+        if s.get("arac") != GERCEK_ARAC:
+            sorunlar.append(f"satir[{no}].arac: '{s.get('arac')}' (beklenen {GERCEK_ARAC})")
+        z = _zaman(s)
+        if z is None:
+            sorunlar.append(f"satir[{no}].cekilme_zamani: okunamadı ya da saat dilimi yok")
+        elif referans - z > TAZELIK:
             sorunlar.append(f"satir[{no}].cekilme_zamani: 24 saatten eski, yeniden toplanmalı")
     # Aynı ürün aynı ürünümüzde iki kez olamaz; farklı ürünümüzde ancak çok işlevliyse (karar 8)
     gorulen = defaultdict(list)
     for no, s in enumerate(satirlar, 2):
-        gorulen[s["urun_url"]].append((no, s["bizim_urun"]))
+        gorulen[s.get("urun_url")].append((no, s.get("bizim_urun")))
     for url, liste in gorulen.items():
         urunler = [u for _, u in liste]
         if len(urunler) != len(set(urunler)):
@@ -110,27 +123,45 @@ def son_rapor():
     return raporlar[-1] if raporlar else None
 
 
-def supheli_urunler(rapor_yolu, kabul=()):
-    if not rapor_yolu:
-        return []
-    veri = json.loads(Path(rapor_yolu).read_text(encoding="utf-8")).get("onceki_karsilastirma", {})
-    return sorted(u for u, d in veri.get("urunler", {}).items() if d.get("supheli") and u not in kabul)
+def tablo_dususleri(satirlar, kabul=()):
+    """Tablodaki ürün başına satır sayısını, teslimden son geçen toplamayla karşılaştırır.
+
+    Ali'nin #154 incelemesi (P0): karşılaştırma son toplama raporundan okunursa, şüpheli
+    ürün yeniden toplanırken site hata verdiğinde (ürün o raporda hiç toplanmadığı için)
+    düşüş görünmez ve yarım tablo "geçti" olurdu. Bu yüzden teslim, raporu değil tablonun
+    kendisini tabanla karşılaştırır. Dönüş: [(ürün, önceki, şimdi)], taban kaynağı.
+    """
+    from . import calistir
+    taban, kaynak = calistir.kiyas_tabani(RAPORLAR)
+    sayi = Counter(s.get("bizim_urun") for s in satirlar)
+    dusus = [(u, once, sayi.get(u, 0)) for u, once in sorted(taban.items())
+             if u not in kabul and once >= calistir.DUSUS_ALT_SINIRI
+             and sayi.get(u, 0) < once * calistir.DUSUS_ORANI]
+    return dusus, kaynak
 
 
-def supheli_dususler(rapor_yolu, kabul=()):
-    """Toplama raporundaki şüpheli düşüşler (calistir.onceki_ile_karsilastir): teslimi düşürür.
+def supheli_urunler(satirlar, kabul=()):
+    return [u for u, _, _ in tablo_dususleri(satirlar, kabul)[0]]
 
-    Düşüş gerçekse (site o kategoride gerçekten daha az ürün satıyorsa) kullanıcı ürünü
-    --dusus-kabul ile onaylar; onaylanan teslim bir sonraki karşılaştırmanın tabanı olur."""
-    if not rapor_yolu:
-        return []
-    veri = json.loads(Path(rapor_yolu).read_text(encoding="utf-8")).get("onceki_karsilastirma", {})
+
+def supheli_dususler(satirlar, kabul=(), gerekce=None):
+    """Şüpheli düşüşler teslimi düşürür. Düşüş gerçekse (site o kategoride gerçekten daha az
+    ürün satıyorsa) kullanıcı ürünü --dusus-kabul ile onaylar; onaylanan teslim bir sonraki
+    karşılaştırmanın tabanı olur.
+
+    Hilal'in önerisi (6 Aralık): iki hata birlikte tutulur. Ürün yeniden toplanırken de
+    başarısız olduysa (ör. 403) o neden de mesaja eklenir; yalnız ilki yazılırsa kullanıcı
+    "sayfa yapısı değişti" sanıp kodu düzeltmeye girişir, oysa yapması gereken beklemektir."""
+    gerekce = gerekce or {}
+    dusus, kaynak = tablo_dususleri(satirlar, kabul)
     sorunlar = []
-    for urun, d in veri.get("urunler", {}).items():
-        if d.get("supheli") and urun not in kabul:
-            sorunlar.append(f"şüpheli düşüş: {urun} {d['onceki']} → {d['simdi']} satır (taban {veri.get('taban')}); "
-                            "site sayfa yapısını değiştirmiş ya da kategori yarım okunmuş olabilir. Düşüş gerçekse: "
-                            f"python -m src.ajan1.teslim --dusus-kabul \"{urun}\"")
+    for u, once, simdi in dusus:
+        if u in gerekce:
+            neden = f"Yeniden toplama da başarısız: {gerekce[u]}"
+        else:
+            neden = "Site sayfa yapısını değiştirmiş ya da kategori yarım okunmuş olabilir."
+        sorunlar.append(f"şüpheli düşüş: {u} {once} → {simdi} satır (taban {kaynak}). {neden} "
+                        f"Düşüş gerçekse: python -m src.ajan1.teslim --dusus-kabul \"{u}\"")
     return sorunlar
 
 
@@ -147,8 +178,8 @@ def kontrol_et(referans, kabul=()):
         sorunlar.append("tablo boş: hiç satır yok")
     # Hiç satırı olmayan ürün varsa dosya gönderilmez; sessizce eksik veri üretilmez
     # (ajan1-alma; Sema'nın #126 incelemesi, Hilal'in kararı: düşsün).
-    sorunlar += supheli_dususler(son_rapor(), kabul)
     gerekce = basarisiz_gerekceleri(son_rapor())
+    sorunlar += supheli_dususler(satirlar, kabul, gerekce)
     for urun in eksik_urunler(satirlar):
         sorunlar.append(f"eksik ürün: {urun} ({gerekce.get(urun, 'hiç satır yok; hepsi elenmiş ya da kararsız olabilir')})")
     return sorunlar + a1, satirlar, gorulen
@@ -172,7 +203,7 @@ def main(argv=None):
     sorunlar, satirlar, gorulen = kontrol_et(referans, arg.dusus_kabul)
     # Şüpheli düşüş de bir kez yeniden toplanır: sayfa o an yarım yüklenmiş olabilir.
     yeniden = sorted(set(bayat_urunler(satirlar, referans)) | set(eksik_urunler(satirlar))
-                     | set(supheli_urunler(son_rapor(), arg.dusus_kabul)))
+                     | set(supheli_urunler(satirlar, arg.dusus_kabul)))
     yeniden_toplama = None
     if yeniden and not arg.yeniden_toplama_yok:
         # Tazelik kapısı: bayat ürünler bir kez yeniden toplanır, sonra kontroller tekrarlanır.
@@ -181,11 +212,18 @@ def main(argv=None):
         from . import calistir
         cikis = calistir.main([x for u in yeniden for x in ("--urun", u)])
         yeniden_toplama = {"urunler": yeniden, "zaman": referans.isoformat(), "calistir_cikis": cikis}
+        # İlk sorunla birlikte yeniden toplamanın kendi başarısızlıkları da saklanır (Hilal).
+        basarisiz = {u: g for u, g in basarisiz_gerekceleri(son_rapor()).items() if u in yeniden}
+        if basarisiz:
+            yeniden_toplama["basarisiz"] = basarisiz
         referans = datetime.now(ortak.TR).replace(microsecond=0)
         sorunlar, satirlar, gorulen = kontrol_et(referans, arg.dusus_kabul)
+        if cikis == 1:
+            # Yeniden toplama hatayla bitti (ör. tablo yazılamadı); tablo eskisi gibi kaldı (Ali, #154).
+            sorunlar.append("yeniden toplama hatayla bitti (çıkış kodu 1); ayrıntı son toplama raporunda")
 
     md5 = hashlib.md5(CIKTI.read_bytes()).hexdigest()
-    en_eski = min((datetime.fromisoformat(s["cekilme_zamani"]) for s in satirlar), default=None)
+    en_eski = min((z for s in satirlar if (z := _zaman(s))), default=None)
     sure = lambda d: (en_eski + d).isoformat() if en_eski else None
     cok_islevli = {u: sorted({x for _, x in l}) for u, l in gorulen.items() if len({x for _, x in l}) > 1}
     ozet = {
@@ -196,8 +234,8 @@ def main(argv=None):
         "satir": len(satirlar),
         "tekil_urun": len(gorulen),           # karar 9: çift sayımı önlemek için
         "cok_islevli": cok_islevli,
-        "elenmeyen_satir": sum(1 for s in satirlar if not s["elendi"]),
-        "urun_basina": dict(Counter(s["bizim_urun"] for s in satirlar)),
+        "elenmeyen_satir": sum(1 for s in satirlar if not s.get("elendi")),
+        "urun_basina": dict(Counter(s.get("bizim_urun") for s in satirlar)),
         "en_eski_cekilme": en_eski.isoformat() if en_eski else None,
         "ajan1_tazelik_sonu": sure(TAZELIK),
         "ajan2_ajan3_72_saat_sonu": sure(AJAN23_SURESI),

@@ -57,7 +57,7 @@ Başarısız her kategoriye, çalışma raporunda ve ekranda **neden** ve **öne
 | `erisim_engeli` | HTTP 403 (sayfa ya da robots.txt) | Bekleyip tekrar dene; sürerse erişim kurallarına bak |
 | `hiz_siniri` | İkinci 429 | Birkaç dakika bekle |
 | `baglanti` | Adres çözülemedi, bağlantı koptu (`net::ERR_...`) | İnternet bağlantısını kontrol et |
-| `zaman_asimi` | İkinci zaman aşımı | Biraz sonra tekrar dene |
+| `zaman_asimi` | İkinci zaman aşımı (ilk denemede atlatılan zaman aşımı sonraki hatayı örtmez) | Biraz sonra tekrar dene |
 | `site_hatasi` | HTTP 5xx | Biraz sonra tekrar dene |
 | `adres_degisti` | HTTP 404 | Kategori adresini site parçasında güncelle |
 | `sonuc_yok` | Site "sonuç bulunamadı" yazıyor | Kategori adresini kontrol et |
@@ -66,6 +66,8 @@ Başarısız her kategoriye, çalışma raporunda ve ekranda **neden** ve **öne
 | `belirlenemedi` | Hiçbiri | Sayfayı elle aç, iz kaydına bak |
 
 **Bot doğrulaması aşılmaz.** Ajan doğrulamayı çözmeye, gizlenmeye ya da tarayıcı kimliğini değiştirmeye çalışmaz; yalnız tespit edip bildirir. Sayfada ürün bağlantıları varken görülen captcha (ör. bülten formu) doğrulama sayılmaz.
+
+Site bırakılınca denenmeyen ürünler, bırakılmaya yol açan ürünün nedenini alır.
 
 Neden, red yanıt raporunda da `toplanamadi` sonucunun yanında yazılır; böylece Ajan 2 ve Ajan 3 sorunun sitede mi, Ajan 1'de mi olduğunu görür.
 

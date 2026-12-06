@@ -275,6 +275,22 @@ def onceki_ile_karsilastir(toplanan, yeni_satirlar, taban, onceki_satirlar):
     return dusus, sicrama
 
 
+def nedenleri_yaz(rapor):
+    """Her başarısız kategoriye neden ve öneri yazar (ortak.hata_nedeni).
+
+    Site bırakılınca denenmeyen ürünler, bırakılmaya yol açan ürünün nedenini alır; kendi
+    izleri olmadığı için ayrı ayrı bakılırsa "belirlenemedi" çıkardı (Ali, #154)."""
+    birakilma = {}
+    for b in rapor["basarisiz"]:
+        if b.get("gerekce", "").startswith("denenmedi") and b.get("site") in birakilma:
+            b.update(birakilma[b["site"]])
+            continue
+        b.update(ortak.hata_nedeni(b.get("gerekce", ""),
+                                   rapor["kategori"].get(f"{b.get('site')}/{b.get('urun')}", {}).get("iz", [])))
+        if b.get("gerekce", "").startswith("site bırakıldı"):
+            birakilma[b.get("site")] = {k: b[k] for k in ("neden", "aciklama", "oneri")}
+
+
 def korunan_satirlar(okunan, toplanan):
     """Kısmi toplamada tablodan olduğu gibi kalan satırlar ve atılan bozuk satırların numaraları.
 
@@ -401,7 +417,7 @@ def main(argv=None):
                     except ortak.SiteBirakildi as e:
                         rapor["basarisiz"].append({"site": modul.SITE, "urun": urun, "gerekce": f"site bırakıldı ({e})"})
                         for kalan in urunler[i + 1:]:
-                            rapor["basarisiz"].append({"site": modul.SITE, "urun": kalan, "gerekce": "denenmedi: site bırakıldı"})
+                            rapor["basarisiz"].append({"site": modul.SITE, "urun": kalan, "gerekce": f"denenmedi: site bırakıldı ({e})"})
                         rapor["kategori"][f"{modul.SITE}/{urun}"] = {"iz": iz}
                         break   # bu site bırakılır, sıradaki siteye geçilir
                     except Exception as e:
@@ -422,9 +438,7 @@ def main(argv=None):
 
     rapor["bitis"] = ortak.simdi()
     # Her başarısız kategoriye neden ve öneri (Hilal, 6 Aralık: "hata" deyip geçilmesin).
-    for b in rapor["basarisiz"]:
-        b.update(ortak.hata_nedeni(b.get("gerekce", ""),
-                                   rapor["kategori"].get(f"{b.get('site')}/{b.get('urun')}", {}).get("iz", [])))
+    nedenleri_yaz(rapor)
     toplanan = {k.split("/", 1)[1] for k, v in rapor["kategori"].items() if "site_kategorisi" in v}
     onceki_satirlar = []
     if CIKTI.exists():
@@ -453,7 +467,7 @@ def main(argv=None):
     except ortak.TabloBozuk as e:
         tablo_yazildi = False
         rapor["basarisiz"].append({"urun": "-", "gerekce": f"tablo yazılamadı: {e}; eski tablo yerinde bırakıldı",
-                                   "neden": "kod_hatasi", **dict(zip(("aciklama", "oneri"), ortak.NEDENLER["kod_hatasi"]))})
+                                   "neden": e.neden, **dict(zip(("aciklama", "oneri"), ortak.NEDENLER[e.neden]))})
     RAPOR_KLASORU.mkdir(parents=True, exist_ok=True)
     rapor_yolu = RAPOR_KLASORU / (baslangic.replace(":", "-") + ".json")
     rapor_yolu.write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
