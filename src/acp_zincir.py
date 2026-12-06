@@ -16,6 +16,7 @@ from src.acp_cekirdek import (
     local_login_environment,
     popen_session_kwargs,
     private_log,
+    resolve_command,
 )
 
 ROLES = ("ajan1", "ajan2", "ajan3")
@@ -27,6 +28,10 @@ AJAN2_FIYAT = Path("data/ajan2-onerilen-fiyat.csv")
 AJAN3_ARA_RAPOR = Path("data/ajan3-ara-rapor.json")
 AJAN3_NIHAI_RAPOR = Path("data/ajan3-nihai-rapor.json")
 AJAN3_ZARF = Path("data/ajan3-zarf.json")
+
+
+def _python_command():
+    return "python" if sys.platform.startswith("win") else "python3"
 AJAN3_MALIYET = Path("data/ajan3-maliyet-gercek-urunler.csv")
 AJAN3_CANLI = Path("data/ajan3-canli-kontrol.csv")
 
@@ -43,8 +48,30 @@ def _relative_posix(path, cwd):
         return str(path)
 
 
+def _latest_ajan1_collection_report(cwd):
+    folder = Path(cwd) / "runs" / "ajan1"
+    if not folder.is_dir():
+        return None
+    reports = sorted(
+        (p for p in folder.glob("*.json") if not p.name.endswith("-red-yanit.json")),
+        key=lambda item: (item.stat().st_mtime_ns, item.name),
+    )
+    return reports[-1] if reports else None
+
+
+def _latest_ajan1_red_reply(cwd):
+    folder = Path(cwd) / "runs" / "ajan1"
+    if not folder.is_dir():
+        return None
+    replies = sorted(
+        folder.glob("*-red-yanit.json"),
+        key=lambda item: (item.stat().st_mtime_ns, item.name),
+    )
+    return replies[-1] if replies else None
+
+
 def validate_ajan1_output(cwd):
-    """Ajan 1 CSV çıktısını doğrula ve devir bilgisini döndür."""
+    """Ajan 1 CSV çıktısını ve son toplama/teslim kapısı sonucunu doğrula."""
     csv_path = Path(cwd) / AJAN1_CSV
     if not csv_path.is_file():
         raise ACPError("Ajan 1 beklenen çıktı dosyasını (data/ajan1-cikti.csv) üretmedi.")
@@ -55,6 +82,22 @@ def validate_ajan1_output(cwd):
         raise ACPError("Ajan 1 çıktısı (data/ajan1-cikti.csv) UTF-8 CSV olarak okunamadı.") from None
     if not rows:
         raise ACPError("Ajan 1 çıktısı (data/ajan1-cikti.csv) hiç veri satırı içermiyor.")
+    rapor_path = _latest_ajan1_collection_report(cwd)
+    if rapor_path is not None:
+        try:
+            rapor = json.loads(rapor_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            rapor = None
+        if isinstance(rapor, dict):
+            teslim = rapor.get("teslim")
+            if "baslangic" in rapor and not isinstance(teslim, dict):
+                raise ACPError("Ajan 1 teslim kontrolü çalıştırılmadı veya rapora işlenmedi.")
+            if isinstance(teslim, dict):
+                sonuc = teslim.get("sonuc")
+                if sonuc is not None and sonuc != "gecti":
+                    sorunlar = [str(s) for s in teslim.get("sorunlar", [])[:3]]
+                    detay = "; ".join(sorunlar) if sorunlar else f"sonuc={sonuc}"
+                    raise ACPError(f"Ajan 1 teslim kapısı geçemedi ({detay}).")
     return {
         "yol": AJAN1_CSV.as_posix(),
         "md5": file_md5(csv_path),
@@ -97,7 +140,7 @@ def latest_run_trace(cwd, role):
     folder = Path(cwd) / "runs" / role
     if not folder.is_dir():
         return None
-    files = sorted(folder.glob("*.json"), key=lambda item: item.stat().st_mtime)
+    files = sorted(folder.glob("*.json"), key=lambda item: (item.stat().st_mtime_ns, item.name))
     if not files:
         return None
     return _relative_posix(files[-1], cwd)
@@ -105,6 +148,7 @@ def latest_run_trace(cwd, role):
 
 def build_prompt(role, gorev, ajan1_info=None, red_info=None):
     """Rol, ortak sözleşme ve varsa geri gönderme zarfına göre ACP promptu kur."""
+    python = _python_command()
     red_block = ""
     if red_info:
         alanlar_txt = ", ".join(red_info["sorunlu_alanlar"])
@@ -118,30 +162,40 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
         )
 
     if role == "ajan1":
+        if red_info:
+            toplama_komutu = (
+                f"1) Red zarfıyla yeniden toplama için `{python} -m src.ajan1.calistir --red {red_info['zarf_yolu']}` "
+                "(gerekirse seçili ürünler için `--urun <ÜRÜN> ...`)\n"
+            )
+        else:
+            toplama_komutu = (
+                f"1) Tam toplama için `{python} -m src.ajan1.calistir` (veya seçili/bayat ürünler için "
+                f"`{python} -m src.ajan1.calistir --urun <ÜRÜN> ...`)\n"
+            )
         return (
             f"Görev: {gorev}\n"
             "Rolün: Ajan 1 (Toplama).\n"
             "skills/ajan1-alma/SKILL.md, skills/ajan1-isleme/SKILL.md, skills/ajan1-teslim/SKILL.md "
             "ve docs/cagri-sozlesmesi.md kurallarına uy.\n"
             "Komutlar (göreceli yollarla repo kökünden çalıştır):\n"
-            "1) Tam toplama için `python3 -m src.ajan1.calistir` (veya yalnız red/bayat ürünler için "
-            "`python3 -m src.ajan1.calistir --urun <ÜRÜN> ...`)\n"
-            "2) Teslim kapısı için `python3 -m src.ajan1.teslim`\n"
+            f"{toplama_komutu}"
+            f"2) Teslim kapısı için `{python} -m src.ajan1.teslim`\n"
             "Beklenen çıktı: `data/ajan1-cikti.csv` (19 sütun) ve `runs/ajan1/` altında çalışma raporu."
             f"{red_block}"
         )
 
     if role == "ajan2":
+        red_flag = f" --red_zarfi {red_info['zarf_yolu']}" if red_info else ""
         return (
             f"Görev: {gorev}\n"
             "Rolün: Ajan 2 (Analiz).\n"
             "skills/ajan2-alma/SKILL.md, skills/ajan2-isleme/SKILL.md, skills/ajan2-teslim/SKILL.md "
             "ve docs/cagri-sozlesmesi.md kurallarına uy.\n"
             "Komut (repo kökünden çalıştır):\n"
-            "python3 src/ajan2_analiz.py --girdi data/ajan1-cikti.csv "
+            f"{python} src/ajan2_analiz.py --girdi data/ajan1-cikti.csv "
             "--urun_listesi data/urun-listesi-web.csv --siparisler data/siparisler-web.csv "
             "--cikti data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
-            "--fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2\n"
+            f"--fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2{red_flag}\n"
             "Beklenen çıktılar: Onayda `data/ajan2-cikti.json`, `data/ajan2-onerilen-fiyat.csv` ve "
             "`data/ajan2-zarf.json`; redde yalnız `data/ajan2-zarf.json` (`durum: red`, `hedef_ajan: ajan1`)."
             f"{red_block}"
@@ -158,7 +212,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
         "kayıtlarını kabul eder; bu dosya bayatsa veya eksikse denetim betiğinden önce canlı fiyatları "
         "kontrol edip `data/ajan3-canli-kontrol.csv` dosyasını güncelle.\n"
         "Komut (repo kökünden çalıştır):\n"
-        f"python3 src/ajan3_denetim.py --girdi data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
+        f"{python} src/ajan3_denetim.py --girdi data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
         f"--ajan1 data/ajan1-cikti.csv --ajan1_md5 {md5_val} "
         "--fiyat data/ajan2-onerilen-fiyat.csv --maliyet data/ajan3-maliyet-gercek-urunler.csv "
         "--canli_kontrol data/ajan3-canli-kontrol.csv --rapor data/ajan3-ara-rapor.json "
@@ -203,6 +257,7 @@ def _prepare_clean_outputs(cwd, role):
     elif role == "ajan3":
         (Path(cwd) / AJAN3_ZARF).unlink(missing_ok=True)
         (Path(cwd) / AJAN3_ARA_RAPOR).unlink(missing_ok=True)
+        (Path(cwd) / AJAN3_NIHAI_RAPOR).unlink(missing_ok=True)
 
 
 def run_chain(
@@ -236,6 +291,7 @@ def run_chain(
         "durum": "calisiyor",
         "adimlar": [],
         "son_zarf": None,
+        "son_red_yanit": None,
         "nihai_rapor_yolu": None,
         "ara_rapor_yolu": None,
         "hata": None,
@@ -285,7 +341,7 @@ def run_chain(
                     process = spawn_agent(role, config, cwd_path)
                 else:
                     process = subprocess.Popen(
-                        config["komut"],
+                        resolve_command(config["komut"]),
                         cwd=cwd_path,
                         env=local_login_environment(),
                         stdin=subprocess.PIPE,
@@ -330,6 +386,11 @@ def run_chain(
                 if role == "ajan1":
                     ajan1_info = validate_ajan1_output(cwd_path)
                     step_record["cikti"] = ajan1_info
+                    red_yanit_path = _latest_ajan1_red_reply(cwd_path)
+                    if red_yanit_path is not None:
+                        rel_yanit = _relative_posix(red_yanit_path, cwd_path)
+                        step_record["red_yanit"] = rel_yanit
+                        ozet["son_red_yanit"] = rel_yanit
                     ozet["adimlar"].append(step_record)
                     emit("ajan_tamamlandi", adim=step_no, rol=role, sonuc="tamam", md5=ajan1_info["md5"])
                     red_info = None
