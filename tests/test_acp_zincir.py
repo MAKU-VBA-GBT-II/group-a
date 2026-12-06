@@ -17,11 +17,17 @@ from src.acp_cekirdek import (
     ACPError,
     choose_permission,
     load_chain_config,
+    local_login_environment,
     stop_process,
     trace_command,
 )
 from src.acp_web import create_web_server
-from src.acp_zincir import run_chain
+from src.acp_zincir import (
+    _prepare_clean_outputs,
+    build_prompt,
+    run_chain,
+    validate_ajan1_output,
+)
 
 MOCK_AGENT = r"""
 import json
@@ -362,6 +368,178 @@ class ACPChainTests(unittest.TestCase):
             fake_proc.terminate.assert_called_once()
             client.closed.set()
             client.reader.join(timeout=1)
+
+    def test_10_ajan1_teslim_gate_blocks_failed_report(self):
+        (self.root / "data").mkdir(parents=True, exist_ok=True)
+        (self.root / "data" / "ajan1-cikti.csv").write_text(
+            "bizim_urun,kategori\nRuj,Kozmetik\n", encoding="utf-8"
+        )
+        runs_dir = self.root / "runs" / "ajan1"
+        runs_dir.mkdir(parents=True, exist_ok=True)
+        rapor = runs_dir / "2026-12-05T20-00-00+03-00.json"
+        rapor.write_text(json.dumps({
+            "teslim": {"sonuc": "dustu", "sorunlar": ["eksik ürün: Ruj"]},
+        }, ensure_ascii=False), encoding="utf-8")
+
+        with self.assertRaisesRegex(ACPError, "teslim kapısı geçemedi"):
+            validate_ajan1_output(self.root)
+
+        rapor.write_text(json.dumps({
+            "teslim": {"sonuc": "gecti", "sorunlar": []},
+        }, ensure_ascii=False), encoding="utf-8")
+        red_yanit = runs_dir / "2026-12-05T20-01-00+03-00-red-yanit.json"
+        red_yanit.write_text(json.dumps({
+            "teslim": {"sonuc": "dustu", "sorunlar": ["yok sayilmali"]},
+        }), encoding="utf-8")
+        info = validate_ajan1_output(self.root)
+        self.assertEqual(info["satir"], 1)
+
+    def test_11_red_prompts_include_red_cli_flags(self):
+        red1 = {
+            "kaynak_ajan": "ajan2",
+            "zarf_yolu": "runs/x/tur-2-red-ajan2-to-ajan1.json",
+            "gerekce": "72 saat kuralı düştü",
+            "sorunlu_alanlar": ["satir[2].cekilme_zamani"],
+        }
+        p1 = build_prompt("ajan1", "Görev", red_info=red1)
+        self.assertIn("--red runs/x/tur-2-red-ajan2-to-ajan1.json", p1)
+
+        red2 = {
+            "kaynak_ajan": "ajan3",
+            "zarf_yolu": "runs/x/tur-3-red-ajan3-to-ajan2.json",
+            "gerekce": "Fiyat farkı uyumsuz",
+            "sorunlu_alanlar": ["fiyat.satir[2].onerilen_fiyat_tl"],
+        }
+        p2 = build_prompt("ajan2", "Görev", red_info=red2)
+        self.assertIn("--red_zarfi runs/x/tur-3-red-ajan3-to-ajan2.json", p2)
+
+    def test_11a_prompts_use_platform_python_and_preserve_previous_ajan2_output(self):
+        for role in ("ajan1", "ajan2", "ajan3"):
+            prompt = build_prompt(role, "Görev")
+            expected = "python" if sys.platform.startswith("win") else "python3"
+            self.assertIn(expected, prompt)
+
+        data_dir = self.root / "data"
+        data_dir.mkdir()
+        previous_output = data_dir / "ajan2-cikti.json"
+        previous_output.write_text('{"onceki": true}', encoding="utf-8")
+        (data_dir / "ajan2-zarf.json").write_text("eski zarf", encoding="utf-8")
+
+        _prepare_clean_outputs(self.root, "ajan2")
+
+        self.assertTrue(previous_output.is_file())
+        self.assertFalse((data_dir / "ajan2-zarf.json").exists())
+
+    def test_12_web_ui_red_loop_no_deadlock_and_error_state(self):
+        cfg_path = self.root / "cfg.json"
+        cfg_path.write_text(json.dumps({
+            "ajan": "mock",
+            "zaman_asimi_saniye": 10,
+            "max_geri_gonderme": 2,
+            "rol_zaman_asimi_saniye": {"ajan1": 15, "ajan2": 15, "ajan3": 15},
+            "ajanlar": {"mock": {"komut": [sys.executable, "-c", "pass"]}},
+        }), encoding="utf-8")
+        server = create_web_server(cfg_path, self.root, port=0, spawn_agent=self.make_spawner("red_2_to_1"))
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            base = f"http://127.0.0.1:{port}"
+            req = urllib.request.Request(
+                f"{base}/api/start",
+                data=json.dumps({"gorev": "Web red testi", "ajan": "mock"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req) as resp:
+                self.assertEqual(resp.status, 202)
+
+            final_state = None
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline:
+                st = json.loads(urllib.request.urlopen(f"{base}/api/state").read().decode("utf-8"))
+                if st.get("durum") not in ("hazir", "calisiyor"):
+                    final_state = st
+                    break
+                time.sleep(0.05)
+
+            self.assertIsNotNone(final_state)
+            self.assertEqual(final_state["durum"], "onay")
+            self.assertEqual(final_state["ozet"]["geri_gonderme_sayisi"], 1)
+            self.assertEqual(final_state["nihai_rapor"], {"durum": "onay"})
+
+            # Cross-origin POST reddedilmeli
+            bad_req = urllib.request.Request(
+                f"{base}/api/start",
+                data=json.dumps({"gorev": "CSRF"}).encode("utf-8"),
+                headers={"Content-Type": "application/json", "Origin": "https://evil.example"},
+                method="POST",
+            )
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(bad_req)
+            self.assertEqual(ctx.exception.code, 403)
+        finally:
+            server.stop_event.set()
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+
+    def test_13_permission_wait_extends_deadline_and_bash_timeout(self):
+        env = local_login_environment()
+        self.assertEqual(env["BASH_DEFAULT_TIMEOUT_MS"], "600000")
+        self.assertEqual(env["BASH_MAX_TIMEOUT_MS"], "600000")
+
+        agent_code = """
+import json, sys, time
+assert json.loads(sys.stdin.readline())["method"] == "initialize"
+print(json.dumps({"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": 1}}), flush=True)
+assert json.loads(sys.stdin.readline())["method"] == "session/new"
+print(json.dumps({"jsonrpc": "2.0", "id": 2, "result": {"sessionId": "s1"}}), flush=True)
+p = json.loads(sys.stdin.readline())
+print(json.dumps({"jsonrpc": "2.0", "method": "session/update", "params": {
+    "sessionId": "s1",
+    "update": {"sessionUpdate": "tool_call", "toolCallId": "t1", "kind": "execute", "rawInput": {"command": "python3 src/ajan1/calistir.py"}}
+}}), flush=True)
+print(json.dumps({"jsonrpc": "2.0", "id": 9, "method": "session/request_permission", "params": {
+    "sessionId": "s1",
+    "toolCall": {"toolCallId": "t1"},
+    "options": [{"kind": "allow_once", "optionId": "ok"}]
+}}), flush=True)
+reply = json.loads(sys.stdin.readline())
+assert reply["result"]["outcome"] == {"outcome": "selected", "optionId": "ok"}
+time.sleep(0.25)
+print(json.dumps({"jsonrpc": "2.0", "id": p["id"], "result": {"stopReason": "end_turn"}}), flush=True)
+"""
+        proc = subprocess.Popen(
+            [sys.executable, "-u", "-c", agent_code],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        )
+        seen_tools = []
+
+        def slow_perm(tool, options, timeout):
+            seen_tools.append(tool)
+            time.sleep(0.35)
+            return "ok"
+
+        client = ACPClient(proc, 0.4, lambda *a, **k: None, permission=slow_perm, stream_stdout=False)
+        try:
+            self.assertEqual(client.run(self.root, "test"), "end_turn")
+            self.assertEqual(seen_tools[0]["rawInput"]["command"], "python3 src/ajan1/calistir.py")
+        finally:
+            client.close()
+
+    def test_14_ajan1_missing_teslim_on_real_report_blocked(self):
+        (self.root / "data").mkdir(parents=True, exist_ok=True)
+        (self.root / "data" / "ajan1-cikti.csv").write_text(
+            "bizim_urun,kategori\nRuj,Kozmetik\n", encoding="utf-8"
+        )
+        runs_dir = self.root / "runs" / "ajan1"
+        runs_dir.mkdir(parents=True, exist_ok=True)
+        rapor = runs_dir / "2026-12-06T04-00-00+03-00.json"
+        rapor.write_text(json.dumps({"baslangic": "2026-12-06T04:00:00+03:00"}), encoding="utf-8")
+
+        with self.assertRaisesRegex(ACPError, "teslim kontrolü çalıştırılmadı"):
+            validate_ajan1_output(self.root)
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ import queue
 import re
 import select
 import shlex
+import shutil
 import signal
 import subprocess
 import sys
@@ -224,7 +225,7 @@ class ACPClient:
             if not isinstance(message, dict) or message.get("jsonrpc") != "2.0":
                 raise ACPError("Geçersiz JSON-RPC 2.0 iletisi.")
             if "method" in message:
-                self.handle_agent(message, deadline)
+                deadline = self.handle_agent(message, deadline)
                 continue
             if type(message.get("id")) is not int or message["id"] != request_id:
                 raise ACPError("ACP yanıt kimliği beklenen istekle eşleşmiyor.")
@@ -247,35 +248,54 @@ class ACPClient:
         if "id" in message:
             if method != "session/request_permission":
                 self.send(deadline, id=message["id"], error={"code": -32601, "message": "Method not found"})
-                return
+                return deadline
             if not self.session or params.get("sessionId") != self.session:
                 self.send(deadline, id=message["id"], error={"code": -32602, "message": "Invalid session"})
-                return
-            self.handle_permission(message["id"], params, deadline)
+                return deadline
+            return self.handle_permission(message["id"], params, deadline)
         elif method == "session/update" and self.session and params.get("sessionId") == self.session:
             update = params.get("update")
             if not isinstance(update, dict):
                 raise ACPError("Geçersiz oturum güncellemesi.")
             self.show_update(update)
+        return deadline
 
     def handle_permission(self, request_id, params, deadline):
         tool, offered = params.get("toolCall"), params.get("options")
         if not isinstance(tool, dict) or not isinstance(offered, list):
             self.send(deadline, id=request_id, error={"code": -32602, "message": "Invalid permission request"})
-            return
+            return deadline
         options = [
             item for item in offered
             if isinstance(item, dict) and item.get("kind") in PERMISSION_KINDS
             and isinstance(item.get("optionId"), str)
         ]
-        self.record("izin_istendi", **trace_input(tool))
-        selected = self.permission(tool, options, deadline - time.monotonic()) if options else None
+        display_tool = dict(tool)
+        tid = tool.get("toolCallId")
+        if isinstance(tid, str) and tid in self.tools:
+            cached = self.tools[tid]
+            raw = display_tool.get("rawInput")
+            if not isinstance(raw, dict) or not raw:
+                fallback_raw = {}
+                if "komut" in cached:
+                    fallback_raw["command"] = cached["komut"]
+                if "url" in cached:
+                    fallback_raw["url"] = cached["url"]
+                if fallback_raw:
+                    display_tool["rawInput"] = fallback_raw
+            if not display_tool.get("title") and cached.get("tur"):
+                display_tool["title"] = cached["tur"]
+        self.record("izin_istendi", **trace_input(display_tool))
+        wait_start = time.monotonic()
+        selected = self.permission(display_tool, options, max(1.0, deadline - wait_start)) if options else None
+        deadline += max(0.0, time.monotonic() - wait_start)
         decision = next((option for option in options if option["optionId"] == selected), None)
         outcome = {"outcome": "cancelled"}
         if decision:
             outcome = {"outcome": "selected", "optionId": decision["optionId"]}
-        self.send(deadline, id=request_id, result={"outcome": outcome})
+        self.send(max(deadline, time.monotonic() + 5), id=request_id, result={"outcome": outcome})
         self.record("izin_yaniti", karar=decision["kind"] if decision else "cancelled")
+        return deadline
 
     def show_update(self, update):
         update_type = update.get("sessionUpdate")
@@ -407,7 +427,18 @@ def local_login_environment():
         "GEMINI_API_KEY", "GOOGLE_API_KEY", "MISTRAL_API_KEY", "CLAUDECODE",
         "CLAUDE_CODE_SESSION_ACCESS_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN",
     }
-    return {key: value for key, value in os.environ.items() if key not in blocked}
+    env = {key: value for key, value in os.environ.items() if key not in blocked}
+    env.setdefault("BASH_DEFAULT_TIMEOUT_MS", "600000")
+    env.setdefault("BASH_MAX_TIMEOUT_MS", "600000")
+    return env
+
+
+def resolve_command(command):
+    """Windows .cmd/.exe dâhil komut yürütülebilirini PATH üzerinden çözümle."""
+    resolved = shutil.which(command[0]) if command else None
+    if resolved:
+        return [resolved, *command[1:]]
+    return list(command)
 
 
 def popen_session_kwargs():
@@ -422,7 +453,8 @@ def stop_process(process):
         try:
             os.killpg(process.pid, signal.SIGTERM)
         except (ProcessLookupError, AttributeError):
-            pass
+            if getattr(process, "poll", lambda: 0)() is None:
+                process.terminate()
         except PermissionError:
             # macOS, çıkmış fakat henüz beklenmemiş grup liderinde EPERM döndürebilir.
             process.terminate()
@@ -498,7 +530,7 @@ def main():
             record("baslangic", gorev="satir_sayimi_demo" if args.demo else "kullanici_gorevi")
             try:
                 process = subprocess.Popen(
-                    command, cwd=args.cwd.resolve(), env=local_login_environment(),
+                    resolve_command(command), cwd=args.cwd.resolve(), env=local_login_environment(),
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                     **popen_session_kwargs(),
                 )
