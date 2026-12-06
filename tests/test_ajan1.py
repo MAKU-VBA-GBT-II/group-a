@@ -361,5 +361,250 @@ class _Ctx:
         return False
 
 
+
+class RedDongusu(unittest.TestCase):
+    """#142: Ajan 2 / Ajan 3 red zarfına göre yeniden toplama ve red yanıt raporu."""
+
+    def setUp(self):
+        import json, tempfile
+        from src.ajan1 import red
+        self.red = red
+        self.gecici = Path(tempfile.mkdtemp())
+        self.satirlar = [
+            {"bizim_urun": "Şampuan", "urun_url": "https://www.gratis.com/a-p-1", "liste_fiyati": "239.00",
+             "cekilme_zamani": "2026-12-02T19:02:29+03:00"},
+            {"bizim_urun": "Ruj", "urun_url": "https://www.gratis.com/b-p-2", "liste_fiyati": "399.00",
+             "cekilme_zamani": "2026-12-02T19:02:29+03:00"},
+            {"bizim_urun": "Parfüm", "urun_url": "https://www.gratis.com/c-p-3", "liste_fiyati": "899.00",
+             "cekilme_zamani": "2026-12-02T19:02:29+03:00"},
+        ]
+        self.bilinen = {"Şampuan", "Ruj", "Parfüm", "Nemlendirici", "Güneş Kremi", "Masa Lambası"}
+        self.json = json
+
+    def zarf(self, alanlar, ad="tur-1-red-ajan3-to-ajan1.json", **ek):
+        yol = self.gecici / ad
+        yol.write_text(self.json.dumps({"durum": "red", "hedef_ajan": "ajan1", "gerekce": "test",
+                                        "sorunlu_alanlar": alanlar, **ek}), encoding="utf-8")
+        return yol
+
+    def test_ajan1e_gitmeyen_ya_da_bos_zarf_reddedilir(self):
+        yol = self.gecici / "z.json"
+        yol.write_text(self.json.dumps({"durum": "red", "hedef_ajan": "ajan2", "gerekce": "x",
+                                        "sorunlu_alanlar": ["a"]}), encoding="utf-8")
+        with self.assertRaises(self.red.GecersizZarf):
+            self.red.zarf_oku(yol)
+        with self.assertRaises(self.red.GecersizZarf):
+            self.red.zarf_oku(self.zarf([]))
+
+    def test_plan_satirlari_urune_baglar(self):
+        z = self.red.zarf_oku(self.zarf(["satir[2].cekilme_zamani", "satir[4].liste_fiyati",
+                                         "urunler[0].kaynaklar", "satir[9].liste_fiyati"]))
+        plan = self.red.plan_cikar(z, self.satirlar, self.bilinen)
+        self.assertEqual((plan["tam"], plan["urunler"]), (False, {"Şampuan", "Parfüm"}))
+        self.assertEqual([a["karar"] for a in plan["alanlar"]],
+                         ["yeniden_toplama", "yeniden_toplama", "ajan1_disi", "ele_alinamadi"])
+
+    def test_dosya_sorunu_tam_toplama_ister(self):
+        plan = self.red.plan_cikar(self.red.zarf_oku(self.zarf(["ajan1_csv.md5"])), self.satirlar, self.bilinen)
+        self.assertTrue(plan["tam"])
+
+    def test_yanit_degismeyen_fiyati_kaynak_ajana_iletir(self):
+        # Ajan 3: "sayfa 249 TL, tabloda 239 TL"; yeniden toplamada fiyat yine 239 TL çıkarsa
+        # sorun Ajan 1 verisinde değil, canlı kontrol kaydındadır.
+        yol = self.zarf(["satir[2].liste_fiyati", "satir[3].cekilme_zamani"])
+        z = self.red.zarf_oku(yol)
+        plan = self.red.plan_cikar(z, self.satirlar, self.bilinen)
+        yeni = [dict(self.satirlar[0], cekilme_zamani="2026-12-05T19:10:00+03:00"),
+                dict(self.satirlar[1], cekilme_zamani="2026-12-05T19:10:00+03:00")]
+        toplama = {"kategori": {"Gratis/Şampuan": {"site_kategorisi": "Şampuanlar"},
+                                "Gratis/Ruj": {"site_kategorisi": "Ruj"}}, "basarisiz": []}
+        y = self.red.yanit_raporu(z, yol, plan, yeni, toplama)
+        self.assertEqual([a["sonuc"] for a in y["alanlar"]], ["degismedi", "duzeltildi"])
+        self.assertEqual((y["kaynak_ajan"], y["iletilmesi_onerilen"]), ("ajan3", ["ajan3"]))
+
+    def test_yanit_degisen_fiyat_ve_kaybolan_urun(self):
+        yol = self.zarf(["satir[2].liste_fiyati", "satir[4].urun_url"], ad="tur-1-red-ajan2-to-ajan1.json")
+        z = self.red.zarf_oku(yol)
+        plan = self.red.plan_cikar(z, self.satirlar, self.bilinen)
+        yeni = [dict(self.satirlar[0], liste_fiyati="249.00")]   # Parfüm sayfadan kalktı
+        toplama = {"kategori": {"Gratis/Şampuan": {"site_kategorisi": "x"},
+                                "Gratis/Parfüm": {"site_kategorisi": "y"}}, "basarisiz": []}
+        y = self.red.yanit_raporu(z, yol, plan, yeni, toplama)
+        self.assertEqual([a["sonuc"] for a in y["alanlar"]], ["duzeltildi", "satir_cikti"])
+        self.assertEqual(y["iletilmesi_onerilen"], [])
+
+    def test_toplanamayan_urun_ve_cikis_kodu(self):
+        yol = self.zarf(["satir[3].cekilme_zamani"])
+        z = self.red.zarf_oku(yol)
+        plan = self.red.plan_cikar(z, self.satirlar, self.bilinen)
+        y = self.red.yanit_raporu(z, yol, plan, [], {"kategori": {}, "basarisiz": [{"urun": "Ruj"}]})
+        self.assertEqual(y["alanlar"][0]["sonuc"], "toplanamadi")
+        eski = calistir.RAPOR_KLASORU
+        calistir.RAPOR_KLASORU = self.gecici
+        try:
+            self.assertEqual(calistir._red_yanit_yaz(y, "2026-12-05T19:10:00+03:00"), 2)
+            y["ozet"] = {"duzeltildi": 1}
+            self.assertEqual(calistir._red_yanit_yaz(y, "2026-12-05T19:11:00+03:00"), 0)
+        finally:
+            calistir.RAPOR_KLASORU = eski
+        self.assertTrue((self.gecici / "2026-12-05T19-10-00+03-00-red-yanit.json").exists())
+
+    def test_ajan1in_duzeltemeyecegi_zarf_toplama_yapmaz(self):
+        # Yalnız Ajan 2 çıktısına ait alanlar: toplama yok, yanıt "iletilmeli" der, çıkış 2.
+        yol = self.zarf(["urunler[0].kaynaklar"], ad="tur-1-red-ajan3-to-ajan1.json")
+        eski = calistir.RAPOR_KLASORU
+        calistir.RAPOR_KLASORU = self.gecici
+        try:
+            self.assertEqual(calistir.main(["--red", str(yol)]), 2)
+        finally:
+            calistir.RAPOR_KLASORU = eski
+        yanit = self.json.loads(next(self.gecici.glob("*-red-yanit.json")).read_text(encoding="utf-8"))
+        self.assertEqual(yanit["iletilmesi_onerilen"], ["ajan3"])
+
+
+def _sahte_tarayici(robots_durumu):
+    """Ağa çıkmadan calistir.main'i koşturmak için: robots.txt isteği verilen durumla döner,
+    böylece hiçbir sayfa açılmaz ve her ürün 'başarısız' yazılır."""
+    import types
+    yanit = types.SimpleNamespace(status=robots_durumu, text=lambda: "")
+    baglam = types.SimpleNamespace(request=types.SimpleNamespace(get=lambda u: yanit), new_page=lambda: None)
+    tarayici = types.SimpleNamespace(new_context=lambda **k: baglam, close=lambda: None)
+    pw = types.ModuleType("playwright.sync_api")
+    pw.sync_playwright = lambda: _Ctx(tarayici)
+    return pw
+
+
+class AlininIncelemesi(unittest.TestCase):
+    """Ali'nin #150 incelemesindeki 3 bulgu ve 2 not; bozuk satır için C kuralı."""
+
+    def setUp(self):
+        import json, tempfile
+        from src.ajan1 import red
+        self.red, self.json = red, json
+        self.tmp = Path(tempfile.mkdtemp())
+        self.bilinen = {"Şampuan", "Ruj", "Parfüm", "Nemlendirici", "Güneş Kremi", "Masa Lambası"}
+        self.tanim = {"Şampuan": {"dahil": ["şampuan"], "haric": ["kuru şampuan"]},
+                      "Ruj": {"dahil": ["ruj", "lipstick"], "haric": ["lip balm"]},
+                      "Masa Lambası": {"dahil": ["masa lambası"], "haric": []}}
+        self.siteler = {"gratis.com": {"Şampuan", "Ruj", "Parfüm", "Nemlendirici", "Güneş Kremi"},
+                        "ikea.com.tr": {"Masa Lambası"}}
+        s = lambda u, url, f: {k: "" for k in ortak.SUTUNLAR} | {"bizim_urun": u, "urun_url": url, "liste_fiyati": f}
+        self.satirlar = [
+            s("Şampuan", "https://www.gratis.com/kadin-unisex-sampuan/hask-keratin-sampuan-355-ml-p-10019034", "269.00"),
+            s("Ruj", "https://www.gratis.com/makyaj/x-likit-ruj-p-20000001", "390.00"),
+        ]
+
+    def zarf(self, alanlar):
+        yol = self.tmp / "tur-1-red-ajan2-to-ajan1.json"
+        yol.write_text(self.json.dumps({"durum": "red", "hedef_ajan": "ajan1", "gerekce": "test",
+                                        "sorunlu_alanlar": alanlar}), encoding="utf-8")
+        return self.red.zarf_oku(yol), yol
+
+    def bozuk(self, url_degeri, fazla=("TL",)):
+        # Ürün adındaki tırnaksız virgül sütunları bir sağa kaydırmış satır (csv.DictReader biçimi)
+        satir = {k: "" for k in ortak.SUTUNLAR}
+        satir.update(bizim_urun="Maybelline", kategori="Superstay", rakip_urun_adi="Ruj", rakip_site="x",
+                     urun_url="Gratis", bulma_yolu=url_degeri)
+        satir[None] = list(fazla)
+        return satir
+
+    def plan(self, satirlar, alanlar):
+        z, _ = self.zarf(alanlar)
+        return self.red.plan_cikar(z, satirlar, self.bilinen, self.tanim, self.siteler)
+
+    # 1. bulgu
+    def test_son_rapor_red_yanitini_almaz(self):
+        eski = teslim.RAPORLAR
+        teslim.RAPORLAR = self.tmp
+        try:
+            (self.tmp / "2026-12-06T10-00-00+03-00.json").write_text("{}", encoding="utf-8")
+            (self.tmp / "2026-12-06T10-00-00+03-00-red-yanit.json").write_text("{}", encoding="utf-8")
+            self.assertEqual(teslim.son_rapor().name, "2026-12-06T10-00-00+03-00.json")
+        finally:
+            teslim.RAPORLAR = eski
+
+    # 2. bulgu + C kuralı
+    def test_ciplak_satir_urun_numarasindan_bulunur(self):
+        satirlar = self.satirlar + [self.bozuk("https://www.gratis.com/baska-slug-p-10019034?x=1")]
+        p = self.plan(satirlar, ["satir[4]"])
+        self.assertEqual((p["tam"], p["urunler"]), (False, {"Şampuan"}))
+        self.assertIn("ürün numarası", p["alanlar"][0]["neden"])
+
+    def test_ciplak_satir_tek_urunlu_siteden_bulunur(self):
+        p = self.plan(self.satirlar + [self.bozuk("https://www.ikea.com.tr/urun/fado-abajur-80096372")], ["satir[4]"])
+        self.assertEqual(p["urunler"], {"Masa Lambası"})
+
+    def test_ciplak_satir_adresteki_addan_bulunur(self):
+        p = self.plan(self.satirlar + [self.bozuk("https://www.gratis.com/makyaj/loreal-mat-ruj-p-30000003")],
+                      ["satir[4]"])
+        self.assertEqual((p["tam"], p["urunler"]), (False, {"Ruj"}))
+        self.assertIn("ürün adı", p["alanlar"][0]["neden"])
+
+    def test_ciplak_satir_adres_yoksa_hepsi_toplanir_fiyat_yalniz_ipucu(self):
+        satir = self.bozuk("adres yok", fazla=("399.00",))
+        p = self.plan(self.satirlar + [satir], ["satir[4]"])
+        self.assertTrue(p["tam"])
+        self.assertEqual(p["alanlar"][0]["karar"], "tam_toplama")
+        self.assertEqual(p["alanlar"][0]["fiyat_ipucu"]["araligina_dusen_urunler"], [])  # 399 hiçbir aralıkta değil
+
+    def test_bozuk_satir_yanitta_duzeltildi_ya_da_satir_cikti(self):
+        satirlar = self.satirlar + [self.bozuk("https://www.gratis.com/a-p-10019034")]
+        z, yol = self.zarf(["satir[4]"])
+        p = self.red.plan_cikar(z, satirlar, self.bilinen, self.tanim, self.siteler)
+        toplama = {"kategori": {"Gratis/Şampuan": {"site_kategorisi": "Şampuanlar"}}, "basarisiz": []}
+        yeni = [dict(self.satirlar[0], urun_url="https://www.gratis.com/a-p-10019034")]
+        self.assertEqual(self.red.yanit_raporu(z, yol, p, yeni, toplama)["alanlar"][0]["sonuc"], "duzeltildi")
+        self.assertEqual(self.red.yanit_raporu(z, yol, p, [], toplama)["alanlar"][0]["sonuc"], "satir_cikti")
+
+    def test_kismi_toplamada_bozuk_satir_korunmaz(self):
+        okunan = self.satirlar + [self.bozuk("x")]
+        eski, bozuk = calistir.korunan_satirlar(okunan, {"Ruj"})
+        self.assertEqual(([r["bizim_urun"] for r in eski], bozuk), (["Şampuan"], [4]))
+
+    # 3. bulgu
+    def test_ham_fiyat_metni_virgullu_okunur(self):
+        self.assertEqual(self.red._sayi("239,00 TL"), self.red._sayi("239.00"))
+        self.assertEqual(self.red._sayi("₺1.299,90"), self.red._sayi("1299.90"))
+        self.assertEqual(self.red._sayi("5.999₺"), self.red._sayi("5999.00"))
+        self.assertIsNone(self.red._sayi(""))
+
+    def test_ham_fiyat_metni_ayniysa_degismedi(self):
+        satirlar = [dict(self.satirlar[0], ham_fiyat_metni="269,00 TL")]
+        z, yol = self.zarf(["satir[2].ham_fiyat_metni"])
+        p = self.red.plan_cikar(z, satirlar, self.bilinen)
+        yeni = [dict(satirlar[0], ham_fiyat_metni="269,00 TL")]
+        y = self.red.yanit_raporu(z, yol, p, yeni, {"kategori": {"Gratis/Şampuan": {"site_kategorisi": "x"}},
+                                                     "basarisiz": []})
+        self.assertEqual(y["alanlar"][0]["sonuc"], "degismedi")
+
+    # notlar: repo dışı rapor yolu, tam toplamada --urun kısıtının kalkması
+    def test_repo_disi_rapor_yolu_cokmez(self):
+        eski = calistir.RAPOR_KLASORU
+        calistir.RAPOR_KLASORU = self.tmp
+        try:
+            rapor = self.tmp / "toplama.json"
+            rapor.write_text("{}", encoding="utf-8")
+            y = {"ozet": {"duzeltildi": 1}, "sorunlu_alan_sayisi": 1, "iletilmesi_onerilen": []}
+            self.assertEqual(calistir._red_yanit_yaz(y, "2026-12-06T10:00:00+03:00", rapor), 0)
+            self.assertEqual(y["toplama_raporu"], str(rapor))
+        finally:
+            calistir.RAPOR_KLASORU = eski
+
+    def test_tam_toplamada_urun_kisiti_kalkar(self):
+        _, yol = self.zarf(["ajan1_csv.md5"])
+        eski = calistir.CIKTI, calistir.RAPOR_KLASORU
+        calistir.CIKTI, calistir.RAPOR_KLASORU = self.tmp / "c.csv", self.tmp / "r"
+        sys.modules["playwright.sync_api"] = _sahte_tarayici(403)
+        try:
+            self.assertEqual(calistir.main(["--urun", "Ruj", "--red", str(yol)]), 2)
+        finally:
+            calistir.CIKTI, calistir.RAPOR_KLASORU = eski
+            sys.modules.pop("playwright.sync_api", None)
+        rapor = next(r for r in (self.tmp / "r").glob("*.json") if not r.name.endswith("-red-yanit.json"))
+        veri = self.json.loads(rapor.read_text(encoding="utf-8"))
+        self.assertNotIn("kismi_toplama", veri)
+        self.assertEqual({b["urun"] for b in veri["basarisiz"]}, self.bilinen)
+
+
 if __name__ == "__main__":
     unittest.main()

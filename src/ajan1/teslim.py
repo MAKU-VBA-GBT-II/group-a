@@ -101,7 +101,9 @@ def ajan1_kontrolleri(satirlar, referans):
 
 
 def son_rapor():
-    raporlar = sorted(RAPORLAR.glob("*.json"))
+    """En son toplama raporu. Red yanıt raporları (<zaman>-red-yanit.json) toplama raporu
+    değildir; teslim bölümü onlara yazılmaz (Ali'nin #150 incelemesi, 1. bulgu)."""
+    raporlar = sorted(r for r in RAPORLAR.glob("*.json") if not r.name.endswith("-red-yanit.json"))
     return raporlar[-1] if raporlar else None
 
 
