@@ -476,8 +476,13 @@ def onceki_tur(cikti_yolu, fiyat_yolu):
     """Bir önceki turun çıktısı: (ürün → eylem, düzeltilmiş ürünler, fiyat satırı no → ürün).
 
     Fiyat satır numarası Ajan 3'ün saydığı gibidir: başlık 1, ilk veri satırı 2.
+    Çekirdek `--cikti` dosyasını Ajan 2 adımından önce silebilir; bu durumda önceki eylem fiyat
+    dosyasının kaynak metninden okunur (`rakip_medyan_fiyati` → kampanya_test_et, `liste_fiyati` →
+    fiyati_koru) ve liste fiyatıyla yazılmış her ürün "düzeltilmiş" sayılır. Yeni analiz aynı
+    girdiyle aynı sonucu ürettiği için doğal fiyati_koru ürünü bundan etkilenmez
+    (duzeltmeyi_uygula yalnız kampanya_test_et önerisini liste fiyatına çevirir).
     """
-    eylemler, duzeltilmis, satir_urun = {}, set(), {}
+    eylemler, duzeltilmis, satir_urun, csv_eylem = {}, set(), {}, {}
     try:
         for u in json.loads(Path(cikti_yolu).read_text(encoding="utf-8"))["urunler"]:
             eylemler[u["urun"]] = u["oneri"]["eylem"]
@@ -487,9 +492,19 @@ def onceki_tur(cikti_yolu, fiyat_yolu):
         pass
     try:
         _, satirlar = csv_oku(fiyat_yolu)
-        satir_urun = {no: s.get("urun") for no, s in enumerate(satirlar, 2)}
+        for no, satir in enumerate(satirlar, 2):
+            ad, kaynak = satir.get("urun"), str(satir.get("kaynak", ""))
+            satir_urun[no] = ad
+            if kaynak.endswith("; rakip_medyan_fiyati"):
+                csv_eylem[ad] = "kampanya_test_et"
+            elif kaynak.endswith("; liste_fiyati"):
+                csv_eylem[ad] = "fiyati_koru"
     except (OSError, UnicodeDecodeError, csv.Error):
         pass
+    for ad, eylem in csv_eylem.items():
+        eylemler.setdefault(ad, eylem)
+        if eylem == "fiyati_koru":
+            duzeltilmis.add(ad)
     return eylemler, duzeltilmis, satir_urun
 
 
@@ -643,6 +658,9 @@ class _Ayristirici(argparse.ArgumentParser):
 
 
 def main(argv=None):
+    for akis in (sys.stdout, sys.stderr):  # Windows konsolunda → ve Türkçe harfler çökmesin (#158)
+        if hasattr(akis, "reconfigure"):
+            akis.reconfigure(encoding="utf-8")
     p = _Ayristirici(description=__doc__.split("\n\n")[0],
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--girdi", required=True, help="Ajan 1'in 19 sütunlu rakip CSV'si")
