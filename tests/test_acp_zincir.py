@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -18,6 +19,7 @@ from src.acp_cekirdek import (
     choose_permission,
     load_chain_config,
     local_login_environment,
+    popen_session_kwargs,
     stop_process,
     trace_command,
 )
@@ -33,6 +35,10 @@ MOCK_AGENT = r"""
 import json
 from pathlib import Path
 import sys
+
+for _stream in (sys.stdin, sys.stdout):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8")
 
 role = sys.argv[1]
 scenario = sys.argv[2]
@@ -153,13 +159,18 @@ class ACPChainTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def make_spawner(self, scenario):
+    def make_spawner(self, scenario, extra_env=None):
         def spawn(role, _config, cwd):
+            env = None
+            if extra_env:
+                env = dict(os.environ)
+                env.update(extra_env)
             return subprocess.Popen(
                 [sys.executable, "-u", "-c", MOCK_AGENT, role, scenario, str(self.state_file), str(cwd)],
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
-                start_new_session=True,
+                env=env,
+                **popen_session_kwargs(),
             )
         return spawn
 
@@ -430,6 +441,20 @@ class ACPChainTests(unittest.TestCase):
         self.assertTrue(previous_output.is_file())
         self.assertFalse((data_dir / "ajan2-zarf.json").exists())
 
+    def test_11b_cp1252_mock_agent_utf8(self):
+        # Windows cp1252 alt süreç konsolu benzetimi: Türkçe karakterler ve → bozulmamalı (#158).
+        ozet = run_chain(
+            cwd=self.root,
+            config=self.config,
+            gorev="Görev: Türkçe → UTF-8 testi",
+            stream_stdout=False,
+            spawn_agent=self.make_spawner("red_2_to_1", extra_env={"PYTHONIOENCODING": "cp1252"}),
+        )
+        self.assertEqual(ozet["durum"], "onay")
+        prompts_1 = json.loads((self.root / "prompts_ajan1.json").read_text(encoding="utf-8"))
+        self.assertIn("Görev: Türkçe → UTF-8 testi", prompts_1[1])
+        self.assertIn("72 saat kuralı düştü", prompts_1[1])
+
     def test_12_web_ui_red_loop_no_deadlock_and_error_state(self):
         cfg_path = self.root / "cfg.json"
         cfg_path.write_text(json.dumps({
@@ -491,6 +516,9 @@ class ACPChainTests(unittest.TestCase):
 
         agent_code = """
 import json, sys, time
+for _s in (sys.stdin, sys.stdout):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8")
 assert json.loads(sys.stdin.readline())["method"] == "initialize"
 print(json.dumps({"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": 1}}), flush=True)
 assert json.loads(sys.stdin.readline())["method"] == "session/new"
@@ -512,7 +540,7 @@ print(json.dumps({"jsonrpc": "2.0", "id": p["id"], "result": {"stopReason": "end
 """
         proc = subprocess.Popen(
             [sys.executable, "-u", "-c", agent_code],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, **popen_session_kwargs(),
         )
         seen_tools = []
 
