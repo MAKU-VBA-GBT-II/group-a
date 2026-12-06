@@ -246,10 +246,12 @@ def _copy_if_exists(src_path, dst_path):
     return False
 
 
-def _prepare_clean_outputs(cwd, role):
+def _prepare_clean_outputs(cwd, role, red_info=None):
     if role == "ajan2":
         (Path(cwd) / AJAN2_ZARF).unlink(missing_ok=True)
-        (Path(cwd) / AJAN2_JSON).unlink(missing_ok=True)
+        # Ajan 3 -> Ajan 2 reddinde onceki turun karari/fiyati data/ajan2-cikti.json'dan okunur.
+        if not (red_info and red_info.get("kaynak_ajan") == "ajan3"):
+            (Path(cwd) / AJAN2_JSON).unlink(missing_ok=True)
     elif role == "ajan3":
         (Path(cwd) / AJAN3_ZARF).unlink(missing_ok=True)
         (Path(cwd) / AJAN3_ARA_RAPOR).unlink(missing_ok=True)
@@ -321,7 +323,7 @@ def run_chain(
             while True:
                 step_no += 1
                 timeout = role_timeouts[role]
-                _prepare_clean_outputs(cwd_path, role)
+                _prepare_clean_outputs(cwd_path, role, red_info=red_info)
                 if role == "ajan3" and ajan1_info is None:
                     ajan1_info = validate_ajan1_output(cwd_path)
 

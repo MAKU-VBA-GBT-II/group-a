@@ -70,6 +70,15 @@ if scenario == "web_permission" and role == "ajan1":
     assert perm_reply["result"]["outcome"] == {"outcome": "selected", "optionId": "allow_1"}
 
 data_dir = cwd / "data"
+if role == "ajan2":
+    pre_log = state_file.parent / "ajan2_pre_state.json"
+    pre_items = json.loads(pre_log.read_text(encoding="utf-8")) if pre_log.exists() else []
+    pre_items.append({
+        "turn": turn,
+        "cikti_exists": (data_dir / "ajan2-cikti.json").is_file(),
+        "zarf_exists": (data_dir / "ajan2-zarf.json").is_file(),
+    })
+    pre_log.write_text(json.dumps(pre_items), encoding="utf-8")
 data_dir.mkdir(parents=True, exist_ok=True)
 (cwd / "runs" / role).mkdir(parents=True, exist_ok=True)
 (cwd / "runs" / role / f"iz-{turn}.json").write_text("{}", encoding="utf-8")
@@ -518,6 +527,29 @@ print(json.dumps({"jsonrpc": "2.0", "id": p["id"], "result": {"stopReason": "end
 
         with self.assertRaisesRegex(ACPError, "teslim kontrolü çalıştırılmadı"):
             validate_ajan1_output(self.root)
+
+    def test_15_ajan3_to_ajan2_red_preserves_ajan2_cikti_json(self):
+        data_dir = self.root / "data"
+        data_dir.mkdir(parents=True, exist_ok=True)
+        (data_dir / "ajan2-cikti.json").write_text('{"bayat": true}\n', encoding="utf-8")
+        (data_dir / "ajan2-zarf.json").write_text('{"durum": "onay"}\n', encoding="utf-8")
+
+        ozet = run_chain(
+            cwd=self.root,
+            config=self.config,
+            gorev="Ajan 3 reddi sonrası önceki cikti.json korunmalı",
+            stream_stdout=False,
+            spawn_agent=self.make_spawner("red_3_to_2"),
+        )
+        self.assertEqual(ozet["durum"], "onay")
+        pre_items = json.loads((self.root / "ajan2_pre_state.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            pre_items,
+            [
+                {"turn": 1, "cikti_exists": False, "zarf_exists": False},
+                {"turn": 2, "cikti_exists": True, "zarf_exists": False},
+            ],
+        )
 
 
 if __name__ == "__main__":
