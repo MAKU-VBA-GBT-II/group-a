@@ -1,0 +1,6 @@
+{
+  "durum": "onay",
+  "hedef_ajan": "ajan3",
+  "gerekce": "487 rakip satırı alındı, 6 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (5 ürün).",
+  "sorunlu_alanlar": []
+}

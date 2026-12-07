@@ -1,0 +1,4853 @@
+{
+  "tur": "red_yanit",
+  "zarf": "runs/20261207-174045-zincir/tur-2-red-ajan2-to-ajan1.json",
+  "kaynak_ajan": "ajan2",
+  "gelen_gerekce": "483 satırda çekilme zamanı geçersiz, gelecekte ya da referans zamanından (2026-12-07T20:41:21+03:00) 72 saatten eski.",
+  "sorunlu_alan_sayisi": 483,
+  "yeniden_toplanan_urunler": [
+    "Güneş Kremi",
+    "Masa Lambası",
+    "Nemlendirici",
+    "Parfüm",
+    "Ruj",
+    "Şampuan"
+  ],
+  "ozet": {
+    "duzeltildi": 444,
+    "satir_cikti": 39
+  },
+  "iletilmesi_onerilen": [],
+  "alanlar": [
+    {
+      "alan": "satir[2].cekilme_zamani",
+      "satir": 2,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/varmblixt-turuncu-masa-lambasi-80499199",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[3].cekilme_zamani",
+      "satir": 3,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/fado-beyaz-23-cm-abajur-80096372",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[4].cekilme_zamani",
+      "satir": 4,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/arstid-beyaz-pirinc-rengi-55-cm-abajur-30321373",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[5].cekilme_zamani",
+      "satir": 5,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/tertial-beyaz-calisma-lambasi-70355455",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[6].cekilme_zamani",
+      "satir": 6,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/varmblixt-cok-renkli-30-cm-masa-lambasi-70612940",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[7].cekilme_zamani",
+      "satir": 7,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/tertial-koyu-gri-calisma-lambasi-50355395",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[8].cekilme_zamani",
+      "satir": 8,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/forsa-beyaz-calisma-lambasi-30439117",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[9].cekilme_zamani",
+      "satir": 9,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/rodflik-gri-yesil-calisma-lambasi-80582706",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[10].cekilme_zamani",
+      "satir": 10,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/tertial-acik-mavi-calisma-lambasi-20504288",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[11].cekilme_zamani",
+      "satir": 11,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/forsa-nikelaj-kaplama-calisma-lambasi-80146763",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[12].cekilme_zamani",
+      "satir": 12,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/dejsa-bej-beyaz-28-cm-abajur-90404983",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[13].cekilme_zamani",
+      "satir": 13,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/navlinge-beyaz-52-cm-calisma-lambasi-50404918",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[14].cekilme_zamani",
+      "satir": 14,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/forsa-siyah-calisma-lambasi-00146776",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[15].cekilme_zamani",
+      "satir": 15,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/blasverk-bej-36-cm-abajur-70520926",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[16].cekilme_zamani",
+      "satir": 16,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/blidvader-kirik-beyaz-50-cm-abajur-80501258",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[17].cekilme_zamani",
+      "satir": 17,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/rodflik-acik-bej-calisma-lambasi-80583923",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[18].cekilme_zamani",
+      "satir": 18,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/hogvind-gri-22x25-cm-abajur-70568211",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[19].cekilme_zamani",
+      "satir": 19,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/brunbage-turkuaz-9-cm-calisma-lambasi-60542170",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[20].cekilme_zamani",
+      "satir": 20,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/snobyar-gri-beyaz-52-cm-abajur-50450401",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[21].cekilme_zamani",
+      "satir": 21,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/arstid-nikel-kaplama-beyaz-55-cm-abajur-70280634",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[22].cekilme_zamani",
+      "satir": 22,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/halgatt-bej-kahverengi-49-cm-abajur-50597224",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[23].cekilme_zamani",
+      "satir": 23,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/svallet-koyu-gri-beyaz-14-cm-calisma-lambasi-70358487",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[24].cekilme_zamani",
+      "satir": 24,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/tarnaby-bej-25-cm-abajur-60508072",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[25].cekilme_zamani",
+      "satir": 25,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/fado-pembe-25-cm-abajur-80591838",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[26].cekilme_zamani",
+      "satir": 26,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/navlinge-beyaz-calisma-lambasi-70449888",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[27].cekilme_zamani",
+      "satir": 27,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/akterspring-opal-beyaz-cam-pirinc-39-cm-abajur-00586548",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[28].cekilme_zamani",
+      "satir": 28,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/nymane-beyaz-7-cm-calisma-lambasi-10448603",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[29].cekilme_zamani",
+      "satir": 29,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/solklint-pirinc-gri-28-cm-abajur-70464275",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[30].cekilme_zamani",
+      "satir": 30,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/navlinge-siyah-52-cm-calisma-lambasi-80404422",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[31].cekilme_zamani",
+      "satir": 31,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/tarnaby-koyu-sari-25-cm-abajur-00577695",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[32].cekilme_zamani",
+      "satir": 32,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/navlinge-beyaz-calisma-lambasi-40404891",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[33].cekilme_zamani",
+      "satir": 33,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/tarnaby-siyah-25-cm-abajur-60323894",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[34].cekilme_zamani",
+      "satir": 34,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/lanespelare-siyah-beyaz-60x20-cm-calisma-lambasi-10514358",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[35].cekilme_zamani",
+      "satir": 35,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/boja-naturel-abajur-60152279",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[36].cekilme_zamani",
+      "satir": 36,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/skurup-siyah-40-cm-calisma-lambasi-80516778",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[37].cekilme_zamani",
+      "satir": 37,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/sjomakt-bej-disbudak-49-cm-masa-lambasi-90595666",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[38].cekilme_zamani",
+      "satir": 38,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/navlinge-yesil-52-cm-calisma-lambasi-20637132",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[39].cekilme_zamani",
+      "satir": 39,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/simrishamn-krom-kaplama-42-cm-abajur-00437676",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[40].cekilme_zamani",
+      "satir": 40,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/ranarp-siyah-20-cm-calisma-lambasi-50331385",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[41].cekilme_zamani",
+      "satir": 41,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/storsegel-disbudak-beyaz-18x30-cm-abajur-60573538",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[42].cekilme_zamani",
+      "satir": 42,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/tvarfot-siyah-beyaz-abajur-50467524",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[43].cekilme_zamani",
+      "satir": 43,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/varptross-bambu-26-cm-abajur-60601230",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[44].cekilme_zamani",
+      "satir": 44,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/blasverk-sari-36-cm-abajur-60547974",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[45].cekilme_zamani",
+      "satir": 45,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/stockholm-2025-beyaz-pirinc-65-cm-abajur-90585926",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[46].cekilme_zamani",
+      "satir": 46,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/lampan-beyaz-abajur-20046988",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[47].cekilme_zamani",
+      "satir": 47,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/navlinge-sari-beyaz-52-cm-calisma-lambasi-80574711",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[48].cekilme_zamani",
+      "satir": 48,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/ranarp-beyaz-20-cm-calisma-lambasi-30231315",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[49].cekilme_zamani",
+      "satir": 49,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/vaterbom-bambu-27-cm-abajur-40596606",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[50].cekilme_zamani",
+      "satir": 50,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/halgatt-beyaz-35-cm-abajur-50601264",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[51].cekilme_zamani",
+      "satir": 51,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/isnalen-beyaz-pirinc-rengi-37-cm-calisma-lambasi-60501264",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[52].cekilme_zamani",
+      "satir": 52,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/navlinge-siyah-calisma-lambasi-00449877",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[53].cekilme_zamani",
+      "satir": 53,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/navlinge-lila-koyu-yesil-calisma-lambasi-90574777",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[54].cekilme_zamani",
+      "satir": 54,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/myrhult-kryssmast-beyaz-nikel-kaplama-abajur-29385988",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[55].cekilme_zamani",
+      "satir": 55,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/flottilj-bej-29-cm-calisma-lambasi-90552308",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[56].cekilme_zamani",
+      "satir": 56,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/nymane-antrasit-33-cm-masa-lambasi-20593072",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[57].cekilme_zamani",
+      "satir": 57,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/skurup-siyah-12-cm-calisma-lambasi-20471141",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[58].cekilme_zamani",
+      "satir": 58,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/navlinge-koyu-kirmizi-calisma-lambasi-60637130",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[59].cekilme_zamani",
+      "satir": 59,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/nymane-beyaz-33-cm-masa-lambasi-40593071",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[60].cekilme_zamani",
+      "satir": 60,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/barlast-siyah-beyaz-31-cm-abajur-00504557",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[61].cekilme_zamani",
+      "satir": 61,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/kuddlava-beyaz-28-cm-abajur-20492488",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[62].cekilme_zamani",
+      "satir": 62,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/misterhult-bambu-36-cm-abajur-50437626",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[63].cekilme_zamani",
+      "satir": 63,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/spetsboj-beyaz-22-cm-masa-lambasi-50586292",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[64].cekilme_zamani",
+      "satir": 64,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/navlinge-siyah-calisma-lambasi-10408273",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[65].cekilme_zamani",
+      "satir": 65,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/saxhyttan-bej-siyah-26-cm-abajur-40502250",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[66].cekilme_zamani",
+      "satir": 66,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/tvarhand-siyah-47-cm-masa-lambasi-90510894",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[67].cekilme_zamani",
+      "satir": 67,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/ringsta-skaftet-beyaz-nikel-kaplama-41-cm-abajur-89385952",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[68].cekilme_zamani",
+      "satir": 68,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/stockholm-2025-sari-35-cm-abajur-40586216",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[69].cekilme_zamani",
+      "satir": 69,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/ringsta-skaftet-beyaz-pirinc-rengi-41-cm-abajur-49385685",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[70].cekilme_zamani",
+      "satir": 70,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/sambord-siyah-beyaz-46x13-cm-calisma-lambasi-00586949",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[71].cekilme_zamani",
+      "satir": 71,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/stockholm-2025-cok-renkli-35-cm-abajur-40585938",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[72].cekilme_zamani",
+      "satir": 72,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/strandad-beyaz-siyah-29-cm-abajur-60594343",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[73].cekilme_zamani",
+      "satir": 73,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/spetsboj-acik-mavi-22-cm-masa-lambasi-40643306",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[74].cekilme_zamani",
+      "satir": 74,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/vindkraft-beyaz-46-cm-abajur-20492803",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[75].cekilme_zamani",
+      "satir": 75,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/gennaker-beyaz-10-cm-masa-lambasi-10613278",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[76].cekilme_zamani",
+      "satir": 76,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/markfrost-molnart-mermer-siyah-masa-lambasi-49582624",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[77].cekilme_zamani",
+      "satir": 77,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/backnate-beyaz-50-cm-abajur-90583499",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[78].cekilme_zamani",
+      "satir": 78,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/stankregn-turkuaz-calisma-lambasi-00542154",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[79].cekilme_zamani",
+      "satir": 79,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/nodmast-acik-pembe-koyu-gri-yesil-26-cm-abajur-50575905",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[80].cekilme_zamani",
+      "satir": 80,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/spetsboj-turuncu-22-cm-masa-lambasi-10643317",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[81].cekilme_zamani",
+      "satir": 81,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/askmuller-acik-gri-24-cm-abajur-60576240",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[82].cekilme_zamani",
+      "satir": 82,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/isnalen-kirmizi-pirinc-rengi-37-cm-calisma-lambasi-80520011",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[83].cekilme_zamani",
+      "satir": 83,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/nymo-skaftet-siyah-pirinc-rengi-24x30-cm-abajur-09319329",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[84].cekilme_zamani",
+      "satir": 84,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/markfrost-molnart-cok-renkli-masa-lambasi-29494534",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[85].cekilme_zamani",
+      "satir": 85,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/markfrost-molnart-mermer-gri-125-mm-masa-lambasi-59481894",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[86].cekilme_zamani",
+      "satir": 86,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/markfrost-molnart-mermer-masa-lambasi-69494565",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[87].cekilme_zamani",
+      "satir": 87,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/flyghojd-pirinc-bej-54-cm-abajur-00501262",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[88].cekilme_zamani",
+      "satir": 88,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/spetsboj-sari-22-cm-masa-lambasi-40549403",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[89].cekilme_zamani",
+      "satir": 89,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/spetsboj-yesil-22-cm-masa-lambasi-70591612",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[90].cekilme_zamani",
+      "satir": 90,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/solvinden-gri-18-cm-masa-lambasi-90593988",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[91].cekilme_zamani",
+      "satir": 91,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/ankarspel-kalay-efekti-51-cm-calisma-lambasi-80490085",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[92].cekilme_zamani",
+      "satir": 92,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/solvinden-mavi-beyaz-15-cm-masa-lambasi-20593977",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[93].cekilme_zamani",
+      "satir": 93,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/ensmarke-kirmizi-34-cm-masa-lambasi-40595560",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[94].cekilme_zamani",
+      "satir": 94,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/ensmarke-beyaz-masa-lambasi-70594615",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[95].cekilme_zamani",
+      "satir": 95,
+      "urun": "Masa Lambası",
+      "urun_url": "https://www.ikea.com.tr/urun/sinnerlig-bambu-abajur-40501203",
+      "eski": "2026-12-02T19:02:29+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:51+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[96].cekilme_zamani",
+      "satir": 96,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-tokyo-glow-nemlendirici-gece-ve-gunduz-kremi-50-ml-p-10197548",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[97].cekilme_zamani",
+      "satir": 97,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-tokyo-puruzsuzlestirici-ve-nemlendirici-gunduz-ve-gece-kremi-50-ml-p-10085166",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[98].cekilme_zamani",
+      "satir": 98,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/loreal-paris-revitalift-lazer-x3-yogun-yaslanma-karsiti-gece-bakim-kremi-50-ml-p-10015216",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[99].cekilme_zamani",
+      "satir": 99,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/planet-essence-fenomenc-40-gunduz-ve-gece-kremi-50-ml-p-10438667",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[100].cekilme_zamani",
+      "satir": 100,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/bee-beauty-vitaminc-gece-kremi-50-ml-p-10730498",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[101].cekilme_zamani",
+      "satir": 101,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/planet-essence-fenomenc-30-gunduz-ve-gece-kremi-50-ml-p-10438666",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[102].cekilme_zamani",
+      "satir": 102,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/planet-essence-botulux-40-gunduz-ve-gece-kremi-50-ml-p-10438665",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[103].cekilme_zamani",
+      "satir": 103,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/planet-essence-botulux-30-gunduz-ve-gece-kremi-50-ml-p-10438664",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[104].cekilme_zamani",
+      "satir": 104,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/loreal-paris-yas-uzmani-45-kirisiklik-karsiti-sikilastirici-gece-kremi-50-ml-p-10754248",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[105].cekilme_zamani",
+      "satir": 105,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/nivea-luminous630-thiamidol-etkili-leke-karsiti-gece-yuz-bakim-kremi-50-ml-p-10570808",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[106].cekilme_zamani",
+      "satir": 106,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/nivea-q10-energyc-vitamini-kirisiklik-karsiti-nemlendirici-gece-bakim-kremi-50-ml-p-10574767",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[107].cekilme_zamani",
+      "satir": 107,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/nivea-q10-power-kirisiklik-karsiti-ve-yenileyici-gece-yuz-kremi-50-ml-p-14000103",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[108].cekilme_zamani",
+      "satir": 108,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/loreal-paris-yas-uzmani-55-kirisiklik-karsiti-yenileyici-gece-kremi-50-ml-p-10754249",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[109].cekilme_zamani",
+      "satir": 109,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/dermoten-stemage-onarici-eksozom-gece-kremi-50-ml-p-10214615",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[110].cekilme_zamani",
+      "satir": 110,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/centesol-onarici-yogun-nemlendirici-gece-bakim-kremi-50-ml-p-10215646",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[111].cekilme_zamani",
+      "satir": 111,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/neutrogena-collagen-bank-nemlendirici-gece-kremi-50-ml-p-10213280",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[112].cekilme_zamani",
+      "satir": 112,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/ziaja-vitaminc-b3-niacinamide-gece-kremi-50-ml-p-10206654",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[113].cekilme_zamani",
+      "satir": 113,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/cosmogenesis-labs-yaslanma-karsiti-ve-nemlendirici-gece-kremi-50-ml-p-10215223",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[114].cekilme_zamani",
+      "satir": 114,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/janssen-cosmetics-melanin-dengeleyici-gece-bakim-kremi-50-ml-p-10777820",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[115].cekilme_zamani",
+      "satir": 115,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/maruderm-retinol-03-yaslanma-karsiti-gece-kremi-50-ml-p-10218625",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[116].cekilme_zamani",
+      "satir": 116,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/ziaja-gul-yagi-kirisiklik-karsiti-gece-kremi-50-ml-p-10222460",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[117].cekilme_zamani",
+      "satir": 117,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/thalia-pepthydra-night-cream-yuz-gece-kremi-50-ml-p-10220266",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[118].cekilme_zamani",
+      "satir": 118,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/jumiso-5-niasinamid-gece-kremi-50-ml-p-10218056",
+      "eski": "2026-12-02T19:09:27+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:46+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[119].cekilme_zamani",
+      "satir": 119,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-tokyo-aydinlatici-canlandirici-hidrojel-gece-ve-gunduz-kremi-50-ml-p-10197549",
+      "eski": "2026-12-02T19:09:34+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:50+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[120].cekilme_zamani",
+      "satir": 120,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-yogun-nemlendirici-kirisiklik-karsiti-gunduz-gece-kremi-50-ml-p-10327963",
+      "eski": "2026-12-02T19:09:34+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:50+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[121].cekilme_zamani",
+      "satir": 121,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/guinot-night-logic-yuz-gece-kremi-50-ml-p-10219880",
+      "eski": "2026-12-02T19:09:34+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:50+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[122].cekilme_zamani",
+      "satir": 122,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/guinot-newhite-aydinlatici-yuz-gece-kremi-50-ml-p-10219890",
+      "eski": "2026-12-02T19:09:34+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:50+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[123].cekilme_zamani",
+      "satir": 123,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/hask-keratin-protein-sampuan-355-ml-p-10019034",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[124].cekilme_zamani",
+      "satir": 124,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/bee-beauty-mor-sampuan-250-ml-p-10574465",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[125].cekilme_zamani",
+      "satir": 125,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-2si-1-arada-ipeksi-yumusaklik-kepek-karsiti-sampuan-300-ml-p-10021684",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[126].cekilme_zamani",
+      "satir": 126,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-turunculasma-karsiti-mor-sampuan-200-ml-p-10168621",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[127].cekilme_zamani",
+      "satir": 127,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-hydra-hyaluronic-nem-dolduran-bakim-sampuani-300-ml-p-10207931",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[128].cekilme_zamani",
+      "satir": 128,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-glycolic-gloss-parlaklik-veren-bakim-sampuani-300-ml-p-10212422",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[129].cekilme_zamani",
+      "satir": 129,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-mucizevi-yag-besleyici-bakim-sampuani-300-ml-p-10207936",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[130].cekilme_zamani",
+      "satir": 130,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-cool-sport-menthol-kepege-karsi-etkili-ekstra-buyuk-boy-sampuan-895-ml-p-10222468",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[131].cekilme_zamani",
+      "satir": 131,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-kepege-karsi-etkili-sampuan-yogun-arindirici-komur-ile-350-ml-p-10335307",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[132].cekilme_zamani",
+      "satir": 132,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-kepege-karsi-etkili-sampuan-legend-by-cr7-cristiano-ronaldo-350-ml-p-10335530",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[133].cekilme_zamani",
+      "satir": 133,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-kepege-karsi-etkili-sampuan-hizli-stil-2si-1-arada-kolay-sekil-alan-saclar-350-ml-p-10335306",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[134].cekilme_zamani",
+      "satir": 134,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/head-shoulders-men-spor-ferahligi-ferahlatici-mentol-kepege-karsi-etkili-erkek-sampuan-330-ml-p-10216459",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[135].cekilme_zamani",
+      "satir": 135,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/head-shoulders-men-dokulme-karsiti-kafein-ile-kepege-karsi-etkili-erkek-sampuan-330-ml-p-10216781",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[136].cekilme_zamani",
+      "satir": 136,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/bioblas-men-kepek-sac-dokulmesine-karsi-sampuan-360-ml-p-10948878",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[137].cekilme_zamani",
+      "satir": 137,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-klasik-bakim-kepege-karsi-etkili-sampuan-330-ml-p-10014695",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[138].cekilme_zamani",
+      "satir": 138,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/gliss-serum-deep-repair-sampuan-400-ml-p-10200708",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[139].cekilme_zamani",
+      "satir": 139,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/restorex-saglikli-uzama-etkili-yagli-saclar-icin-sac-bakim-sampuani-500-ml-p-10173183",
+      "eski": "2026-12-02T19:09:39+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[140].cekilme_zamani",
+      "satir": 140,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-hydra-hyaluronic-pure-salisilik-asit-iceren-yaglanma-karsiti-arindirici-sampuan-300-ml-p-10207354",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[141].cekilme_zamani",
+      "satir": 141,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-mentol-ferahligi-kepek-karsiti-sampuan-300-ml-p-10014701",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[142].cekilme_zamani",
+      "satir": 142,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-limon-ferahligi-kepege-karsi-etkili-sampuan-330-ml-p-10014697",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[143].cekilme_zamani",
+      "satir": 143,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/pantene-guc-parlaklik-sampuan-400-ml-p-10207312",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[144].cekilme_zamani",
+      "satir": 144,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/hask-argan-yagli-sampuan-355-ml-p-10029442",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[145].cekilme_zamani",
+      "satir": 145,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/milk-shake-milk-color-sampuan-250-ml-p-10068851",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[146].cekilme_zamani",
+      "satir": 146,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-kepege-karsi-etkili-sampuan-maksimum-ferahlik-yagli-sac-derisi-icin-limon-ozlu-350-ml-p-10335308",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[147].cekilme_zamani",
+      "satir": 147,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-kepege-karsi-etkili-sampuan-cool-sport-menthol-ferahlatici-mentol-etkisi-350-ml-p-10335305",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[148].cekilme_zamani",
+      "satir": 148,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-kepege-karsi-etkili-sampuan-sac-dokulmesine-karsi-kahve-cekirdegi-ozu-350-ml-p-10335309",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[149].cekilme_zamani",
+      "satir": 149,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-legends-vinicius-junior-sampuan-350-ml-p-10207151",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[150].cekilme_zamani",
+      "satir": 150,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/revox-men-erkeklere-ozel-magnezyum-cinko-bakir-multimineral-kompleks-sampuan-360-ml-p-10212610",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[151].cekilme_zamani",
+      "satir": 151,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/bee-beauty-sut-sampuan-500-ml-p-10536011",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[152].cekilme_zamani",
+      "satir": 152,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/dp-sampuan-moringa-425-ml-p-10107907",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[153].cekilme_zamani",
+      "satir": 153,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/restorex-uzama-etkili-kuru-ve-yipranmis-saclar-icin-sac-bakim-sampuani-500-ml-p-10032208",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[154].cekilme_zamani",
+      "satir": 154,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/true-bee-daily-dream-mucize-biberiye-kompleks-sampuan-400-ml-p-10203526",
+      "eski": "2026-12-02T19:09:45+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[155].cekilme_zamani",
+      "satir": 155,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/urban-care-expert-serisi-biotin-kafein-dokulme-karsiti-peeling-sampuan-200-ml-p-10059086",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[156].cekilme_zamani",
+      "satir": 156,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/hask-biotin-dolgunlastirici-sampuan-355-ml-p-10076375",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:41:55+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[157].cekilme_zamani",
+      "satir": 157,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-dream-long-kirik-uc-onarici-bakim-sampuani-300-ml-p-10207933",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[158].cekilme_zamani",
+      "satir": 158,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/bioblas-kolajen-keratin-sampuan-360-ml-p-10196944",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[159].cekilme_zamani",
+      "satir": 159,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/morfose-kolajen-sac-sampuani-50-ml-p-10153602",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[160].cekilme_zamani",
+      "satir": 160,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/morfose-milk-therapy-sac-sampuani-500-ml-p-10114964",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[161].cekilme_zamani",
+      "satir": 161,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/pantene-prov-onarici-koruyucu-sampuan-625-ml-p-10222347",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[162].cekilme_zamani",
+      "satir": 162,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-3-in-1-sampuan-dus-jeli-arindirici-komur-350-ml-p-10360132",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[163].cekilme_zamani",
+      "satir": 163,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-3in1-ferahlatici-mentol-seyahat-boy-sampuan-dus-jeli-90-ml-p-10211007",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[164].cekilme_zamani",
+      "satir": 164,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-scalp-maxcharge-kepege-karsi-etkili-sampuan-330-ml-p-10219785",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[165].cekilme_zamani",
+      "satir": 165,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-3-in-1-sampuan-dus-jeli-ferahlatici-mentol-350-ml-p-10360131",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[166].cekilme_zamani",
+      "satir": 166,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/urban-care-men-kopexil-iceren-sac-dokulmesine-karsi-etkili-dolgunlastirici-sampuan-500-ml-p-10223811",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[167].cekilme_zamani",
+      "satir": 167,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/urban-care-men-cinko-ve-mentol-iceren-kepege-karsi-etkili-arindirici-sampuan-500-ml-p-10223812",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[168].cekilme_zamani",
+      "satir": 168,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-komple-direnc-dokulme-karsiti-bakim-sampuani-300-ml-p-10207934",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[169].cekilme_zamani",
+      "satir": 169,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/pantene-prov-guc-parlaklik-sampuan-625-ml-p-10222348",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[170].cekilme_zamani",
+      "satir": 170,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-derinlemesine-temiz-yaglanma-kontrolu-kepege-karsi-etkili-sampuan-300-ml-p-10418870",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[171].cekilme_zamani",
+      "satir": 171,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-derinlemesine-temiz-sac-derisi-detoksu-kepege-karsi-etkili-sampuan-300-ml-p-10418869",
+      "eski": "2026-12-02T19:09:53+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[172].cekilme_zamani",
+      "satir": 172,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/pantene-guc-parlaklik-3u-1-arada-sampuan-400-ml-p-10207317",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[173].cekilme_zamani",
+      "satir": 173,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/ashley-joy-argan-zeytinyagli-sampuan-400-ml-p-10208264",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[174].cekilme_zamani",
+      "satir": 174,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/dp-pro-detox-sampuani-500-ml-p-10107922",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[175].cekilme_zamani",
+      "satir": 175,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/bioblas-botanic-oils-isirgan-yagli-sampuan-360-ml-p-10056226",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[176].cekilme_zamani",
+      "satir": 176,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/elidor-brezilya-keratin-terapisi-sac-bakim-sampuani-400-ml-p-10779716",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[177].cekilme_zamani",
+      "satir": 177,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/dp-sampuan-corek-otu-yagi-425-ml-p-10107904",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:00+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[178].cekilme_zamani",
+      "satir": 178,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-3in1-yaglanma-karsiti-lime-ozu-sampuan-dus-jeli-350-ml-p-10211015",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[179].cekilme_zamani",
+      "satir": 179,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-special-edition-fifa-world-cup-kepege-karsi-etkili-sampuan-330-ml-p-10219784",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[180].cekilme_zamani",
+      "satir": 180,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/erkek-sampuan/clear-men-kenan-yildiz-ultra-hacim-kepege-karsi-etkili-ekstra-buyuk-boy-sampuan-895-ml-p-10222466",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[181].cekilme_zamani",
+      "satir": 181,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-hydra-hyaluronic-nem-dolduran-sac-bakim-sampuani-700-ml-p-10223872",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[182].cekilme_zamani",
+      "satir": 182,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/pantene-nem-yuklemesi-sampuan-625-ml-p-10223594",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[183].cekilme_zamani",
+      "satir": 183,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-dermaxpro-yatistirici-kepek-karsiti-sampuan-aloe-vera-ozu-ve-seramid-ile-300-ml-p-10804413",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[184].cekilme_zamani",
+      "satir": 184,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-biberiye-ozlu-gur-ve-guclu-saclar-kepege-karsi-etkili-sampuan-330-ml-p-10216458",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[185].cekilme_zamani",
+      "satir": 185,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-color-vive-renk-koruyucu-bakim-sampuani-300-ml-p-10207932",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[186].cekilme_zamani",
+      "satir": 186,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/elidor-aninda-onarici-sac-bakim-sampuani-400-ml-p-10237526",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:08+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[187].cekilme_zamani",
+      "satir": 187,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/morfose-keratin-sac-sampuani-500-ml-p-10114966",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:04+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[188].cekilme_zamani",
+      "satir": 188,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/bee-beauty-seyahat-boyu-argan-ozlu-sampuan-100-ml-p-10542770",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:13+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[189].cekilme_zamani",
+      "satir": 189,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/duru-nem-bombasi-yogun-onarim-sampuan-400-ml-p-10214893",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:13+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[190].cekilme_zamani",
+      "satir": 190,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/bioblas-professional-siyah-sarimsak-sampuani-1000-ml-p-10251320",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[191].cekilme_zamani",
+      "satir": 191,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-buzlu-menthol-ferahligi-kepek-karsiti-sampuan-330-ml-p-10220927",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[192].cekilme_zamani",
+      "satir": 192,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/elidor-sampuan-ve-sac-bakim-kremi-guclu-ve-parlak-400-ml-p-10237528",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[193].cekilme_zamani",
+      "satir": 193,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/elidor-ultra-isilti-yogun-parlaklik-sac-bakim-sampuani-400-ml-p-10205546",
+      "eski": "2026-12-02T19:09:59+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[194].cekilme_zamani",
+      "satir": 194,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/hobby-sampuan-argan-papatya-500-ml-p-10203632",
+      "eski": "2026-12-02T19:10:15+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[195].cekilme_zamani",
+      "satir": 195,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-classic-clean-kepege-karsi-etkili-sampuan-95-ml-p-10220928",
+      "eski": "2026-12-02T19:10:15+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[196].cekilme_zamani",
+      "satir": 196,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/gliss-supreme-length-sampuan-400-ml-p-10200707",
+      "eski": "2026-12-02T19:10:15+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[197].cekilme_zamani",
+      "satir": 197,
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/elidor-aninda-onarici-bakim-sampuan-400-ml-serum-bakim-kremi-200-ml-p-10200923",
+      "eski": "2026-12-02T19:10:15+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[198].cekilme_zamani",
+      "satir": 198,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/bee-beauty-lilac-amethyst-edt-kadin-parfum-50-ml-p-10171460",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[199].cekilme_zamani",
+      "satir": 199,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/bee-beauty-pink-dream-edt-kadin-parfum-50-ml-p-10171461",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[200].cekilme_zamani",
+      "satir": 200,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/versace-eros-pour-femme-edp-kadin-parfum-100-ml-p-10025278",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[201].cekilme_zamani",
+      "satir": 201,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/calvin-klein-obsession-edp-kadin-parfum-100-ml-p-10033771",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[202].cekilme_zamani",
+      "satir": 202,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/burberry-my-burberry-edp-kadin-parfum-90-ml-p-10055933",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[203].cekilme_zamani",
+      "satir": 203,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/versace-bright-crystal-edt-kadin-parfum-90-ml-p-10019602",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[204].cekilme_zamani",
+      "satir": 204,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/jil-sander-sun-pour-femme-edt-kadin-parfum-75-ml-p-10025277",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[205].cekilme_zamani",
+      "satir": 205,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/giorgio-armani-si-edp-kadin-parfum-100-ml-p-10024360",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[206].cekilme_zamani",
+      "satir": 206,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/paco-rabanne-lady-million-edp-kadin-parfum-80-ml-p-10016457",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[207].cekilme_zamani",
+      "satir": 207,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/ulric-de-varens-sweet-vanille-caramel-edp-kadin-parfum-50-ml-p-10198337",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[208].cekilme_zamani",
+      "satir": 208,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/davidoff-cool-water-edt-kadin-parfum-100-ml-p-10015814",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[209].cekilme_zamani",
+      "satir": 209,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/calvin-klein-beauty-edp-kadin-parfum-100-ml-p-10017759",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[210].cekilme_zamani",
+      "satir": 210,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/versace-red-jeans-edt-kadin-parfum-75-ml-p-10018299",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[211].cekilme_zamani",
+      "satir": 211,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/calvin-klein-one-edt-unisex-parfum-200-ml-p-10013656",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[212].cekilme_zamani",
+      "satir": 212,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-incandessence-edp-kadin-parfum-50-ml-p-10218441",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[213].cekilme_zamani",
+      "satir": 213,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/illusione-lumiere-edp-kadin-parfum-50-ml-p-10207749",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[214].cekilme_zamani",
+      "satir": 214,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-cutie-pie-edp-kadin-parfum-25-ml-p-10203576",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[215].cekilme_zamani",
+      "satir": 215,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/bee-beauty-basics-edt-kadin-parfum-90-ml-no02-vanilla-latte-p-10219938",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[216].cekilme_zamani",
+      "satir": 216,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-queen-of-hearts-edp-kadin-parfum-25-ml-p-10203571",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[217].cekilme_zamani",
+      "satir": 217,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/ulric-de-varens-sweet-pomme-damour-edp-kadin-parfum-50-ml-p-10198334",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[218].cekilme_zamani",
+      "satir": 218,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-boho-vibes-edp-kadin-parfum-25-ml-p-10203569",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[219].cekilme_zamani",
+      "satir": 219,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-summer-white-edt-kadin-parfum-50-ml-p-10221155",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[220].cekilme_zamani",
+      "satir": 220,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-urban-love-edp-kadin-parfum-25-ml-p-10203572",
+      "eski": "2026-12-02T19:10:20+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[221].cekilme_zamani",
+      "satir": 221,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/adidas-vibes-get-comfy-unisex-edp-parfum-100-ml-p-10220581",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[222].cekilme_zamani",
+      "satir": 222,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/mimani-berry-caramel-edp-kadin-parfum-50-ml-p-10219269",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[223].cekilme_zamani",
+      "satir": 223,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/ulric-de-varens-sweet-peche-chantilly-edp-kadin-parfum-50-ml-p-10198335",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:18+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[224].cekilme_zamani",
+      "satir": 224,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/ulric-de-varens-sweet-grenade-passion-edp-kadin-parfum-50-ml-p-10198331",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[225].cekilme_zamani",
+      "satir": 225,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-imari-naturelle-edt-kadin-parfum-50-ml-p-10218439",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[226].cekilme_zamani",
+      "satir": 226,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/adidas-vibes-full-recharge-unisex-edp-parfum-100-ml-p-10220584",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[227].cekilme_zamani",
+      "satir": 227,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-attraction-edp-kadin-parfum-50-ml-p-10218448",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[228].cekilme_zamani",
+      "satir": 228,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-shine-on-edp-kadin-parfum-25-ml-p-10207224",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[229].cekilme_zamani",
+      "satir": 229,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-pink-swan-edp-kadin-parfum-25-ml-p-10207208",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[230].cekilme_zamani",
+      "satir": 230,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-blue-islands-edp-kadin-parfum-25-ml-p-10207209",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[231].cekilme_zamani",
+      "satir": 231,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-daydreamer-edp-kadin-parfum-25-ml-p-10207207",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[232].cekilme_zamani",
+      "satir": 232,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-perceive-edp-kadin-parfum-50-ml-p-10218447",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[233].cekilme_zamani",
+      "satir": 233,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/ulric-de-varens-sweet-vanille-framboise-edp-kadin-parfum-50-ml-p-10208136",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[234].cekilme_zamani",
+      "satir": 234,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/yves-saint-laurent-libre-edp-kadin-parfum-90-ml-p-10844352",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[235].cekilme_zamani",
+      "satir": 235,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/aryene-blushing-rose-debut-extrait-de-parfum-kadin-parfum-50-ml-p-10214505",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[236].cekilme_zamani",
+      "satir": 236,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/aqua-di-polo-1987-la-rocca-miele-edp-kadin-parfum-50-ml-p-10614902",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[237].cekilme_zamani",
+      "satir": 237,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-attraction-instinct-edp-kadin-parfum-50-ml-p-10218449",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[238].cekilme_zamani",
+      "satir": 238,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/ucla-true-blue-edp-kadin-parfum-50-ml-p-10214000",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[239].cekilme_zamani",
+      "satir": 239,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/aqua-di-polo-1987-la-rocca-edp-kadin-parfum-50-ml-p-10389181",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[240].cekilme_zamani",
+      "satir": 240,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/illusione-fortune-edp-kadin-parfum-50-ml-p-10207747",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[241].cekilme_zamani",
+      "satir": 241,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/aqua-di-polo-1987-bolsena-edp-kadin-parfum-50-ml-p-10389173",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[242].cekilme_zamani",
+      "satir": 242,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/illusione-aerien-edp-kadin-parfum-50-ml-p-10213618",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[243].cekilme_zamani",
+      "satir": 243,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/burberry-london-women-edp-kadin-parfum-100-ml-p-10095860",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[244].cekilme_zamani",
+      "satir": 244,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/nairo-amour-edp-kadin-parfum-100-ml-p-10215733",
+      "eski": "2026-12-02T19:10:26+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[245].cekilme_zamani",
+      "satir": 245,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-ride-the-waves-edp-kadin-parfum-25-ml-p-10207210",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[246].cekilme_zamani",
+      "satir": 246,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-boyfriend-tee-edp-kadin-parfum-25-ml-p-10207213",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[247].cekilme_zamani",
+      "satir": 247,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-seeing-double-edp-kadin-parfum-25-ml-p-10207202",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[248].cekilme_zamani",
+      "satir": 248,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-first-love-edp-kadin-parfum-25-ml-p-10207206",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[249].cekilme_zamani",
+      "satir": 249,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/sorvella-andromeda-edp-kadin-parfum-50-ml-p-10218611",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[250].cekilme_zamani",
+      "satir": 250,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/jeanne-arthes-cassandra-rose-intense-edp-kadin-parfum-100-ml-p-10211665",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[251].cekilme_zamani",
+      "satir": 251,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/adidas-vibes-energy-drive-unisex-edp-parfum-100-ml-p-10220582",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[252].cekilme_zamani",
+      "satir": 252,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-tta-today-edp-kadin-parfum-50-ml-p-10218440",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[253].cekilme_zamani",
+      "satir": 253,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/dolce-luna-edt-kadin-parfum-100-ml-p-10208338",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[254].cekilme_zamani",
+      "satir": 254,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/pierre-cardin-paris-lumiere-de-la-vie-edp-kadin-parfum-50-ml-p-10445751",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[255].cekilme_zamani",
+      "satir": 255,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/nairo-infinite-edp-kadin-parfum-100-ml-p-10215732",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[256].cekilme_zamani",
+      "satir": 256,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/aqua-di-polo-1987-iseo-edp-kadin-parfum-50-ml-p-10389170",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[257].cekilme_zamani",
+      "satir": 257,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/dolce-bella-edt-kadin-parfum-100-ml-p-10208339",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[258].cekilme_zamani",
+      "satir": 258,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/calvin-klein-euphoria-edp-kadin-parfum-100-ml-p-29000053",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[259].cekilme_zamani",
+      "satir": 259,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/illusione-mirage-edp-kadin-parfum-50-ml-p-10207750",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[260].cekilme_zamani",
+      "satir": 260,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/aqua-di-polo-1987-omodeo-edp-kadin-parfum-50-ml-p-10389177",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[261].cekilme_zamani",
+      "satir": 261,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/imprime-cherie-edp-kadin-parfum-50-ml-p-10222161",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[262].cekilme_zamani",
+      "satir": 262,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-perfect-nonsense-bamboozie-cocktail-edp-kadin-parfum-50-ml-p-10218445",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[263].cekilme_zamani",
+      "satir": 263,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/dolce-classic-edt-kadin-parfum-100-ml-p-18000405",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[264].cekilme_zamani",
+      "satir": 264,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-pur-blanca-edt-kadin-parfum-50-ml-p-10224301",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[265].cekilme_zamani",
+      "satir": 265,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/dkny-women-edt-kadin-parfum-50-ml-p-10216637",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[266].cekilme_zamani",
+      "satir": 266,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/nairo-pure-edp-kadin-parfum-100-ml-p-10215730",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:26+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[267].cekilme_zamani",
+      "satir": 267,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/dkny-be-delicious-edp-kadin-parfum-50-ml-p-10216633",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[268].cekilme_zamani",
+      "satir": 268,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/nairo-imperial-edp-kadin-parfum-100-ml-p-10215731",
+      "eski": "2026-12-02T19:10:30+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[269].cekilme_zamani",
+      "satir": 269,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-heart-rebel-edp-kadin-parfum-25-ml-p-10207203",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[270].cekilme_zamani",
+      "satir": 270,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/dina-cosmetics-brin-damour-gold-edp-kadin-parfum-100-ml-p-10211222",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[271].cekilme_zamani",
+      "satir": 271,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/sorvella-golden-notes-edp-kadin-parfum-30-ml-p-10213382",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:35+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[272].cekilme_zamani",
+      "satir": 272,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/sorvella-amber-saffron-edp-kadin-parfum-30-ml-p-10213380",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:35+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[273].cekilme_zamani",
+      "satir": 273,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-soft-cuddle-edp-kadin-parfum-25-ml-p-10203577",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:35+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[274].cekilme_zamani",
+      "satir": 274,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/dina-cosmetics-brin-damour-edp-kadin-parfum-100-ml-p-10211221",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[275].cekilme_zamani",
+      "satir": 275,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-floral-dream-edp-kadin-parfum-25-ml-p-10207211",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:22+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[276].cekilme_zamani",
+      "satir": 276,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-perfect-nonsense-choco-tuberose-edp-kadin-parfum-50-ml-p-10218444",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[277].cekilme_zamani",
+      "satir": 277,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/ucla-twilight-dream-edp-kadin-parfum-50-ml-p-10214002",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[278].cekilme_zamani",
+      "satir": 278,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/lancome-idole-edp-kadin-parfum-100-ml-p-10844354",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[279].cekilme_zamani",
+      "satir": 279,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/roberto-cavalli-signature-edp-kadin-parfum-75-ml-p-10212305",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[280].cekilme_zamani",
+      "satir": 280,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/narciso-rodriguez-edp-kadin-parfum-100-ml-p-10552378",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[281].cekilme_zamani",
+      "satir": 281,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/burberry-classic-edp-kadin-parfum-100-ml-p-10552367",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[282].cekilme_zamani",
+      "satir": 282,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/burberry-weekend-edp-kadin-parfum-100-ml-p-10591697",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[283].cekilme_zamani",
+      "satir": 283,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/roberto-cavalli-paradiso-edp-kadin-parfum-75-ml-p-10212306",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[284].cekilme_zamani",
+      "satir": 284,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/lancome-la-vie-est-belle-edp-kadin-parfum-75-ml-p-10552376",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[285].cekilme_zamani",
+      "satir": 285,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/ucla-victory-within-edp-kadin-parfum-50-ml-p-10214001",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[286].cekilme_zamani",
+      "satir": 286,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/dkny-24-7-edp-kadin-parfum-50-ml-p-10216632",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[287].cekilme_zamani",
+      "satir": 287,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/yves-saint-laurent-libre-edp-kadin-parfum-150-ml-p-10198557",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[288].cekilme_zamani",
+      "satir": 288,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-pur-blanca-petal-edt-kadin-parfum-50-ml-p-10224302",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[289].cekilme_zamani",
+      "satir": 289,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/giorgio-armani-my-way-edp-kadin-parfum-90-ml-p-10203779",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[290].cekilme_zamani",
+      "satir": 290,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/aryene-blushing-rose-kadin-extrait-de-parfum-50-ml-el-ve-vucut-losyonu-100-ml-p-10223641",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[291].cekilme_zamani",
+      "satir": 291,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/avon-perfect-nonsense-peppery-peaches-edp-kadin-parfum-50-ml-p-10218446",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[292].cekilme_zamani",
+      "satir": 292,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/illusione-lumiere-gift-set-edp-parfum-50-ml-dus-jeli-200-ml-vucut-losyonu-200-ml-p-10222440",
+      "eski": "2026-12-02T19:10:37+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[293].cekilme_zamani",
+      "satir": 293,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/dina-cosmetics-cachotterie-folie-edt-kadin-parfum-100-ml-p-10211224",
+      "eski": "2026-12-02T19:10:41+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[294].cekilme_zamani",
+      "satir": 294,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/miss-kay-blossom-bliss-edp-kadin-parfum-25-ml-p-10203570",
+      "eski": "2026-12-02T19:10:41+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[295].cekilme_zamani",
+      "satir": 295,
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/mimani-whipped-cream-edp-kadin-parfum-50-ml-p-10219270",
+      "eski": "2026-12-02T19:10:41+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:31+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[296].cekilme_zamani",
+      "satir": 296,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-hyalucica-su-bazli-gunes-kremi-spf-50-pa-50-ml-p-10205425",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[297].cekilme_zamani",
+      "satir": 297,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-ton-esitleyici-gunes-kremi-spf-50-pa-50-ml-p-10205427",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[298].cekilme_zamani",
+      "satir": 298,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagaskar-centella-hyaluronik-asit-iceren-su-bazli-50-spf-gunes-serumu-2li-50-ml-50-ml-p-10213027",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[299].cekilme_zamani",
+      "satir": 299,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-clinical-spf-50-gunluk-yuksek-uv-korumali-yuz-gunes-kremi-50-ml-p-10801187",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[300].cekilme_zamani",
+      "satir": 300,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/isntree-hyaluronik-asitli-su-bazli-gunes-jeli-yuksek-koruma-spf-50-pa-50-ml-p-10204005",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[301].cekilme_zamani",
+      "satir": 301,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/maruderm-50-spf-pembe-ton-esitleyici-yuz-gunes-kremi-50-ml-p-10200162",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[302].cekilme_zamani",
+      "satir": 302,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/the-purest-solutions-lekeli-ciltler-icin-antioksidan-destekli-gunes-kremi-50-spf-50-ml-p-10072928",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[303].cekilme_zamani",
+      "satir": 303,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/skin1004-madagascar-centella-hyalucica-silkyfit-gunes-stigi-spf-50-pa-20-gr-p-10205426",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[304].cekilme_zamani",
+      "satir": 304,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/bebek-cocuk-gunes-kremleri/benri-yuksek-korumali-cocuk-bebek-gunes-spreyi-50spf-150-ml-p-10924431",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[305].cekilme_zamani",
+      "satir": 305,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/bebek-cocuk-gunes-kremleri/bee-beauty-hipoalerjenik-gunes-sutu-cocuk-bebek-icin-50-spf-100-ml-p-10153743",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[306].cekilme_zamani",
+      "satir": 306,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/dermokil-isiltili-ton-esitleyici-50-spf-sun-stick-krem-20-gr-p-10211513",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[307].cekilme_zamani",
+      "satir": 307,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/dermokilc-vitamini-gunes-koruyucu-50-spf-stick-krem-20-gr-p-10211515",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[308].cekilme_zamani",
+      "satir": 308,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/dermokil-gunes-koruyucu-50-spf-sun-stick-krem-20-gr-p-10211512",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[309].cekilme_zamani",
+      "satir": 309,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/she-vec-mattes-up-yagli-ve-karma-ciltler-icin-matlastirici-ve-cilt-tonu-esitleyici-50-spf-gunes-kremi-50-ml-p-10215117",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[310].cekilme_zamani",
+      "satir": 310,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/nivea-sun-50-spf-yuksek-gunes-korumali-stick-yuz-gunes-kremi-15-gr-p-10216943",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[311].cekilme_zamani",
+      "satir": 311,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/the-purest-solutions-gorunmez-uv-korumasi-gunluk-yogun-nemlendirici-spf-50-50-ml-p-10072927",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[312].cekilme_zamani",
+      "satir": 312,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/sebamed-sun-care-suya-dayanikli-spf-50-cok-yonlu-koruyucu-gunes-kremi-75-ml-p-10011400",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[313].cekilme_zamani",
+      "satir": 313,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/sinoz-spf50-pink-touch-pembe-yuz-gunes-kremi-pa-50-ml-p-10081239",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[314].cekilme_zamani",
+      "satir": 314,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/maruderm-50-spf-leke-karsiti-yuz-gunes-kremi-50-ml-p-10200174",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[315].cekilme_zamani",
+      "satir": 315,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-bright-reveal-spf-50-koyu-leke-karsiti-fluid-gunluk-yuz-gunes-kremi-50-ml-p-10200069",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[316].cekilme_zamani",
+      "satir": 316,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/maruderm-50-spf-nemlendirici-yuz-gunes-kremi-50-ml-p-10200168",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[317].cekilme_zamani",
+      "satir": 317,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/garnierc-vitamini-parlak-gunluk-gunes-koruyucu-fluid-yuz-kremi-gorunmez-doku-spf50-40-ml-p-10199751",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[318].cekilme_zamani",
+      "satir": 318,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/garnierc-vitamini-parlak-gunluk-gunes-koruyucu-fluid-yuz-kremi-isiltili-doku-spf50-40-ml-p-10199750",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[319].cekilme_zamani",
+      "satir": 319,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/the-purest-solutions-yagli-ciltler-icin-mat-bitisli-gunes-kremi-50-spf-50-ml-p-10072929",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[320].cekilme_zamani",
+      "satir": 320,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-hyalucica-su-bazli-50-spf-pa-gunes-kremi-100-ml-p-10213026",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[321].cekilme_zamani",
+      "satir": 321,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/hada-labo-tokyo-sun-gunes-yuz-kremi-50spf-50-ml-p-10431817",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[322].cekilme_zamani",
+      "satir": 322,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/isntree-hyaluronik-asitli-dogal-gunes-kremi-spf-50-pa-50-ml-p-10204202",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[323].cekilme_zamani",
+      "satir": 323,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/bee-beauty-gunesten-koruyucu-yaslanma-karsiti-yuz-kremi-50-spf-50-ml-p-10153737",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[324].cekilme_zamani",
+      "satir": 324,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-airfit-gunes-kremi-light-spf-30-pa-50-ml-p-10205423",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[325].cekilme_zamani",
+      "satir": 325,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/mary-may-vegan-cica-icerikli-50-spf-pa-yuz-gunes-kremi-50-ml-p-10211237",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[326].cekilme_zamani",
+      "satir": 326,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/the-ceel-ton-esitleyici-spf50-pembe-gunes-kremi-50-ml-p-10203737",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[327].cekilme_zamani",
+      "satir": 327,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/cosnori-airy-50-spf-pa-gunes-koruyucu-stick-20-5-gr-p-10219288",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[328].cekilme_zamani",
+      "satir": 328,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/celenes-herbal-50-spf-anti-aging-gunes-kremi-50-ml-p-10083788",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[329].cekilme_zamani",
+      "satir": 329,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/mia-klinika-tiger-grass-kirisiklik-karsiti-ve-ton-esitleyici-50-spf-cica-krem-30-ml-p-10208357",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[330].cekilme_zamani",
+      "satir": 330,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/cire-aseptine-yuz-gunes-koruyucu-krem-karma-ve-yagli-ciltler-50-spf-50-ml-p-10181274",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[331].cekilme_zamani",
+      "satir": 331,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/sinoz-pink-touch-ton-esitleyici-pembe-sivi-gunes-kremi-spf50-50-ml-p-10208285",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[332].cekilme_zamani",
+      "satir": 332,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-ultra-sheer-yaglanma-karsiti-50-spf-fluid-gunes-koruyucu-krem-50-ml-p-10216953",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[333].cekilme_zamani",
+      "satir": 333,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/sinoz-spf50-leke-karsiti-yuz-gunes-kremi-50-ml-p-10200620",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[334].cekilme_zamani",
+      "satir": 334,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/nivea-luminous630-skin-glow-aydinlatici-spf50-yuz-gunes-kremi-40-ml-p-10218693",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[335].cekilme_zamani",
+      "satir": 335,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-hyaluronik-asit-iceren-dolgunlastirici-hafif-yapili-spf30-korumali-nemlendirici-yuz-kremi-40-ml-p-10216467",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[336].cekilme_zamani",
+      "satir": 336,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/garnierc-vitamini-wonder-tint-3-etki-1-arada-50-spf-renkli-nemlendirici-yuz-gunes-kremi-40-ml-acik-ton-p-10216465",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[337].cekilme_zamani",
+      "satir": 337,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/beauty-of-joseon-relief-sun-50-spf-yuz-gunes-kremi-rice-probiotics-50-ml-p-10215981",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[338].cekilme_zamani",
+      "satir": 338,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-clinicalc-vitamini-iceren-renkli-isiltili-spf30-nemlendirici-yuz-gunes-kremi-40-ml-p-10218070",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[339].cekilme_zamani",
+      "satir": 339,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/marudermc-vitamini-spf-50-gunes-kremi-50-ml-p-10207153",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[340].cekilme_zamani",
+      "satir": 340,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/mamonde-calming-shot-aydinlatici-ve-nemlendirici-azulen-gunes-kremi-spf50-pa-35-ml-p-10216761",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[341].cekilme_zamani",
+      "satir": 341,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/she-vec-just-protected-from-sun-nemlendirici-onarici-ve-aydinlatici-50-spf-gunes-kremi-50-ml-p-10215119",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[342].cekilme_zamani",
+      "satir": 342,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/skin1004-centella-poremizing-velvet-finish-50-spf-gunes-kremi-50-ml-p-10218143",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[343].cekilme_zamani",
+      "satir": 343,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/olalabc-vitaminli-leke-karsiti-spf-50-yuksek-uv-korumali-yuz-gunes-kremi-50-ml-p-10211085",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[344].cekilme_zamani",
+      "satir": 344,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/jumiso-hyaluronik-asitli-gunes-kremi-spf50-50-ml-p-10204823",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[345].cekilme_zamani",
+      "satir": 345,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/rom-nd-zero-sun-clean-50-spf-gunes-kremi-50-ml-01-fresh-p-10204411",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[346].cekilme_zamani",
+      "satir": 346,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/mary-may-bakuchiol-icerikli-50-spf-stick-gunes-kremi-18-gr-p-10211238",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[347].cekilme_zamani",
+      "satir": 347,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/some-by-mi-v10-air-fit-gunes-kremi-50-ml-p-10209089",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[348].cekilme_zamani",
+      "satir": 348,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/jumiso-3-niacinamide-toneup-50-spf-gunes-kremi-40-ml-p-10218053",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[349].cekilme_zamani",
+      "satir": 349,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/hada-labo-tokyo-sun-gunes-yuz-kremi-30spf-50-ml-p-10431816",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[350].cekilme_zamani",
+      "satir": 350,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/innisfree-yuz-gunes-kremi-30spf-50-ml-p-10214623",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[351].cekilme_zamani",
+      "satir": 351,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/olalab-aydinlatici-ton-esitleyici-spf-50-yuksek-uv-koruma-pembe-yuz-gunes-kremi-50-ml-p-10211086",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[352].cekilme_zamani",
+      "satir": 352,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/rimu-health-tum-cilt-tiplerine-uygun-yogun-nemlendiricili-gunluk-gunes-kremi-50-ml-hyaluronic-acid-p-10208453",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[353].cekilme_zamani",
+      "satir": 353,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-hydro-boost-spf-50-gunes-koruyucu-nemlendirici-50-ml-p-10203087",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[354].cekilme_zamani",
+      "satir": 354,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/sinoz-pure-cica-tiger-grass-ton-esitleyici-sivi-gunes-kremi-spf50-50-ml-p-10208284",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[355].cekilme_zamani",
+      "satir": 355,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/clara-hygienics-clear-shield-50-spf-postbiyotik-destekli-leke-onleyici-ve-koruyucu-gunes-kremi-50-ml-p-10213721",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[356].cekilme_zamani",
+      "satir": 356,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/innisfree-tone-up-50-spf-gunes-kremi-pembe-50-ml-p-10219060",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[357].cekilme_zamani",
+      "satir": 357,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/the-fine-organics-spf-50-ton-esitleyici-yuksek-korumali-pembe-gunes-kremi-50-ml-p-10215461",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[358].cekilme_zamani",
+      "satir": 358,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/the-fine-organics-spf-50-yuksek-korumali-yogun-leke-karsiti-nemlendirici-gunes-kremi-50-ml-p-10215462",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[359].cekilme_zamani",
+      "satir": 359,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/innisfree-tone-up-50-spf-gunes-kremi-bej-50-ml-p-10219064",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[360].cekilme_zamani",
+      "satir": 360,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/bolbe-spf-50-sun-drop-yuksek-korumali-leke-karsiti-ve-gunluk-gunes-serumu-30-ml-invisible-sun-fluid-p-10215165",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[361].cekilme_zamani",
+      "satir": 361,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/bionnex-pigmentia-yuz-ve-boyun-bolgesi-icin-cilt-tonu-esitleyici-krem-30-spf-30-ml-p-10203221",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[362].cekilme_zamani",
+      "satir": 362,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-collagen-bank-nemlendirici-gunduz-kremi-30spf-50-ml-p-10213281",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[363].cekilme_zamani",
+      "satir": 363,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/the-ceel-pirinc-sutu-nemlendirici-aydinlatici-ve-leke-karsiti-ton-esitleyici-50-spf-yuz-gunes-kremi-p-10218676",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[364].cekilme_zamani",
+      "satir": 364,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/jowe-leke-karsiti-yuksek-korumali-50-spf-gunes-kremi-60-ml-p-10214688",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[365].cekilme_zamani",
+      "satir": 365,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/clara-hygienics-pink-toneup-50-spf-postbiyotik-destekli-ton-esitleyici-ve-koruyucu-gunes-kremi-50-ml-p-10213722",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[366].cekilme_zamani",
+      "satir": 366,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/garnierc-vitamini-3-etki-1-arada-spf-25-serum-krem-50-ml-p-10222465",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[367].cekilme_zamani",
+      "satir": 367,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/innisfree-tone-up-50-spf-gunes-kremi-lavanta-50-ml-p-10219062",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[368].cekilme_zamani",
+      "satir": 368,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/isntree-hyaluronik-asit-icerikli-50-spf-gunes-serumu-50-ml-p-10214537",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[369].cekilme_zamani",
+      "satir": 369,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/etude-hafif-yapili-gunes-sutu-50-spf-55-ml-p-10214050",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[370].cekilme_zamani",
+      "satir": 370,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/innisfree-yesil-cay-ve-hyaluronik-asit-icerikli-yuz-gunes-serumu-50spf-50-ml-p-10214624",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[371].cekilme_zamani",
+      "satir": 371,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/bee-beauty-gunesten-koruyucu-hyaluronik-asitli-yuz-kremi-50-ml-p-10923971",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[372].cekilme_zamani",
+      "satir": 372,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-centella-hyalucica-silkyfit-50-spf-stick-gunes-kremi-7-gr-p-10218145",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[373].cekilme_zamani",
+      "satir": 373,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/innisfree-yuz-gunes-kremi-50spf-50-ml-p-10214622",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[374].cekilme_zamani",
+      "satir": 374,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-hyalucica-waterfit-50-spf-yuz-gunes-serumu-15-ml-p-10218144",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[375].cekilme_zamani",
+      "satir": 375,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/bolbe-spf-50-yuksek-korumali-leke-karsiti-gunluk-gunes-kremi-50-ml-p-10215164",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[376].cekilme_zamani",
+      "satir": 376,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/janssen-cosmetics-face-guard-advanced-spf30-gunes-korumali-isilti-veren-serum-etkili-nemlendirici-50-p-10203537",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[377].cekilme_zamani",
+      "satir": 377,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/isntree-hyaluronic-acid-airy-sun-50-spf-stick-gunes-kremi-22-gr-p-10218152",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[378].cekilme_zamani",
+      "satir": 378,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/innisfree-vitaminc-tone-up-50-spf-gunes-kremi-50-ml-p-10219058",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[379].cekilme_zamani",
+      "satir": 379,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/ziaja-satin-glow-nemlendirici-spf30-gunduz-kremi-50-ml-p-10219228",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[380].cekilme_zamani",
+      "satir": 380,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-spreyleri/guinot-hydrazone-solaire-spf30-vucut-gunes-spreyi-150-ml-p-10219779",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[381].cekilme_zamani",
+      "satir": 381,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-spreyleri/guinot-nutrizone-spf30-gunes-yagi-sprey-150-ml-p-10219780",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[382].cekilme_zamani",
+      "satir": 382,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-yaglari/guinot-nutrizone-spf30-kuru-gunes-yagi-150-ml-p-10219781",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[383].cekilme_zamani",
+      "satir": 383,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/gunes-kremleri/guinot-longue-vie-soleil-50-spf-vucut-gunes-losyonu-150-ml-p-10219778",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[384].cekilme_zamani",
+      "satir": 384,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/cream-co-everyday-spf50-gunes-koruyucu-40-ml-p-10223180",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[385].cekilme_zamani",
+      "satir": 385,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/cream-co-everyday-pink-spf50-renkli-gunes-koruyucu-40-ml-p-10223181",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[386].cekilme_zamani",
+      "satir": 386,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/thalia-pepthhydra-day-cream-spf20-yuz-kremi-50-ml-p-10220264",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[387].cekilme_zamani",
+      "satir": 387,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/cream-co-everyday-color-corrector-spf50-ton-esitleyici-renkli-gunes-koruyucu-40-ml-p-10223979",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[388].cekilme_zamani",
+      "satir": 388,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/isntree-sogan-ozlu-ton-esitleyici-50-spf-yuz-gunes-kremi-50-ml-p-10218151",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[389].cekilme_zamani",
+      "satir": 389,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/guinot-newhite-uv-koruyucu-spf50-yuz-gunes-kremi-30-ml-p-10219782",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[390].cekilme_zamani",
+      "satir": 390,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/guinot-hydrazone-solaire-spf50-yuz-gunes-kremi-50-ml-p-10219775",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[391].cekilme_zamani",
+      "satir": 391,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/guinot-hydrazone-renkli-spf30-yuz-gunes-kremi-50-ml-p-10219777",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[392].cekilme_zamani",
+      "satir": 392,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/guinot-longue-vie-soleil-50-spf-yuz-gunes-kremi-50-ml-p-10219774",
+      "eski": "2026-12-02T19:11:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:57+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[393].cekilme_zamani",
+      "satir": 393,
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/guinot-hydrazone-solaire-spf30-yuz-gunes-kremi-50-ml-p-10219776",
+      "eski": "2026-12-02T19:11:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:57+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[394].cekilme_zamani",
+      "satir": 394,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-111-soft-kiss-p-10131752",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[395].cekilme_zamani",
+      "satir": 395,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-must-have-it-mini-mat-ruj-kiti-227-favourites-p-10173182",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[396].cekilme_zamani",
+      "satir": 396,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-163-ice-mocha-p-10208439",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[397].cekilme_zamani",
+      "satir": 397,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-272-warming-p-10131773",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[398].cekilme_zamani",
+      "satir": 398,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/sheglam-starlight-velvet-ruj-110-beach-babe-p-10216448",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[399].cekilme_zamani",
+      "satir": 399,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-mat-ruj-169-hot-rust-p-10149090",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[400].cekilme_zamani",
+      "satir": 400,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-mat-ruj-392-dark-cherry-p-10149085",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[401].cekilme_zamani",
+      "satir": 401,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-sheer-up-nemlendirici-etkili-yari-transparan-ruj-013-gaia-p-10208183",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[402].cekilme_zamani",
+      "satir": 402,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-sheer-up-nemlendirici-etkili-yari-transparan-ruj-003-pinky-nude-p-10208181",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[403].cekilme_zamani",
+      "satir": 403,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-sheer-up-nemlendirici-etkili-yari-transparan-ruj-018-enchanted-kiss-p-10208185",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[404].cekilme_zamani",
+      "satir": 404,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-sheer-up-nemlendirici-etkili-yari-transparan-ruj-009-baby-girl-p-10208182",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[405].cekilme_zamani",
+      "satir": 405,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-nude-lipstick-536-p-10023097",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[406].cekilme_zamani",
+      "satir": 406,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/golden-rose-velvet-matte-lipstick-ruj-no-16-p-10019971",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[407].cekilme_zamani",
+      "satir": 407,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/golden-rose-velvet-matte-lipstick-ruj-no-22-p-10039507",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[408].cekilme_zamani",
+      "satir": 408,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-nude-lipstick-541-p-10034994",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[409].cekilme_zamani",
+      "satir": 409,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-profashion-matte-lipstick-589-warm-p-10039453",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[410].cekilme_zamani",
+      "satir": 410,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-profashion-matte-lipstick-574-beauty-p-10035490",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[411].cekilme_zamani",
+      "satir": 411,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/maybelline-new-york-serum-etkili-hyaluronik-asit-ve-besleyici-yag-iceren-ruj-004-wild-card-p-10214989",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[412].cekilme_zamani",
+      "satir": 412,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/golden-rose-velvet-matte-lipstick-ruj-no-12-p-10035972",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[413].cekilme_zamani",
+      "satir": 413,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/note-mattemoist-lipstick-ruj-305-show-p-10033125",
+      "eski": "2026-12-02T19:11:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[414].cekilme_zamani",
+      "satir": 414,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-194-heartbreaker-p-10131766",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[415].cekilme_zamani",
+      "satir": 415,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-543-forbidden-kiss-p-10131774",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[416].cekilme_zamani",
+      "satir": 416,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-124-chilling-p-10131771",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[417].cekilme_zamani",
+      "satir": 417,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/wet-n-wild-megalast-lip-color-ruj-mochalicious-p-10025316",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[418].cekilme_zamani",
+      "satir": 418,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/wet-n-wild-megalast-lip-color-ruj-sand-storm-p-10025315",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[419].cekilme_zamani",
+      "satir": 419,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-mat-ruj-127-cinder-rose-p-10149081",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[420].cekilme_zamani",
+      "satir": 420,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-merry-ruj-291-soft-coral-p-10250636",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:21+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[421].cekilme_zamani",
+      "satir": 421,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-sheer-up-nemlendirici-etkili-yari-transparan-ruj-012-intense-love-p-10218331",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[422].cekilme_zamani",
+      "satir": 422,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-sheer-up-nemlendirici-etkili-yari-transparan-ruj-022-daring-whisper-p-10208186",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[423].cekilme_zamani",
+      "satir": 423,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-sheer-up-nemlendirici-etkili-yari-transparan-ruj-015-go-for-bordeaux-p-10208184",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[424].cekilme_zamani",
+      "satir": 424,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-profashion-matte-lipstick-571-fever-p-10028321",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[425].cekilme_zamani",
+      "satir": 425,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/golden-rose-velvet-matte-lipstick-ruj-no-02-p-10019965",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[426].cekilme_zamani",
+      "satir": 426,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-profashion-matte-lipstick-572-desert-p-10029386",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[427].cekilme_zamani",
+      "satir": 427,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-nude-lipstick-545-p-10165243",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[428].cekilme_zamani",
+      "satir": 428,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-profashion-matte-lipstick-591-noble-p-10039455",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[429].cekilme_zamani",
+      "satir": 429,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/maybelline-new-york-serum-etkili-hyaluronik-asit-ve-besleyici-yag-iceren-ruj-106-maybe-its-soft-p-10214993",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[430].cekilme_zamani",
+      "satir": 430,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-creamy-stylo-nemlendirici-etkili-ruj-006-chestnut-p-10367119",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[431].cekilme_zamani",
+      "satir": 431,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/golden-rose-velvet-matte-lipstick-ruj-no-20-p-10019974",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[432].cekilme_zamani",
+      "satir": 432,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/maybelline-new-york-serum-etkili-hyaluronik-asit-ve-besleyici-yag-iceren-ruj-101-upstate-p-10214994",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[433].cekilme_zamani",
+      "satir": 433,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/maybelline-new-york-serum-etkili-hyaluronik-asit-ve-besleyici-yag-iceren-ruj-107-blind-date-p-10214971",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[434].cekilme_zamani",
+      "satir": 434,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/loreal-paris-color-riche-saten-bitisli-ruj-601-worth-it-p-10208200",
+      "eski": "2026-12-02T19:11:54+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[435].cekilme_zamani",
+      "satir": 435,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/wet-n-wild-megalast-lip-color-ruj-bare-it-all-p-10017149",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[436].cekilme_zamani",
+      "satir": 436,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-308-femme-fatale-p-10131776",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[437].cekilme_zamani",
+      "satir": 437,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-mat-ruj-354-red-love-p-10149089",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[438].cekilme_zamani",
+      "satir": 438,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-mat-ruj-539-pink-plumeria-p-10149086",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[439].cekilme_zamani",
+      "satir": 439,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-merry-ruj-584-light-mulberry-p-10250635",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[440].cekilme_zamani",
+      "satir": 440,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-191-coffee-oclock-p-10131765",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[441].cekilme_zamani",
+      "satir": 441,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-profashion-matte-lipstick-570-wamp-p-10028315",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[442].cekilme_zamani",
+      "satir": 442,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-profashion-matte-lipstick-553-chocolate-p-10018652",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[443].cekilme_zamani",
+      "satir": 443,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-profashion-matte-lipstick-588-famous-p-10039452",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[444].cekilme_zamani",
+      "satir": 444,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/maybelline-new-york-serum-etkili-hyaluronik-asit-ve-besleyici-yag-iceren-ruj-002-maybe-its-p-10214985",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:06+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[445].cekilme_zamani",
+      "satir": 445,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-nude-lipstick-543-p-10165241",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:02+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[446].cekilme_zamani",
+      "satir": 446,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-creamy-stylo-nemlendirici-etkili-ruj-012-rosewood-p-10367098",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[447].cekilme_zamani",
+      "satir": 447,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-sheer-up-nemlendirici-etkili-yari-transparan-ruj-020-hidden-desire-p-10218328",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[448].cekilme_zamani",
+      "satir": 448,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/maybelline-new-york-serum-etkili-hyaluronik-asit-ve-besleyici-yag-iceren-ruj-001-crop-top-p-10214986",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[449].cekilme_zamani",
+      "satir": 449,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-creamy-stylo-nemlendirici-etkili-ruj-002-blushy-p-10367115",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[450].cekilme_zamani",
+      "satir": 450,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-creamy-stylo-nemlendirici-etkili-ruj-010-nude-p-10367096",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[451].cekilme_zamani",
+      "satir": 451,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/loreal-paris-color-riche-saten-bitisli-ruj-570-worth-it-intense-p-10208328",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[452].cekilme_zamani",
+      "satir": 452,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/note-deep-impact-lipstick-10-p-10421113",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[453].cekilme_zamani",
+      "satir": 453,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/loreal-paris-glow-paradise-balm-in-lipstick-isilti-veren-ruj-112-pastel-exaltation-p-10208221",
+      "eski": "2026-12-02T19:12:23+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[454].cekilme_zamani",
+      "satir": 454,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-mat-ruj-370-warm-berry-p-10149087",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[455].cekilme_zamani",
+      "satir": 455,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-parlak-ruj-147-rusty-brown-p-10225586",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[456].cekilme_zamani",
+      "satir": 456,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-parlak-ruj-139-dusty-nude-p-10225585",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:21+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[457].cekilme_zamani",
+      "satir": 457,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/wet-n-wild-megalast-lip-color-ruj-cinnamon-spice-p-10017158",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[458].cekilme_zamani",
+      "satir": 458,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-mat-ruj-125-rose-blush-p-10149082",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:21+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[459].cekilme_zamani",
+      "satir": 459,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/sheglam-lip-veil-cushion-ruj-111-high-key-p-10216447",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[460].cekilme_zamani",
+      "satir": 460,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-nude-lipstick-544-p-10165242",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[461].cekilme_zamani",
+      "satir": 461,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/maybelline-new-york-serum-etkili-hyaluronik-asit-ve-besleyici-yag-iceren-ruj-104-maybe-its-intense-p-10214992",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[462].cekilme_zamani",
+      "satir": 462,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-nude-lipstick-538-p-10023099",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[463].cekilme_zamani",
+      "satir": 463,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/maybelline-new-york-serum-etkili-hyaluronik-asit-ve-besleyici-yag-iceren-ruj-103-make-it-work-p-10214970",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[464].cekilme_zamani",
+      "satir": 464,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/maybelline-new-york-serum-etkili-hyaluronik-asit-ve-besleyici-yag-iceren-ruj-003-open-late-p-10214987",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[465].cekilme_zamani",
+      "satir": 465,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/maybelline-new-york-serum-etkili-hyaluronik-asit-ve-besleyici-yag-iceren-ruj-005-take-the-1-p-10214988",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[466].cekilme_zamani",
+      "satir": 466,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-nude-lipstick-546-p-10198217",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[467].cekilme_zamani",
+      "satir": 467,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/loreal-paris-color-riche-saten-bitisli-ruj-107-seine-sunset-p-10208038",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[468].cekilme_zamani",
+      "satir": 468,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/loreal-paris-glow-paradise-balm-in-lipstick-isilti-veren-ruj-191-nude-heaven-p-10208046",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[469].cekilme_zamani",
+      "satir": 469,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/note-deep-impact-lipstick-09-p-10290170",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[470].cekilme_zamani",
+      "satir": 470,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-creamy-stylo-nemlendirici-etkili-ruj-008-red-p-10367121",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[471].cekilme_zamani",
+      "satir": 471,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/pastel-nude-lipstick-526-p-10201193",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[472].cekilme_zamani",
+      "satir": 472,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-creamy-stylo-nemlendirici-etkili-ruj-007-pinky-p-10367120",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[473].cekilme_zamani",
+      "satir": 473,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/loreal-paris-color-riche-intense-volume-matte-ruj-520-nude-defiant-p-10208039",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[474].cekilme_zamani",
+      "satir": 474,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/flormar-creamy-stylo-nemlendirici-etkili-ruj-011-bordeaux-p-10367097",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[475].cekilme_zamani",
+      "satir": 475,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/loreal-paris-glow-paradise-balm-in-lipstick-isilti-veren-ruj-353-mulberry-ecstatic-p-10208047",
+      "eski": "2026-12-02T19:12:36+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[476].cekilme_zamani",
+      "satir": 476,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/sheglam-mirror-kiss-shine-ruj-666-own-your-shine-p-10216443",
+      "eski": "2026-12-02T19:12:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:16+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[477].cekilme_zamani",
+      "satir": 477,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/wet-n-wild-megalast-lip-color-ruj-wine-room-p-10025313",
+      "eski": "2026-12-02T19:12:42+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:43:12+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[478].cekilme_zamani",
+      "satir": 478,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/lykd-parlak-ruj-519-rosy-blossom-p-10225589",
+      "eski": "2026-12-02T19:12:42+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[479].cekilme_zamani",
+      "satir": 479,
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/sheglam-starlight-velvet-ruj-407-flame-p-10216449",
+      "eski": "2026-12-02T19:12:42+03:00",
+      "karar": "yeniden_toplama",
+      "sonuc": "satir_cikti",
+      "neden": "ürün yeniden toplamada sayfada bulunamadı ya da elendi; satır tablodan çıktı"
+    },
+    {
+      "alan": "satir[480].cekilme_zamani",
+      "satir": 480,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/the-purest-solutions-gorunmez-uv-korumasi-gunluk-yogun-nemlendirici-spf-50-50-ml-p-10072927",
+      "eski": "2026-12-02T19:10:49+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:39+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[481].cekilme_zamani",
+      "satir": 481,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-hyaluronik-asit-iceren-dolgunlastirici-hafif-yapili-spf30-korumali-nemlendirici-yuz-kremi-40-ml-p-10216467",
+      "eski": "2026-12-02T19:10:59+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:44+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[482].cekilme_zamani",
+      "satir": 482,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-hydro-boost-spf-50-gunes-koruyucu-nemlendirici-50-ml-p-10203087",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[483].cekilme_zamani",
+      "satir": 483,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-collagen-bank-nemlendirici-gunduz-kremi-30spf-50-ml-p-10213281",
+      "eski": "2026-12-02T19:11:16+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:48+03:00",
+      "sonuc": "duzeltildi"
+    },
+    {
+      "alan": "satir[484].cekilme_zamani",
+      "satir": 484,
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/ziaja-satin-glow-nemlendirici-spf30-gunduz-kremi-50-ml-p-10219228",
+      "eski": "2026-12-02T19:11:28+03:00",
+      "karar": "yeniden_toplama",
+      "yeni": "2026-12-07T20:42:52+03:00",
+      "sonuc": "duzeltildi"
+    }
+  ],
+  "toplama_raporu": "runs/ajan1/2026-12-07T20-41-44+03-00.json"
+}
