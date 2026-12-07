@@ -1,0 +1,355 @@
+{"zaman": "2026-12-07T17:40:45.113615+00:00", "olay": "zincir_baslangic", "oturum_id": "20261207-174045-zincir", "acp_araci": "claude", "max_geri_gonderme": 2}
+{"zaman": "2026-12-07T17:40:45.113720+00:00", "olay": "ajan_basladi", "adim": 1, "rol": "ajan1", "tur": 1, "zaman_asimi": 600}
+{"zaman": "2026-12-07T17:40:45.125152+00:00", "olay": "istek", "adim": 1, "rol": "ajan1", "metot": "initialize"}
+{"zaman": "2026-12-07T17:40:47.076675+00:00", "olay": "baglandi", "adim": 1, "rol": "ajan1", "protokol": 1}
+{"zaman": "2026-12-07T17:40:47.076814+00:00", "olay": "istek", "adim": 1, "rol": "ajan1", "metot": "session/new"}
+{"zaman": "2026-12-07T17:40:48.954707+00:00", "olay": "oturum_acildi", "adim": 1, "rol": "ajan1"}
+{"zaman": "2026-12-07T17:40:48.955098+00:00", "olay": "istek", "adim": 1, "rol": "ajan1", "metot": "session/prompt"}
+{"zaman": "2026-12-07T17:40:52.296682+00:00", "olay": "tool_call", "adim": 1, "rol": "ajan1", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:40:52.678298+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:40:52.689486+00:00", "olay": "tool_call", "adim": 1, "rol": "ajan1", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:40:52.998318+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:40:53.074610+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:40:53.076968+00:00", "olay": "tool_call", "adim": 1, "rol": "ajan1", "sira": 3, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:40:53.159113+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 1, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:40:53.341778+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:40:53.480084+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 3, "tur": "execute", "durum": "pending", "komut": "ls [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] status [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:40:53.489885+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 2, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:40:54.316825+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 3, "tur": "execute", "durum": "pending", "komut": "ls [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] status [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:40:54.458474+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 3, "tur": "execute", "durum": "completed", "komut": "ls [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] status [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:40:57.550863+00:00", "olay": "tool_call", "adim": 1, "rol": "ajan1", "sira": 4, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:40:58.673459+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 4, "tur": "execute", "durum": "pending", "komut": "ls [maskeli] [maskeli] [maskeli] -c [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -c [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -l [maskeli] [maskeli] -c [maskeli]"}
+{"zaman": "2026-12-07T17:40:59.123544+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 4, "tur": "execute", "durum": "pending", "komut": "ls [maskeli] [maskeli] [maskeli] -c [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -c [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -l [maskeli] [maskeli] -c [maskeli]"}
+{"zaman": "2026-12-07T17:40:59.270662+00:00", "olay": "tool_call_update", "adim": 1, "rol": "ajan1", "sira": 4, "tur": "execute", "durum": "completed", "komut": "ls [maskeli] [maskeli] [maskeli] -c [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -c [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -l [maskeli] [maskeli] -c [maskeli]"}
+{"zaman": "2026-12-07T17:41:10.079766+00:00", "olay": "oturum_sonu", "adim": 1, "rol": "ajan1", "neden": "end_turn"}
+{"zaman": "2026-12-07T17:41:10.170031+00:00", "olay": "ajan_tamamlandi", "adim": 1, "rol": "ajan1", "sonuc": "tamam", "md5": "396697c066cfda5bcddb5d8164ba259f"}
+{"zaman": "2026-12-07T17:41:10.170386+00:00", "olay": "ajan_basladi", "adim": 2, "rol": "ajan2", "tur": 1, "zaman_asimi": 180}
+{"zaman": "2026-12-07T17:41:10.175847+00:00", "olay": "istek", "adim": 2, "rol": "ajan2", "metot": "initialize"}
+{"zaman": "2026-12-07T17:41:11.638892+00:00", "olay": "baglandi", "adim": 2, "rol": "ajan2", "protokol": 1}
+{"zaman": "2026-12-07T17:41:11.638987+00:00", "olay": "istek", "adim": 2, "rol": "ajan2", "metot": "session/new"}
+{"zaman": "2026-12-07T17:41:13.115801+00:00", "olay": "oturum_acildi", "adim": 2, "rol": "ajan2"}
+{"zaman": "2026-12-07T17:41:13.115964+00:00", "olay": "istek", "adim": 2, "rol": "ajan2", "metot": "session/prompt"}
+{"zaman": "2026-12-07T17:41:16.177712+00:00", "olay": "tool_call", "adim": 2, "rol": "ajan2", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:16.562034+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:16.576939+00:00", "olay": "tool_call", "adim": 2, "rol": "ajan2", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:16.882626+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:16.887802+00:00", "olay": "tool_call", "adim": 2, "rol": "ajan2", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:17.031623+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:17.225198+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:17.252456+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 1, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:41:17.252684+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:17.252792+00:00", "olay": "tool_call", "adim": 2, "rol": "ajan2", "sira": 4, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:17.455455+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 2, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:41:17.553508+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 4, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:17.590622+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:17.757076+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 3, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:41:17.840288+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 4, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:17.988652+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 4, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:41:19.760745+00:00", "olay": "tool_call", "adim": 2, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:20.521912+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "pending", "komut": "python3 src/ajan2_analiz.py [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:20.718266+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "pending", "komut": "python3 src/ajan2_analiz.py [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:20.798335+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "pending", "komut": "python3 src/ajan2_analiz.py [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:21.578953+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "pending", "komut": "python3 src/ajan2_analiz.py [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:22.068138+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "completed", "komut": "python3 src/ajan2_analiz.py [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:23.560007+00:00", "olay": "tool_call", "adim": 2, "rol": "ajan2", "sira": 6, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:24.039891+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 6, "tur": "execute", "durum": "pending", "komut": "cat [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:24.167944+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 6, "tur": "execute", "durum": "pending", "komut": "cat [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:24.582485+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 6, "tur": "execute", "durum": "pending", "komut": "cat [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:24.752050+00:00", "olay": "tool_call_update", "adim": 2, "rol": "ajan2", "sira": 6, "tur": "execute", "durum": "completed", "komut": "cat [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:30.760932+00:00", "olay": "oturum_sonu", "adim": 2, "rol": "ajan2", "neden": "end_turn"}
+{"zaman": "2026-12-07T17:41:30.847318+00:00", "olay": "geri_gonderme", "adim": 2, "kaynak": "ajan2", "hedef": "ajan1", "gerekce": "483 satırda çekilme zamanı geçersiz, gelecekte ya da referans zamanından (2026-12-07T20:41:21+03:00) 72 saatten eski."}
+{"zaman": "2026-12-07T17:41:30.847675+00:00", "olay": "ajan_basladi", "adim": 3, "rol": "ajan1", "tur": 2, "zaman_asimi": 600}
+{"zaman": "2026-12-07T17:41:30.852246+00:00", "olay": "istek", "adim": 3, "rol": "ajan1", "metot": "initialize"}
+{"zaman": "2026-12-07T17:41:32.315547+00:00", "olay": "baglandi", "adim": 3, "rol": "ajan1", "protokol": 1}
+{"zaman": "2026-12-07T17:41:32.315628+00:00", "olay": "istek", "adim": 3, "rol": "ajan1", "metot": "session/new"}
+{"zaman": "2026-12-07T17:41:33.672324+00:00", "olay": "oturum_acildi", "adim": 3, "rol": "ajan1"}
+{"zaman": "2026-12-07T17:41:33.672428+00:00", "olay": "istek", "adim": 3, "rol": "ajan1", "metot": "session/prompt"}
+{"zaman": "2026-12-07T17:41:37.416177+00:00", "olay": "tool_call", "adim": 3, "rol": "ajan1", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:37.893355+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:38.038919+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:38.053607+00:00", "olay": "tool_call", "adim": 3, "rol": "ajan1", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:38.382890+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:38.402764+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:38.405661+00:00", "olay": "tool_call", "adim": 3, "rol": "ajan1", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:38.573985+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 1, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:41:38.703226+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:38.772231+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:38.776126+00:00", "olay": "tool_call", "adim": 3, "rol": "ajan1", "sira": 4, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:38.852440+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 2, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:41:39.062264+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:39.147670+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 4, "tur": "execute", "durum": "pending", "komut": "ls [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -m [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:39.210474+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 3, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:41:39.833457+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 4, "tur": "execute", "durum": "pending", "komut": "ls [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -m [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:39.974461+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 4, "tur": "execute", "durum": "completed", "komut": "ls [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -m [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:43.695185+00:00", "olay": "tool_call", "adim": 3, "rol": "ajan1", "sira": 5, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:41:44.153502+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 5, "tur": "execute", "durum": "pending", "komut": "python3 -m src.ajan1.calistir [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:44.254147+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 5, "tur": "execute", "durum": "pending", "komut": "python3 -m src.ajan1.calistir [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:41:44.360700+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 5, "tur": "execute", "durum": "pending", "komut": "python3 -m src.ajan1.calistir [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:42:14.848492+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 5, "tur": "execute", "durum": "in_progress", "komut": "python3 -m src.ajan1.calistir [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:42:44.831388+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 5, "tur": "execute", "durum": "in_progress", "komut": "python3 -m src.ajan1.calistir [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:43:14.840076+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 5, "tur": "execute", "durum": "in_progress", "komut": "python3 -m src.ajan1.calistir [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:43:44.835288+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 5, "tur": "execute", "durum": "in_progress", "komut": "python3 -m src.ajan1.calistir [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:43:52.544046+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 5, "tur": "execute", "durum": "in_progress", "komut": "python3 -m src.ajan1.calistir [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:43:52.893650+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 5, "tur": "execute", "durum": "completed", "komut": "python3 -m src.ajan1.calistir [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:43:54.390783+00:00", "olay": "tool_call", "adim": 3, "rol": "ajan1", "sira": 6, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:43:54.627166+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 6, "tur": "execute", "durum": "pending", "komut": "python3 -m src.ajan1.teslim [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:43:54.727181+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 6, "tur": "execute", "durum": "pending", "komut": "python3 -m src.ajan1.teslim [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:43:54.840800+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 6, "tur": "execute", "durum": "pending", "komut": "python3 -m src.ajan1.teslim [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:43:56.083327+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 6, "tur": "execute", "durum": "pending", "komut": "python3 -m src.ajan1.teslim [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:43:56.241502+00:00", "olay": "tool_call_update", "adim": 3, "rol": "ajan1", "sira": 6, "tur": "execute", "durum": "completed", "komut": "python3 -m src.ajan1.teslim [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:04.731818+00:00", "olay": "oturum_sonu", "adim": 3, "rol": "ajan1", "neden": "end_turn"}
+{"zaman": "2026-12-07T17:44:04.880444+00:00", "olay": "ajan_tamamlandi", "adim": 3, "rol": "ajan1", "sonuc": "tamam", "md5": "d5cc595e3aee96191a5bb14a717e901c"}
+{"zaman": "2026-12-07T17:44:04.881763+00:00", "olay": "ajan_basladi", "adim": 4, "rol": "ajan2", "tur": 2, "zaman_asimi": 180}
+{"zaman": "2026-12-07T17:44:04.891817+00:00", "olay": "istek", "adim": 4, "rol": "ajan2", "metot": "initialize"}
+{"zaman": "2026-12-07T17:44:06.384786+00:00", "olay": "baglandi", "adim": 4, "rol": "ajan2", "protokol": 1}
+{"zaman": "2026-12-07T17:44:06.384882+00:00", "olay": "istek", "adim": 4, "rol": "ajan2", "metot": "session/new"}
+{"zaman": "2026-12-07T17:44:07.850918+00:00", "olay": "oturum_acildi", "adim": 4, "rol": "ajan2"}
+{"zaman": "2026-12-07T17:44:07.851152+00:00", "olay": "istek", "adim": 4, "rol": "ajan2", "metot": "session/prompt"}
+{"zaman": "2026-12-07T17:44:11.844498+00:00", "olay": "tool_call", "adim": 4, "rol": "ajan2", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:12.078959+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:12.121757+00:00", "olay": "tool_call", "adim": 4, "rol": "ajan2", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:12.359045+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:12.363016+00:00", "olay": "tool_call", "adim": 4, "rol": "ajan2", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:12.749185+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:12.751647+00:00", "olay": "tool_call", "adim": 4, "rol": "ajan2", "sira": 4, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:12.777315+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:12.779304+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:13.041436+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 2, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:44:13.041532+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 4, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:13.174206+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 1, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:44:13.288418+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:13.519427+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 3, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:44:13.590221+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 4, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:13.800986+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 4, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:44:15.567881+00:00", "olay": "tool_call", "adim": 4, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:16.354653+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "pending", "komut": "python3 src/ajan2_analiz.py [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:16.448093+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "pending", "komut": "python3 src/ajan2_analiz.py [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:16.592292+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "pending", "komut": "python3 src/ajan2_analiz.py [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:17.614774+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "pending", "komut": "python3 src/ajan2_analiz.py [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:17.768074+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 5, "tur": "execute", "durum": "completed", "komut": "python3 src/ajan2_analiz.py [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:19.788016+00:00", "olay": "tool_call", "adim": 4, "rol": "ajan2", "sira": 6, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:20.540895+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 6, "tur": "execute", "durum": "pending", "komut": "git status [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:20.640192+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 6, "tur": "execute", "durum": "pending", "komut": "git status [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:20.862634+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 6, "tur": "execute", "durum": "pending", "komut": "git status [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:21.808256+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 6, "tur": "execute", "durum": "pending", "komut": "git status [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:22.025718+00:00", "olay": "tool_call_update", "adim": 4, "rol": "ajan2", "sira": 6, "tur": "execute", "durum": "completed", "komut": "git status [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:32.498675+00:00", "olay": "oturum_sonu", "adim": 4, "rol": "ajan2", "neden": "end_turn"}
+{"zaman": "2026-12-07T17:44:32.656162+00:00", "olay": "ajan_tamamlandi", "adim": 4, "rol": "ajan2", "sonuc": "onay"}
+{"zaman": "2026-12-07T17:44:32.659464+00:00", "olay": "ajan_basladi", "adim": 5, "rol": "ajan3", "tur": 2, "zaman_asimi": 300}
+{"zaman": "2026-12-07T17:44:32.667221+00:00", "olay": "istek", "adim": 5, "rol": "ajan3", "metot": "initialize"}
+{"zaman": "2026-12-07T17:44:35.474395+00:00", "olay": "baglandi", "adim": 5, "rol": "ajan3", "protokol": 1}
+{"zaman": "2026-12-07T17:44:35.484887+00:00", "olay": "istek", "adim": 5, "rol": "ajan3", "metot": "session/new"}
+{"zaman": "2026-12-07T17:44:38.029429+00:00", "olay": "oturum_acildi", "adim": 5, "rol": "ajan3"}
+{"zaman": "2026-12-07T17:44:38.029916+00:00", "olay": "istek", "adim": 5, "rol": "ajan3", "metot": "session/prompt"}
+{"zaman": "2026-12-07T17:44:41.259897+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:41.648110+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:41.688342+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:41.970236+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:41.974725+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:42.149138+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 1, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:42.340706+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:42.346584+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 4, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:42.367494+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 2, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:42.420348+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 1, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:44:42.579469+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 2, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:44:42.639014+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 4, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:42.693791+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 3, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:42.874473+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 3, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:44:42.959847+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 4, "tur": "read", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:43.124480+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 4, "tur": "read", "durum": "completed"}
+{"zaman": "2026-12-07T17:44:44.993144+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 5, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:46.008216+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 5, "tur": "execute", "durum": "pending", "komut": "ls [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -c [maskeli] [maskeli] [maskeli] -l [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:46.525825+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 5, "tur": "execute", "durum": "pending", "komut": "ls [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -c [maskeli] [maskeli] [maskeli] -l [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:46.677964+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 5, "tur": "execute", "durum": "completed", "komut": "ls [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] -c [maskeli] [maskeli] [maskeli] -l [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:48.854240+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 6, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:49.805490+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 6, "tur": "execute", "durum": "pending", "komut": "cat [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:50.517438+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 6, "tur": "execute", "durum": "pending", "komut": "cat [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:50.664367+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 6, "tur": "execute", "durum": "completed", "komut": "cat [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:52.872239+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 7, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:54.782613+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 7, "tur": "execute", "durum": "pending", "komut": "python3 [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:55.221715+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 7, "tur": "execute", "durum": "pending", "komut": "python3 [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:55.363558+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 7, "tur": "execute", "durum": "completed", "komut": "python3 [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:44:59.414315+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 8, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:44:59.979114+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 8, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:00.083774+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 8, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:00.394506+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 8, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:00.564585+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 8, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:45:01.793204+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 9, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:02.313001+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 9, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:08.441184+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 9, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:09.028546+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 9, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:11.073053+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 10, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:11.212122+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 10, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:12.048483+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 10, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:13.286119+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 10, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:13.465960+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 10, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:45:16.778381+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 11, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:16.938863+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 11, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:17.006704+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 11, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:17.447894+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 11, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:20.251877+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 11, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:20.483056+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 11, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:21.891288+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 12, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:22.178147+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 12, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:22.514928+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 12, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:22.526502+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 13, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:22.642207+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 13, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:22.816031+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 13, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:23.178024+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 13, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:26.965471+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 12, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:27.170220+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 12, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:45:29.696915+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 13, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:29.873192+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 13, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:31.733958+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 14, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:31.857750+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 14, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:32.132907+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 14, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:32.990717+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 14, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:33.163746+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 14, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:45:35.006167+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 15, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:35.177515+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 15, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:35.576481+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 15, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:36.404274+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 15, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:36.595608+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 15, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:45:39.051238+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 16, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:39.082172+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 16, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:39.182838+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 16, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:39.456771+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 16, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:42.303864+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 16, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:42.471004+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 16, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:45.067978+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 17, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:45.179028+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 17, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:45.636107+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 17, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:49.011402+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 17, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:49.191047+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 17, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:45:51.080292+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 18, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:51.114699+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 18, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:51.215075+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 18, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:51.504918+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 18, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:54.450284+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 18, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:54.642199+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 18, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:45:56.021374+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 19, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:56.330533+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 19, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:56.563826+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 19, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:57.579968+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 19, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:57.776804+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 19, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:45:59.114330+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 20, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:59.412614+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 20, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:59.412781+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 20, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:45:59.630664+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 20, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:01.218588+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 20, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:01.477537+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 20, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:02.827384+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 21, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:02.986532+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 21, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:03.323073+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 21, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:05.881022+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 21, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:06.091972+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 21, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:46:07.752597+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 22, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:07.985984+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 22, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:07.986190+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 22, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:08.237086+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 22, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:11.460199+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 22, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:11.803434+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 22, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:13.123710+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 23, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:13.432852+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 23, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:13.634179+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 23, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:14.684083+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 23, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:14.855853+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 23, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:46:16.133902+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 24, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:16.430290+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 24, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:16.430714+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 24, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:16.703182+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 24, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:19.933415+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 24, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:20.186165+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 24, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:21.976879+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 25, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:21.981592+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 25, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:22.093858+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 25, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:23.090144+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 25, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:23.287471+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 25, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:46:25.248311+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 26, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:25.361083+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 26, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:25.427862+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 26, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:25.745063+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 26, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:29.504880+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 26, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:29.937185+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 26, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:31.368382+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 27, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:31.518535+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 27, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:31.864363+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 27, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:32.889221+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 27, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:33.074632+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 27, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:46:34.747061+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 28, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:34.906901+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 28, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:34.973664+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 28, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:35.385676+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 28, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:38.425755+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 28, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:38.607223+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 28, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:40.022202+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 29, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:40.313257+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 29, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:40.703513+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 29, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:41.700368+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 29, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:41.941581+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 29, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:46:45.432686+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 30, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:45.442943+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 30, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:45.443082+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 30, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:45.574786+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 30, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:49.592487+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 30, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:49.950464+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 30, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:46:52.865775+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 31, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:52.972518+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 31, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:53.336993+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 31, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:55.973495+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 31, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:56.177940+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 31, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:46:57.506313+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 32, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:57.806773+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 32, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:57.806878+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 32, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:46:58.086689+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 32, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:01.450172+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 32, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:01.653954+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 32, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:03.780030+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 33, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:03.786713+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 33, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:04.871589+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 33, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:08.217485+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 33, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:08.412131+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 33, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:47:10.003220+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 34, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:10.158601+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 34, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:10.371471+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 34, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:10.500727+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 34, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:13.906331+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 34, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:14.534040+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 34, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:15.981002+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 35, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:16.269937+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 35, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:16.480466+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 35, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:20.729500+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 35, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:21.159303+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 35, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:47:23.005846+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 36, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:23.271823+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 36, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:23.272115+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 36, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:23.489344+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 36, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:26.795051+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 36, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:27.252205+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 36, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:28.786622+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 37, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:29.095674+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 37, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:29.285406+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 37, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:30.226618+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 37, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:30.438454+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 37, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:47:32.318915+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 38, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:32.337876+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 38, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:32.339085+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 38, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:32.343463+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 38, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:35.724650+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 38, "tur": "other", "durum": "pending", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:35.906424+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 38, "tur": "other", "durum": "completed", "url": "https://www.gratis.com/[yol]"}
+{"zaman": "2026-12-07T17:47:37.254805+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 39, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:37.543281+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 39, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:37.757342+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 39, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:38.822745+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 39, "tur": "other", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:38.981353+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 39, "tur": "other", "durum": "completed"}
+{"zaman": "2026-12-07T17:47:42.292825+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 40, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:46.450090+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 40, "tur": "execute", "durum": "pending", "komut": "python3 [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:47:47.282166+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 40, "tur": "execute", "durum": "pending", "komut": "python3 [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:47:47.446972+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 40, "tur": "execute", "durum": "completed", "komut": "python3 [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:47:48.764058+00:00", "olay": "tool_call", "adim": 5, "rol": "ajan3", "sira": 41, "tur": "execute", "durum": "pending"}
+{"zaman": "2026-12-07T17:47:49.037630+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 41, "tur": "execute", "durum": "pending", "komut": "cat [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:47:49.422150+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 41, "tur": "execute", "durum": "pending", "komut": "cat [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:47:49.567432+00:00", "olay": "tool_call_update", "adim": 5, "rol": "ajan3", "sira": 41, "tur": "execute", "durum": "completed", "komut": "cat [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli] [maskeli]"}
+{"zaman": "2026-12-07T17:47:55.183781+00:00", "olay": "oturum_sonu", "adim": 5, "rol": "ajan3", "neden": "end_turn"}
+{"zaman": "2026-12-07T17:47:55.564883+00:00", "olay": "ajan_tamamlandi", "adim": 5, "rol": "ajan3", "sonuc": "onay"}
+{"zaman": "2026-12-07T17:47:55.565173+00:00", "olay": "zincir_sonu", "durum": "onay", "geri_gonderme": 1}
