@@ -149,6 +149,12 @@ def latest_run_trace(cwd, role):
 def build_prompt(role, gorev, ajan1_info=None, red_info=None):
     """Rol, ortak sözleşme ve varsa geri gönderme zarfına göre ACP promptu kur."""
     python = _python_command()
+    calistirma_kurali = (
+        "Çalıştırma kuralı: Tüm komutları ön planda (`run_in_background: false`) çalıştır ve "
+        "tamamen bitip çıktı dosyalarını yazmadan turu sonlandırma; arka plan işi veya "
+        "`ScheduleWakeup` kullanma. Komutları `cd` ile sarmadan doğrudan repo kökünden "
+        f"`{python} ...` şeklinde çalıştır.\n"
+    )
     red_block = ""
     if red_info:
         alanlar_txt = ", ".join(red_info["sorunlu_alanlar"])
@@ -177,6 +183,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
             "Rolün: Ajan 1 (Toplama).\n"
             "skills/ajan1-alma/SKILL.md, skills/ajan1-isleme/SKILL.md, skills/ajan1-teslim/SKILL.md "
             "ve docs/cagri-sozlesmesi.md kurallarına uy.\n"
+            f"{calistirma_kurali}"
             "Komutlar (göreceli yollarla repo kökünden çalıştır):\n"
             f"{toplama_komutu}"
             f"2) Teslim kapısı için `{python} -m src.ajan1.teslim`\n"
@@ -191,6 +198,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
             "Rolün: Ajan 2 (Analiz).\n"
             "skills/ajan2-alma/SKILL.md, skills/ajan2-isleme/SKILL.md, skills/ajan2-teslim/SKILL.md "
             "ve docs/cagri-sozlesmesi.md kurallarına uy.\n"
+            f"{calistirma_kurali}"
             "Komut (repo kökünden çalıştır):\n"
             f"{python} src/ajan2_analiz.py --girdi data/ajan1-cikti.csv "
             "--urun_listesi data/urun-listesi-web.csv --siparisler data/siparisler-web.csv "
@@ -211,6 +219,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
         "olan ve ürün başına medyana giren en az 3 URL içeren `data/ajan3-canli-kontrol.csv` "
         "kayıtlarını kabul eder; bu dosya bayatsa veya eksikse denetim betiğinden önce canlı fiyatları "
         "kontrol edip `data/ajan3-canli-kontrol.csv` dosyasını güncelle.\n"
+        f"{calistirma_kurali}"
         "Komut (repo kökünden çalıştır):\n"
         f"{python} src/ajan3_denetim.py --girdi data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
         f"--ajan1 data/ajan1-cikti.csv --ajan1_md5 {md5_val} "

@@ -569,6 +569,13 @@ print(json.dumps({"jsonrpc": "2.0", "id": p["id"], "result": {"stopReason": "end
         with self.assertRaisesRegex(ACPError, "teslim kontrolü çalıştırılmadı"):
             validate_ajan1_output(self.root)
 
+    def test_16_prompts_forbid_background_and_cd_wrapper(self):
+        for role in ("ajan1", "ajan2", "ajan3"):
+            prompt = build_prompt(role, "Görev")
+            self.assertIn("run_in_background: false", prompt)
+            self.assertIn("ScheduleWakeup", prompt)
+            self.assertIn("cd", prompt)
+
 
 if __name__ == "__main__":
     unittest.main()
