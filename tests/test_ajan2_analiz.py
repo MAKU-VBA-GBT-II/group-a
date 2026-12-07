@@ -255,6 +255,9 @@ class Ajan2Test(unittest.TestCase):
         self.assertFalse(f("https://ikea.example/urun/x", "IKEA"))  # sentetik değilse
         self.assertTrue(f("https://ikea.example/urun/x", "IKEA", sentetik=True))
         self.assertTrue(f("https://www.dr.com.tr/urun/x", "D&R"))
+        self.assertTrue(f("https://www.bauhaus.com.tr/urun/x", "Bauhaus"))  # ikinci kaynak (Masa Lambası)
+        self.assertFalse(f("https://www.ikea.com.tr/urun/x", "Bauhaus"))
+        self.assertFalse(f("https://kotubauhaus.com.tr/urun/x", "Bauhaus"))
 
     def test_stok_yok_ve_kdv_haric_medyana_girmez(self):
         satirlar = [dict(s) for s in self.satirlar]

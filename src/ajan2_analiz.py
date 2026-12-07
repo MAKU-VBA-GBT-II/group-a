@@ -59,12 +59,13 @@ DEGER_KUMELERI = {
     "kdv_dahil": {"evet", "hayir"},
     "para_birimi": {"TRY"},
     "stok_durumu": {"var", "yok", "bilinmiyor"},
-    "rakip_site": {"MediaMarkt", "Gratis", "D&R", "Koçtaş", "IKEA", "Koton"},
+    "rakip_site": {"MediaMarkt", "Gratis", "D&R", "Koçtaş", "IKEA", "Koton", "Bauhaus"},
 }
 BAYATLIK = timedelta(hours=72)
 # rakip_site → izinli alan adı (sonek eşleşmesi). `.example` yalnız sentetik test adresidir.
 SITE_ALAN_ADI = {"MediaMarkt": "mediamarkt.com.tr", "Gratis": "gratis.com", "D&R": "dr.com.tr",
-                 "Koçtaş": "koctas.com.tr", "IKEA": "ikea.com.tr", "Koton": "koton.com"}
+                 "Koçtaş": "koctas.com.tr", "IKEA": "ikea.com.tr", "Koton": "koton.com",
+                 "Bauhaus": "bauhaus.com.tr"}
 ELENDI_GEREKCELERI = {"fiyat bandı dışı", "çoklu paket", "ikinci el", "stok yok", "TL dışı"}
 BULMA_YOLU = re.compile(r"^https://\S+ s\.[1-9]\d*$")
 SENTETIK_ARAC = "sentetik-fixture"
