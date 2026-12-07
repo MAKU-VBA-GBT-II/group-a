@@ -48,7 +48,8 @@ TR = timezone(timedelta(hours=3))
 BAYATLIK = timedelta(hours=72)
 SENTETIK_ARAC = "sentetik-fixture"
 SITE_ALAN_ADI = {"MediaMarkt": "mediamarkt.com.tr", "Gratis": "gratis.com", "D&R": "dr.com.tr",
-                 "Koçtaş": "koctas.com.tr", "IKEA": "ikea.com.tr", "Koton": "koton.com"}
+                 "Koçtaş": "koctas.com.tr", "IKEA": "ikea.com.tr", "Koton": "koton.com",
+                 "Bauhaus": "bauhaus.com.tr"}
 SET_ISTISNASI = {"Saklama Kabı Seti"}
 CSV_ALANLARI = ("bizim_urun kategori ham_fiyat_metni liste_fiyati indirimli_fiyat kdv_dahil "
                 "stok_durumu rakip_site urun_url cekilme_zamani arac elendi para_birimi").split()
