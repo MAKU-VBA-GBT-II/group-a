@@ -12,6 +12,7 @@ description: Ajan 1'in (toplama) ilk aşaması. Rakip sitelerin kategori sayfala
 | Ürün | Site | Kategori sayfası | Tarayıcı |
 |---|---|---|---|
 | Masa Lambası | IKEA | Masa Lambaları | Gerekli: liste JavaScript ile 24'er yükleniyor (`?page=N`); sayfa adım adım kaydırılır, her yeni yüklemede bekleme kuralı uygulanır |
+| Masa Lambası | Bauhaus (İnşa 2, ikinci kaynak) | Masa Lambası | Kaydırılmaz: kaydırınca devamı robots.txt'de yasak bir servis adresinden (`&sort=`) geliyor. `?sayfa=N` ilk N×24 ürünü sunucuda tek seferde çiziyor; tek istekle `?sayfa=5` (en fazla 100 ürün) açılır |
 | Nemlendirici | Gratis | Yüz Nemlendirici Gece Kremleri | Gerekmez (ürünler ham HTML'de); sayfalar `?page=N` ile gezilir |
 | Şampuan | Gratis | Şampuanlar | Gerekmez |
 | Parfüm | Gratis | Parfüm | Gerekmez |

@@ -12,7 +12,7 @@ import unittest
 
 KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK))
-from src.ajan1 import calistir, gratis, ikea, ortak, teslim  # noqa: E402
+from src.ajan1 import bauhaus, calistir, gratis, ikea, ortak, teslim  # noqa: E402
 
 TANIM = {  # docs/eslesme-tanimlari.md'deki satırların bu testler için yeterli kısmı
     "Şampuan": {"dahil": ["şampuan", "shampoo"], "haric": ["kuru şampuan", "halı", "car shampoo"],
@@ -842,6 +842,49 @@ class TonEsitleyici(unittest.TestCase):
         ad = "Maruderm Cica Cilt Tonu Eşitleyici 15SPF Krem 30 ml"
         self.assertNotEqual(ortak.eslestir(ad, self.T["Nemlendirici"], None, self.S, (), "Nemlendirici"),
                             ("haric", "ton eşitleyici krem"))
+
+
+class Bauhaus(unittest.TestCase):
+    """Bauhaus ikinci kaynak (7 Aralık): robots, sayfa adresi, fiyat ve stok."""
+    ROBOTS = ("User-agent: *\nDisallow: /admin/\nDisallow: /urun\nDisallow: /me/\nDisallow: /sepet\n"
+              "Disallow: /search?q\nDisallow: /searchprime?q\nDisallow: /*?sort=\nDisallow: /*&sort=\n")
+
+    def test_robots(self):
+        r = ortak.Robots(self.ROBOTS)
+        taban = bauhaus.KATEGORILER["Masa Lambası"][1][len(bauhaus.ALAN):]
+        self.assertTrue(r.izin_var_mi(taban))
+        self.assertTrue(r.izin_var_mi(bauhaus.sayfa_adresi(taban, 5)))
+        self.assertTrue(r.izin_var_mi("/nisaluce-banker-masa-lambasi-61605147"))       # ürün adresi
+        self.assertFalse(r.izin_var_mi("/service/list/category?id=175&pg=2&sort=0&filter=1"))  # kaydırma servisi
+
+    def test_sayfa_adresi(self):
+        self.assertEqual(bauhaus.sayfa_adresi("https://x/k", 1), "https://x/k")
+        self.assertEqual(bauhaus.sayfa_adresi("https://x/k", 5), "https://x/k?sayfa=5")
+
+    def test_indirimli_fiyat(self):
+        f = bauhaus.kart_fiyatlari(["Nisaluce Banker Masa Lambası", "(1)", "5.700,00 TL %47", "2.990,00 TL",
+                                    "Ücretsiz Kargo"], "Nisaluce Banker Masa Lambası", ["5.700,00 TL"])
+        self.assertEqual((f["liste"], f["indirimli"], f["ham"]), (5700.0, 2990.0, "2.990,00 TL"))
+        self.assertTrue(f["ustu_cizili_dogrulandi"])
+
+    def test_tek_fiyat(self):
+        f = bauhaus.kart_fiyatlari(["Led Dokunmatik Masa Lambası", "399,00 TL", "Sadece Mağazada"], "x")
+        self.assertEqual((f["liste"], f["indirimli"], f["ham"]), (399.0, None, "399,00 TL"))
+        self.assertIsNone(bauhaus.kart_fiyatlari(["Ad", "Ücretsiz Kargo"], "Ad"))
+
+    def test_beni_bilgilendir_stok_yok(self):
+        T = ortak.eslesme_tanimlari()
+        kart = {"ad": "Eglo Basic Masa Lambası Siyah", "markalar": ["Eglo"], "url": "/eglo-basic-masa-lambasi-siyah-61143841",
+                "satirlar": ["Eglo Basic Masa Lambası Siyah", "1.989,00 TL", "Beni Bilgilendir"], "rozet": [],
+                "ustu_cizili": [], "bulma_yolu": "https://www.bauhaus.com.tr/k s.1", "cekilme_zamani": ortak.simdi()}
+        satirlar, _ = calistir.isle("Masa Lambası", "Masa Lambası", [kart], T, ortak.web_liste_fiyatlari(), {},
+                                    "Bauhaus", bauhaus, None, ortak.bas_isim_sozlugu(T, "Ev & Yaşam"))
+        self.assertEqual(satirlar[0]["stok_durumu"], "yok")
+        self.assertEqual(satirlar[0]["rakip_site"], "Bauhaus")
+        self.assertEqual(satirlar[0]["urun_url"], "https://www.bauhaus.com.tr/eglo-basic-masa-lambasi-siyah-61143841")
+
+    def test_sitelerde(self):
+        self.assertIn(bauhaus, calistir.SITELER)
 
 
 if __name__ == "__main__":

@@ -12,9 +12,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import gratis, ikea, ortak, red
+from . import bauhaus, gratis, ikea, ortak, red
 
-SITELER = [gratis, ikea]   # yeni site: ajan1-kaynak-ekleme
+SITELER = [gratis, ikea, bauhaus]   # yeni site: ajan1-kaynak-ekleme
 
 CIKTI = ortak.KOK / "data" / "ajan1-cikti.csv"
 RAPOR_KLASORU = ortak.KOK / "runs" / "ajan1"
@@ -49,7 +49,8 @@ def isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, site, modul=g
             rapor["kararsiz"].append({"ad": k["ad"], "url": url})
             continue
 
-        stokta_yok = any(re.search(r"tükendi|stokta yok|gelince haber ver", s, re.I) for s in k["satirlar"])
+        # Bauhaus stokta olmayan ürünün kartında "Beni Bilgilendir" yazıyor (7 Aralık, 97 kartta 7).
+        stokta_yok = any(re.search(r"tükendi|stokta yok|gelince haber ver|beni bilgilendir", s, re.I) for s in k["satirlar"])
         f = modul.kart_fiyatlari(k["satirlar"], k["ad"], k.get("ustu_cizili", ()))
         if f is None:
             # Gratis stokta olmayan ürünün fiyatını göstermiyor, yerine "Gelince Haber Ver"
