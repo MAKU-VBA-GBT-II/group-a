@@ -61,6 +61,19 @@ def eksik_urunler(satirlar):
     return sorted(beklenen_urunler() - {s.get("bizim_urun") for s in satirlar})
 
 
+def eksik_kaynaklar(satirlar):
+    """Satırı olan ama sitelerinden biri tabloda hiç görünmeyen ürünler: [(ürün, site)].
+
+    Birden çok siteden toplanan üründe (Masa Lambası: IKEA + Bauhaus) bir site sessizce düşerse
+    satır sayısı yarıya inmeden düşüş kontrolü görmez; "eksik ürün" kuralının site karşılığı
+    (7 Aralık). Hiç satırı olmayan ürün zaten eksik üründür, burada ayrıca sayılmaz."""
+    from . import calistir
+    var = {(s.get("bizim_urun"), s.get("rakip_site")) for s in satirlar}
+    urunler = {u for u, _ in var}
+    return sorted((u, m.SITE) for m in calistir.SITELER for u in m.KATEGORILER
+                  if u in urunler and (u, m.SITE) not in var)
+
+
 def basarisiz_gerekceleri(rapor_yolu):
     """Çalışma raporundaki başarısız kategoriler: ürün -> gerekçe."""
     if not rapor_yolu:
@@ -182,6 +195,8 @@ def kontrol_et(referans, kabul=()):
     sorunlar += supheli_dususler(satirlar, kabul, gerekce)
     for urun in eksik_urunler(satirlar):
         sorunlar.append(f"eksik ürün: {urun} ({gerekce.get(urun, 'hiç satır yok; hepsi elenmiş ya da kararsız olabilir')})")
+    for urun, site in eksik_kaynaklar(satirlar):
+        sorunlar.append(f"eksik kaynak: {site} / {urun} ({gerekce.get(urun, 'bu siteden hiç satır yok')})")
     return sorunlar + a1, satirlar, gorulen
 
 
@@ -203,6 +218,7 @@ def main(argv=None):
     sorunlar, satirlar, gorulen = kontrol_et(referans, arg.dusus_kabul)
     # Şüpheli düşüş de bir kez yeniden toplanır: sayfa o an yarım yüklenmiş olabilir.
     yeniden = sorted(set(bayat_urunler(satirlar, referans)) | set(eksik_urunler(satirlar))
+                     | {u for u, _ in eksik_kaynaklar(satirlar)}
                      | set(supheli_urunler(satirlar, arg.dusus_kabul)))
     yeniden_toplama = None
     if yeniden and not arg.yeniden_toplama_yok:
@@ -240,6 +256,7 @@ def main(argv=None):
         "ajan1_tazelik_sonu": sure(TAZELIK),
         "ajan2_ajan3_72_saat_sonu": sure(AJAN23_SURESI),
         "eksik_urunler": eksik_urunler(satirlar),
+        "eksik_kaynaklar": [f"{s} / {u}" for u, s in eksik_kaynaklar(satirlar)],
         "sorunlar": sorunlar,
     }
     if yeniden_toplama:

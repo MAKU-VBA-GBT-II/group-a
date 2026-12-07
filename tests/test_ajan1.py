@@ -886,6 +886,22 @@ class Bauhaus(unittest.TestCase):
     def test_sitelerde(self):
         self.assertIn(bauhaus, calistir.SITELER)
 
+    def test_basarisiz_sitenin_eski_satirlari_kalir(self):
+        # 7 Aralık: IKEA listesi gelmedi, Bauhaus toplandı; eski IKEA satırları silinmemeli.
+        s = lambda site, url: {"bizim_urun": "Masa Lambası", "rakip_site": site, "urun_url": url}
+        okunan = [s("IKEA", "https://www.ikea.com.tr/urun/a"), s("Bauhaus", "https://www.bauhaus.com.tr/eski-1")]
+        eski, _ = calistir.korunan_satirlar(okunan, {("Masa Lambası", "Bauhaus")})
+        self.assertEqual([r["rakip_site"] for r in eski], ["IKEA"])
+        eski, _ = calistir.korunan_satirlar(okunan, {"Masa Lambası"})   # ürün adı: bütün siteleri
+        self.assertEqual(eski, [])
+
+    def test_eksik_kaynak(self):
+        s = lambda urun, site: {"bizim_urun": urun, "rakip_site": site}
+        satirlar = [s("Masa Lambası", "Bauhaus")] + [s(u, "Gratis") for u in gratis.KATEGORILER]
+        self.assertEqual(teslim.eksik_kaynaklar(satirlar), [("Masa Lambası", "IKEA")])
+        self.assertEqual(teslim.eksik_kaynaklar(satirlar + [s("Masa Lambası", "IKEA")]), [])
+        self.assertEqual(teslim.eksik_kaynaklar([s(u, "Gratis") for u in gratis.KATEGORILER]), [])  # eksik ürün ayrı
+
 
 if __name__ == "__main__":
     unittest.main()
