@@ -2,7 +2,7 @@
 
 **Şirket:** Sepetix Analitik (Grup A) · **PM:** Ali Haydar Polat · **Görev:** Çok Ajanlı Şirket Programı — İnşa Haftası 2 (Duyuru-12; son tarih 10 Aralık 2026 Perşembe 13:00)
 
-> Not: Hafta numarası Duyuru-12'deki "İnşa Haftası 2" ifadesinden alındı (w01 raporundaki Duyuru-11 → w01 eşlemesi gibi). Duyuru-13 (Yan Görev 5) son tarih içermediği için esas alınmadı. Rapor 9 Aralık 2026 sabahı, `main` · `93138fe` durumuyla derlendi; 10 Aralık'a kadarki gelişmeler yansımadı.
+> Not: Hafta numarası Duyuru-12'deki "İnşa Haftası 2" ifadesinden alındı (w01 raporundaki Duyuru-11 → w01 eşlemesi gibi). Duyuru-13 (Yan Görev 5) son tarih içermediği için esas alınmadı. Rapor 9 Aralık 2026 öğleden sonra, `main` · `93138fe` durumuyla derlendi; 10 Aralık'a kadarki gelişmeler yansımadı.
 
 ## Planlanan
 | Issue | Başlık | Atanan | Son tarih |
@@ -19,7 +19,7 @@ Hafta içinde açılan `bug` Issue'ları (planlanmamış): #155 (Çekirdek ve We
 | Issue | Kanıt (commit / dosya) | Durum |
 |---|---|---|
 | #141 | `src/acp_cekirdek.py`, `src/acp_zincir.py`, `src/acp_web.py`, `docs/cagri-sozlesmesi.md`, `config.example.json` — PR #146 (`69d8dce`), #152, #153, #159 (`6cc4794`), #161 (`ffed9fe`); 2 gerçek Claude ACP oturumu `runs/20261207-174045-zincir/` (geri gönderme 1, onay) ve `runs/20261207-175111-zincir/` (geri gönderme 0, onay) — PR #162 (`ffd754f`). Issue 6 Aralık'ta kapandı; son kanıt özeti (`93138fe`) sonradan yazıldı | Tamamlandı |
-| #142 | `src/ajan1/`, `skills/ajan1-*/SKILL.md`; red geri toplama PR #150 (`ae63fd7`), güvenilirlik PR #154 (`211292b`); `runs/ajan1/2026-12-07T20-41-44+03-00.json` ve `…-red-yanit.json`; `data/ajan1-cikti.csv` (487 satır + başlık, MD5 `d5cc595e…`, doğrulandı). Eksik: PR #164 (ton eşitleyici kremler, #142) açık, merge edilmemiş | Kısmen |
+| #142 | `src/ajan1/`, `skills/ajan1-*/SKILL.md`; red geri toplama PR #150 (`ae63fd7`), güvenilirlik PR #154 (`211292b`); `runs/ajan1/2026-12-07T20-41-44+03-00.json` ve `…-red-yanit.json`; `data/ajan1-cikti.csv` (487 satır + başlık, MD5 `d5cc595e…`, doğrulandı). Eksik: PR #164 (ton eşitleyici kremler, #142) açık, merge edilmemiş (9 Aralık 08:28'de Tuana onayı var) | Kısmen |
 | #143 | `src/ajan2_analiz.py`, `skills/ajan2-*/SKILL.md`, `data/ajan2-cikti.json`, `data/ajan2-onerilen-fiyat.csv`; PR #149 (`fe9efe6`), #156 (`807eda8`), #163 (`4b3eb6b`); izler `runs/ajan2/20261207-204121-red.json`, `…204417-onay.json`, `…205139-onay.json`. Eksik: Ajan 3 → Ajan 2 reddi gerçek ACP koşusunda yok, yalnız testle kanıtlı (#143 yorumu) | Kısmen |
 | #144 | `src/ajan3_denetim.py`, `skills/ajan3-*/SKILL.md`, `data/ajan3-nihai-rapor.json`, `data/ajan3-canli-kontrol.csv`; PR #151 (`6ea1003`, `5b9810f`), #160 (`ce146bc`); izler `runs/ajan3/20261207-204747-onay.json`, `…205159-onay.json` | Tamamlandı |
 | #145 | Teslim Issue'su açık; kontrol listesinde 7 maddenin 6'sı işaretli, son madde (hoca etiketi `@eofdred`) açık — Issue gövdesi. Etiket, PR #164 netleşince eklenecek diye not düşülmüş | Kısmen |
@@ -31,10 +31,10 @@ Doğrulama (#145 ve #141 yorumuna göre): `python3 -m unittest discover -s tests
 - Ajan 1 → Ajan 2: Ajan 2 gerçek `data/ajan1-cikti.csv` ile çalıştı; ilk turda 2 Aralık tablosunu "72 saatten eski" diye `red → ajan1` zarfıyla geri gönderdi (`runs/ajan2/20261207-204121-red.json`), Çekirdek Ajan 1'i `--red` ile yeniden çağırdı, ikinci turda Ajan 2 onayladı (#143, #162).
 - Ajan 2 → Ajan 3: Ajan 3 MD5, 72 saat ve kaynak kontrollerini geçip onayladı; 9/9 kontrol, 5 üründe 3'er canlı sayfa (#144, `runs/ajan3/20261207-204747-onay.json`). Masa Lambası `veri_topla` olduğu için karara bağlanmadı (#143, #144).
 - Ajan 3 → Ajan 2 (`hedef_ajan: ajan2`): canlı ACP koşusu yok. Kod ve testler var (#149, #156); Sema'nın canlı koşu önerisi #143 altında yorum olarak duruyor, uygulandığına dair kayıt yok.
-- PR incelemeleri (#145 kontrol listesine göre): #146 Hilal; #148 Hilal; #149–#151 Ali; #152 Sema; #153 Ali; #154 Sema, Tuana, Ali; #156 Ali; #159 Ebru, Hilal; #160 Sema, Hilal; #161 Sema, Hilal; #162 Hilal, Sema, Tuana; #163 Sema, Hilal. #164 için inceleme kaydı yok. Listedeki incelemeler #145 gövdesinden alındı; PR yorumları bu rapor için ayrıca doğrulanmadı.
+- PR incelemeleri (#145 kontrol listesine göre): #146 Hilal; #148 Hilal; #149–#151 Ali; #152 Sema; #153 Ali; #154 Sema, Tuana, Ali; #156 Ali; #159 Ebru, Hilal; #160 Sema, Hilal; #161 Sema, Hilal; #162 Hilal, Sema, Tuana; #163 Sema, Hilal. #164 için Tuana onayı (9 Aralık 08:28, PR incelemesi); başka inceleme kaydı yok. Listedeki incelemeler #145 gövdesinden alındı; PR yorumları bu rapor için ayrıca doğrulanmadı.
 
 ## Tıkanan / riskler
-- PR #164 (Ajan 1, ton eşitleyici kremler, #142) 7 Aralık 21:27'den beri açık, inceleme yok; #142, #143, #144 ve #145 açık.
+- PR #164 (Ajan 1, ton eşitleyici kremler, #142) 7 Aralık 21:27'den beri açık; yalnız Tuana'nın onayı var (9 Aralık 08:28), merge edilmemiş; #142, #143, #144 ve #145 açık.
 - #145 kontrol listesinin son maddesi (teslim Issue'sunda `@eofdred` etiketi) tamamlanmadı; teslim anı 10 Aralık 13:00.
 - Ajan 3 → Ajan 2 reddi gerçek ACP üzerinde kanıtlı değil (#143); Duyuru-12 kontrol listesindeki zorunlu kanıtlar (başarılı koşu + geri göndermeli koşu) ise #162 ile sağlandı.
 - Kozmetikte TL/ml karşılaştırması yapılmadı; Şampuan miktar farkı (264/249 ml) fiyatla karşılaştırılıyor, sonraki haftaya bırakıldı (#143 yorumu).
