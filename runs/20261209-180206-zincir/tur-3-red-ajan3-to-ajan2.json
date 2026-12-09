@@ -1,0 +1,8 @@
+{
+  "durum": "red",
+  "hedef_ajan": "ajan2",
+  "gerekce": "1 alanda denetim düştü: Parfüm: 899.00 − 900.00 = -1.00 TL, birim kâr 0 TL'nin üstünde değil. Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez.",
+  "sorunlu_alanlar": [
+    "fiyat.satir[4].onerilen_fiyat_tl"
+  ]
+}
