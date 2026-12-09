@@ -392,6 +392,11 @@ def hediyesiz(ad):
 
 SPF = re.compile(r"\d+\s*\+?\s*spf|spf\s*\d+|güneş\s+koru(?:yucu|malı|ma)|uv\s+koruma", re.I)
 CILT_BAKIM = {"Nemlendirici"}   # karar 10: SPF'li cilt bakım ürünü Güneş Kremi'nde de yer alır
+# Ton eşitleyici krem (Hilal, 7 Aralık): Güneş Kremi'nde adı ton eşitleyici diyen ürün, adında
+# güneş ürünü olduğunu söyleyen bir ifade (Güneş Kremi'nin dahil listesi) yoksa ton eşitleyici
+# kremdir, güneş kremi değildir. Tuana'nın 30 Kasım ölçütü: kendini güneş koruyucu olarak
+# tanıtan Doğru, ton eşitleyici krem olarak tanıtan Yanlış (docs/ajan1-eslesme-dogrulugu.md).
+TON_ESITLEYICI = re.compile(r"ton(?:u)?\s+eşitleyici|tone[\s-]?up", re.I)
 
 
 def eslestir(ad, tanim, site_kategorisi=None, sozluk=None, markalar=(), urun=None):
@@ -410,6 +415,8 @@ def eslestir(ad, tanim, site_kategorisi=None, sozluk=None, markalar=(), urun=Non
         if _var(h, asil if h == "lip balm" else okumalar):
             return "haric", h
     dahil = any(_var(d, okumalar) for d in tanim["dahil"])
+    if urun == "Güneş Kremi" and not dahil and any(TON_ESITLEYICI.search(o) for o in okumalar):
+        return "haric", "ton eşitleyici krem"
     kategori = bool(tanim.get("gratis_kategori") and site_kategorisi == tanim["gratis_kategori"])
     if sozluk is not None and urun is not None:
         basl = bas_isimler(ad, sozluk, markalar)

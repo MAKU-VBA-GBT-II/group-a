@@ -47,9 +47,9 @@ Asıl doğruluk 2 Aralık test setiyle ölçüldü (aşağıda).
 | Set / kit | 173 (Aryene parfüm + losyon), 291 (Beaulis mini ruj kiti) | #129 eliyor |
 | Sıfatları bağlayan "ve" | 479 (She Vec), 483 (The Ceel), Nemlendirici'de | #129 düzeltiyor |
 | Renkli dudak balmı | 308, 327, 332, 348, 351 (Golden Rose "Tinted Lip Balm Ruj") | #129: "lip balm" Ruj'un hariç listesine eklendi |
-| Ton eşitleyici krem | 235, 245, 270, Güneş Kremi'nde | Addan ayrılamıyor; 2. hafta |
+| Ton eşitleyici krem | 235, 245, 270, Güneş Kremi'nde | 7 Aralık: adında güneş ifadesi yoksa hariç (`ton eşitleyici krem`); 3'ü de elenir, bu setteki 18 Doğru ton eşitleyici kalır |
 
-Bu 12 hatanın 9'unu #129 düzeltiyor. Kurallar bu sete bakılarak düzeltildiği için düzeltme sonrası oran (352/355) bir ölçüm sayılmaz; raporlanacak sayı yukarıdaki 352/364'tür.
+Bu 12 hatanın 9'unu #129 düzeltiyor, kalan 3'ünü 7 Aralık'taki ton eşitleyici kuralı. Kurallar bu sete bakılarak düzeltildiği için düzeltme sonrası oran (352/355) bir ölçüm sayılmaz; raporlanacak sayı yukarıdaki 352/364'tür.
 
 Notlar: Golden Rose satırlarındaki ön doldurma notu, "lip balm"ın o tarihte hariç listesinde olduğunu yanlış belirtiyordu; not düzeltildi, etiket aynı. STORSEGEL (`no` 182, CSV satırı 423) satırındaki "bir kez bakılmalı" notu kapatıldı (Tuana, 30 Kasım: kesin, tam lamba).
 

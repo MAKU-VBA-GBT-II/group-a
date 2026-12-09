@@ -806,5 +806,43 @@ class Guvenilirlik(unittest.TestCase):
         self.assertIn("bekleyip", y["alanlar"][0]["oneri"])
 
 
+class TonEsitleyici(unittest.TestCase):
+    """Ton eşitleyici kremler (7 Aralık): Tuana'nın 29 Kasım etiketleriyle birebir."""
+    @classmethod
+    def setUpClass(cls):
+        cls.T = ortak.eslesme_tanimlari()
+        cls.S = ortak.bas_isim_sozlugu(cls.T, "Kozmetik")
+
+    def e(self, ad, kategori="Güneş Ürünleri"):
+        return ortak.eslestir(ad, self.T["Güneş Kremi"], kategori, self.S, (), "Güneş Kremi")
+
+    def test_etiketli_set(self):
+        import csv
+        yol = KOK / "data" / "ajan1-eslesme-etiket-29kasim.csv"
+        with open(yol, encoding="utf-8") as f:
+            satirlar = [s for s in csv.DictReader(f) if s["bizim_urun"] == "Güneş Kremi"
+                        and ortak.TON_ESITLEYICI.search(ortak._kucuk(s["rakip_urun_adi"]))]
+        self.assertEqual(len(satirlar), 21)  # 18 Doğru, 3 Yanlış
+        for s in satirlar:
+            elendi = self.e(s["rakip_urun_adi"]) == ("haric", "ton eşitleyici krem")
+            self.assertEqual(elendi, s["etiket"] == "Yanlış", s["rakip_urun_adi"])
+
+    def test_gunes_ifadesi_varsa_kalir(self):
+        self.assertNotEqual(self.e("Innisfree Tone Up 50+SPF Güneş Kremi Pembe 50 ml")[0], "haric")
+        self.assertNotEqual(self.e("Dermokil Işıltılı Ton Eşitleyici 50+SPF Sun Stick Krem 20 gr")[0], "haric")
+        self.assertNotEqual(self.e("Cream Co. Everyday Color Corrector SPF50 Ton Eşitleyici Renkli "
+                                   "Güneş Koruyucu 40 ml")[0], "haric")
+
+    def test_gunes_ifadesi_yoksa_elenir(self):
+        self.assertEqual(self.e("Bionnex Pigmentia Yüz ve Boyun Bölgesi İçin Cilt Tonu Eşitleyici Krem 30+SPF 30 ml"),
+                         ("haric", "ton eşitleyici krem"))
+        self.assertEqual(self.e("MIA KLINIKA TONE-UP 50 SPF+ CICA KREM 30 ML"), ("haric", "ton eşitleyici krem"))
+
+    def test_yalniz_gunes_kremi(self):
+        ad = "Maruderm Cica Cilt Tonu Eşitleyici 15SPF Krem 30 ml"
+        self.assertNotEqual(ortak.eslestir(ad, self.T["Nemlendirici"], None, self.S, (), "Nemlendirici"),
+                            ("haric", "ton eşitleyici krem"))
+
+
 if __name__ == "__main__":
     unittest.main()
