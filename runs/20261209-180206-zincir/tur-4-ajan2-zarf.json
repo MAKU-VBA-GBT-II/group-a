@@ -1,0 +1,6 @@
+{
+  "durum": "onay",
+  "hedef_ajan": "ajan3",
+  "gerekce": "487 rakip satırı alındı, 6 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (5 ürün). Ajan 3 reddi (runs/20261209-180206-zincir/tur-3-red-ajan3-to-ajan2.json) üzerine yeniden hesaplandı: Parfüm kampanya_test_et → fiyati_koru.",
+  "sorunlu_alanlar": []
+}

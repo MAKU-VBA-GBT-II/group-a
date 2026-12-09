@@ -1,0 +1,205 @@
+{
+  "durum": "onay",
+  "veri_turu": "web_ve_sentetik_siparis",
+  "denetim_zamani": "2026-12-09T21:03:21+03:00",
+  "ajan1_csv": {
+    "yol": "data/ajan1-cikti.csv",
+    "md5": "d5cc595e3aee96191a5bb14a717e901c"
+  },
+  "fiyat_dosyasi": "data/ajan2-onerilen-fiyat.csv",
+  "maliyet_dosyasi": "data/ajan3-maliyet-gercek-urunler.csv",
+  "maliyet_notu": "Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez. En duyarlı ürün Nemlendirici: birim maliyet liste fiyatının %100.0 oranına ulaşırsa red.",
+  "canli_kontrol_dosyasi": "data/ajan3-canli-kontrol.csv",
+  "gecen_kontroller": [
+    "Ajan 1 CSV özeti (MD5)",
+    "72 saat",
+    "fiyat izi",
+    "ürün adresi alan adı",
+    "Ajan 2 zarfı",
+    "sayıların bağımsız yeniden hesabı",
+    "kaynak kayıtları",
+    "kâr eşiği",
+    "canlı fiyat kontrol kaydı"
+  ],
+  "yapilmayan_kontroller": [],
+  "urunler": [
+    {
+      "urun": "Nemlendirici",
+      "onerilen_fiyat_tl": 559.0,
+      "birim_maliyet_tl": 391.3,
+      "birim_kar_tl": 167.7,
+      "esik_tl": 0.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Nemlendirici; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-09T21:03:04+03:00",
+      "maliyet_kaynagi": "sentetik_test",
+      "maliyet_uretim_zamani": "2026-11-29T18:47:01+03:00",
+      "karar": "onay",
+      "gerekce": "559.00 − 391.30 = 167.70 TL; birim kâr eşiğin üstünde.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-tokyo-glow-nemlendirici-gece-ve-gunduz-kremi-50-ml-p-10197548",
+          "sayfa_fiyati_tl": 975.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 2",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-tokyo-puruzsuzlestirici-ve-nemlendirici-gunduz-ve-gece-kremi-50-ml-p-10085166",
+          "sayfa_fiyati_tl": 750.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 3",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/loreal-paris-revitalift-lazer-x3-yogun-yaslanma-karsiti-gece-bakim-kremi-50-ml-p-10015216",
+          "sayfa_fiyati_tl": 1175.5,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 4",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        }
+      ]
+    },
+    {
+      "urun": "Şampuan",
+      "onerilen_fiyat_tl": 269.0,
+      "birim_maliyet_tl": 188.3,
+      "birim_kar_tl": 80.7,
+      "esik_tl": 0.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Şampuan; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-09T21:03:04+03:00",
+      "maliyet_kaynagi": "sentetik_test",
+      "maliyet_uretim_zamani": "2026-11-29T18:47:01+03:00",
+      "karar": "onay",
+      "gerekce": "269.00 − 188.30 = 80.70 TL; birim kâr eşiğin üstünde.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/hask-argan-yagli-sampuan-355-ml-p-10029442",
+          "sayfa_fiyati_tl": 489.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 29",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/hask-keratin-protein-sampuan-355-ml-p-10019034",
+          "sayfa_fiyati_tl": 489.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 30",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/bee-beauty-mor-sampuan-250-ml-p-10574465",
+          "sayfa_fiyati_tl": 179.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 31",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        }
+      ]
+    },
+    {
+      "urun": "Parfüm",
+      "onerilen_fiyat_tl": 1199.0,
+      "birim_maliyet_tl": 900.0,
+      "birim_kar_tl": 299.0,
+      "esik_tl": 0.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Parfüm; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-09T21:03:04+03:00",
+      "maliyet_kaynagi": "sentetik_test",
+      "maliyet_uretim_zamani": "2026-11-29T18:47:01+03:00",
+      "karar": "onay",
+      "gerekce": "1199.00 − 900.00 = 299.00 TL; birim kâr eşiğin üstünde.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/kadin-parfum/bee-beauty-lilac-amethyst-edt-kadin-parfum-50-ml-p-10171460",
+          "sayfa_fiyati_tl": 369.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 105",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-parfum/bee-beauty-pink-dream-edt-kadin-parfum-50-ml-p-10171461",
+          "sayfa_fiyati_tl": 369.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 106",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-parfum/puccini-lovely-night-blue-edp-kadin-parfum-100-ml-p-10029615",
+          "sayfa_fiyati_tl": 1299.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 107",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        }
+      ]
+    },
+    {
+      "urun": "Güneş Kremi",
+      "onerilen_fiyat_tl": 619.0,
+      "birim_maliyet_tl": 433.3,
+      "birim_kar_tl": 185.7,
+      "esik_tl": 0.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Güneş Kremi; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-09T21:03:04+03:00",
+      "maliyet_kaynagi": "sentetik_test",
+      "maliyet_uretim_zamani": "2026-11-29T18:47:01+03:00",
+      "karar": "onay",
+      "gerekce": "619.00 − 433.30 = 185.70 TL; birim kâr eşiğin üstünde.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-hyalucica-su-bazli-gunes-kremi-spf-50-pa-50-ml-p-10205425",
+          "sayfa_fiyati_tl": 1080.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 204",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-ton-esitleyici-gunes-kremi-spf-50-pa-50-ml-p-10205427",
+          "sayfa_fiyati_tl": 1080.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 205",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/hada-labo-tokyo-sun-gunes-yuz-kremi-50spf-50-ml-p-10431817",
+          "sayfa_fiyati_tl": 475.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 206",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        }
+      ]
+    },
+    {
+      "urun": "Ruj",
+      "onerilen_fiyat_tl": 379.0,
+      "birim_maliyet_tl": 265.3,
+      "birim_kar_tl": 113.7,
+      "esik_tl": 0.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Ruj; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-09T21:03:04+03:00",
+      "maliyet_kaynagi": "sentetik_test",
+      "maliyet_uretim_zamani": "2026-11-29T18:47:01+03:00",
+      "karar": "onay",
+      "gerekce": "379.00 − 265.30 = 113.70 TL; birim kâr eşiğin üstünde.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-111-soft-kiss-p-10131752",
+          "sayfa_fiyati_tl": 159.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 301",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-163-ice-mocha-p-10208439",
+          "sayfa_fiyati_tl": 159.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 303",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-272-warming-p-10131773",
+          "sayfa_fiyati_tl": 159.0,
+          "kaynak": "urun sayfasi, Claude tarayicida okudu (kosulsuz fiyat; Gold&Platinum kart fiyati yazilmadi); ajan1 satir 304",
+          "uretim_zamani": "2026-12-07T20:47:47+03:00"
+        }
+      ]
+    }
+  ],
+  "karara_baglanmayan_urunler": [
+    {
+      "urun": "Masa Lambası",
+      "eylem": "veri_topla",
+      "neden": "Ajan 2 eylemi veri_topla (veri yetersiz)"
+    }
+  ],
+  "zarf": {
+    "durum": "onay",
+    "hedef_ajan": null,
+    "gerekce": "Raporda listelenen 5 ürün kaynak, hesap ve kâr kontrollerini geçti. Karara bağlanmadı: Masa Lambası (veri_topla). Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez.",
+    "sorunlu_alanlar": []
+  }
+}
