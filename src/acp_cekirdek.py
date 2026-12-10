@@ -18,7 +18,13 @@ import time
 from urllib.parse import urlsplit
 
 MAX_FRAME = 8 * 1024 * 1024
-DEMO_COMMAND = """python3 -c 'from pathlib import Path; print(len(Path("docs/oneri.md").read_text().splitlines()))'"""
+if sys.platform.startswith("win"):
+    DEMO_COMMAND = (
+        "python -c \"from pathlib import Path; "
+        "print(len(Path('docs/oneri.md').read_text(encoding='utf-8').splitlines()))\""
+    )
+else:
+    DEMO_COMMAND = """python3 -c 'from pathlib import Path; print(len(Path("docs/oneri.md").read_text().splitlines()))'"""
 DEMO_PROMPT = (
     "Sadece Bash aracıyla aşağıdaki salt okunur komutu aynen bir kez çalıştır. "
     "Başka araç kullanma ve dosya değiştirme. Sonuçta yalnız satır sayısını söyle.\n"
@@ -410,10 +416,24 @@ def load_chain_config(path, selected_agent=None):
     }
 
 
-def load_agent(path):
+def default_config_path(cwd=None):
+    """Varsayılan ayar dosyasını döndür: varsa config.json, yoksa config.example.json."""
+    base = Path(cwd) if cwd is not None else Path(__file__).resolve().parent.parent
+    local_cfg = base / "config.json"
+    if local_cfg.is_file():
+        return local_cfg
+    example_cfg = base / "config.example.json"
+    if example_cfg.is_file():
+        return example_cfg
+    return Path(__file__).resolve().parent.parent / "config.example.json"
+
+
+def load_agent(path, selected_agent=None):
+    """Ayar dosyasından seçili veya varsayılan ajanın komutunu ve zaman aşımını oku."""
     try:
-        config = json.loads(path.read_text(encoding="utf-8"))
-        agent = config["ajanlar"][config["ajan"]]
+        config = json.loads(Path(path).read_text(encoding="utf-8"))
+        chosen = selected_agent or config["ajan"]
+        agent = config["ajanlar"][chosen]
         command = agent["komut"]
         timeout = config["zaman_asimi_saniye"]
         if not isinstance(command, list) or not command or not all(
@@ -427,7 +447,8 @@ def load_agent(path):
     return command, timeout
 
 
-def local_login_environment():
+def local_login_environment(cwd=None):
+    """Yerel oturum ortamını API anahtarlarından arındır, UTF-8 ve .venv PATH'ini ekle."""
     blocked = {
         "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY",
         "GEMINI_API_KEY", "GOOGLE_API_KEY", "MISTRAL_API_KEY", "CLAUDECODE",
@@ -436,6 +457,37 @@ def local_login_environment():
     env = {key: value for key, value in os.environ.items() if key not in blocked}
     env.setdefault("BASH_DEFAULT_TIMEOUT_MS", "600000")
     env.setdefault("BASH_MAX_TIMEOUT_MS", "600000")
+    env["PYTHONUTF8"] = "1"
+
+    bin_dir = "Scripts" if os.name == "nt" else "bin"
+    candidates = []
+    if cwd is not None:
+        candidates.append(os.path.join(os.fspath(cwd), ".venv", bin_dir))
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    candidates.append(os.path.join(repo_root, ".venv", bin_dir))
+    exe_dir = os.path.dirname(os.path.abspath(sys.executable))
+    if (
+        os.path.isfile(os.path.join(os.path.dirname(exe_dir), "pyvenv.cfg"))
+        or sys.prefix != sys.base_prefix
+    ):
+        candidates.append(exe_dir)
+
+    prepend = []
+    seen = set()
+    for candidate in candidates:
+        if os.path.isdir(candidate):
+            norm = os.path.normcase(os.path.normpath(candidate))
+            if norm not in seen:
+                seen.add(norm)
+                prepend.append(candidate)
+
+    existing = [p for p in env.get("PATH", "").split(os.pathsep) if p]
+    for item in existing:
+        norm = os.path.normcase(os.path.normpath(item))
+        if norm not in seen:
+            seen.add(norm)
+            prepend.append(item)
+    env["PATH"] = os.pathsep.join(prepend)
     return env
 
 
@@ -497,7 +549,7 @@ def configure_utf8_streams():
 def main():
     configure_utf8_streams()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=Path("config.example.json"))
+    parser.add_argument("--config", type=Path, default=None)
     parser.add_argument("--cwd", type=Path, default=Path.cwd())
     parser.add_argument("--log", type=Path)
     parser.add_argument("--gorev", help="--zincir için görev metni")
@@ -511,13 +563,14 @@ def main():
     task.add_argument("--zincir", action="store_true")
     task.add_argument("--web", action="store_true")
     args = parser.parse_args()
+    config_path = args.config if args.config is not None else default_config_path(args.cwd)
 
     if args.zincir:
         if not args.gorev or not args.gorev.strip():
             parser.error("--zincir için --gorev zorunludur")
         from src.acp_zincir import run_chain_cli
         return run_chain_cli(
-            config_path=args.config,
+            config_path=config_path,
             cwd=args.cwd,
             gorev=args.gorev.strip(),
             oturum_klasoru=args.oturum_klasoru,
@@ -526,7 +579,7 @@ def main():
     if args.web:
         from src.acp_web import serve_web
         return serve_web(
-            config_path=args.config,
+            config_path=config_path,
             cwd=args.cwd,
             host=args.host,
             port=args.port,
@@ -535,7 +588,7 @@ def main():
         parser.error("--demo ve --prompt için --log zorunludur")
 
     try:
-        command, timeout = load_agent(args.config)
+        command, timeout = load_agent(config_path, selected_agent=args.ajan)
         with open(args.log, "x", encoding="utf-8", opener=private_log) as log:
             def record(event, **fields):
                 row = {"zaman": datetime.now(timezone.utc).isoformat(), "olay": event, **fields}
@@ -544,7 +597,7 @@ def main():
             record("baslangic", gorev="satir_sayimi_demo" if args.demo else "kullanici_gorevi")
             try:
                 process = subprocess.Popen(
-                    resolve_command(command), cwd=args.cwd.resolve(), env=local_login_environment(),
+                    resolve_command(command), cwd=args.cwd.resolve(), env=local_login_environment(cwd=args.cwd.resolve()),
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                     **popen_session_kwargs(),
                 )

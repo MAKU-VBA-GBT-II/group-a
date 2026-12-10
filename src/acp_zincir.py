@@ -352,7 +352,7 @@ def run_chain(
                     process = subprocess.Popen(
                         resolve_command(config["komut"]),
                         cwd=cwd_path,
-                        env=local_login_environment(),
+                        env=local_login_environment(cwd=cwd_path),
                         stdin=subprocess.PIPE,
                         stdout=subprocess.PIPE,
                         stderr=subprocess.DEVNULL,

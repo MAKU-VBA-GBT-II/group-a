@@ -69,7 +69,13 @@ Bu belge, üç ajanın Çekirdek (`src/acp_cekirdek.py`, `src/acp_zincir.py`, `s
   },
   "ajanlar": {
     "claude": {
-      "komut": ["npx", "--yes", "@agentclientprotocol/claude-agent-acp@0.113.0"]
+      "komut": ["npx", "-y", "@agentclientprotocol/claude-agent-acp"]
+    },
+    "codex": {
+      "komut": ["npx", "-y", "@agentclientprotocol/codex-acp"]
+    },
+    "vibe": {
+      "komut": ["vibe-acp"]
     }
   }
 }

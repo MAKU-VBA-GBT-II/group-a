@@ -1,7 +1,71 @@
 # Kullanım Kılavuzu — Sepetix Analitik Mini Ürün (Görev 2)
 
-> **Durum:** Görev 2 sürümü (Hafta 6, #64) — `main` @ `ffb363e` (PR #72, #75, #79 merge sonrası). Kurulum + 4 kullanım senaryosu.
-> Ürünün amacı ve kapsamı: `docs/requirements.md` · Alanlar, parametreler, kurallar: `docs/veri-sozlugu.md`
+> **Durum:** Görev 2 mini ürün bölümleri (Bölüm 1–7, `main` @ `ffb363e`) korunmuştur; üste **Çok Ajanlı ACP Sistemi ve Tek Komutla Çalıştırma (`baslat.py`)** bölümü eklendi.
+> Ürünün amacı ve kapsamı: `docs/requirements.md` · Alanlar, parametreler, kurallar: `docs/veri-sozlugu.md` · ACP teknik rehberi: `docs/acp-cekirdek.md`
+
+## Çok Ajanlı Sistem ve Tek Komutla Çalıştırma (`baslat.py`)
+
+Sepetix Analitik'in çok ajanlı sistemi (**Ajan 1** Toplama → **Ajan 2** Analiz → **Ajan 3** Denetim), ortak ACP çekirdeği (`src/acp_cekirdek.py`, `src/acp_zincir.py`, `src/acp_web.py`) üzerinden çalışır.
+
+### Ön koşullar
+
+- **Python 3.10+** (Windows'ta `python`, macOS/Linux'ta `python3`)
+- **Node.js 22+** (`npx` ile Zed ACP adaptörlerini başlatmak için)
+- **Yerel oturumu açık en az 1 Zed ACP aracı:** `claude-agent-acp` (`claude auth status`), `codex-acp` veya `vibe-acp`
+- API anahtarı veya `.env` dosyası kullanılmaz; çekirdek yalnızca aracın kendi yerel oturumunu kullanır.
+
+### Tek komutla kurulum ve Web arayüzünü açma
+
+Depo kökünde (veya indirilen Release ZIP klasöründe) tek komut çalıştırın:
+
+```bash
+python baslat.py
+```
+
+macOS veya Linux'ta `python3 baslat.py` kullanabilirsiniz. Bu komut:
+1. Proje kökünde izole `.venv` sanal ortamını oluşturur (`.venv/bin/python` veya Windows'ta `.venv\Scripts\python.exe`).
+2. `requirements.txt` paketlerini ve Playwright Chromium tarayıcısını kurar.
+3. Yerel web arayüzünü (`http://127.0.0.1:8765`) başlatır ve ACP alt süreçlerine `.venv` `PATH` + `PYTHONUTF8=1` ayarlarını aktarır.
+
+Web arayüzünü açmadan yalnızca kurulum yapmak için:
+
+```bash
+python baslat.py --sadece-kur
+```
+
+### Web arayüzünün 4 bileşeni
+
+Tarayıcıda açılan arayüz (`src/acp_web.py`) dört karttan oluşur:
+
+1. **İş Girişi ve Zed ACP Aracı:** Görev metni kutusu, `ACP Aracı` seçimi, `Zinciri Başlat` düğmesi ve canlı durum rozeti (`hazır`, `calisiyor`, `onay`, `red_ust_sinir`, `beklemede`, `hata`).
+2. **Canlı İlerleme:** `Ajan 1` (Toplama) → `Ajan 2` (Analiz) → `Ajan 3` (Denetim) adım kartları, tur ve geri gönderme sayacı, canlı yanıt/araç akışı günlüğü.
+3. **İzin Onay Ekranı:** Ajan bir araç çalıştırmak için izin istediğinde ekranda açılır; tek tıkla onay veya red verir (Windows dahil tüm işletim sistemlerinde çalışır).
+4. **Son Sonuç ve Birleşik Oturum Kaydı:** Nihai karar özeti, Ajan 3 raporu ve `runs/<oturum-id>/ozet.json` oturum kaydı özeti.
+
+### 3 Zed ACP aracı seçimi (`config.example.json`)
+
+`config.example.json` üç resmi demo aracını anahtarsız biçimde hazır içerir:
+
+| Araç anahtarı | Komut | Kullanım |
+|---|---|---|
+| `claude` | `npx -y @agentclientprotocol/claude-agent-acp` | Web arayüzünde `ACP Aracı` menüsünden veya terminalde `--ajan claude` |
+| `codex` | `npx -y @agentclientprotocol/codex-acp` | Web arayüzünde `ACP Aracı` menüsünden veya terminalde `--ajan codex` |
+| `vibe` | `vibe-acp` | Web arayüzünde `ACP Aracı` menüsünden veya terminalde `--ajan vibe` |
+
+Terminalden araç seçerek tek ajan veya zincir çalıştırma örnekleri için [docs/acp-cekirdek.md](acp-cekirdek.md) belgesine bakın.
+
+### Temiz klasörde deneme ve `tests/test-log.md` kaydı
+
+Depoyu yeni bir klasöre klonlayıp (veya Release ZIP'ten çıkarıp) sıfırdan tek komutla (`python baslat.py` / `python baslat.py --sadece-kur`) denediğinizde sonucu [`tests/test-log.md`](../tests/test-log.md) tablosuna **tarihli yeni bir satır** olarak işleyin:
+
+- **Tarih:** `YYYY-AA-GG`
+- **Test edilen dosya:** Denenen ortam / klasör ve sürüm (ör. `temiz klasör + baslat.py` / `data/ajan1-cikti.csv`)
+- **Veri commit'i:** Denemenin yapıldığı commit hash'i
+- **Komut:** Çalıştırılan komut (ör. `python baslat.py` veya `python -m unittest discover -s tests`)
+- **Geçti / Kaldı:** Doğrulanan adım veya test sayıları
+- **Not:** İşletim sistemi, seçilen ACP aracı (`claude`/`codex`/`vibe`) ve gözlenen çıktı/oturum ID'si (`runs/<oturum-id>/`). Eski satırları değiştirmeyin.
+
+---
 
 ## 1. Ürün ne yapar?
 

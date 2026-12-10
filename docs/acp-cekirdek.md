@@ -1,16 +1,31 @@
 # Sepetix Analitik ACP Çekirdeği
 
-İnşa Haftası 1 (`#113`) ve İnşa Haftası 2 (`#141`). Çekirdek ayardan seçilen Zed ACP aracını alt süreç olarak başlatır; hem tek ajan demosunu hem de **Ajan 1 → Ajan 2 → Ajan 3** uçtan uca zincirini, 2 tur üst limitli geri gönderme döngüsünü, izin onay ekranını ve birleşik oturum kaydını çalıştırır. Bağlantı Zed ACP v1 ve satır başına bir JSON-RPC 2.0 iletisi ile `stdin`/`stdout` üzerinden kurulur (`initialize` → `session/new` → `session/prompt`).
+İnşa Haftası 1 (`#113`), İnşa Haftası 2 (`#141`) ve İnşa Haftası 3 paketleme/CI çalışmaları. Çekirdek ayardan seçilen Zed ACP aracını alt süreç olarak başlatır; hem tek ajan demosunu hem de **Ajan 1 → Ajan 2 → Ajan 3** uçtan uca zincirini, 2 tur üst limitli geri gönderme döngüsünü, izin onay ekranını ve birleşik oturum kaydını çalıştırır. Bağlantı Zed ACP v1 ve satır başına bir JSON-RPC 2.0 iletisi ile `stdin`/`stdout` üzerinden kurulur (`initialize` → `session/new` → `session/prompt`).
 
 Üç ajanın ortak çağrı komutları, çıktı/zarf dosyaları, çıkış kodları, red zarfı akışı ve zaman aşımı kuralları [ortak çağrı sözleşmesinde](cagri-sozlesmesi.md) tanımlıdır.
 
+## Tek komutla izole kurulum ve başlatma (`baslat.py`)
+
+Repo kökünde tek komutla izole `.venv` sanal ortamını kurup yerel web arayüzünü (`--web`, varsayılan `http://127.0.0.1:8765`) açmak için:
+
+```sh
+python baslat.py
+```
+
+macOS veya Linux'ta `python` yerine `python3` gerekiyorsa `python3 baslat.py` kullanın. Başlatıcı:
+
+1. Proje kökünde `.venv` sanal ortamını oluşturur (Linux/macOS: `.venv/bin/python`, Windows: `.venv\Scripts\python.exe`).
+2. `requirements.txt` bağımlılıklarını ve Ajan 1 için Playwright Chromium tarayıcısını kurar.
+3. Kurulum tamamlanınca web sunucusunu başlatır ve tarayıcıyı `http://127.0.0.1:8765` adresine yönlendirir (yalnızca kurulum yapmak için `python baslat.py --sadece-kur` kullanın).
+4. ACP alt süreçlerini başlatırken aktif `.venv` ortamının betik klasörünü (`PATH`) ve `PYTHONUTF8=1` ayarını alt sürece aktarır; böylece alt süreçteki Python çağrıları izole sanal ortamdaki paketleri ve UTF-8 kodlamasını kullanır.
+
 ## İlk çalıştırma (tek ajan demo, zincir ve web arayüzü)
 
-macOS veya Linux terminalinde Python 3.10+ ve Node.js 22+ gerekir. Örnek ayar Claude Agent ACP adaptörünü `0.113.0` sürümüne sabitler. İlk `npx` çağrısı adaptörü indirebilir. Claude Code'daki yerel hesabınızla oturum açıp `claude auth status` ile kontrol edin. Çekirdek bilinen API anahtarı ve oturum belirteci ortam değişkenlerini alt sürece aktarmaz. Yerel oturumun erişebildiği komut ve dosyalar için adaptörün kendi izin kuralları geçerlidir.
+macOS, Linux veya Windows terminalinde Python 3.10+ ve Node.js 22+ gerekir. İlk `npx` çağrısı seçilen ACP adaptörünü indirebilir. Kullanacağınız aracın yerel oturumu açık olmalıdır (ör. Claude Code için `claude auth status`). Çekirdek bilinen API anahtarı ve oturum belirteci ortam değişkenlerini alt sürece aktarmaz. Yerel oturumun erişebildiği komut ve dosyalar için adaptörün kendi izin kuralları geçerlidir.
 
-Windows üzerinde boru yazımı (`threading` ile) ve süreç kapatma (`os.name == "nt"`) desteği PR `#147` katkısıyla eklendi. Etkileşimli terminal izin seçimi (`choose_permission`) POSIX `select` kullandığı için Windows'ta doğrudan `None` döner; Windows kullanıcıları etkileşimli izin onayı için yerel web arayüzünü (`python3 src/acp_cekirdek.py --web`) veya WSL ortamını kullanmalıdır. Node.js 22+ ve yerel oturum açılmış Claude Code CLI gereksinimleri tüm platformlar için geçerlidir.
+Windows üzerinde boru yazımı (`threading` ile) ve süreç kapatma (`os.name == "nt"`) desteği PR `#147` katkısıyla eklendi. Etkileşimli terminal izin seçimi (`choose_permission`) POSIX `select` kullandığı için Windows'ta doğrudan `None` döner; Windows kullanıcıları etkileşimli izin onayı için yerel web arayüzünü (`python baslat.py` veya `.venv\Scripts\python.exe src/acp_cekirdek.py --web`) veya WSL ortamını kullanmalıdır. Node.js 22+ ve yerel oturum açılmış ACP aracı gereksinimleri tüm platformlar için geçerlidir.
 
-Repo kökünde çalıştırın.
+Repo kökünde çalıştırın (`.venv` içindeki Python ile veya `baslat.py` üzerinden).
 
 ```sh
 python3 src/acp_cekirdek.py --demo --log /tmp/sepetix-acp-demo.jsonl
@@ -32,7 +47,25 @@ Tarayıcıda `http://127.0.0.1:8765` adresi açılır. Arayüz dört bileşeni s
 
 Demo Claude'dan `docs/oneri.md` içindeki satırları gerçekten saymasını ister. Kendi göreviniz için `--demo` yerine `--prompt "sorunuz"` veya tam zincir için `--zincir --gorev "..."` kullanın. Çalışma dizinini `--cwd` ile seçebilirsiniz. Her çalıştırma için yeni bir kayıt yolu veya `--oturum-klasoru` kullanın. Zincir modunda çıkış kodları: `0` onay, `2` geri gönderme üst sınırı aşıldı, `3` Ajan 3 `beklemede` (eksik girdi), `1` hata.
 
-Araç değiştirmek için `config.example.json` dosyasının yerel bir kopyasında `ajanlar` altına yeni kayıt ekleyin, `ajan` (veya `--ajan` / web arayüzündeki seçici) ile seçin ve `--config` ile verin. `komut` program ve argümanların JSON dizisidir; yeni bir kabuk üzerinden yorumlanmaz. `rol_zaman_asimi_saniye` her ajan için (`ajan1: 600`, `ajan2: 180`, `ajan3: 300`) protokol isteği başına zaman aşımını, `max_geri_gonderme` (varsayılan `2`) geri gönderme üst sınırını belirler; rol bazlı değer verilmezse `zaman_asimi_saniye` kullanılır. Seçilen araç ACP v1 ve bu istemciyle uyumlu yerel giriş akışı sunmalıdır.
+### `config.example.json` ve `--ajan` seçimi
+
+`config.example.json` anahtarsızdır ve üç resmi Zed ACP demo aracını hazır içerir:
+
+| Anahtar | Varsayılan ACP komutu | Not |
+|---|---|---|
+| `claude` | `npx -y @agentclientprotocol/claude-agent-acp` | Claude Code yerel oturumu gerekir |
+| `codex` | `npx -y @agentclientprotocol/codex-acp` | Codex yerel oturumu gerekir |
+| `vibe` | `vibe-acp` | Mistral Vibe yerel oturumu gerekir |
+
+`--ajan` parametresi `--demo`, `--prompt` ve `--zincir` modlarında ayardaki varsayılan aracı geçersiz kılmak için kullanılır (web arayüzünde ise `ACP Aracı` açılır menüsünden seçilir):
+
+```sh
+python3 src/acp_cekirdek.py --demo --ajan codex --log /tmp/sepetix-codex-demo.jsonl
+python3 src/acp_cekirdek.py --prompt "docs/oneri.md özetle" --ajan vibe --log /tmp/sepetix-vibe.jsonl
+python3 src/acp_cekirdek.py --zincir --ajan claude --gorev "Gratis ve IKEA verilerini topla, analiz et ve denetle"
+```
+
+Özel bir araç eklemek için `config.example.json` dosyasının yerel bir kopyasında `ajanlar` altına yeni kayıt ekleyip `--config` ile verebilirsiniz. `komut` program ve argümanların JSON dizisidir; yeni bir kabuk üzerinden yorumlanmaz. `rol_zaman_asimi_saniye` her ajan için (`ajan1: 600`, `ajan2: 180`, `ajan3: 300`) protokol isteği başına zaman aşımını, `max_geri_gonderme` (varsayılan `2`) geri gönderme üst sınırını belirler; rol bazlı değer verilmezse `zaman_asimi_saniye` kullanılır. Seçilen araç ACP v1 ve bu istemciyle uyumlu yerel giriş akışı sunmalıdır.
 
 ## İzin denemesi
 
@@ -55,7 +88,15 @@ Kayıt UTF-8 JSONL'dir. UTC zaman damgalarıyla protokol aşamalarını, araç s
 
 Kayıt aracı Python ACP istemcisi ve Claude Agent ACP adaptörü. Claude'a verilen demo görevi özeti: Bash ile `docs/oneri.md` satırlarını salt okunur komutla bir kez say ve sayıyı bildir. Çekirdek ve testlerin üretim aracı Codex. Codex görev özeti: Duyuru 11 için ayarlanabilir tek ajan ACP istemcisini, canlı izin akışını, güvenli oturum izi ve testleri geliştir.
 
-## Test komutları
+## Test komutları ve çapraz-OS CI
+
+Tüm birim testlerini yerel ortamda veya `.venv` ile tek komutta çalıştırmak için:
+
+```sh
+python3 -m unittest discover -s tests
+```
+
+Detaylı dosya bazlı çalıştırma ve simülasyon testleri:
 
 ```sh
 python3 -m unittest discover -s tests -p 'test_acp_cekirdek.py' -v
@@ -64,7 +105,9 @@ python3 -m pip install -r requirements.txt
 python3 src/dq_test_g2.py
 ```
 
-İlk iki komut mock ACP alt süreçleriyle tek-ajan istemcisini, 3 ajanlık zinciri, geri gönderme döngüsünü (`max_geri_gonderme`), zaman aşımlarını, `beklemede` durumunu ve yerel web arayüzünü doğrular. Simülasyon testi ayrı çalışır. Kod ve varsayılan veri dosyaları simülasyon tarafında değiştirilmedi.
+[`.github/workflows/capraz-os-test.yml`](../.github/workflows/capraz-os-test.yml) iş akışı `ubuntu-latest`, `macos-latest` ve `windows-latest` üzerinde `python baslat.py --sadece-kur` ile izole `.venv` kurulumunu yapar, ardından `PYTHONUTF8=1` ile tüm birim testlerini (`unittest discover -s tests -v`) ve `ACPChainTests` sahte ACP uçtan uca zincir + geri gönderme doğrulama senaryolarını çalıştırır.
+
+İlk iki dosya komutu mock ACP alt süreçleriyle tek-ajan istemcisini, 3 ajanlık zinciri, geri gönderme döngüsünü (`max_geri_gonderme`), zaman aşımlarını, `beklemede` durumunu ve yerel web arayüzünü doğrular. Simülasyon testi ayrı çalışır. Kod ve varsayılan veri dosyaları simülasyon tarafında değiştirilmedi.
 
 ## Bağımsız doğrulama — 28 Kasım 2026
 

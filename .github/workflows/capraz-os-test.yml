@@ -1,0 +1,68 @@
+name: Çapraz-OS Kurulum ve Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Node.js 22 kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Tek komutla izole kurulum (baslat.py --sadece-kur)
+        run: python baslat.py --sadece-kur
+
+      - name: Tüm birim testleri (.venv)
+        shell: bash
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          if [ "${RUNNER_OS:-}" = "Windows" ]; then
+            VENV_PYTHON=".venv/Scripts/python.exe"
+          else
+            VENV_PYTHON=".venv/bin/python"
+          fi
+          "$VENV_PYTHON" -m unittest discover -s tests -v
+
+      - name: Sahte ACP uçtan uca zincir ve geri gönderme doğrulaması
+        shell: bash
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          if [ "${RUNNER_OS:-}" = "Windows" ]; then
+            VENV_PYTHON=".venv/Scripts/python.exe"
+          else
+            VENV_PYTHON=".venv/bin/python"
+          fi
+          "$VENV_PYTHON" -m unittest -v \
+            tests.test_acp_zincir.ACPChainTests.test_1_happy_path_end_to_end \
+            tests.test_acp_zincir.ACPChainTests.test_2_red_loop_ajan2_to_ajan1_then_onay \
+            tests.test_acp_zincir.ACPChainTests.test_3_red_loop_ajan3_to_ajan2_skips_ajan1 \
+            tests.test_acp_zincir.ACPChainTests.test_4_max_retry_cap_stops_cleanly
