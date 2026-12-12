@@ -20,8 +20,8 @@ Sistem **Zed ACP v1** (`initialize` → `session/new` → `session/prompt`) prot
 - **Python 3.10+** (CI ortamında Python 3.12 ile test edilir)
 - **Node.js 22+** (`npx` üzerinden Zed ACP adaptörlerini başlatmak için)
 - **Yerel oturumu açık en az 1 Zed ACP aracı:**
-  - `claude-agent-acp` (Claude Code yerel oturumu, ör. `claude auth status`)
-  - `codex-acp` (Codex yerel oturumu)
+  - `claude-agent-acp` — Claude Code CLI kurulu ve oturumu açık olmalı (`npm install -g @anthropic-ai/claude-code`, ardından `claude` ile giriş yapın ve `claude auth status` çıktısında `"loggedIn": true` gördüğünüzden emin olun)
+  - `codex-acp` (Codex CLI yerel oturumu)
   - `vibe-acp` (Mistral Vibe yerel oturumu)
 
 > API anahtarı veya `.env` dosyası kullanılmaz. Çekirdek bilinen API anahtarı ve oturum belirteci ortam değişkenlerini alt sürece aktarmaz; yalnızca aracın kendi yerel oturumu kullanılır.

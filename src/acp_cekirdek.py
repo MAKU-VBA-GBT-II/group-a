@@ -133,6 +133,26 @@ def choose_permission(tool, options, timeout):
     return None
 
 
+_AUTH_ERROR_PATTERNS = (
+    "authentication required",
+    "not logged in",
+    "login required",
+    "unauthorized",
+    "api key is missing",
+    "not authenticated",
+)
+
+
+def _safe_rpc_error_hint(raw_message):
+    """Ham sunucu mesajını sızdırmadan bilinen kimlik/oturum hataları için sabit Türkçe ipucu üret."""
+    if not isinstance(raw_message, str):
+        return ""
+    lowered = raw_message.lower()
+    if any(pat in lowered for pat in _AUTH_ERROR_PATTERNS):
+        return " — aracın yerel oturumu açık olmayabilir (ör. claude auth status)"
+    return ""
+
+
 class ACPClient:
     def __init__(self, process, timeout, record, permission=choose_permission,
                  on_text=None, on_tool=None, stream_stdout=True):
@@ -245,7 +265,9 @@ class ACPClient:
                 error = message["error"]
                 code = error.get("code") if isinstance(error, dict) else None
                 code = code if type(code) is int else "bilinmiyor"
-                raise ACPError(f"{method} başarısız (JSON-RPC kodu: {code}).")
+                raw_msg = error.get("message") if isinstance(error, dict) else None
+                hint = _safe_rpc_error_hint(raw_msg)
+                raise ACPError(f"{method} başarısız (JSON-RPC kodu: {code}){hint}.")
             result = message.get("result")
             if not isinstance(result, dict):
                 raise ACPError(f"{method} sonucu nesne olmalı.")
