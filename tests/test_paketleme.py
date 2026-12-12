@@ -204,6 +204,57 @@ class PaketlemeVeBaslatTest(unittest.TestCase):
             self.assertEqual(len(calls), 1)
             self.assertEqual(calls[0][1], "-c")
 
+    def test_baslat_playwright_install_failure_warns_and_writes_false_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "requirements.txt").write_text("pandas>=2.0\n", encoding="utf-8")
+            (root / "config.example.json").write_text(
+                (REPO_ROOT / "config.example.json").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            py_exe = baslat.venv_python_path(root / ".venv")
+            calls = []
+
+            def fake_run(cmd, **kwargs):
+                calls.append(cmd)
+                if len(cmd) >= 3 and cmd[1:3] == ["-m", "venv"]:
+                    py_exe.parent.mkdir(parents=True, exist_ok=True)
+                    py_exe.write_text("", encoding="utf-8")
+                if len(cmd) >= 4 and cmd[1:4] == ["-m", "playwright", "install"]:
+                    raise subprocess.CalledProcessError(1, cmd)
+                return subprocess.CompletedProcess(cmd, 0)
+
+            buf1 = StringIO()
+            with redirect_stdout(buf1):
+                rc1 = baslat.main(
+                    ["--sadece-kur"],
+                    repo_root=root,
+                    run_cmd=fake_run,
+                    which=lambda name: f"/usr/bin/{name}",
+                )
+            self.assertEqual(rc1, 0)
+            self.assertIn("Ajan 1 canlı toplama yapamaz", buf1.getvalue())
+
+            marker = root / ".venv" / baslat.MARKER_NAME
+            self.assertTrue(marker.is_file())
+            marker_data = json.loads(marker.read_text(encoding="utf-8"))
+            self.assertIs(marker_data["playwright_ok"], False)
+
+            # İkinci çalıştırmada işaretçi geçerli sayılmalı, pip tekrarlanmamalı ve uyarı görünmeli.
+            calls.clear()
+            buf2 = StringIO()
+            with redirect_stdout(buf2):
+                rc2 = baslat.main(
+                    ["--setup-only"],
+                    repo_root=root,
+                    run_cmd=fake_run,
+                    which=lambda name: f"/usr/bin/{name}",
+                )
+            self.assertEqual(rc2, 0)
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(calls[0][1], "-c")
+            self.assertIn("playwright_ok: false", buf2.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
