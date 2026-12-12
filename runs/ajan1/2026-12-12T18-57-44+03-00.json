@@ -1,0 +1,2278 @@
+{
+  "baslangic": "2026-12-12T18:57:44+03:00",
+  "site": {
+    "Gratis": {
+      "robots_okundu": "2026-12-12T18:57:46+03:00",
+      "robots_durum": 200,
+      "crawl_delay": null
+    }
+  },
+  "kategori": {
+    "Gratis/Nemlendirici": {
+      "site_kategorisi": "Yüz Nemlendirici Gece Kremleri",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/cilt-bakim/yuz-nemlendirici-gece-kremleri-c-5020132",
+          "zaman": "2026-12-12T18:57:46+03:00",
+          "robots": true,
+          "bekleme_sn": 4.1,
+          "durum": 200,
+          "marka_sayisi": 17,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/cilt-bakim/yuz-nemlendirici-gece-kremleri-c-5020132?page=2",
+          "zaman": "2026-12-12T18:57:51+03:00",
+          "robots": true,
+          "bekleme_sn": 4.9,
+          "durum": 200,
+          "okunan": 5
+        }
+      ],
+      "okunan_kart": 29,
+      "haric": {
+        "serum": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Gold&Platinum Özel Fiyat": 2
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Guinot Night Logic Yüz Gece Kremi 50 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "3.487,50 TL",
+          "karsilastirma": "4.650,00 TL"
+        },
+        {
+          "ad": "Guinot Newhite Aydınlatıcı Yüz Gece Kremi 50 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "3.420,00 TL",
+          "karsilastirma": "4.560,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [
+        {
+          "ad": "Hada Labo Tokyo Glow Nemlendirici Gece ve Gündüz Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "390,00 TL"
+        },
+        {
+          "ad": "Hada Labo Tokyo Pürüzsüzleştirici ve Nemlendirici Gündüz ve Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "300,00 TL"
+        },
+        {
+          "ad": "Planet Essence Fenomen C 40+ Gündüz ve Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "120,00 TL"
+        },
+        {
+          "ad": "Bee Beauty Vitamin C Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "84,00 TL"
+        },
+        {
+          "ad": "Planet Essence Fenomen C 30+ Gündüz ve Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "120,00 TL"
+        },
+        {
+          "ad": "Planet Essence Botulux 40+ Gündüz ve Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "120,00 TL"
+        },
+        {
+          "ad": "Planet Essence Botulux 30+ Gündüz ve Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "120,00 TL"
+        },
+        {
+          "ad": "Nivea Q10 Power Kırışıklık Karşıtı ve Yenileyici Gece Yüz Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "268,50 TL"
+        },
+        {
+          "ad": "Nivea Luminous630 Thiamidol Etkili Leke Karşıtı Gece Yüz Bakım Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "280,00 TL"
+        },
+        {
+          "ad": "Nivea Q10 Energy C Vitamini Kırışıklık Karşıtı Nemlendirici Gece Bakım Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "268,50 TL"
+        },
+        {
+          "ad": "Dermoten StemAge Onarıcı Eksozom Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "321,50 TL"
+        },
+        {
+          "ad": "Neutrogena Collagen Bank Nemlendirici Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "324,50 TL"
+        },
+        {
+          "ad": "Ziaja Vitamin C.B3 Niacinamide Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "249,50 TL"
+        },
+        {
+          "ad": "Thalia Pepthydra Night Cream Yüz Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "189,50 TL"
+        },
+        {
+          "ad": "Janssen Cosmetics Melanin Dengeleyici Gece Bakım Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "1.479,50 TL"
+        },
+        {
+          "ad": "Maruderm Retinol %0,3 Yaşlanma Karşıtı Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "216,00 TL"
+        },
+        {
+          "ad": "Ziaja Gül Yağı Kırışıklık Karşıtı Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "224,00 TL"
+        },
+        {
+          "ad": "Cosmogenesis Labs Yaşlanma Karşıtı ve Nemlendirici Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "182,00 TL"
+        },
+        {
+          "ad": "Jumiso %5 Niasinamid Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "440,00 TL"
+        },
+        {
+          "ad": "Hada Labo Tokyo Aydınlatıcı & Canlandırıcı Hidrojel Gece ve Gündüz Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "390,00 TL"
+        },
+        {
+          "ad": "Hada Labo Yoğun Nemlendirici Kırışıklık Karşıtı Gündüz & Gece Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "330,00 TL"
+        }
+      ],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [
+        "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/loreal-paris-revitalift-lazer-x3-yogun-yaslanma-karsiti-gece-bakim-kremi-50-ml-p-10015216",
+        "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/loreal-paris-yas-uzmani-45-kirisiklik-karsiti-sikilastirici-gece-kremi-50-ml-p-10754248",
+        "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/loreal-paris-yas-uzmani-55-kirisiklik-karsiti-yenileyici-gece-kremi-50-ml-p-10754249",
+        "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/anyong-bariyer-yenileyici-gece-kremi-50-ml-p-10213933",
+        "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/centesol-onarici-yogun-nemlendirici-gece-bakim-kremi-50-ml-p-10215646"
+      ],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 3
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 23,
+      "medyan_indirimli": null,
+      "medyan_normal": 672.0,
+      "liste_fiyatimiz": 559.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 23,
+        "liste_fiyati_medyani": 672.0,
+        "onceki_medyan": 560.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 20.0,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı yükseldi (560.00 → 672.00 TL)."
+      }
+    },
+    "Gratis/Şampuan": {
+      "site_kategorisi": "Şampuanlar",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301",
+          "zaman": "2026-12-12T18:57:56+03:00",
+          "robots": true,
+          "bekleme_sn": 4.9,
+          "durum": 200,
+          "marka_sayisi": 46,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=2",
+          "zaman": "2026-12-12T18:58:04+03:00",
+          "robots": true,
+          "bekleme_sn": 4.2,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=3",
+          "zaman": "2026-12-12T18:58:08+03:00",
+          "robots": true,
+          "bekleme_sn": 4.0,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=4",
+          "zaman": "2026-12-12T18:58:13+03:00",
+          "robots": true,
+          "bekleme_sn": 3.8,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=5",
+          "zaman": "2026-12-12T18:58:17+03:00",
+          "robots": true,
+          "bekleme_sn": 4.6,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "kuru şampuan": 14,
+        "saç kremi": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [
+        {
+          "ad": "Hask Biotin Dolgunlaştırıcı Şampuan 355 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "195,50 TL"
+        },
+        {
+          "ad": "Loreal Paris Elseve Turunculaşma Karşıtı Mor Şampuan 200 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "178,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Elseve Hydra Hyaluronic Nem Dolduran Bakım Şampuanı 300 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "99,50 TL"
+        },
+        {
+          "ad": "Loreal Paris Elseve Mucizevi Yağ Besleyici Bakım Şampuanı 300 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "90,00 TL"
+        },
+        {
+          "ad": "Pantene Onarıcı & Koruyucu Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "106,00 TL"
+        },
+        {
+          "ad": "Hask Keratin Protein Şampuan 355 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "195,50 TL"
+        },
+        {
+          "ad": "Sebamed Yıpranma Karşıtı Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "375,50 TL"
+        },
+        {
+          "ad": "Clear Men Cool Sport Menthol Kepeğe Karşı Etkili Ekstra Büyük Boy Şampuan 895 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "234,00 TL"
+        },
+        {
+          "ad": "Clear Men 3in1 Ferahlatıcı Mentol Seyahat Boy Şampuan & Duş Jeli 90 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "47,50 TL"
+        },
+        {
+          "ad": "Gliss Supreme Length Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "91,50 TL"
+        },
+        {
+          "ad": "Head & Shoulders Derinlemesine Temiz Saç Derisi Detoksu Kepeğe Karşı Etkili Şampuan 300 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "115,50 TL"
+        },
+        {
+          "ad": "Morfose Kolajen Saç Şampuanı 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "27,50 TL"
+        },
+        {
+          "ad": "milk_shake Milk Color Şampuan 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "277,00 TL"
+        },
+        {
+          "ad": "Bee Beauty Süt Şampuan 500 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "87,50 TL"
+        },
+        {
+          "ad": "Ashley Joy Argan & Zeytinyağlı Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "191,50 TL"
+        },
+        {
+          "ad": "Urban Care Mor Şampuan 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "160,50 TL"
+        },
+        {
+          "ad": "Hask Çay Ağacı Özlü Şampuan 355 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "195,50 TL"
+        },
+        {
+          "ad": "Bee Beauty Seyahat Boyu Argan Özlü Şampuan 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "27,50 TL"
+        },
+        {
+          "ad": "Hyp Me Aloe Vera Dolgunlaştırıcı Şampuan 75 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "31,50 TL"
+        },
+        {
+          "ad": "Morfose Silver Şampuan 500 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "119,50 TL"
+        },
+        {
+          "ad": "Herbal Essences Nemlendirici Hindistan Cevizi Kokulu Şampuan 350 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "154,00 TL"
+        },
+        {
+          "ad": "360 Hair Professional Be Volume Şampuan 450 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "49,00 TL"
+        },
+        {
+          "ad": "Urban Care Expert Series Biotin & Kafein Dökülme Karşıtı Şampuan 700 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "279,00 TL"
+        },
+        {
+          "ad": "odiD Süt Proteini Yoğun Bakım Şampuanı Florist & Garden 500 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "264,00 TL"
+        },
+        {
+          "ad": "odiD Süt Proteini Yoğun Bakım Şampuanı Sandalwood & Fig 500 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "264,00 TL"
+        },
+        {
+          "ad": "Urban Care No.2 PDRN + Bond Plex Saç Bakım Şampuanı 350 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "164,00 TL"
+        },
+        {
+          "ad": "True Bee Daily Dream Amla Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "89,50 TL"
+        },
+        {
+          "ad": "Otacı Botanics+ Canlandırıcı Bitkisel Bakım Şampuanı 10 Bitki ve Biotin 375 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "217,50 TL"
+        },
+        {
+          "ad": "Otacı Botanics+ Kepek Karşıtı Bitkisel Bakım Şampuanı Duvar Sarmaşığı ve Çinko 375 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "218,00 TL"
+        },
+        {
+          "ad": "Hoito Superfood Yoğun Nemlendirici Saç Bakım Şampuanı 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "84,00 TL"
+        },
+        {
+          "ad": "True Bee Daily Dream Pumpkin Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "89,50 TL"
+        },
+        {
+          "ad": "Dove Yoğun Onarıcı Seyahat Boy Şampuan 90 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "36,50 TL"
+        },
+        {
+          "ad": "Elidor Brezilya Keratin Terapisi Seyahat Boy Şampuan 90 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "35,50 TL"
+        },
+        {
+          "ad": "odiD Onarıcı Bakım Şampuanı 500 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "288,00 TL"
+        },
+        {
+          "ad": "Wella Professionals Invigo Brilliance İnce Telli Saçlar İçin Renk Koruyucu Şampuan 300 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "302,00 TL"
+        },
+        {
+          "ad": "Wella Professionals Invigo Balance Derinlemesine Temizleyici Şampuan 300 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "302,00 TL"
+        },
+        {
+          "ad": "John Frieda Volume Lift Hacim Veren Şampuan 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "215,50 TL"
+        },
+        {
+          "ad": "Wella Professionals Invigo Volume Boost Hacim Kazandıran Şampuan 300 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "302,00 TL"
+        },
+        {
+          "ad": "Clear Women Kepeğe Karşı Etkili Saç Bakım Şampuanı Hyaluron Nem Terapisi 350 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "99,50 TL"
+        },
+        {
+          "ad": "Urban Care No.2 Glycolic Retinol Parlaklık Etkili Onarıcı Saç Bakım Şampuanı 350 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "134,00 TL"
+        },
+        {
+          "ad": "Hyp Me Dolgunlaştırıcı Şampuan 350 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "59,50 TL"
+        },
+        {
+          "ad": "Hyp Me Keratin Onarıcı Şampuan 75 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "31,50 TL"
+        },
+        {
+          "ad": "Otacı Botanics+ Yağlanma Karşıtı Bitkisel Bakım Şampuanı Isırgan Otu ve Salisilik Asit 375 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "217,50 TL"
+        },
+        {
+          "ad": "Wella Professionals Invigo Nutri Enrich Derinlemesine Besleyici Şampuan 300 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "302,00 TL"
+        },
+        {
+          "ad": "Ashley Joy Platin ve Sarı Saçlar İçin Turunculaşma Karşıtı Keratin İçerikli Mor Şampuan 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "191,50 TL"
+        },
+        {
+          "ad": "Tresan Argan Yağı & Phytokeratin Besleyici ve Kırılma Karşıtı Bakım Şampuanı 300 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "153,50 TL"
+        },
+        {
+          "ad": "Ashley Joy Elektriklenme Karşıtı Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "191,50 TL"
+        },
+        {
+          "ad": "Chi Keratin Şampuan 355 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "304,50 TL"
+        },
+        {
+          "ad": "Morfose Metamorfose Bukle Belirginleştirici Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "110,00 TL"
+        },
+        {
+          "ad": "John Frieda Brilliant Brunnette Colour Vibrancy Renk Canlandırıcı Şampuan 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "215,50 TL"
+        },
+        {
+          "ad": "Morfose Metamorfose Glossy Touch Parlaklık Verici Bakım Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "110,00 TL"
+        },
+        {
+          "ad": "John Frieda Frizz Ease Miraculous Recovery Mucivezi Onarım Şampuan 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "215,50 TL"
+        },
+        {
+          "ad": "John Frieda Sheer Blonde Go Blonder Sarı Saçlara Özel Işıltı Veren Şampuan 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "215,50 TL"
+        },
+        {
+          "ad": "milk_shake Sun & More All Over Şampuan 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "479,50 TL"
+        },
+        {
+          "ad": "Morfose Metamorfose Bond Care Onarıcı Bakım Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "110,00 TL"
+        },
+        {
+          "ad": "Cheeky Chic Step 1 Repair Shampoo Onarıcı ve Güçlendirici Şampuan 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "287,50 TL"
+        },
+        {
+          "ad": "John Frieda Sheer Blonde Highlight Activating Canlı Işıltılar Şampuan 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "215,50 TL"
+        },
+        {
+          "ad": "Morfose Supreme Saç Şampuanı 500 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "158,00 TL"
+        },
+        {
+          "ad": "Kativa Curly Plex Bukle Belirginleştirici & Bağ Onarıcı Şampuan 355 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "352,50 TL"
+        },
+        {
+          "ad": "Revox Biotin Protein Premium Yeni Jenerasyon Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "227,50 TL"
+        },
+        {
+          "ad": "Revox Amino Acid Sensitive Şampuan 400 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "174,00 TL"
+        },
+        {
+          "ad": "Maruderm PeptiDensity Güçlendirici Saç Yoğunlaştırıcı Etkili ve Saç Dökülmesine Karşı Saç Bakım Şampuanı 300 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "400,00 TL"
+        },
+        {
+          "ad": "John Frieda Frizz Ease Miraculous Recovery Mini Şampuan 75 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "107,50 TL"
+        },
+        {
+          "ad": "John Frieda Frizz Ease Dream Curls Seyahat Boy Şampuan 75 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "107,50 TL"
+        },
+        {
+          "ad": "John Frieda Blonde+ Bakım Şampuanı 250 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "257,50 TL"
+        }
+      ],
+      "rozet": {
+        "Gratis'e Özel": 10,
+        "Online Özel": 16
+      },
+      "taninmayan_rozet": [
+        {
+          "rozet_id": "QWbEhDA9Pl",
+          "ornek_urun": "https://www.gratis.com/kadin-unisex-sampuan/urban-care-expert-series-biotin-kafein-dokulme-karsiti-sampuan-700-ml-p-10215140"
+        },
+        {
+          "rozet_id": "QWbEhDA9Pl",
+          "ornek_urun": "https://www.gratis.com/kadin-unisex-sampuan/wella-professionals-invigo-brilliance-ince-telli-saclar-icin-renk-koruyucu-sampuan-300-ml-p-10215577"
+        },
+        {
+          "rozet_id": "QWbEhDA9Pl",
+          "ornek_urun": "https://www.gratis.com/kadin-unisex-sampuan/wella-professionals-invigo-balance-derinlemesine-temizleyici-sampuan-300-ml-p-10215575"
+        },
+        {
+          "rozet_id": "QWbEhDA9Pl",
+          "ornek_urun": "https://www.gratis.com/kadin-unisex-sampuan/wella-professionals-invigo-volume-boost-hacim-kazandiran-sampuan-300-ml-p-10215580"
+        }
+      ],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [
+        "https://www.gratis.com/kadin-unisex-sampuan/hask-argan-yagli-sampuan-355-ml-p-10029442",
+        "https://www.gratis.com/kadin-unisex-sampuan/bee-beauty-mor-sampuan-250-ml-p-10574465",
+        "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-2si-1-arada-ipeksi-yumusaklik-kepek-karsiti-sampuan-300-ml-p-10021684",
+        "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-kadinlara-ozel-dokulme-karsiti-kepege-karsi-etkili-sampuan-330-ml-p-10014699",
+        "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-glycolic-gloss-parlaklik-veren-bakim-sampuani-300-ml-p-10212422",
+        "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-klasik-bakim-kepege-karsi-etkili-sampuan-330-ml-p-10014695",
+        "https://www.gratis.com/kadin-unisex-sampuan/restorex-saglikli-uzama-etkili-sac-dokulmesine-karsi-sampuan-500-ml-p-10032207",
+        "https://www.gratis.com/erkek-sampuan/orien-men-2si-1-arada-kepek-karsiti-sampuan-dus-jeli-400-ml-p-10197817",
+        "https://www.gratis.com/erkek-sampuan/clear-men-kepege-karsi-etkili-sampuan-legend-by-cr7-cristiano-ronaldo-350-ml-p-10335530",
+        "https://www.gratis.com/erkek-sampuan/orien-men-2si-1-arada-dokulme-karsiti-sampuan-dus-jeli-400-ml-p-10197816",
+        "https://www.gratis.com/erkek-sampuan/clear-men-kepege-karsi-etkili-sampuan-cool-sport-menthol-ferahlatici-mentol-etkisi-350-ml-p-10335305",
+        "https://www.gratis.com/erkek-sampuan/head-shoulders-men-spor-ferahligi-ferahlatici-mentol-kepege-karsi-etkili-erkek-sampuan-330-ml-p-10216459",
+        "https://www.gratis.com/erkek-sampuan/clear-men-kepege-karsi-etkili-sampuan-sac-dokulmesine-karsi-kahve-cekirdegi-ozu-350-ml-p-10335309",
+        "https://www.gratis.com/erkek-sampuan/clear-men-kepege-karsi-etkili-sampuan-gunluk-arinma-ve-ferahlik-sedir-agaci-ve-okaliptus-ozleri-350-ml-p-10335531",
+        "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-hydra-hyaluronic-pure-salisilik-asit-iceren-yaglanma-karsiti-arindirici-sampuan-300-ml-p-10207354",
+        "https://www.gratis.com/kadin-unisex-sampuan/restorex-uzama-etkili-kuru-ve-yipranmis-saclar-icin-sac-bakim-sampuani-500-ml-p-10032208",
+        "https://www.gratis.com/kadin-unisex-sampuan/gliss-serum-deep-repair-sampuan-400-ml-p-10200708",
+        "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-mentol-ferahligi-kepek-karsiti-sampuan-300-ml-p-10014701"
+      ],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 2,
+      "elendi": {
+        "fiyat bandı dışı": 8
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 65,
+      "medyan_indirimli": null,
+      "medyan_normal": 445.0,
+      "liste_fiyatimiz": 269.0,
+      "uyari": "medyan liste fiyatımızdan %50'den fazla sapıyor",
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 65,
+        "liste_fiyati_medyani": 445.0,
+        "onceki_medyan": 266.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 67.3,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 266.00 → 445.00 TL; örneklem farklı (önceki 24, bugün 65 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "Gratis/Parfüm": {
+      "site_kategorisi": "Parfüm",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401",
+          "zaman": "2026-12-12T18:58:23+03:00",
+          "robots": true,
+          "bekleme_sn": 3.2,
+          "durum": 200,
+          "marka_sayisi": 57,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=2",
+          "zaman": "2026-12-12T18:58:27+03:00",
+          "robots": true,
+          "bekleme_sn": 3.9,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=3",
+          "zaman": "2026-12-12T18:58:32+03:00",
+          "robots": true,
+          "bekleme_sn": 3.3,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=4",
+          "zaman": "2026-12-12T18:58:36+03:00",
+          "robots": true,
+          "bekleme_sn": 4.4,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=5",
+          "zaman": "2026-12-12T18:58:41+03:00",
+          "robots": true,
+          "bekleme_sn": 3.0,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "deodorant": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [
+        {
+          "ad": "Bee Beauty Lilac Amethyst EDT Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "147,50 TL"
+        },
+        {
+          "ad": "Bee Beauty Pink Dream EDT Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "147,50 TL"
+        },
+        {
+          "ad": "Ulric de Varens Sweet Vanille Caramel EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "239,50 TL"
+        },
+        {
+          "ad": "Jeanne Arthes Cassandra Roses Blanches EDP Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "359,50 TL"
+        },
+        {
+          "ad": "Bee Beauty Soft Haze EDT Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "95,50 TL"
+        },
+        {
+          "ad": "Miss Kay Floral Kindness EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "119,50 TL"
+        },
+        {
+          "ad": "Bee Beauty Rosea EDP Kadın Parfümü 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "251,50 TL"
+        },
+        {
+          "ad": "Jeanne Arthes Miss Cassandra EDP Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "359,50 TL"
+        },
+        {
+          "ad": "Ulric de Varens Sweet Grenade Passion EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "239,50 TL"
+        },
+        {
+          "ad": "Avon Imari Naturelle EDT Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "359,50 TL"
+        },
+        {
+          "ad": "Aqua di Polo 1987 La Rocca Miele EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,50 TL"
+        },
+        {
+          "ad": "Ucla True Blue EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "219,50 TL"
+        },
+        {
+          "ad": "Avon Summer White EDT Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "149,00 TL"
+        },
+        {
+          "ad": "Aqua di Polo 1987 Bolsena EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,50 TL"
+        },
+        {
+          "ad": "Dolce Classic EDT Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "259,50 TL"
+        },
+        {
+          "ad": "Ulric de Varens Sweet Pomme d'Amour EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "239,50 TL"
+        },
+        {
+          "ad": "Aryene Blushing Rose Debut Extrait de Parfum Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "349,00 TL"
+        },
+        {
+          "ad": "Ulric de Varens Sweet Peche Chantilly EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "239,50 TL"
+        },
+        {
+          "ad": "Nairo Infinite EDP Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "255,50 TL"
+        },
+        {
+          "ad": "Pierre Cardin Paris Lumiere De La Vie EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "1.199,50 TL"
+        },
+        {
+          "ad": "Aqua di Polo 1987 Iseo EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,50 TL"
+        },
+        {
+          "ad": "Illusione Mirage EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "359,50 TL"
+        },
+        {
+          "ad": "Avon Attraction EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "639,50 TL"
+        },
+        {
+          "ad": "Bee Beauty Golden Haze EDT Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "95,50 TL"
+        },
+        {
+          "ad": "Miss Kay Queen of Hearts EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Adidas Vibes Get Comfy Unisex EDP Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "499,50 TL"
+        },
+        {
+          "ad": "Mimani Berry Caramel EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "219,50 TL"
+        },
+        {
+          "ad": "Jeanne Arthes Cassandra Rose Intense EDP Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "359,50 TL"
+        },
+        {
+          "ad": "Miss Kay Urban Love EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Aqua di Polo 1987 La Rocca EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,50 TL"
+        },
+        {
+          "ad": "Avon Perceive EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "519,50 TL"
+        },
+        {
+          "ad": "Avon TTA Today EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "759,50 TL"
+        },
+        {
+          "ad": "Avon Perfect Nonsense Bamboozie Cocktail EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "511,00 TL"
+        },
+        {
+          "ad": "Dolce Luna EDT Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "259,50 TL"
+        },
+        {
+          "ad": "Treo Velvet Dream EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "199,50 TL"
+        },
+        {
+          "ad": "Nairo Amour EDP Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "255,50 TL"
+        },
+        {
+          "ad": "Calvin Klein Euphoria EDP Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "3.679,50 TL"
+        },
+        {
+          "ad": "Avon Perfect Nonsense Choco Tuberose EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "519,50 TL"
+        },
+        {
+          "ad": "Aqua di Polo 1987 Omodeo EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,50 TL"
+        },
+        {
+          "ad": "Ucla Twilight Dream EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "219,50 TL"
+        },
+        {
+          "ad": "Illusione Lumiere Gift Set (EDP Parfüm 50 ml + Duş Jeli 200 ml + Vücut Losyonu 200 ml)",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "799,50 TL"
+        },
+        {
+          "ad": "Ucla Victory Within EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "219,50 TL"
+        },
+        {
+          "ad": "Treo Midnight Wish EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "199,50 TL"
+        },
+        {
+          "ad": "Nairo Pure EDP Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "255,50 TL"
+        },
+        {
+          "ad": "Brooks Brothers Heritage Reserve EDP Kadın Parfüm Nolita 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "799,50 TL"
+        },
+        {
+          "ad": "Nairo Imperial EDP Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "255,50 TL"
+        },
+        {
+          "ad": "Miss Kay Pink Swan EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Miss Kay Shine On EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Miss Kay Floral Dream EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Bee Beauty Solera EDP Kadın Parfümü 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "251,50 TL"
+        },
+        {
+          "ad": "Miss Kay Blue Islands EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Sorvella Andromeda EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "519,50 TL"
+        },
+        {
+          "ad": "Sorvella Charles EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "559,50 TL"
+        },
+        {
+          "ad": "Avon Attraction Instinct EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "639,50 TL"
+        },
+        {
+          "ad": "Avon Perfect Nonsense Peppery Peaches EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "519,50 TL"
+        },
+        {
+          "ad": "Brooks Brothers Heritage Reserve EDP Kadın Parfüm West Village 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "799,50 TL"
+        },
+        {
+          "ad": "Brooks Brothers Heritage Reserve EDP Kadın Parfüm Chelsea 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "799,50 TL"
+        },
+        {
+          "ad": "Dejavous EDP Unisex Parfüm Fleurs Du Ciel 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "799,50 TL"
+        },
+        {
+          "ad": "Dejavous EDP Unisex Parfüm Solstice Serenade 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "799,50 TL"
+        },
+        {
+          "ad": "Dejavous EDP Unisex Parfüm Prime Tonka 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "799,50 TL"
+        },
+        {
+          "ad": "Dejavous EDP Unisex Parfüm Ambre Soyeux 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "799,50 TL"
+        },
+        {
+          "ad": "Avon Today Tomorrow Always Love Quartz EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "759,50 TL"
+        },
+        {
+          "ad": "Ucla Blush Goal EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "219,50 TL"
+        },
+        {
+          "ad": "Avon Pur Blanca EDT Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "439,50 TL"
+        },
+        {
+          "ad": "Ucla Golden Spirit EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "219,50 TL"
+        },
+        {
+          "ad": "Dina Cosmetics Brin d'Amour Gold EDP Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "399,50 TL"
+        },
+        {
+          "ad": "Sorvella Golden Notes EDP Kadın Parfüm 30 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "399,00 TL"
+        },
+        {
+          "ad": "Adidas Vibes Full Recharge Unisex EDP Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "499,50 TL"
+        },
+        {
+          "ad": "Dina Cosmetics Brin d'Amour EDP Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "399,50 TL"
+        },
+        {
+          "ad": "Dina Cosmetics Cachotterie Folie EDT Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "239,50 TL"
+        },
+        {
+          "ad": "Miss Kay Cutie Pie EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Miss Kay Daydreamer EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Miss Kay Ride The Waves EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Miss Kay Boyfriend Tee EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Bee Beauty Basics EDT Kadın Parfüm 90 ml No01 Orchid Magic",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "147,50 TL"
+        },
+        {
+          "ad": "Mimani Whipped Cream EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "219,50 TL"
+        },
+        {
+          "ad": "Bee Beauty Basics EDT Kadın Parfüm 90 ml No04 Tarte Violet",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "147,50 TL"
+        },
+        {
+          "ad": "Dejavous EDP Unisex Parfüm Atlas 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "799,50 TL"
+        },
+        {
+          "ad": "Avon Perfect Nonsense Figgy Matcha EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "519,50 TL"
+        },
+        {
+          "ad": "Avon Pur Blanca Petal EDT Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "439,50 TL"
+        },
+        {
+          "ad": "Avon Perfect Nonsense Banana Oud EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "519,50 TL"
+        },
+        {
+          "ad": "Adidas Vibes Spark Up Unisex EDP Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "499,50 TL"
+        },
+        {
+          "ad": "Adidas Vibes Energy Drive Unisex EDP Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "499,50 TL"
+        },
+        {
+          "ad": "Mimani Mocha Sip EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "219,50 TL"
+        },
+        {
+          "ad": "Sorvella Amber & Saffron EDP Kadın Parfüm 30 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "399,00 TL"
+        },
+        {
+          "ad": "Mimani Aqua Sorbet EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "219,50 TL"
+        },
+        {
+          "ad": "Mimani Pistachio Cake EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "219,50 TL"
+        },
+        {
+          "ad": "Sorvella Milky Way EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "519,50 TL"
+        },
+        {
+          "ad": "Sorvella Tucana EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "519,50 TL"
+        },
+        {
+          "ad": "Adidas Vibes Chill Zone Unisex EDP Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "499,50 TL"
+        },
+        {
+          "ad": "Sorvella Merger EDP Kadın Parfüm 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "519,50 TL"
+        },
+        {
+          "ad": "Dina Cosmetics Lea & Mia EDP Kadın Parfüm 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "259,50 TL"
+        },
+        {
+          "ad": "Miss Kay Seeing Double EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Miss Kay First Love EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Miss Kay Heart Rebel EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Miss Kay Boho Vibes EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Miss Kay Blossom Bliss EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        },
+        {
+          "ad": "Miss Kay Wildflower EDP Kadın Parfüm 25 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "131,50 TL"
+        }
+      ],
+      "rozet": {
+        "Gratis'e Özel": 23,
+        "Online Özel": 15
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 1,
+      "elendi": {
+        "fiyat bandı dışı": 20,
+        "çoklu paket": 1
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 98,
+      "medyan_indirimli": null,
+      "medyan_normal": 649.0,
+      "liste_fiyatimiz": 1199.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 98,
+        "liste_fiyati_medyani": 649.0,
+        "onceki_medyan": 1199.0,
+        "onceki_n": 24,
+        "degisim_yuzde": -45.9,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 1199.00 → 649.00 TL; örneklem farklı (önceki 24, bugün 98 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "Gratis/Güneş Kremi": {
+      "site_kategorisi": "Güneş Ürünleri",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516",
+          "zaman": "2026-12-12T18:58:45+03:00",
+          "robots": true,
+          "bekleme_sn": 3.2,
+          "durum": 200,
+          "marka_sayisi": 41,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=2",
+          "zaman": "2026-12-12T18:58:49+03:00",
+          "robots": true,
+          "bekleme_sn": 3.1,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=3",
+          "zaman": "2026-12-12T18:58:53+03:00",
+          "robots": true,
+          "bekleme_sn": 3.7,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=4",
+          "zaman": "2026-12-12T18:58:57+03:00",
+          "robots": true,
+          "bekleme_sn": 3.3,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=5",
+          "zaman": "2026-12-12T18:59:02+03:00",
+          "robots": true,
+          "bekleme_sn": 4.4,
+          "durum": 200,
+          "okunan": 15
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "bronzlaştırıcı": 1,
+        "ton eşitleyici krem": 2,
+        "baş isim: nemlendirici": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Gold&Platinum Özel Fiyat": 9
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Guinot Hydrazone Solaire SPF30 Vücut Güneş Spreyi 150 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "1.923,50 TL",
+          "karsilastirma": "2.565,00 TL"
+        },
+        {
+          "ad": "Guinot Nutrizone SPF30 Güneş Yağı Sprey 150 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "1.923,50 TL",
+          "karsilastirma": "2.565,00 TL"
+        },
+        {
+          "ad": "Guinot Nutrizone SPF30 Kuru Güneş Yağı 150 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "1.923,50 TL",
+          "karsilastirma": "2.565,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [
+        {
+          "ad": "Skin1004 Madagascar Centella Hyalu-Cica Su Bazlı Güneş Kremi SPF 50+ PA++++ 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "432,00 TL"
+        },
+        {
+          "ad": "Isntree Hyalüronik Asitli Su Bazlı Güneş Jeli Yüksek Koruma SPF 50 PA++++ 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "400,00 TL"
+        },
+        {
+          "ad": "Hada Labo Tokyo Sun Güneş Yüz Kremi 50SPF 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "190,00 TL"
+        },
+        {
+          "ad": "Maruderm 50+SPF Pembe Ton Eşitleyici Yüz Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "216,00 TL"
+        },
+        {
+          "ad": "Benri Yüksek Korumalı Çocuk & Bebek Güneş Spreyi 50SPF 150 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "30,00 TL"
+        },
+        {
+          "ad": "Skin1004 Madagascar Centella Hyalu-Cica Silky-Fit Güneş Stiği SPF 50+ PA++++ 20 gr",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "432,00 TL"
+        },
+        {
+          "ad": "Isntree Hyalüronik Asitli Doğal Güneş Kremi SPF 50+ PA++++ 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "396,00 TL"
+        },
+        {
+          "ad": "Bee Beauty Güneşten Koruyucu Yaşlanma Karşıtı Yüz Kremi 50 SPF 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "90,00 TL"
+        },
+        {
+          "ad": "Maruderm 50+SPF Nemlendirici Yüz Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "216,00 TL"
+        },
+        {
+          "ad": "Dermokil Işıltılı Ton Eşitleyici 50+SPF Sun Stick Krem 20 gr",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "250,00 TL"
+        },
+        {
+          "ad": "Dermokil C Vitamini Güneş Koruyucu 50+SPF Stick Krem 20 gr",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "250,00 TL"
+        },
+        {
+          "ad": "Dermokil Güneş Koruyucu 50+SPF Sun Stick Krem 20 gr",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "250,00 TL"
+        },
+        {
+          "ad": "Garnier C Vitamini Parlak Günlük Güneş Koruyucu Fluid Yüz Kremi Görünmez Doku SPF50+ 40 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "199,00 TL"
+        },
+        {
+          "ad": "Garnier C Vitamini Parlak Günlük Güneş Koruyucu Fluid Yüz Kremi Işıltılı Doku SPF50+ 40 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "199,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Bright Reveal SPF 50+ Koyu Leke Karşıtı Fluid Günlük Yüz Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "326,00 TL"
+        },
+        {
+          "ad": "Sinoz SPF50+ Pink Touch Pembe Yüz Güneş Kremi PA++++ 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "191,50 TL"
+        },
+        {
+          "ad": "Maruderm 50+SPF Leke Karşıtı Yüz Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "216,00 TL"
+        },
+        {
+          "ad": "Cire Aseptine Yüz Güneş Koruyucu Krem Karma ve Yağlı Ciltler 50+ SPF 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "119,50 TL"
+        },
+        {
+          "ad": "Bee Beauty Hipoalerjenik Güneş Sütü Çocuk & Bebek İçin 50+SPF 100 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "91,00 TL"
+        },
+        {
+          "ad": "The Ceel Ton Eşitleyici SPF50 Pembe Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "146,00 TL"
+        },
+        {
+          "ad": "Sinoz SPF50+ Leke Karşıtı Yüz Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "191,50 TL"
+        },
+        {
+          "ad": "Garnier C Vitamini Wonder Tint 3 Etki 1 Arada 50+SPF Renkli Nemlendirici Yüz Güneş Kremi 40 ml Açık Ton",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "263,50 TL"
+        },
+        {
+          "ad": "Mary & May Vegan Cica İçerikli 50+SPF PA++++ Yüz Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "340,00 TL"
+        },
+        {
+          "ad": "Mary & May Bakuchiol İçerikli 50+SPF Stick Güneş Kremi 18 gr",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "360,00 TL"
+        },
+        {
+          "ad": "Some By Mi V10 Air Fit Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "340,00 TL"
+        },
+        {
+          "ad": "Jumiso %3 Niacinamide Tone-Up 50+SPF Güneş Kremi 40 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "399,50 TL"
+        },
+        {
+          "ad": "Jumiso Hyalüronik Asitli Güneş Kremi SPF50 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "399,50 TL"
+        },
+        {
+          "ad": "Innisfree Yüz Güneş Kremi 30SPF 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "600,00 TL"
+        },
+        {
+          "ad": "Maruderm C Vitamini SPF 50+ Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "216,00 TL"
+        },
+        {
+          "ad": "Mamonde Calming Shot Aydınlatıcı ve Nemlendirici Azulen Güneş Kremi SPF50+ PA++++ 35 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "300,00 TL"
+        },
+        {
+          "ad": "Neutrogena Ultra Sheer Yağlanma Karşıtı 50+SPF Fluid Güneş Koruyucu Krem 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "252,00 TL"
+        },
+        {
+          "ad": "Nivea Luminous630 Skin Glow Aydınlatıcı SPF50 Yüz Güneş Kremi 40 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "199,00 TL"
+        },
+        {
+          "ad": "She Vec Just Protected From Sun Nemlendirici, Onarıcı ve Aydınlatıcı 50+SPF Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "179,50 TL"
+        },
+        {
+          "ad": "Loreal Paris Revitalift Hyalüronik Asit İçeren Dolgunlaştırıcı Hafif Yapılı SPF30 Korumalı Nemlendirici Yüz Kremi 40 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "347,50 TL"
+        },
+        {
+          "ad": "Olalab C Vitaminli Leke Karşıtı SPF 50+ Yüksek UV Korumalı Yüz Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "99,50 TL"
+        },
+        {
+          "ad": "Loreal Paris Revitalift Clinical C Vitamini İçeren Renkli Işıltılı SPF30 Nemlendirici Yüz Güneş Kremi 40 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "347,50 TL"
+        },
+        {
+          "ad": "Olalab Aydınlatıcı Ton Eşitleyici SPF 50+ Yüksek UV Koruma Pembe Yüz Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "101,50 TL"
+        },
+        {
+          "ad": "Cosnori Airy 50+SPF PA++++ Güneş Koruyucu Stick 20.5 gr",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "300,00 TL"
+        },
+        {
+          "ad": "Isntree Hyaluronic Acid Airy Sun 50+SPF Stick Güneş Kremi 22 gr",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "480,00 TL"
+        },
+        {
+          "ad": "Clara Hygienics Clear Shield 50+SPF Postbiyotik Destekli Leke Önleyici ve Koruyucu Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "147,50 TL"
+        },
+        {
+          "ad": "The Fine Organics SPF+50 Ton Eşitleyici Yüksek Korumalı Pembe Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "167,50 TL"
+        },
+        {
+          "ad": "The Fine Organics SPF+50 Yüksek Korumalı Yoğun Leke Karşıtı Nemlendirici Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "165,00 TL"
+        },
+        {
+          "ad": "Innisfree Tone Up 50+SPF Güneş Kremi Pembe 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "600,00 TL"
+        },
+        {
+          "ad": "Innisfree Tone Up 50+SPF Güneş Kremi Bej 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "600,00 TL"
+        },
+        {
+          "ad": "Bolbe SPF+50 Sun Drop Yüksek Korumalı Leke Karşıtı ve Günlük Güneş Serumu 30 ml (Invisible Sun Fluid)",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "127,50 TL"
+        },
+        {
+          "ad": "Isntree Hyalüronik Asit İçerikli 50+SPF Güneş Serumu 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "480,00 TL"
+        },
+        {
+          "ad": "Innisfree Yeşil Çay ve Hyalüronik Asit İçerikli Yüz Güneş Serumu 50SPF 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "640,00 TL"
+        },
+        {
+          "ad": "Etude Hafif Yapılı Güneş Sütü 50+SPF 55 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "480,00 TL"
+        },
+        {
+          "ad": "Skin1004 Hyalu-CICA Water-Fit 50+SPF Yüz Güneş Serumu 15 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "200,00 TL"
+        },
+        {
+          "ad": "Innisfree Yüz Güneş Kremi 50SPF 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "600,00 TL"
+        },
+        {
+          "ad": "Skin1004 Centella Hyalu-CICA Silky-Fit 50+SPF Stick Güneş Kremi 7 gr",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "240,00 TL"
+        },
+        {
+          "ad": "Isntree Soğan Özlü Ton Eşitleyici 50+SPF Yüz Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "560,00 TL"
+        },
+        {
+          "ad": "Sinoz Pure Cica Tiger Grass Ton Eşitleyici Sıvı Güneş Kremi SPF50+ 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "263,50 TL"
+        },
+        {
+          "ad": "Skin1004 Centella Poremizing Velvet Finish 50+SPF Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "480,00 TL"
+        },
+        {
+          "ad": "Ziaja Satin Glow Nemlendirici SPF30 Gündüz Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "312,00 TL"
+        },
+        {
+          "ad": "Jowe Leke Karşıtı Yüksek Korumalı 50+SPF Güneş Kremi 60 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "119,50 TL"
+        },
+        {
+          "ad": "Clara Hygienics Pink Tone-Up 50+SPF Postbiyotik Destekli Ton Eşitleyici ve Koruyucu Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "177,00 TL"
+        },
+        {
+          "ad": "Bolbe SPF+50 Yüksek Korumalı Leke Karşıtı Günlük Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "127,50 TL"
+        },
+        {
+          "ad": "Innisfree Tone Up 50+SPF Güneş Kremi Lavanta 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "600,00 TL"
+        },
+        {
+          "ad": "Janssen Cosmetics Face Guard Advanced SPF30 Güneş Korumalı Işıltı Veren Serum Etkili Nemlendirici 50",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "1.148,50 TL"
+        },
+        {
+          "ad": "Innisfree Vitamin C Tone Up 50+SPF Güneş Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "600,00 TL"
+        },
+        {
+          "ad": "Thalia Pepthhydra Day Cream SPF20 Yüz Kremi 50 ml",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "189,50 TL"
+        }
+      ],
+      "rozet": {
+        "Gratis'e Özel": 14,
+        "Korean Beauty": 7,
+        "Online Özel": 7
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [
+        "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagaskar-centella-hyaluronik-asit-iceren-su-bazli-50-spf-gunes-serumu-2li-50-ml-50-ml-p-10213027",
+        "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-clinical-spf-50-gunluk-yuksek-uv-korumali-yuz-gunes-kremi-50-ml-p-10801187",
+        "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-hyalucica-su-bazli-50-spf-pa-gunes-kremi-100-ml-p-10213026",
+        "https://www.gratis.com/yuz-gunes-kremleri/the-purest-solutions-lekeli-ciltler-icin-antioksidan-destekli-gunes-kremi-50-spf-50-ml-p-10072928",
+        "https://www.gratis.com/yuz-gunes-kremleri/the-purest-solutions-gorunmez-uv-korumasi-gunluk-yogun-nemlendirici-spf-50-50-ml-p-10072927",
+        "https://www.gratis.com/gunes-kremleri/hada-labo-tokyo-sun-gunes-losyonu-50spf-200-ml-p-10431818",
+        "https://www.gratis.com/yuz-gunes-kremleri/sebamed-sun-care-suya-dayanikli-spf-50-cok-yonlu-koruyucu-gunes-kremi-75-ml-p-10011400",
+        "https://www.gratis.com/gunes-spreyleri/benri-hassas-koruma-gunes-spreyi-50spf-150-ml-p-10924408",
+        "https://www.gratis.com/gunes-spreyleri/benri-nem-koruma-gunes-spreyi-50spf-150-ml-p-10923974",
+        "https://www.gratis.com/gunes-kremleri/benri-ferahlik-koruma-gunes-sutu-50spf-150-ml-p-10923999",
+        "https://www.gratis.com/gunes-spreyleri/garnier-ambre-solaire-sensitive-advanced-hipoalerjenik-50-spf-gunes-koruyucu-sprey-150-ml-p-10211583",
+        "https://www.gratis.com/gunes-kremleri/she-vec-mattes-up-yagli-ve-karma-ciltler-icin-matlastirici-ve-cilt-tonu-esitleyici-50-spf-gunes-kremi-50-ml-p-10215117",
+        "https://www.gratis.com/bebek-cocuk-gunes-kremleri/garnier-ambre-solaire-sensitive-advanced-cocuk-hipoalerjenik-50-spf-gunes-koruyucu-sprey-150-ml-p-10211582",
+        "https://www.gratis.com/gunes-kremleri/she-vec-crush-on-pink-ton-esitleyici-leke-karsiti-ve-aydinlatici-pembe-50-spf-gunes-kremi-50-ml-p-10215111",
+        "https://www.gratis.com/yuz-gunes-kremleri/the-purest-solutions-yagli-ciltler-icin-mat-bitisli-gunes-kremi-50-spf-50-ml-p-10072929",
+        "https://www.gratis.com/yuz-gunes-kremleri/sinoz-pink-touch-ton-esitleyici-pembe-sivi-gunes-kremi-spf50-50-ml-p-10208285",
+        "https://www.gratis.com/yuz-gunes-kremleri/beauty-of-joseon-relief-sun-50-spf-yuz-gunes-kremi-rice-probiotics-50-ml-p-10215981",
+        "https://www.gratis.com/gunes-kremleri/benri-hassas-koruma-gunes-sutu-50spf-150-ml-p-10923973",
+        "https://www.gratis.com/yuz-gunes-kremleri/celenes-herbal-50-spf-dry-touch-fluid-gunes-koruyucu-krem-50-ml-p-10269010",
+        "https://www.gratis.com/yuz-gunes-kremleri/calliel-ton-esitleyici-aydinlik-verici-yogun-nemlendirici-50-spf-yuz-gunes-kremi-80-ml-p-10221275",
+        "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-hydro-boost-spf-50-gunes-koruyucu-nemlendirici-50-ml-p-10203087",
+        "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-collagen-bank-nemlendirici-gunduz-kremi-30spf-50-ml-p-10213281",
+        "https://www.gratis.com/yuz-gunes-kremleri/the-ceel-pirinc-sutu-nemlendirici-aydinlatici-ve-leke-karsiti-ton-esitleyici-50-spf-yuz-gunes-kremi-p-10218676",
+        "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-airfit-gunes-kremi-spf-50-pa-50-ml-p-10205424"
+      ],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 1,
+      "elendi": {
+        "fiyat bandı dışı": 11
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 71,
+      "medyan_indirimli": null,
+      "medyan_normal": 750.0,
+      "liste_fiyatimiz": 619.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 71,
+        "liste_fiyati_medyani": 750.0,
+        "onceki_medyan": 625.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 20.0,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 625.00 → 750.00 TL; örneklem farklı (önceki 24, bugün 71 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "Gratis/Ruj": {
+      "site_kategorisi": "Ruj",
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101",
+          "zaman": "2026-12-12T18:59:07+03:00",
+          "robots": true,
+          "bekleme_sn": 4.3,
+          "durum": 200,
+          "marka_sayisi": 25,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=2",
+          "zaman": "2026-12-12T18:59:12+03:00",
+          "robots": true,
+          "bekleme_sn": 4.7,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=3",
+          "zaman": "2026-12-12T18:59:18+03:00",
+          "robots": true,
+          "bekleme_sn": 4.2,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=4",
+          "zaman": "2026-12-12T18:59:24+03:00",
+          "robots": true,
+          "bekleme_sn": 3.6,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=5",
+          "zaman": "2026-12-12T18:59:28+03:00",
+          "robots": true,
+          "bekleme_sn": 3.1,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "dudak balmı": 8,
+        "lip balm": 5
+      },
+      "kararsiz": [
+        {
+          "ad": "Beaulis Kiss Care Lip Oil Stick 280 Adored",
+          "url": "https://www.gratis.com/ruj/beaulis-kiss-care-lip-oil-stick-280-adored-p-10223962"
+        },
+        {
+          "ad": "Beaulis Kiss Care Lip Oil Stick 394 Gentle",
+          "url": "https://www.gratis.com/ruj/beaulis-kiss-care-lip-oil-stick-394-gentle-p-10223963"
+        }
+      ],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 111 Soft Kiss",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "63,50 TL"
+        },
+        {
+          "ad": "Beaulis Must Have It Mini Mat Ruj Kiti 227 Favourites",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "74,00 TL"
+        },
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 163 Ice Mocha",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "63,50 TL"
+        },
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 272 Warming",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "63,50 TL"
+        },
+        {
+          "ad": "LYKD Mat Ruj 169 Hot Rust",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "99,00 TL"
+        },
+        {
+          "ad": "LYKD Mat Ruj 392 Dark Cherry",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "99,00 TL"
+        },
+        {
+          "ad": "Flormar Sheer Up Nemlendirici Etkili Yarı Transparan Ruj 013 Gaia",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,00 TL"
+        },
+        {
+          "ad": "LYKD Lipstick Ruj 279 Viper & Touch",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "139,00 TL"
+        },
+        {
+          "ad": "Flormar Sheer Up Nemlendirici Etkili Yarı Transparan Ruj 003 Pinky Nude",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,00 TL"
+        },
+        {
+          "ad": "Flormar Sheer Up Nemlendirici Etkili Yarı Transparan Ruj 018 Enchanted Kiss",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,00 TL"
+        },
+        {
+          "ad": "Flormar Sheer Up Nemlendirici Etkili Yarı Transparan Ruj 009 Baby Girl",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,00 TL"
+        },
+        {
+          "ad": "Golden Rose Velvet Matte Lipstick Ruj No:16",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "151,50 TL"
+        },
+        {
+          "ad": "Golden Rose Velvet Matte Lipstick Ruj No:22",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "151,50 TL"
+        },
+        {
+          "ad": "Pastel Profashion Matte Lipstick 589 Warm",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "170,00 TL"
+        },
+        {
+          "ad": "Pastel Profashion Matte Lipstick 571 Fever",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "170,00 TL"
+        },
+        {
+          "ad": "Pastel Profashion Matte Lipstick 572 Desert",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "170,00 TL"
+        },
+        {
+          "ad": "Pastel Profashion Matte Lipstick 591 Noble",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "170,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Color Riche Saten Bitişli Ruj 570 Worth It (Intense)",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "475,00 TL"
+        },
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 194 Heartbreaker",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "63,50 TL"
+        },
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 543 Forbidden Kiss",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "63,50 TL"
+        },
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 124 Chilling",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "63,50 TL"
+        },
+        {
+          "ad": "LYKD Lipstick Ruj 179 Dune & Touch",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "139,00 TL"
+        },
+        {
+          "ad": "LYKD Mat Ruj 127 Cinder Rose",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "99,00 TL"
+        },
+        {
+          "ad": "wet n wild MegaLast Lip Color Ruj Mocha-licious",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "140,00 TL"
+        },
+        {
+          "ad": "wet n wild MegaLast Lip Color Ruj Sand Storm",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "140,00 TL"
+        },
+        {
+          "ad": "Flormar Sheer Up Nemlendirici Etkili Yarı Transparan Ruj 012 Intense Love",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,00 TL"
+        },
+        {
+          "ad": "Flormar Sheer Up Nemlendirici Etkili Yarı Transparan Ruj 022 Daring Whisper",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,00 TL"
+        },
+        {
+          "ad": "Flormar Sheer Up Nemlendirici Etkili Yarı Transparan Ruj 015 Go For Bordeaux",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,00 TL"
+        },
+        {
+          "ad": "Maybelline New York Serum Etkili Hyalüronik Asit ve Besleyici Yağ İçeren Ruj 106 Maybe It's Soft",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "272,50 TL"
+        },
+        {
+          "ad": "Pastel Nude Lipstick 541",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "137,50 TL"
+        },
+        {
+          "ad": "Pastel Profashion Matte Lipstick 570 Wamp",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "170,00 TL"
+        },
+        {
+          "ad": "Pastel Nude Lipstick 543",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "137,50 TL"
+        },
+        {
+          "ad": "Pastel Profashion Matte Lipstick 574 Beauty",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "170,00 TL"
+        },
+        {
+          "ad": "Maybelline New York Serum Etkili Hyalüronik Asit ve Besleyici Yağ İçeren Ruj 101 Upstate",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "272,50 TL"
+        },
+        {
+          "ad": "Golden Rose Velvet Matte Lipstick Ruj No:12",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "151,50 TL"
+        },
+        {
+          "ad": "Maybelline New York Serum Etkili Hyalüronik Asit ve Besleyici Yağ İçeren Ruj 107 Blind Date",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "272,50 TL"
+        },
+        {
+          "ad": "Maybelline New York Serum Etkili Hyalüronik Asit ve Besleyici Yağ İçeren Ruj 002 Maybe It's",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "272,50 TL"
+        },
+        {
+          "ad": "Golden Rose Velvet Matte Lipstick Ruj No:02",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "151,50 TL"
+        },
+        {
+          "ad": "Flormar Creamy Stylo Nemlendirici Etkili Ruj 012 Rosewood",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "156,00 TL"
+        },
+        {
+          "ad": "Golden Rose Velvet Matte Lipstick Ruj No:20",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "151,50 TL"
+        },
+        {
+          "ad": "Loreal Paris Color Riche Saten Bitişli Ruj 107 Seine Sunset",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "475,00 TL"
+        },
+        {
+          "ad": "wet n wild MegaLast Lip Color Ruj Bare It All",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "140,00 TL"
+        },
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 308 Femme Fatale",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "63,50 TL"
+        },
+        {
+          "ad": "LYKD Mat Ruj 354 Red Love",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "99,00 TL"
+        },
+        {
+          "ad": "LYKD Mat Ruj 539 Pink Plumeria",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "99,00 TL"
+        },
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 191 Coffee O'Clock",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "63,50 TL"
+        },
+        {
+          "ad": "LYKD Mat Ruj 370 Warm Berry",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "99,00 TL"
+        },
+        {
+          "ad": "LYKD Parlak Ruj 147 Rusty Brown",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "132,00 TL"
+        },
+        {
+          "ad": "Pastel Profashion Matte Lipstick 553 Chocolate",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "170,00 TL"
+        },
+        {
+          "ad": "Pastel Nude Lipstick 545",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "137,50 TL"
+        },
+        {
+          "ad": "Pastel Profashion Matte Lipstick 588 Famous",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "170,00 TL"
+        },
+        {
+          "ad": "Pastel Nude Lipstick 544",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "137,50 TL"
+        },
+        {
+          "ad": "Flormar Sheer Up Nemlendirici Etkili Yarı Transparan Ruj 020 Hidden Desire",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,00 TL"
+        },
+        {
+          "ad": "Maybelline New York Serum Etkili Hyalüronik Asit ve Besleyici Yağ İçeren Ruj 104 Maybe It's Intense",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "272,50 TL"
+        },
+        {
+          "ad": "Maybelline New York Serum Etkili Hyalüronik Asit ve Besleyici Yağ İçeren Ruj 103 Make It Work",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "272,50 TL"
+        },
+        {
+          "ad": "Maybelline New York Serum Etkili Hyalüronik Asit ve Besleyici Yağ İçeren Ruj 003 Open Late",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "272,50 TL"
+        },
+        {
+          "ad": "Loreal Paris Glow Paradise Balm in Lipstick Işıltı Veren Ruj 112 Pastel Exaltation",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "405,00 TL"
+        },
+        {
+          "ad": "Note Deep Impact Lipstick 10",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "133,50 TL"
+        },
+        {
+          "ad": "Flormar Creamy Stylo Nemlendirici Etkili Ruj 002 Blushy",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "156,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Color Riche Intense Volume Matte Ruj 520 Nude Defiant",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "475,00 TL"
+        },
+        {
+          "ad": "Flormar Sheer Up Sweet Escape Parlak Bitişli Ruj 028 Chocolate Pudding",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Glow Paradise Balm in Lipstick Işıltı Veren Ruj 353 Mulberry Ecstatic",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "405,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Color Riche Intense Volume Matte Ruj 640 Nude Independant",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "475,00 TL"
+        },
+        {
+          "ad": "LYKD Parlak Ruj 139 Dusty Nude",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "132,00 TL"
+        },
+        {
+          "ad": "wet n wild MegaLast Lip Color Ruj Cinnamon Spice",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "140,00 TL"
+        },
+        {
+          "ad": "Sheglam Mirror Kiss Shine Ruj 666 Own Your Shine",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "250,00 TL"
+        },
+        {
+          "ad": "Sheglam Lip Veil Cushion Ruj 111 High Key",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "280,00 TL"
+        },
+        {
+          "ad": "wet n wild MegaLast Lip Color Ruj Wine Room",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "140,00 TL"
+        },
+        {
+          "ad": "rom&nd Zero Matte Lipstick Mat Ruj 21 Smoked Beige",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "151,00 TL"
+        },
+        {
+          "ad": "Maybelline New York Serum Etkili Hyalüronik Asit ve Besleyici Yağ İçeren Ruj 005 Take the 1",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "272,50 TL"
+        },
+        {
+          "ad": "Pastel Nude Lipstick 546",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "137,50 TL"
+        },
+        {
+          "ad": "Pastel Nude Lipstick 522",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "137,50 TL"
+        },
+        {
+          "ad": "Pastel Nude Lipstick 526",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "137,50 TL"
+        },
+        {
+          "ad": "Pastel Nude Lipstick 548",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "137,50 TL"
+        },
+        {
+          "ad": "Loreal Paris Color Riche Intense Volume Matte Ruj 601 Worth It",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "475,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Color Riche Intense Volume Matte Ruj 570 Worth It (Intense)",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "475,00 TL"
+        },
+        {
+          "ad": "Flormar Sheer Up Sweet Escape Parlak Bitişli Ruj 026 Berry Crumble",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "319,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Color Riche Intense Volume Matte Ruj 300 Rouge Confident",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "475,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Glow Paradise Balm in Lipstick Işıltı Veren Ruj 191 Nude Heaven",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "405,00 TL"
+        },
+        {
+          "ad": "Maybelline New York Serum Etkili Hyalüronik Asit ve Besleyici Yağ İçeren Ruj 001 Crop Top",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "272,50 TL"
+        },
+        {
+          "ad": "Golden Rose Silky Shine Hydrating Lipstick No: 209",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "162,00 TL"
+        },
+        {
+          "ad": "Golden Rose Silky Shine Hydrating Lipstick No: 206",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "162,00 TL"
+        },
+        {
+          "ad": "Golden Rose Silky Shine Hydrating Lipstick No: 212",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "162,00 TL"
+        },
+        {
+          "ad": "rom&nd Zero Matte Lipstick Mat Ruj 22 Mauve Beans",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "151,00 TL"
+        },
+        {
+          "ad": "LYKD Merry Ruj 291 Soft Coral",
+          "etiket": "Kampanya Fiyatı",
+          "fiyat": "159,00 TL"
+        }
+      ],
+      "rozet": {
+        "Gratis'e Özel": 29,
+        "Online Özel": 2,
+        "Korean Beauty": 2
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "çoklu paket": 1,
+        "fiyat bandı dışı": 7
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 85,
+      "medyan_indirimli": null,
+      "medyan_normal": 405.0,
+      "liste_fiyatimiz": 379.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 85,
+        "liste_fiyati_medyani": 405.0,
+        "onceki_medyan": 379.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 6.9,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 379.00 → 405.00 TL; örneklem farklı (önceki 24, bugün 85 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    }
+  },
+  "basarisiz": [],
+  "kismi_toplama": [
+    "Güneş Kremi",
+    "Nemlendirici",
+    "Parfüm",
+    "Ruj",
+    "Şampuan"
+  ],
+  "bitis": "2026-12-12T18:59:32+03:00",
+  "korunan_satir": 187,
+  "cok_islevli": [
+    {
+      "ad": "Loreal Paris Revitalift Hyalüronik Asit İçeren Dolgunlaştırıcı Hafif Yapılı SPF30 Korumalı Nemlendirici Yüz Kremi 40 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-hyaluronik-asit-iceren-dolgunlastirici-hafif-yapili-spf30-korumali-nemlendirici-yuz-kremi-40-ml-p-10216467",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "Ziaja Satin Glow Nemlendirici SPF30 Gündüz Kremi 50 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/ziaja-satin-glow-nemlendirici-spf30-gunduz-kremi-50-ml-p-10219228",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    }
+  ],
+  "onceki_karsilastirma": {
+    "taban": "2026-12-07T20-41-44+03-00.json",
+    "urunler": {
+      "Güneş Kremi": {
+        "onceki": 97,
+        "simdi": 71,
+        "supheli": false
+      },
+      "Nemlendirici": {
+        "onceki": 32,
+        "simdi": 25,
+        "supheli": false
+      },
+      "Parfüm": {
+        "onceki": 99,
+        "simdi": 98,
+        "supheli": false
+      },
+      "Ruj": {
+        "onceki": 89,
+        "simdi": 85,
+        "supheli": false
+      },
+      "Şampuan": {
+        "onceki": 76,
+        "simdi": 65,
+        "supheli": false
+      }
+    }
+  },
+  "teslim": {
+    "zaman": "2026-12-12T18:59:33+03:00",
+    "sonuc": "gecti",
+    "dosya": "data/ajan1-cikti.csv",
+    "md5": "110aecd6ac04d6a874e5cea5b6799a85",
+    "satir": 531,
+    "tekil_urun": 529,
+    "cok_islevli": {
+      "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-hyaluronik-asit-iceren-dolgunlastirici-hafif-yapili-spf30-korumali-nemlendirici-yuz-kremi-40-ml-p-10216467": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/ziaja-satin-glow-nemlendirici-spf30-gunduz-kremi-50-ml-p-10219228": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    "elenmeyen_satir": 328,
+    "urun_basina": {
+      "Masa Lambası": 187,
+      "Nemlendirici": 25,
+      "Şampuan": 65,
+      "Parfüm": 98,
+      "Güneş Kremi": 71,
+      "Ruj": 85
+    },
+    "en_eski_cekilme": "2026-12-12T18:56:55+03:00",
+    "ajan1_tazelik_sonu": "2026-12-13T18:56:55+03:00",
+    "ajan2_ajan3_72_saat_sonu": "2026-12-15T18:56:55+03:00",
+    "eksik_urunler": [],
+    "eksik_kaynaklar": [],
+    "sorunlar": [],
+    "yeniden_toplama": {
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici",
+        "Parfüm",
+        "Ruj",
+        "Şampuan"
+      ],
+      "zaman": "2026-12-12T18:57:44+03:00",
+      "calistir_cikis": 0
+    }
+  }
+}
