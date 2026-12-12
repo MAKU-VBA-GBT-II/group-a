@@ -1,0 +1,205 @@
+{
+  "durum": "onay",
+  "veri_turu": "web_ve_sentetik_siparis",
+  "denetim_zamani": "2026-12-12T21:39:44+03:00",
+  "ajan1_csv": {
+    "yol": "data/ajan1-cikti.csv",
+    "md5": "1fdffeaa4f937d3a6d8e6d91ba1063da"
+  },
+  "fiyat_dosyasi": "data/ajan2-onerilen-fiyat.csv",
+  "maliyet_dosyasi": "data/ajan3-maliyet-gercek-urunler.csv",
+  "maliyet_notu": "Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez. En duyarlı ürün Şampuan: birim maliyet liste fiyatının %71.19 oranına ulaşırsa red.",
+  "canli_kontrol_dosyasi": "data/ajan3-canli-kontrol.csv",
+  "gecen_kontroller": [
+    "Ajan 1 CSV özeti (MD5)",
+    "72 saat",
+    "fiyat izi",
+    "ürün adresi alan adı",
+    "Ajan 2 zarfı",
+    "sayıların bağımsız yeniden hesabı",
+    "kaynak kayıtları",
+    "kâr eşiği",
+    "canlı fiyat kontrol kaydı"
+  ],
+  "yapilmayan_kontroller": [],
+  "urunler": [
+    {
+      "urun": "Parfüm",
+      "onerilen_fiyat_tl": 1199.0,
+      "birim_maliyet_tl": 839.3,
+      "birim_kar_tl": 359.7,
+      "esik_tl": 0.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Parfüm; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-12T21:38:01+03:00",
+      "maliyet_kaynagi": "sentetik_test",
+      "maliyet_uretim_zamani": "2026-11-29T18:47:01+03:00",
+      "karar": "onay",
+      "gerekce": "1199.00 − 839.30 = 359.70 TL; birim kâr eşiğin üstünde.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/kadin-parfum/pierre-cardin-paris-lumiere-de-la-vie-edp-kadin-parfum-50-ml-p-10445751",
+          "sayfa_fiyati_tl": 1199.5,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:34:02+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-parfum/avon-attraction-edp-kadin-parfum-50-ml-p-10218448",
+          "sayfa_fiyati_tl": 639.5,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:34:06+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-parfum/avon-perceive-edp-kadin-parfum-50-ml-p-10218447",
+          "sayfa_fiyati_tl": 519.5,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:34:11+03:00"
+        }
+      ]
+    },
+    {
+      "urun": "Güneş Kremi",
+      "onerilen_fiyat_tl": 619.0,
+      "birim_maliyet_tl": 433.3,
+      "birim_kar_tl": 185.7,
+      "esik_tl": 0.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Güneş Kremi; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-12T21:38:01+03:00",
+      "maliyet_kaynagi": "sentetik_test",
+      "maliyet_uretim_zamani": "2026-11-29T18:47:01+03:00",
+      "karar": "onay",
+      "gerekce": "619.00 − 433.30 = 185.70 TL; birim kâr eşiğin üstünde.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-hyalucica-su-bazli-gunes-kremi-spf-50-pa-50-ml-p-10205425",
+          "sayfa_fiyati_tl": 432.0,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:35:29+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/isntree-hyaluronik-asitli-su-bazli-gunes-jeli-yuksek-koruma-spf-50-pa-50-ml-p-10204005",
+          "sayfa_fiyati_tl": 400.0,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:35:34+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/maruderm-50-spf-pembe-ton-esitleyici-yuz-gunes-kremi-50-ml-p-10200162",
+          "sayfa_fiyati_tl": 216.0,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:35:39+03:00"
+        }
+      ]
+    },
+    {
+      "urun": "Ruj",
+      "onerilen_fiyat_tl": 379.0,
+      "birim_maliyet_tl": 265.3,
+      "birim_kar_tl": 113.7,
+      "esik_tl": 0.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Ruj; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-12T21:38:01+03:00",
+      "maliyet_kaynagi": "sentetik_test",
+      "maliyet_uretim_zamani": "2026-11-29T18:47:01+03:00",
+      "karar": "onay",
+      "gerekce": "379.00 − 265.30 = 113.70 TL; birim kâr eşiğin üstünde.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/ruj/lykd-lipstick-ruj-279-viper-touch-p-10221720",
+          "sayfa_fiyati_tl": 139.0,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:34:32+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/ruj/flormar-sheer-up-nemlendirici-etkili-yari-transparan-ruj-013-gaia-p-10208183",
+          "sayfa_fiyati_tl": 319.0,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:34:38+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/ruj/flormar-sheer-up-nemlendirici-etkili-yari-transparan-ruj-003-pinky-nude-p-10208181",
+          "sayfa_fiyati_tl": 319.0,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:34:43+03:00"
+        }
+      ]
+    },
+    {
+      "urun": "Nemlendirici",
+      "onerilen_fiyat_tl": 559.0,
+      "birim_maliyet_tl": 391.3,
+      "birim_kar_tl": 167.7,
+      "esik_tl": 0.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Nemlendirici; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-12T21:38:01+03:00",
+      "maliyet_kaynagi": "sentetik_test",
+      "maliyet_uretim_zamani": "2026-11-29T18:47:01+03:00",
+      "karar": "onay",
+      "gerekce": "559.00 − 391.30 = 167.70 TL; birim kâr eşiğin üstünde.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-tokyo-glow-nemlendirici-gece-ve-gunduz-kremi-50-ml-p-10197548",
+          "sayfa_fiyati_tl": 390.0,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:34:52+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-tokyo-puruzsuzlestirici-ve-nemlendirici-gunduz-ve-gece-kremi-50-ml-p-10085166",
+          "sayfa_fiyati_tl": 300.0,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:34:57+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/nivea-luminous630-thiamidol-etkili-leke-karsiti-gece-yuz-bakim-kremi-50-ml-p-10570808",
+          "sayfa_fiyati_tl": 280.0,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:35:02+03:00"
+        }
+      ]
+    },
+    {
+      "urun": "Şampuan",
+      "onerilen_fiyat_tl": 191.5,
+      "birim_maliyet_tl": 188.3,
+      "birim_kar_tl": 3.2,
+      "esik_tl": 0.0,
+      "kaynak": "data/ajan2-cikti.json: urun=Şampuan; rakip_medyan_fiyati",
+      "fiyat_uretim_zamani": "2026-12-12T21:38:01+03:00",
+      "maliyet_kaynagi": "sentetik_test",
+      "maliyet_uretim_zamani": "2026-11-29T18:47:01+03:00",
+      "karar": "onay",
+      "gerekce": "191.50 − 188.30 = 3.20 TL; birim kâr eşiğin üstünde.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/hask-biotin-dolgunlastirici-sampuan-355-ml-p-10076375",
+          "sayfa_fiyati_tl": 195.5,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:35:12+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-turunculasma-karsiti-mor-sampuan-200-ml-p-10168621",
+          "sayfa_fiyati_tl": 178.0,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:35:15+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-hydra-hyaluronic-nem-dolduran-bakim-sampuani-300-ml-p-10207931",
+          "sayfa_fiyati_tl": 99.5,
+          "kaynak": "Gratis ürün sayfası, Playwright, görünen kampanya fiyatı",
+          "uretim_zamani": "2026-12-12T21:35:20+03:00"
+        }
+      ]
+    }
+  ],
+  "karara_baglanmayan_urunler": [
+    {
+      "urun": "Masa Lambası",
+      "eylem": "veri_topla",
+      "neden": "Ajan 2 eylemi veri_topla (veri yetersiz)"
+    }
+  ],
+  "zarf": {
+    "durum": "onay",
+    "hedef_ajan": null,
+    "gerekce": "Raporda listelenen 5 ürün kaynak, hesap ve kâr kontrollerini geçti. Karara bağlanmadı: Masa Lambası (veri_topla). Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez.",
+    "sorunlu_alanlar": []
+  }
+}

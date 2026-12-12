@@ -34,7 +34,7 @@ class PaketlemeVeBaslatTest(unittest.TestCase):
         self.assertEqual(data["max_geri_gonderme"], 2)
         self.assertEqual(
             data["rol_zaman_asimi_saniye"],
-            {"ajan1": 600, "ajan2": 180, "ajan3": 300},
+            {"ajan1": 600, "ajan2": 300, "ajan3": 300},
         )
         self.assertEqual(
             data["ajanlar"],

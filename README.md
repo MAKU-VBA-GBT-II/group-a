@@ -63,18 +63,20 @@ Terminal üzerinden `--demo`, `--prompt` veya `--zincir` modlarını çalıştı
 - **`codex`**: `npx -y @agentclientprotocol/codex-acp`
 - **`vibe`**: `vibe-acp`
 
-Ayrıca ortak zaman aşımı (`zaman_asimi_saniye`), rol bazlı zaman aşımları (`rol_zaman_asimi_saniye`: `ajan1: 600`, `ajan2: 180`, `ajan3: 300`) ve geri gönderme üst sınırı (`max_geri_gonderme: 2`) bu dosyada tanımlanır. Web arayüzündeki `ACP Aracı` seçicisinden veya terminalde `--ajan claude|codex|vibe` parametresiyle araç değiştirilebilir.
+Ayrıca ortak zaman aşımı (`zaman_asimi_saniye`), rol bazlı zaman aşımları (`rol_zaman_asimi_saniye`: `ajan1: 600`, `ajan2: 300`, `ajan3: 300`) ve geri gönderme üst sınırı (`max_geri_gonderme: 2`) bu dosyada tanımlanır. Web arayüzündeki `ACP Aracı` seçicisinden veya terminalde `--ajan claude|codex|vibe` parametresiyle araç değiştirilebilir.
 
 ## Gerçek Uçtan Uca Koşudan Örnek Çıktı Özeti
 
-Depoda yer alan iki gerçek `claude` zincir koşusu, geri gönderme döngüsünün her iki yönünü (`Ajan 2 → Ajan 1` ve `Ajan 3 → Ajan 2`) kanıtlar:
+Depoda yer alan gerçek `claude` ve `codex` zincir koşuları hem geri gönderme döngüsünün iki yönünü (`Ajan 2 → Ajan 1` ve `Ajan 3 → Ajan 2`) hem de çoklu ACP aracı uyumluluğunu ([`docs/coklu-arac-testi.md`](docs/coklu-arac-testi.md)) kanıtlar:
 
-1. **Ajan 2 → Ajan 1 geri gönderme ve onay ([`runs/20261207-174045-zincir/ozet.json`](runs/20261207-174045-zincir/ozet.json)):**
+1. **Ajan 2 → Ajan 1 geri gönderme ve onay (`claude` — [`runs/20261207-174045-zincir/ozet.json`](runs/20261207-174045-zincir/ozet.json)):**
    - **Durum:** `onay` (`geri_gonderme_sayisi: 1`, `max_geri_gonderme: 2`, toplam 5 adım).
    - **Akış:** Tur 1'de Ajan 1 bayat 2 Aralık verisini (`483` satır, MD5 `396697c066cfda5bcddb5d8164ba259f`) devretti; Ajan 2 `72 saat` kuralından `red` (`hedef_ajan: "ajan1"`) döndü. Tur 2'de Ajan 1 canlı yeniden toplama ile `487` satır (MD5 `d5cc595e3aee96191a5bb14a717e901c`) üretti; Ajan 2 `6` ürünü analiz edip `5` ürün için fiyat önerisiyle `onay` verdi; Ajan 3 `5` ürün için kaynak, hesap ve kâr kontrollerini onaylayıp (`nihai_rapor_md5`: `c205cda22643ace20b7507d00bb02d8a`) Masa Lambası'nı `veri_topla` olarak ayırdı.
-2. **Ajan 3 → Ajan 2 maliyet reddi ve onay ([`runs/20261209-180206-zincir/ozet.json`](runs/20261209-180206-zincir/ozet.json)):**
+2. **Ajan 3 → Ajan 2 maliyet reddi ve onay (`claude` — [`runs/20261209-180206-zincir/ozet.json`](runs/20261209-180206-zincir/ozet.json)):**
    - **Durum:** `onay` (`geri_gonderme_sayisi: 1`, `max_geri_gonderme: 2`, toplam 5 adım).
    - **Akış:** Tur 1'de Ajan 1 `487` satırla devretti (`d5cc595e3aee96191a5bb14a717e901c`), Ajan 2 `onay` verdi (`cikti_md5`: `90e064544cb913b12ef0599f87996ba4`). Ajan 3, Parfüm birim kârı `899.00 − 900.00 = -1.00 TL` olduğu için `hedef_ajan: "ajan2"` reddi (`sorunlu_alanlar`: `["fiyat.satir[4].onerilen_fiyat_tl"]`) üretti. Tur 2'de Çekirdek Ajan 1'i atlayıp yalnızca Ajan 2'yi çalıştırdı; Ajan 2 Parfüm önerisini `kampanya_test_et → fiyati_koru` (`1199.0` TL) olarak güncelledi (`cikti_md5`: `24399966c0fa30da8625b0270d6879a0`) ve Ajan 3 nihai raporu (`nihai_rapor_md5`: `274efb606cee3c470b235bd5f9176950`, Parfüm birim kârı `299.0` TL) onayladı.
+3. **İkinci Zed ACP aracıyla uçtan uca koşu (`codex` — [`runs/20261212-183102-zincir/ozet.json`](runs/20261212-183102-zincir/ozet.json)):**
+   - **Durum:** `onay` (`544.2 sn`, toplam 3 adım, `84` araç çağrısı). İlk denemede Ajan 2 `180 sn` sınırına takıldığı için `ajan2` zaman aşımı `300 sn`'ye çıkarılarak doğrulandı (ayrıntılar: [`docs/coklu-arac-testi.md`](docs/coklu-arac-testi.md)).
 
 ## Ekip Seçimi
 

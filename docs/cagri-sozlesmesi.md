@@ -55,7 +55,7 @@ Bu belge, üç ajanın Çekirdek (`src/acp_cekirdek.py`, `src/acp_zincir.py`, `s
 `config.example.json` içinde rol bazlı zaman aşımı ve geri gönderme üst sınırı tanımlanır (`rol_zaman_asimi_saniye` tanımlı değilse `zaman_asimi_saniye` yedek olarak kullanılır):
 
 - `ajan1`: **`600` saniye** (`>= 600 sn`, #113 kararı — Playwright tarama + teslim kapısı)
-- `ajan2`: **`180` saniye** (CSV/sipariş analizi + ACP/izin payı)
+- `ajan2`: **`300` saniye** (CSV/sipariş analizi + ACP/izin payı; Codex çoklu adım toleransı)
 - `ajan3`: **`300` saniye** (bağımsız yeniden hesap + canlı fiyat kontrolü + ACP/izin payı)
 - `max_geri_gonderme`: **`2`**
 
@@ -66,7 +66,7 @@ Bu belge, üç ajanın Çekirdek (`src/acp_cekirdek.py`, `src/acp_zincir.py`, `s
   "max_geri_gonderme": 2,
   "rol_zaman_asimi_saniye": {
     "ajan1": 600,
-    "ajan2": 180,
+    "ajan2": 300,
     "ajan3": 300
   },
   "ajanlar": {
