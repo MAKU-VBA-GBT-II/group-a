@@ -63,6 +63,34 @@ class Ajan2Test(unittest.TestCase):
             okuyucu = csv.DictReader(f)
             return okuyucu.fieldnames, list(okuyucu)
 
+    def test_karsilastirma_liste_fiyatiyla_indirim_ayri_not(self):
+        """12 Aralık kararı (#169): bant ve medyan rakibin normal fiyatıyla; indirim yalnız not."""
+        satirlar = [dict(s) for s in self.satirlar]
+        sampuan = next(s for s in satirlar if s["bizim_urun"] == "Şampuan")
+        # %60 indirim: indirimli fiyat bandın (0,3 × 269 = 80,70) altında, liste fiyatı bant içinde
+        sampuan.update(liste_fiyati="239.00", indirimli_fiyat="79.00", fiyat_turu="kampanya",
+                       ham_fiyat_metni="₺79,00")
+        kod, zarf, cikti = self.calistir(satirlar)
+        self.assertEqual(kod, 0)
+        u = next(x for x in cikti["urunler"] if x["urun"] == "Şampuan")
+        self.assertEqual((u["rakip_medyan_fiyati"], u["kullanilan_rakip_sayisi"], u["elenen_rakip_sayisi"]),
+                         (239.0, 1, 0))
+        self.assertEqual(u["kampanya_notu"], {"indirimli_rakip_sayisi": 1, "indirimli_pay_yuzde": 100.0,
+                                              "ortalama_indirim_yuzde": 66.95, "indirimli_medyan_fiyati": 79.0})
+        self.assertEqual(u["oneri"]["eylem"], "kampanya_test_et")  # %12,55: indirim öneriyi değiştirmez
+        self.assertIn("geçici indirim karşılaştırmaya alınmadı", u["oneri"]["gerekce"])
+        kayit = next(k for k in u["kaynaklar"] if k["kaynak"] == sampuan["urun_url"])
+        self.assertIn("kampanya_notu.indirimli_medyan_fiyati", kayit["alanlar"])
+        self.assertTrue(kayit["secim"].endswith("; liste_fiyati; indirimli_fiyat"))
+
+    def test_indirimsiz_urunde_kampanya_notu_bos(self):
+        kod, zarf, cikti = self.calistir()
+        self.assertEqual(kod, 0)
+        u = next(x for x in cikti["urunler"] if x["urun"] == "Şampuan")
+        self.assertEqual(u["kampanya_notu"], {"indirimli_rakip_sayisi": 0, "indirimli_pay_yuzde": 0.0,
+                                              "ortalama_indirim_yuzde": None, "indirimli_medyan_fiyati": None})
+        self.assertNotIn("indirimde", u["oneri"]["gerekce"])
+
     def test_onerilen_fiyat_eylemle_uyumlu(self):
         kod, zarf, cikti = self.calistir()
         self.assertEqual(kod, 0)

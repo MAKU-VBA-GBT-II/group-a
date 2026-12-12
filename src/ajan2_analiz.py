@@ -302,7 +302,7 @@ def eleme_gerekcesi(satir, bizim_fiyat):
         gerekce = ""  # Saklama Kabı Seti istisnası: set elenmez
     if gerekce:
         return gerekce
-    fiyat = Decimal(satir["indirimli_fiyat"] or satir["liste_fiyati"])
+    fiyat = Decimal(satir["liste_fiyati"])  # normal fiyat normal fiyatla (12 Ara kararı, #169)
     if fiyat < bizim_fiyat * Decimal("0.3") or fiyat > bizim_fiyat * 3:
         return "fiyat bandı dışı"
     if satir["stok_durumu"] == "yok":
@@ -327,7 +327,7 @@ def isleme(satirlar, katalog, siparis_yolu, girdi_yolu, katalog_yolu, uretim_zam
     urunler, farklar, adetler, cirolar = [], [], [], []
     for ad in dict.fromkeys(s["bizim_urun"] for s in satirlar):
         bizim = Decimal(katalog[ad]["liste_fiyati"])
-        gecerli, elenen, ek_kullanilan, kaynaklar = [], 0, 0, [
+        gecerli, kampanyali, elenen, ek_kullanilan, kaynaklar = [], [], 0, 0, [
             {"alanlar": ["bizim_liste_fiyati", "fiyat_farki_yuzde"], "kaynak": katalog_adi,
              "secim": f"urun={ad}; liste_fiyati", "uretim_zamani": katalog_zamani},
             {"alanlar": ["satis_adedi", "ciro"], "kaynak": siparis_adi,
@@ -340,10 +340,13 @@ def isleme(satirlar, katalog, siparis_yolu, girdi_yolu, katalog_yolu, uretim_zam
             gerekce = eleme_gerekcesi(satir, bizim)
             sayaclar = ["kullanilan_rakip_sayisi", "elenen_rakip_sayisi"]
             if gerekce is None:
-                alan = "indirimli_fiyat" if satir["indirimli_fiyat"] else "liste_fiyati"
-                gecerli.append(Decimal(satir[alan]))
-                secim, alanlar = f"{girdi_adi} satır {no}; {alan}", \
+                gecerli.append(Decimal(satir["liste_fiyati"]))
+                secim, alanlar = f"{girdi_adi} satır {no}; liste_fiyati", \
                     ["rakip_medyan_fiyati", "fiyat_farki_yuzde"] + sayaclar
+                if satir["indirimli_fiyat"]:
+                    kampanyali.append((Decimal(satir["liste_fiyati"]), Decimal(satir["indirimli_fiyat"])))
+                    secim += "; indirimli_fiyat"
+                    alanlar += KAMPANYA_ALANLARI
             else:
                 if sayilmayan(gerekce, satir) and SAYILMAYAN_SAYAC == "kullanilan":
                     ek_kullanilan += 1
@@ -365,6 +368,7 @@ def isleme(satirlar, katalog, siparis_yolu, girdi_yolu, katalog_yolu, uretim_zam
             for kayit in kaynaklar[2:]:
                 kayit["alanlar"] = ["rakip_medyan_fiyati", "fiyat_farki_yuzde"] + kayit["alanlar"]
 
+        notu = kampanya_notu(kampanyali, len(gecerli))
         urunler.append({
             "urun": ad,
             "kategori": katalog[ad]["kategori"],
@@ -375,7 +379,8 @@ def isleme(satirlar, katalog, siparis_yolu, girdi_yolu, katalog_yolu, uretim_zam
             "elenen_rakip_sayisi": elenen,
             "satis_adedi": adet,
             "ciro": yuvarla(ciro, 2),
-            "oneri": oneri(ad, fark, kullanilan, elenen),
+            "oneri": oneri(ad, fark, kullanilan, elenen, notu),
+            "kampanya_notu": notu,
             "kaynaklar": kaynaklar,
         })
         if fark is not None:
@@ -397,6 +402,28 @@ def isleme(satirlar, katalog, siparis_yolu, girdi_yolu, katalog_yolu, uretim_zam
     return urunler, iliskiler, (baslangic, bitis)
 
 
+KAMPANYA_ALANLARI = ["kampanya_notu.indirimli_rakip_sayisi", "kampanya_notu.indirimli_pay_yuzde",
+                     "kampanya_notu.ortalama_indirim_yuzde", "kampanya_notu.indirimli_medyan_fiyati"]
+
+
+def kampanya_notu(kampanyali, gecerli_sayisi):
+    """Rakip indirimleri ayrı hat: karşılaştırmaya girmez, bilgi olarak raporlanır.
+
+    kampanyali: medyana giren (liste fiyatıyla bant içi) satırlardan indirimli fiyatı olanların
+    (liste, indirimli) çiftleri. Oranlar liste fiyatı üzerinden; enflasyon gerekmez.
+    """
+    if not kampanyali:
+        return {"indirimli_rakip_sayisi": 0, "indirimli_pay_yuzde": yuvarla(Decimal(0), 2) if gecerli_sayisi else None,
+                "ortalama_indirim_yuzde": None, "indirimli_medyan_fiyati": None}
+    indirimler = [100 * (liste - indirimli) / liste for liste, indirimli in kampanyali]
+    return {
+        "indirimli_rakip_sayisi": len(kampanyali),
+        "indirimli_pay_yuzde": yuvarla(Decimal(100) * len(kampanyali) / gecerli_sayisi, 2),
+        "ortalama_indirim_yuzde": yuvarla(sum(indirimler, Decimal(0)) / len(indirimler), 2),
+        "indirimli_medyan_fiyati": yuvarla(statistics.median(i for _, i in kampanyali), 2),
+    }
+
+
 def _pearson(x, y):
     if len(x) < 2:
         return None
@@ -406,8 +433,11 @@ def _pearson(x, y):
         return None
 
 
-def oneri(ad, fark, kullanilan, elenen):
-    """Kural tabanlı öneri. Maliyet verisi yok: kâr iddiası yapılmaz."""
+def oneri(ad, fark, kullanilan, elenen, notu=None):
+    """Kural tabanlı öneri. Maliyet verisi yok: kâr iddiası yapılmaz.
+
+    Karşılaştırma rakibin normal (liste) fiyatıyladır; rakip indirimleri gerekçeye not olarak eklenir.
+    """
     if fark is None:
         eylem = "veri_topla"
         gerekce = f"Karşılaştırılabilir rakip fiyatı yok ({elenen} satır elendi). Fiyat kararı için veri gerekir."
@@ -423,6 +453,10 @@ def oneri(ad, fark, kullanilan, elenen):
         eylem = "fiyati_koru"
         gerekce = (f"Liste fiyatımız rakip medyanına göre %{yuvarla(fark, 2)} ({kullanilan} rakip); "
                    "kampanya eşiğinin (%10) altında. Maliyet doğrulanınca yeniden değerlendirilir.")
+    if notu and notu["indirimli_rakip_sayisi"]:
+        gerekce += (f" Not: karşılaştırılan rakiplerin %{notu['indirimli_pay_yuzde']} kadarı indirimde "
+                    f"({notu['indirimli_rakip_sayisi']} rakip, ortalama indirim %{notu['ortalama_indirim_yuzde']}, "
+                    f"indirimli medyan {notu['indirimli_medyan_fiyati']} TL); geçici indirim karşılaştırmaya alınmadı.")
     return {"eylem": eylem, "gerekce": gerekce, "kar_durumu": "maliyet_eksik"}
 
 

@@ -18,7 +18,7 @@ description: Ajan 3'ün (denetim) ikinci aşaması. Ajan 2 çıktısındaki büt
 - Eylem izinli değerlerden biri (medyan yoksa yalnız `veri_topla`); gerekçe boş değil.
 - `kar_durumu = maliyet_eksik`; `denetim_bekliyor` yalnız o ürün için geçerli maliyet verilmişse kabul edilir.
 
-Medyana girmeyen satır: `elendi` dolu (Saklama Kabı Seti'nde `çoklu paket` hariç), `stok_durumu = yok`, `kdv_dahil ≠ evet` ya da işaretlenmemiş olsa da karşılaştırma fiyatı web liste fiyatının 0,3–3 katı dışında (eşleşme kuralı 2; sınırlar dahil). Hepsi "elenen" sayılır.
+Medyana girmeyen satır: `elendi` dolu (Saklama Kabı Seti'nde `çoklu paket` hariç), `stok_durumu = yok`, `kdv_dahil ≠ evet` ya da işaretlenmemiş olsa da rakibin `liste_fiyati` değeri web liste fiyatımızın 0,3–3 katı dışında (eşleşme kuralı 2; sınırlar dahil). Hepsi "elenen" sayılır. Medyan da `liste_fiyati` ile yeniden hesaplanır; rakibin indirimli fiyatı karşılaştırmaya girmez (12 Aralık kararı, #169).
 
 ## Kâr eşiği (`girdi_tablosu()`, `kar_denetimi()`)
 
