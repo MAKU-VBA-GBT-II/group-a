@@ -256,6 +256,11 @@ class Ajan3Test(unittest.TestCase):
         self.satirlar[0]["urun_url"] = "https://ikea.example.com/urun/lamba-a"
         self.red_bekle("ajan1", "satir[2].urun_url")
 
+    def test_bauhaus_alan_adi_kabul_edilir_baskasi_reddedilir(self):
+        self.assertTrue(a3.alan_adi_uyumlu({"rakip_site": "Bauhaus", "urun_url": "https://www.bauhaus.com.tr/urun/x", "arac": "playwright"}))
+        self.assertFalse(a3.alan_adi_uyumlu({"rakip_site": "Bauhaus", "urun_url": "https://www.ikea.com.tr/urun/x", "arac": "playwright"}))
+        self.assertFalse(a3.alan_adi_uyumlu({"rakip_site": "Bauhaus", "urun_url": "https://kotubauhaus.com.tr/urun/x", "arac": "playwright"}))
+
     def test_bayat_veri_ajan1e_doner(self):
         self.assertEqual(self.calistir("2026-12-01T12:00:00+03:00"), 2)
         zarf = self.oku("zarf.json")

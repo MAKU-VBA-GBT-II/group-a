@@ -82,7 +82,7 @@ class MesajBicimiTest(unittest.TestCase):
             self.assertEqual(row["arac"], "sentetik-fixture")
             self.assertEqual(row["eslesme_yontemi"], "benzer")
             self.assertIn(row["eslesme_guveni"], ("yuksek", "orta", "dusuk"))
-            self.assertIn(row["rakip_site"], ("MediaMarkt", "Gratis", "D&R", "Koçtaş", "IKEA", "Koton"))
+            self.assertIn(row["rakip_site"], ("MediaMarkt", "Gratis", "D&R", "Koçtaş", "IKEA", "Koton", "Bauhaus"))
             self.assertEqual((row["para_birimi"], row["kdv_dahil"], row["stok_durumu"]), ("TRY", "evet", "var"))
             self.assertRegex(row["liste_fiyati"], r"^\d+\.\d{2}$")
             listed = Decimal(row["liste_fiyati"])
