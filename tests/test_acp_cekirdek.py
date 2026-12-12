@@ -44,6 +44,9 @@ if mode == "timeout":
 if mode == "rpc_error":
     send(id=1, error={"code": -32603, "message": "PRIVATE_VALUE"})
     sys.exit(0)
+if mode == "auth_error":
+    send(id=1, error={"code": -32000, "message": "Authentication required: PRIVATE_TOKEN"})
+    sys.exit(0)
 if mode == "wrong_id":
     send(id=99, result={"protocolVersion": 1})
     sys.exit(0)
@@ -187,6 +190,12 @@ class ACPPipeTest(unittest.TestCase):
         with self.assertRaisesRegex(ACPError, "JSON-RPC kodu: -32603\\)\\.$") as error:
             client.run(Path.cwd(), "görev")
         self.assertNotIn("PRIVATE_VALUE", str(error.exception))
+
+    def test_auth_error_shows_safe_hint_without_leaking_message(self):
+        client, _ = self.client("auth_error")
+        with self.assertRaisesRegex(ACPError, "JSON-RPC kodu: -32000\\) — aracın yerel oturumu") as error:
+            client.run(Path.cwd(), "görev")
+        self.assertNotIn("PRIVATE_TOKEN", str(error.exception))
 
     def test_local_login_environment(self):
         with patch.dict("os.environ", {"ANTHROPIC_API_KEY": "test", "GEMINI_API_KEY": "test"}):

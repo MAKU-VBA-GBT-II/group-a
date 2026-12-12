@@ -1,6 +1,80 @@
 # Sepetix Analitik — Grup A
 
-VBA II (Veri Bilimi ve Analitik) dersi kapsamındaki **veri şirketi simülasyonu** çalışma deposu.
+VBA II (Veri Bilimi ve Analitik) dersi kapsamındaki **e-ticaret veri şirketi ve çok ajanlı ACP sistemi** deposu.
+
+## Şirket Senaryosu ve Çok Ajanlı Mimari
+
+Sepetix Analitik, e-ticaret kategorilerindeki (kozmetik ve ev yaşam ürünleri) rakip fiyatlarını webden toplar, şirketimizin sentetik sipariş verisi (`data/siparisler-web.csv`) ve ürün listesi (`data/urun-listesi-web.csv`) ile birleştirerek fiyat/kampanya önerisi üretir; ardından tüm hesaplamaları, kaynak kayıtlarını ve kârlılık eşiğini bağımsız olarak denetler.
+
+Sistem **Zed ACP v1** (`initialize` → `session/new` → `session/prompt`) protokolü üzerinden çalışan üç uzman ajan ve bir ortak çekirdekten oluşur:
+
+| Bileşen | Rol ve Sorumluluk | Temel Çıktı / Zarf |
+|---|---|---|
+| **Ajan 1** (Toplama — `src/ajan1/`) | Gratis ve IKEA ürün sayfalarından `robots.txt` kurallarına uyarak koşulsuz rakip fiyatlarını Playwright ile toplar ve `teslim.py` kapısından geçirir. | `data/ajan1-cikti.csv` (19 sütun), `runs/ajan1/<zaman>.json` |
+| **Ajan 2** (Analiz — `src/ajan2_analiz.py`) | Ajan 1 tablosunu `docs/mesaj-bicimi.md` sözleşmesine göre doğrular; 72 saatten eski veya bozuk veride `red` zarfıyla Ajan 1'e döner. Geçerli veriyi siparişlerle birleştirip rakip medyanı, fiyat farkı, ciro, Pearson ilişkisi ve fiyat/kampanya önerisi üretir. | `data/ajan2-cikti.json`, `data/ajan2-onerilen-fiyat.csv`, `data/ajan2-zarf.json` |
+| **Ajan 3** (Denetim — `src/ajan3_denetim.py`) | Ajan 1 CSV MD5 özetini, 72 saat kuralını, fiyat izlerini ve kaynak kayıtlarını ham dosyalardan bağımsız yeniden hesaplar; birim kâr eşiğini ve canlı kontrol kayıtlarını (`data/ajan3-canli-kontrol.csv`) denetler. Eksik girdide `beklemede`, hatada gerekçeli `red` (`ajan1` veya `ajan2`), onayda nihai rapor yazar. | `data/ajan3-nihai-rapor.json` / `data/ajan3-ara-rapor.json`, `data/ajan3-zarf.json` |
+| **Çekirdek ve Geri Gönderme** (`src/acp_cekirdek.py`, `src/acp_zincir.py`, `src/acp_web.py`) | **Ajan 1 → Ajan 2 → Ajan 3** zincirini çalıştırır. `red` zarfı geldiğinde ilgili ajanı arşivlenmiş zarf yolu, gerekçe ve `sorunlu_alanlar` ile en fazla `max_geri_gonderme = 2` tur yeniden çağırır; tek tıkla izin onayı ve birleşik oturum kaydı (`runs/<oturum-id>/`) sunar. | `runs/<oturum-id>/ozet.json`, `runs/<oturum-id>/oturum.jsonl` |
+
+## Ön Koşullar
+
+- **Python 3.10+** (CI ortamında Python 3.12 ile test edilir)
+- **Node.js 22+** (`npx` üzerinden Zed ACP adaptörlerini başlatmak için)
+- **Yerel oturumu açık en az 1 Zed ACP aracı:**
+  - `claude-agent-acp` — Claude Code CLI kurulu ve oturumu açık olmalı (`npm install -g @anthropic-ai/claude-code`, ardından `claude` ile giriş yapın ve `claude auth status` çıktısında `"loggedIn": true` gördüğünüzden emin olun)
+  - `codex-acp` (Codex CLI yerel oturumu)
+  - `vibe-acp` (Mistral Vibe yerel oturumu)
+
+> API anahtarı veya `.env` dosyası kullanılmaz. Çekirdek bilinen API anahtarı ve oturum belirteci ortam değişkenlerini alt sürece aktarmaz; yalnızca aracın kendi yerel oturumu kullanılır.
+
+## İndirip Tek Komutla Çalıştırma
+
+Depoyu klonlayın veya GitHub Release ZIP arşivini indirip klasöre girin:
+
+```sh
+git clone https://github.com/MAKU-VBA-GBT-II/group-a.git
+cd group-a
+```
+
+Tek komutla izole `.venv` sanal ortamını kurun, bağımlılıkları (`requirements.txt` + Playwright Chromium) yükleyin ve yerel web arayüzünü (`http://127.0.0.1:8765`) açın:
+
+```sh
+python baslat.py
+```
+
+macOS veya Linux ortamında `python` yerine `python3` gerekiyorsa:
+
+```sh
+python3 baslat.py
+```
+
+Web sunucusunu başlatmadan yalnızca izole `.venv` kurulumunu tamamlamak için (ör. CI veya ön hazırlık):
+
+```sh
+python baslat.py --sadece-kur
+```
+
+Terminal üzerinden `--demo`, `--prompt` veya `--zincir` modlarını çalıştırmak ve `--ajan` seçimi yapmak için [ACP Çekirdek Rehberi](docs/acp-cekirdek.md) belgesine, adım adım senaryolar için [Kullanım Kılavuzu](docs/user-manual.md) belgesine bakın.
+
+## `config.example.json` Yapısı
+
+`config.example.json` API anahtarı gerektirmez ve üç resmi Zed ACP demo aracını hazır içerir:
+
+- **`claude`**: `npx -y @agentclientprotocol/claude-agent-acp`
+- **`codex`**: `npx -y @agentclientprotocol/codex-acp`
+- **`vibe`**: `vibe-acp`
+
+Ayrıca ortak zaman aşımı (`zaman_asimi_saniye`), rol bazlı zaman aşımları (`rol_zaman_asimi_saniye`: `ajan1: 600`, `ajan2: 180`, `ajan3: 300`) ve geri gönderme üst sınırı (`max_geri_gonderme: 2`) bu dosyada tanımlanır. Web arayüzündeki `ACP Aracı` seçicisinden veya terminalde `--ajan claude|codex|vibe` parametresiyle araç değiştirilebilir.
+
+## Gerçek Uçtan Uca Koşudan Örnek Çıktı Özeti
+
+Depoda yer alan iki gerçek `claude` zincir koşusu, geri gönderme döngüsünün her iki yönünü (`Ajan 2 → Ajan 1` ve `Ajan 3 → Ajan 2`) kanıtlar:
+
+1. **Ajan 2 → Ajan 1 geri gönderme ve onay ([`runs/20261207-174045-zincir/ozet.json`](runs/20261207-174045-zincir/ozet.json)):**
+   - **Durum:** `onay` (`geri_gonderme_sayisi: 1`, `max_geri_gonderme: 2`, toplam 5 adım).
+   - **Akış:** Tur 1'de Ajan 1 bayat 2 Aralık verisini (`483` satır, MD5 `396697c066cfda5bcddb5d8164ba259f`) devretti; Ajan 2 `72 saat` kuralından `red` (`hedef_ajan: "ajan1"`) döndü. Tur 2'de Ajan 1 canlı yeniden toplama ile `487` satır (MD5 `d5cc595e3aee96191a5bb14a717e901c`) üretti; Ajan 2 `6` ürünü analiz edip `5` ürün için fiyat önerisiyle `onay` verdi; Ajan 3 `5` ürün için kaynak, hesap ve kâr kontrollerini onaylayıp (`nihai_rapor_md5`: `c205cda22643ace20b7507d00bb02d8a`) Masa Lambası'nı `veri_topla` olarak ayırdı.
+2. **Ajan 3 → Ajan 2 maliyet reddi ve onay ([`runs/20261209-180206-zincir/ozet.json`](runs/20261209-180206-zincir/ozet.json)):**
+   - **Durum:** `onay` (`geri_gonderme_sayisi: 1`, `max_geri_gonderme: 2`, toplam 5 adım).
+   - **Akış:** Tur 1'de Ajan 1 `487` satırla devretti (`d5cc595e3aee96191a5bb14a717e901c`), Ajan 2 `onay` verdi (`cikti_md5`: `90e064544cb913b12ef0599f87996ba4`). Ajan 3, Parfüm birim kârı `899.00 − 900.00 = -1.00 TL` olduğu için `hedef_ajan: "ajan2"` reddi (`sorunlu_alanlar`: `["fiyat.satir[4].onerilen_fiyat_tl"]`) üretti. Tur 2'de Çekirdek Ajan 1'i atlayıp yalnızca Ajan 2'yi çalıştırdı; Ajan 2 Parfüm önerisini `kampanya_test_et → fiyati_koru` (`1199.0` TL) olarak güncelledi (`cikti_md5`: `24399966c0fa30da8625b0270d6879a0`) ve Ajan 3 nihai raporu (`nihai_rapor_md5`: `274efb606cee3c470b235bd5f9176950`, Parfüm birim kârı `299.0` TL) onayladı.
 
 ## Ekip Seçimi
 
@@ -12,7 +86,7 @@ Rol ilanları ve değerlendirme sonuçları: BE [#1](https://github.com/MAKU-VBA
 |---|---|
 | Şirket adı | Sepetix Analitik |
 | Sektör | E-ticaret |
-| Teknoloji kararı | Dil: Python · Kütüphaneler: pandas, matplotlib · Görselleştirme: PNG grafikleri |
+| Teknoloji kararı | Dil: Python · Kütüphaneler: pandas, matplotlib, playwright · Görselleştirme: PNG grafikleri · Protokol: Zed ACP v1 |
 
 > Teknoloji serbesttir; karar Hafta 1'de şirketçe verilip buraya yazılır.
 
@@ -30,10 +104,14 @@ Kendi satırınızı başlangıç rolünüzle ekleyin. Lider `PM`'dir; diğer ü
 
 | Yol | Amaç |
 |---|---|
-| `src/` | Kod: simülasyon, analiz ve görselleştirme betikleri |
-| `data/` | Üretilen veri dosyaları (`.csv`, `.json`) |
+| `baslat.py` | Tek komutla `.venv` kurulumu, Playwright hazırlığı ve yerel web arayüzü başlatıcı (`--sadece-kur` destekli) |
+| `config.example.json` | Anahtarsız 3 resmi Zed ACP aracı (`claude`, `codex`, `vibe`), rol zaman aşımları ve geri gönderme sınırı |
+| `src/` | ACP çekirdeği (`acp_cekirdek.py`, `acp_zincir.py`, `acp_web.py`), Ajan 1–3, simülasyon, analiz ve görselleştirme betikleri |
+| `data/` | Üretilen veri, fiyat, maliyet, canlı kontrol ve ajan çıktı/zarf dosyaları (`.csv`, `.json`) |
 | `visuals/` | Dışa aktarılmış grafikler (`.png`) |
-| `docs/` | `veri-sozlugu.md`, `requirements.md`, `user-manual.md` |
-| `tests/` | `test-cases.md`, `test-log.md` |
+| `docs/` | [acp-cekirdek.md](docs/acp-cekirdek.md), [user-manual.md](docs/user-manual.md), [cagri-sozlesmesi.md](docs/cagri-sozlesmesi.md), [mesaj-bicimi.md](docs/mesaj-bicimi.md), `veri-sozlugu.md`, `requirements.md` |
+| `tests/` | Birim testleri (`test_acp_*.py`, `test_ajan*.py`, `test_mesaj_bicimi.py`), `test-cases.md`, `test-log.md` |
+| `runs/` | Birleşik ACP zincir oturumları (`runs/<oturum-id>/`) ve ajan çalışma izleri (`ajan1/`, `ajan2/`, `ajan3/`) |
+| `skills/` | Ajan rol skill yönergeleri (`ajan1-*`, `ajan2-*`, `ajan3-*`, `be-*`, `dq-*`, `fe-*`, `pm-rapor`) |
 | `reports/` | Haftalık sprint raporları (`report-wXX.md`) |
 | `exchange/` | Görev 3 veri değişimi (`output.csv`) |
