@@ -43,29 +43,35 @@ def requirements_hash(req_path):
     return hashlib.sha256(Path(req_path).read_bytes()).hexdigest()
 
 
-def marker_is_valid(marker_path, req_hash):
-    """Kurulum işaretçisi geçerli ve güncel requirements özetiyle uyumlu mu kontrol et."""
+def read_marker(marker_path):
+    """Kurulum işaretçi JSON verisini oku; okunamazsa veya geçersizse None döndür."""
     path = Path(marker_path)
     if not path.is_file():
-        return False
+        return None
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return False
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def marker_is_valid(marker_path, req_hash):
+    """Kurulum işaretçisi geçerli ve güncel requirements özetiyle uyumlu mu kontrol et."""
+    data = read_marker(marker_path)
     return (
         isinstance(data, dict)
         and data.get("requirements_sha256") == req_hash
-        and data.get("playwright_ok") is True
+        and isinstance(data.get("playwright_ok"), bool)
     )
 
 
-def write_marker(marker_path, req_hash):
+def write_marker(marker_path, req_hash, playwright_ok=True):
     """Kurulum durumunu işaretçi dosyasına UTF-8 JSON (BOM'suz) olarak yaz."""
     path = Path(marker_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "requirements_sha256": req_hash,
-        "playwright_ok": True,
+        "playwright_ok": bool(playwright_ok),
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -124,6 +130,14 @@ def ensure_venv_and_deps(repo_root, force_reinstall=False, run_cmd=None):
         and marker_is_valid(marker_path, req_hash)
         and check_imports(python_exe, env=env, run_cmd=runner)
     ):
+        marker_data = read_marker(marker_path)
+        if marker_data and marker_data.get("playwright_ok") is False:
+            print(
+                "[Uyarı] Playwright Chromium tarayıcısı daha önce kurulamadı (playwright_ok: false); "
+                "Ajan 1 canlı toplama yapamaz, web arayüzü ile Ajan 2 ve Ajan 3 çalışmayı sürdürür. "
+                "Yeniden denemek için: python baslat.py --yeniden-kur",
+                flush=True,
+            )
         return python_exe
 
     if not python_exe.is_file():
@@ -134,13 +148,31 @@ def ensure_venv_and_deps(repo_root, force_reinstall=False, run_cmd=None):
         print("[Sepetix] Python bağımlılıkları kuruluyor...", flush=True)
         runner([str(python_exe), "-m", "pip", "install", "-r", str(req_path)], env=env, check=True)
 
+    playwright_ok = True
     print("[Sepetix] Playwright Chromium tarayıcısı kuruluyor...", flush=True)
-    runner([str(python_exe), "-m", "playwright", "install", "chromium"], env=env, check=True)
+    try:
+        pw_result = runner([str(python_exe), "-m", "playwright", "install", "chromium"], env=env, check=True)
+        if getattr(pw_result, "returncode", 0) != 0:
+            playwright_ok = False
+    except (subprocess.CalledProcessError, OSError) as err:
+        playwright_ok = False
+        print(
+            f"[Uyarı] Playwright Chromium tarayıcısı kurulamadı ({err}); "
+            "Ajan 1 canlı toplama yapamaz, web arayüzü ile Ajan 2 ve Ajan 3 çalışmayı sürdürür.",
+            flush=True,
+        )
+    else:
+        if not playwright_ok:
+            print(
+                "[Uyarı] Playwright Chromium tarayıcısı kurulamadı; "
+                "Ajan 1 canlı toplama yapamaz, web arayüzü ile Ajan 2 ve Ajan 3 çalışmayı sürdürür.",
+                flush=True,
+            )
 
     if not check_imports(python_exe, env=env, run_cmd=runner):
         raise RuntimeError("Kurulum sonrası pandas, matplotlib veya playwright içe aktarılamadı.")
 
-    write_marker(marker_path, req_hash)
+    write_marker(marker_path, req_hash, playwright_ok=playwright_ok)
     return python_exe
 
 
