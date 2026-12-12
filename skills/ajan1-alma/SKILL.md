@@ -12,6 +12,7 @@ description: Ajan 1'in (toplama) ilk aşaması. Rakip sitelerin kategori sayfala
 | Ürün | Site | Kategori sayfası | Tarayıcı |
 |---|---|---|---|
 | Masa Lambası | IKEA | Masa Lambaları | Gerekli: liste JavaScript ile 24'er yükleniyor (`?page=N`); sayfa adım adım kaydırılır, her yeni yüklemede bekleme kuralı uygulanır |
+| Masa Lambası | Bauhaus (İnşa 2, ikinci kaynak) | Masa Lambası | Kaydırılmaz: kaydırınca devamı robots.txt'de yasak bir servis adresinden (`&sort=`) geliyor. `?sayfa=N` ilk N×24 ürünü sunucuda tek seferde çiziyor; tek istekle `?sayfa=5` (en fazla 100 ürün) açılır |
 | Nemlendirici | Gratis | Yüz Nemlendirici Gece Kremleri | Gerekmez (ürünler ham HTML'de); sayfalar `?page=N` ile gezilir |
 | Şampuan | Gratis | Şampuanlar | Gerekmez |
 | Parfüm | Gratis | Parfüm | Gerekmez |
@@ -20,7 +21,7 @@ description: Ajan 1'in (toplama) ilk aşaması. Rakip sitelerin kategori sayfala
 
 Kod bütün siteleri aynı Playwright tarayıcısıyla açar (`arac = playwright`); "Gerekmez", ürünlerin JavaScript olmadan da sayfada olduğu anlamına gelir.
 
-**Kurulum (bir kez):** `pip install -r requirements.txt` ve ardından `python -m playwright install chromium`. Çalıştırma: `python -m src.ajan1.calistir`.
+**Kurulum (bir kez):** Kök dizinde `python baslat.py --sadece-kur` (izole `.venv`, `requirements.txt` ve Playwright Chromium; İnşa 3). Çekirdek, ajanı çalıştırırken `.venv`'i `PATH`'in başına koyduğu için `python` her işletim sisteminde `.venv`'deki Python'dur. Çalıştırma: `python -m src.ajan1.calistir`.
 
 Kaynak seçimi ve robots.txt / kullanım şartları kontrolü: `docs/oneri.md` §3. Diğer siteler sonraki haftalarda `ajan1-kaynak-ekleme` ile eklenir.
 

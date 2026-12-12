@@ -26,3 +26,29 @@ Senaryolar Hafta 5'te `tests/test-cases.md`'ye yazılır; "Gerçekleşen/Geçti"
 | 2026-11-22 | `data/siparisler-g2.csv` + `src/simulasyon.py` (PR #95 + DQ düzeltmesi, `06ea734`) | `2159a98` | `python src/dq_test_g2.py` | 27 | 0 | Yeniden test, A–D tüm gruplar. Varsayılan veri değişmedi (MD5 `1b7f765e…`, 8.208 satır). Yeni: G2-TC-23 ağırlıklı (`1,1,2,0.5,1,4,3,4,1,1,1,3,2,3,1,4,4,1,3,3,2,2,1,3,1`) → 8.208 satır, MD5 farklı, 25 ürün payı `w_i / 53`'ün ±1,5 puan içinde, G2-TC-02…14 geçti · G2-TC-24 boş → MD5 repo ile aynı, ağırlık × 2 → aynı MD5 (normalize) · G2-TC-25 6/6 · G2-TC-25+ 25 × `1e308` → çıkış 0; 1. ürüne 0 → Kablosuz Kulaklık dosyada yok. Parametreler: varsayılanlar (`gun_sayisi=182` … `tohum=42`), ayrıca senaryodaki `urun_agirliklari`. |
 | 2026-11-24 | `data/siparisler-g2.csv` + `data/siparisler-web.csv` + `src/simulasyon.py` (PR #102, geçici klasöre çıktı) | `c04a71c` | `python src/dq_test_g2.py` | 36 | 0 | **Görev 3, yeni parametreler (Sema).** `main` (`c04a71c`) üzerinde A–D tüm gruplar. Varsayılan veri değişmedi (MD5 `1b7f765e40e9b9897c82566a6442b45f`, 8.208 satır). Yeni: G2-TC-26 örnek liste / `--fiyat_sapmasi 0.05` → varsayılan MD5 · G2-TC-27 web listesi → 8.208 satır, 25 ürün, 5 kategori, `birim_fiyat` 170,12–15.743,03, 2 çalıştırma + repo `siparisler-web.csv` MD5 `628b4351…` · G2-TC-28 3 ürünlük liste → 95,00–315,00 · G2-TC-29 sapma 0 / 0,1 / 0,5 → aralık dışı 0 · G2-TC-30 ürün başına sapma (U1 100,00 · U2 100,18–299,83 · U3 270,01–330,00) · G2-TC-31 liste × `urun_agirliklari` (25 değer → hata, `0,0,1` → yalnızca U3) · G2-TC-32 BOM/sütun sırası/Türkçe karakter, ilk ürün dosyadaki ilk satır · G2-TC-33 14 bozuk liste ve G2-TC-34 3 bozuk sapma → hepsi çıkış 1, dosya yok, Türkçe `ValueError`. Parametreler: varsayılanlar (`gun_sayisi=182` … `tohum=42`), ayrıca senaryodaki `urun_listesi` / `fiyat_sapmasi` / `urun_agirliklari`. |
 | 2026-11-25 | `data/siparisler-g2.csv` + `data/siparisler-web.csv` + `src/simulasyon.py` (PR #107, geçici klasöre çıktı) | `fe02042` | `python src/dq_test_g2.py` | 36 | 0 | **PR #107 denetimi (Sema, Ajan 3).** Varsayılan MD5 `1b7f765e40e9b9897c82566a6442b45f` değişmedi; PR yalnız `docs/` ve `data/web-fiyat-taramasi.csv` değiştiriyor. Site kontrolü (önceki commit'lerde): IKEA Masa Lambaları 94 ürün, n 52, medyan 1.699 TL; MediaMarkt ham HTML'de fiyat var, `?page=2` 12 farklı ürün; D&R ve Migros sözleşme maddeleri doğrulandı; IKEA Battaniyeler 65 ürün, kartlarda "battaniye" geçen yok. `fe02042`: IKEA Battaniye'den çıkarıldı, Issue #109 işaretlendi. Migros tarayıcı testi tekrarlanmadı. Claude ile yapıldı. |
+
+## İnşa Haftası 3 — Temiz klasör provası (Duyuru-14 §3.2)
+
+Çekirdeği yazmayan üye, repoyu yeni bir klasöre klonlayıp yalnız `README.md` adımlarıyla kurulumu ve gerçek bir uçtan uca koşuyu denedi.
+
+| Alan | Değer |
+|---|---|
+| Tarih | 12 Aralık 2026, 19:24–19:39 (zincir 15 dakika) |
+| Deneyen | Hilal Elçin Şahin (Ajan 1; Çekirdeği yazmadı) |
+| İşletim sistemi | Windows (PowerShell 5.1) |
+| Python / Node.js | Python 3.14.0 / Node.js v24.15.0 |
+| Denenen sürüm | PR #168 dalı `fix/insa3-tuana-notlari` (`c496362`), temiz klasöre `git clone` |
+| Kurulum | `python baslat.py --sadece-kur` **başarılı**: `.venv`, `requirements.txt`, Playwright Chromium; node, npx ve `claude` aracı bulundu |
+| ACP aracı | `claude` (`npx -y @agentclientprotocol/claude-agent-acp`) |
+| Koşu | `python baslat.py` → web arayüzü, oturum `runs/20261212-162405-zincir/` (prova klasöründe; repoya konmadı) |
+| Sonuç | Zincir uçtan uca çalıştı; durum `red_ust_sinir`, geri gönderme 2/2 |
+
+**Akış:** Ajan 1 ilk turda bayat 7 Aralık tablosunu devretti → Ajan 2 72 saat kuralıyla `red → ajan1` → Ajan 1 canlı topladı → Ajan 2 onay → Ajan 3 `red → ajan1` (15 Gratis sayfasında sarı "Kampanya Fiyatı" kutusu, tabloda ana fiyat) → Ajan 1 yeniden topladı ama etiketi tanımadığı için aynı tabloyu üretti → Çekirdek üst sınırda durdu. Üst sınırlı geri gönderme gerçek ortamda kanıtlandı; onayla bitmemesinin nedeni veri (Gratis'in yeni etiketi), kurulum değil.
+
+**Bulunan eksikler ve durumları:**
+1. **Kurulum:** İlk koşuda `session/prompt başarısız (JSON-RPC kodu: -32000)`. Neden: Claude Code komut satırı aracı kurulu ve giriş yapılmış değildi; masaüstü uygulamasındaki giriş `claude-agent-acp` için yetmiyor. `npm install -g @anthropic-ai/claude-code`, `claude` içinde giriş ve `claude auth status` (`"loggedIn": true`) sonrası çalıştı. README'ye bu adım eklenmeli (#168 yorumu).
+2. **Hata mesajı:** Çekirdek ajanın hata metnini göstermiyor, yalnız kodu gösteriyor; "Authentication required" görünseydi neden hemen anlaşılırdı (#168 yorumu).
+3. **Araç kontrolü:** `baslat.py`, npx ile başlayan her aracı "hazır" gösteriyor; bilgisayarda olmayan `codex` de "hazır" göründü (#168 yorumu).
+4. **Veri:** Gratis "Kampanya Fiyatı" kutusu şartsız kampanya olarak tanındı, sepette doğrulandı (#169; Ajan 1 teslimi 12 Aralık 19:52'de GEÇTİ, 340 kampanya satırı).
+
+Düzeltmeler `main`'e girdikten sonra prova aynı adımlarla tekrarlanacak (beklenen: `onay`). Claude ile yapıldı.
