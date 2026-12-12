@@ -270,6 +270,18 @@ def main(argv=None):
         veri["teslim"] = ozet
         rapor.write_text(json.dumps(veri, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    gecmise_eklenen = None
+    if not sorunlar:
+        # Fiyat hafızası (Hilal, 12 Aralık): teslimden geçen her tablonun ürün × site özeti
+        # data/ajan1-fiyat-gecmisi.csv'ye eklenir. Yazılamazsa teslim düşmez, yalnız uyarılır.
+        from . import gecmis
+        try:
+            gecmise_eklenen = gecmis.ekle(
+                gecmis.tablo_ozeti(CIKTI.read_bytes(), "teslim", RAPORLAR),
+                CIKTI.parent / gecmis.GECMIS.name)
+        except (OSError, ValueError, KeyError) as hata:
+            print(f"Uyarı: fiyat geçmişine yazılamadı ({hata})")
+
     print(f"Teslim kontrolü: {'GEÇTİ' if not sorunlar else 'DÜŞTÜ'}")
     print(f"  {ozet['satir']} satır, {ozet['tekil_urun']} tekil ürün, {ozet['elenmeyen_satir']} satır elenmedi")
     print(f"  MD5: {md5}")
@@ -282,6 +294,8 @@ def main(argv=None):
         print(f"  EKSİK ÜRÜN: {', '.join(ozet['eksik_urunler'])}")
     for s in sorunlar[:30]:
         print("  -", s)
+    if gecmise_eklenen:
+        print(f"  Fiyat geçmişine {gecmise_eklenen} özet satırı eklendi (data/ajan1-fiyat-gecmisi.csv)")
     if rapor:
         print(f"Rapor güncellendi: {rapor}")
     return 0 if not sorunlar else 1

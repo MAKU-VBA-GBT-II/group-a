@@ -21,7 +21,7 @@ description: Ajan 1'in (toplama) ilk aşaması. Rakip sitelerin kategori sayfala
 
 Kod bütün siteleri aynı Playwright tarayıcısıyla açar (`arac = playwright`); "Gerekmez", ürünlerin JavaScript olmadan da sayfada olduğu anlamına gelir.
 
-**Kurulum (bir kez):** `pip install -r requirements.txt` ve ardından `python -m playwright install chromium`. Çalıştırma: `python -m src.ajan1.calistir`.
+**Kurulum (bir kez):** Kök dizinde `python baslat.py --sadece-kur` (izole `.venv`, `requirements.txt` ve Playwright Chromium; İnşa 3). Çekirdek, ajanı çalıştırırken `.venv`'i `PATH`'in başına koyduğu için `python` her işletim sisteminde `.venv`'deki Python'dur. Çalıştırma: `python -m src.ajan1.calistir`.
 
 Kaynak seçimi ve robots.txt / kullanım şartları kontrolü: `docs/oneri.md` §3. Diğer siteler sonraki haftalarda `ajan1-kaynak-ekleme` ile eklenir.
 

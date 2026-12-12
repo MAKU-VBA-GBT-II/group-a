@@ -1,0 +1,26 @@
+tarih,bizim_urun,rakip_site,satir,normal_medyan,kampanyali_satir,kampanyali_pay,ort_indirim_orani,kampanyali_medyan,okunmayan_kampanya_etiketi,tablo_md5,kaynak
+2026-11-29T00:52:30+03:00,Güneş Kremi,Gratis,84,655.00,0,0.00,,,,728c538dfec1ac0ec9fedbe170649f8f,git:6a60e15
+2026-11-29T00:52:30+03:00,Masa Lambası,IKEA,20,874.00,0,0.00,,,,728c538dfec1ac0ec9fedbe170649f8f,git:6a60e15
+2026-11-29T00:52:30+03:00,Nemlendirici,Gratis,31,569.50,0,0.00,,,,728c538dfec1ac0ec9fedbe170649f8f,git:6a60e15
+2026-11-29T00:52:30+03:00,Parfüm,Gratis,62,899.00,0,0.00,,,,728c538dfec1ac0ec9fedbe170649f8f,git:6a60e15
+2026-11-29T00:52:30+03:00,Ruj,Gratis,91,379.00,0,0.00,,,,728c538dfec1ac0ec9fedbe170649f8f,git:6a60e15
+2026-11-29T00:52:30+03:00,Şampuan,Gratis,76,264.00,0,0.00,,,,728c538dfec1ac0ec9fedbe170649f8f,git:6a60e15
+2026-12-02T19:02:29+03:00,Güneş Kremi,Gratis,86,692.00,0,0.00,,,,396697c066cfda5bcddb5d8164ba259f,git:f964f7b
+2026-12-02T19:02:29+03:00,Masa Lambası,IKEA,20,874.00,1,0.05,0.25,599.00,,396697c066cfda5bcddb5d8164ba259f,git:f964f7b
+2026-12-02T19:02:29+03:00,Nemlendirici,Gratis,29,672.00,0,0.00,,,,396697c066cfda5bcddb5d8164ba259f,git:f964f7b
+2026-12-02T19:02:29+03:00,Parfüm,Gratis,56,899.00,0,0.00,,,,396697c066cfda5bcddb5d8164ba259f,git:f964f7b
+2026-12-02T19:02:29+03:00,Ruj,Gratis,81,390.00,0,0.00,,,,396697c066cfda5bcddb5d8164ba259f,git:f964f7b
+2026-12-02T19:02:29+03:00,Şampuan,Gratis,72,267.50,0,0.00,,,,396697c066cfda5bcddb5d8164ba259f,git:f964f7b
+2026-12-07T20:41:46+03:00,Güneş Kremi,Gratis,85,685.00,0,0.00,,,,d5cc595e3aee96191a5bb14a717e901c,git:ffd754f
+2026-12-07T20:41:46+03:00,Masa Lambası,IKEA,20,874.00,1,0.05,0.25,599.00,,d5cc595e3aee96191a5bb14a717e901c,git:ffd754f
+2026-12-07T20:41:46+03:00,Nemlendirici,Gratis,29,672.00,0,0.00,,,,d5cc595e3aee96191a5bb14a717e901c,git:ffd754f
+2026-12-07T20:41:46+03:00,Parfüm,Gratis,59,899.00,0,0.00,,,,d5cc595e3aee96191a5bb14a717e901c,git:ffd754f
+2026-12-07T20:41:46+03:00,Ruj,Gratis,83,379.00,0,0.00,,,,d5cc595e3aee96191a5bb14a717e901c,git:ffd754f
+2026-12-07T20:41:46+03:00,Şampuan,Gratis,74,272.50,0,0.00,,,,d5cc595e3aee96191a5bb14a717e901c,git:ffd754f
+2026-12-12T18:56:55+03:00,Güneş Kremi,Gratis,60,627.50,0,0.00,,,62,110aecd6ac04d6a874e5cea5b6799a85,git:41af7cc
+2026-12-12T18:56:55+03:00,Masa Lambası,Bauhaus,16,624.50,0,0.00,,,,110aecd6ac04d6a874e5cea5b6799a85,git:41af7cc
+2026-12-12T18:56:55+03:00,Masa Lambası,IKEA,19,849.00,1,0.05,0.25,599.00,,110aecd6ac04d6a874e5cea5b6799a85,git:41af7cc
+2026-12-12T18:56:55+03:00,Nemlendirici,Gratis,22,672.00,0,0.00,,,21,110aecd6ac04d6a874e5cea5b6799a85,git:41af7cc
+2026-12-12T18:56:55+03:00,Parfüm,Gratis,77,899.00,0,0.00,,,98,110aecd6ac04d6a874e5cea5b6799a85,git:41af7cc
+2026-12-12T18:56:55+03:00,Ruj,Gratis,77,379.00,0,0.00,,,85,110aecd6ac04d6a874e5cea5b6799a85,git:41af7cc
+2026-12-12T18:56:55+03:00,Şampuan,Gratis,57,445.00,0,0.00,,,65,110aecd6ac04d6a874e5cea5b6799a85,git:41af7cc
