@@ -67,7 +67,7 @@ def isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, site, modul=g
         if not f["ustu_cizili_dogrulandi"]:
             rapor["ustu_cizili_dogrulanamadi"].append(url)
 
-        kampanya = bool(f.get("kampanya_bitis"))
+        kampanya = bool(f.get("kampanya_bitis") or f.get("kampanya_etiketi"))
         if f.get("kampanya_bitis"):
             # Kampanyanın bitişi kategori sayfasında görünüyorsa rapora yazılır (ajan1-isleme §5):
             # Ajan 3 fiyatı yeniden doğrularken kampanyanın bitmesinden doğan farkı hata sanmaz.

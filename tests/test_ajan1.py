@@ -46,6 +46,27 @@ class FiyatOkuma(unittest.TestCase):
         self.assertIsNone(f["indirimli"])
         self.assertEqual(f["kosullu"], [("Gold&Platinum Ozel Fiyat", "59,50 TL")])
 
+    def test_gratis_kampanya_fiyati_sartsiz_sayilir(self):
+        # 12 Aralık: sarı "Kampanya Fiyatı" kutusu sepette kartsız uygulanıyor (Hilal doğruladı)
+        for satirlar in (["Hada Labo Krem 50 ml", "Kampanya Fiyatı", "300,00 TL", "750,00 TL"],
+                         ["Hada Labo Krem 50 ml", "750,00 TL", "Kampanya Fiyatı", "300,00 TL"]):
+            f = gratis.kart_fiyatlari(satirlar, "Hada Labo Krem 50 ml")
+            self.assertEqual(f["liste"], 750.0)
+            self.assertEqual(f["indirimli"], 300.0)
+            self.assertEqual(f["ham"], "300,00 TL")
+            self.assertTrue(f["kampanya_etiketi"])
+            self.assertTrue(f["ustu_cizili_dogrulandi"])
+            self.assertEqual(f["bilinmeyen"], [])
+
+    def test_gratis_kart_sartli_kampanya_yine_sartli(self):
+        # Şart kutuda yazıyorsa (kart) KOSULLU önce yakalar: karşılaştırmaya girmez
+        f = gratis.kart_fiyatlari(["Elseve Şampuan 400 ml", "149,00 TL", "Gratis Kart Kampanya Fiyatı",
+                                   "59,50 TL"], "Elseve Şampuan 400 ml")
+        self.assertEqual(f["liste"], 149.0)
+        self.assertIsNone(f["indirimli"])
+        self.assertFalse(f["kampanya_etiketi"])
+        self.assertEqual(f["kosullu"], [("Gratis Kart Kampanya Fiyatı", "59,50 TL")])
+
     def test_ikea_kampanya_bitisi(self):
         s = ["TERTIAL", "çalışma lambası", "1.399₺", "1.199₺", "%14", "indirim",
              "İndirimli fiyat 02.11.26 - 29.11.26 tarihleri arasında geçerlidir."]
