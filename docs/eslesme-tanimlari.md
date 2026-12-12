@@ -12,7 +12,7 @@ Kaynak: `src/simulasyon.py` içindeki `KATEGORI_URUN` (25 ürün, liste fiyatlar
 4. **Güven (`eslesme_guveni`):** Yalnızca üç değer alır: `yuksek` / `orta` / `dusuk`. Dahil ifadesi + birim/miktar uyumlu + makul aralıkta → `yuksek`; biri eksik → `orta`; makul aralık dışı → `dusuk`.
 5. **Çoklu paket (2'li, 3'lü, set):** Şimdilik elenir, gerekçe "çoklu paket". (Saklama Kabı Seti hariç; o zaten set.)
 6. **İkinci el / yenilenmiş / teşhir:** Hep elenir, gerekçe "ikinci el".
-7. **Fiyat:** Karşılaştırmada indirimli fiyat varsa o, yoksa liste fiyatı kullanılır; TL dışı para birimi elenir.
+7. **Fiyat:** Karşılaştırmada (bant, medyan, fark) rakibin liste (normal) fiyatı kullanılır; geçici indirim karşılaştırmaya girmez, Ajan 2 çıktısında `kampanya_notu` olarak ayrıca raporlanır (12 Aralık kararı, #169). TL dışı para birimi elenir.
 
 ## Tablo
 
