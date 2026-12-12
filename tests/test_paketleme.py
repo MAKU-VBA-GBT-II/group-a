@@ -157,6 +157,21 @@ class PaketlemeVeBaslatTest(unittest.TestCase):
         self.assertIn("--sadece-kur", proc.stdout)
         self.assertIn("--setup-only", proc.stdout)
 
+    def test_check_acp_tools_clarifies_npx_and_session_not_checked(self):
+        buf = StringIO()
+        with redirect_stdout(buf):
+            report = baslat.check_acp_tools(
+                REPO_ROOT / "config.example.json",
+                which=lambda name: f"/usr/bin/{name}" if name in ("node", "npx", "vibe-acp") else None,
+            )
+        out = buf.getvalue()
+        self.assertEqual(report["ajanlar"]["claude"], "/usr/bin/npx")
+        self.assertEqual(report["ajanlar"]["codex"], "/usr/bin/npx")
+        self.assertEqual(report["ajanlar"]["vibe"], "/usr/bin/vibe-acp")
+        self.assertIn("paket ilk çalıştırmada indirilir, oturum kontrol edilmedi", out)
+        self.assertIn("bulundu (/usr/bin/vibe-acp); oturum kontrol edilmedi", out)
+        self.assertNotIn(": hazır (", out)
+
     def test_baslat_sadece_kur_mocked_flow_and_marker_skip(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

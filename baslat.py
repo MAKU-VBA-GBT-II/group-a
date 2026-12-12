@@ -176,7 +176,17 @@ def check_acp_tools(config_path, which=None):
                 found = lookup(exe) if exe else None
                 report["ajanlar"][name] = found
                 if found:
-                    print(f"[Kontrol] ACP aracı '{name}' ({exe}): hazır ({found})", flush=True)
+                    if exe in ("npx", "npx.cmd"):
+                        print(
+                            f"[Kontrol] ACP aracı '{name}' ({exe}): çalıştırıcı bulundu ({found}); "
+                            "paket ilk çalıştırmada indirilir, oturum kontrol edilmedi.",
+                            flush=True,
+                        )
+                    else:
+                        print(
+                            f"[Kontrol] ACP aracı '{name}' ({exe}): bulundu ({found}); oturum kontrol edilmedi.",
+                            flush=True,
+                        )
                 else:
                     print(f"[Bilgi] ACP aracı '{name}' ({exe or '?'}) PATH üzerinde bulunamadı.", flush=True)
     return report
