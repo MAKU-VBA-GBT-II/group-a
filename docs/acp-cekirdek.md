@@ -65,7 +65,7 @@ python3 src/acp_cekirdek.py --prompt "docs/oneri.md özetle" --ajan vibe --log /
 python3 src/acp_cekirdek.py --zincir --ajan claude --gorev "Gratis ve IKEA verilerini topla, analiz et ve denetle"
 ```
 
-Özel bir araç eklemek için `config.example.json` dosyasının yerel bir kopyasında `ajanlar` altına yeni kayıt ekleyip `--config` ile verebilirsiniz. `komut` program ve argümanların JSON dizisidir; yeni bir kabuk üzerinden yorumlanmaz. `rol_zaman_asimi_saniye` her ajan için (`ajan1: 600`, `ajan2: 180`, `ajan3: 300`) protokol isteği başına zaman aşımını, `max_geri_gonderme` (varsayılan `2`) geri gönderme üst sınırını belirler; rol bazlı değer verilmezse `zaman_asimi_saniye` kullanılır. Seçilen araç ACP v1 ve bu istemciyle uyumlu yerel giriş akışı sunmalıdır.
+Özel bir araç eklemek için `config.example.json` dosyasının yerel bir kopyasında `ajanlar` altına yeni kayıt ekleyip `--config` ile verebilirsiniz. `komut` program ve argümanların JSON dizisidir; yeni bir kabuk üzerinden yorumlanmaz. `rol_zaman_asimi_saniye` her ajan için (`ajan1: 600`, `ajan2: 300`, `ajan3: 300`) protokol isteği başına zaman aşımını, `max_geri_gonderme` (varsayılan `2`) geri gönderme üst sınırını belirler; rol bazlı değer verilmezse `zaman_asimi_saniye` kullanılır. Seçilen araç ACP v1 ve bu istemciyle uyumlu yerel giriş akışı sunmalıdır.
 
 ## İzin denemesi
 

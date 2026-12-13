@@ -1,0 +1,357 @@
+{
+  "baslangic": "2026-12-12T21:26:41+03:00",
+  "bitis": "2026-12-12T21:26:41+03:00",
+  "tur": "kayitli_kampanya_fiyatlarinin_yeniden_islenmesi",
+  "aciklama": "Son denemede Gratis robots.txt HTTP 403 döndürdü. Fiyatlar çalışma kayıtlarından yeniden işlendi ve özgün çekim zamanları korundu.",
+  "erisim_raporu": "runs/ajan1/2026-12-12T21-24-59+03-00.json",
+  "kaynak_raporlar": {
+    "runs/ajan1/2026-12-12T21-14-29+03-00.json": 238,
+    "runs/ajan1/2026-12-12T21-23-28+03-00.json": 62
+  },
+  "canli_kontrol_arsivi": "runs/ajan3/20261212-212222-canli-kontrol.csv",
+  "kampanya_kosullari_kaydi": "Playwright ürün sayfası, Ajan 1 satır 2, tüm bireysel müşterilere açık kampanya (%60, 13 Aralık 08.00 TSİ); koşullar: https://www.gratis.com/efsane-indirim-kamp",
+  "red_alanlari_kontrolu": [
+    {
+      "alan": "satir[2].liste_fiyati",
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-tokyo-glow-nemlendirici-gece-ve-gunduz-kremi-50-ml-p-10197548",
+      "liste_fiyati": "975.00",
+      "karsilastirma_fiyati": "390.00",
+      "canli_kontrol_fiyati": "390.00",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[3].liste_fiyati",
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-tokyo-puruzsuzlestirici-ve-nemlendirici-gunduz-ve-gece-kremi-50-ml-p-10085166",
+      "liste_fiyati": "750.00",
+      "karsilastirma_fiyati": "300.00",
+      "canli_kontrol_fiyati": "300.00",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[4].liste_fiyati",
+      "urun": "Nemlendirici",
+      "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/bee-beauty-vitaminc-gece-kremi-50-ml-p-10730498",
+      "liste_fiyati": "210.00",
+      "karsilastirma_fiyati": "84.00",
+      "canli_kontrol_fiyati": "84.00",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[24].liste_fiyati",
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/hask-biotin-dolgunlastirici-sampuan-355-ml-p-10076375",
+      "liste_fiyati": "489.00",
+      "karsilastirma_fiyati": "195.50",
+      "canli_kontrol_fiyati": "195.50",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[25].liste_fiyati",
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-turunculasma-karsiti-mor-sampuan-200-ml-p-10168621",
+      "liste_fiyati": "445.00",
+      "karsilastirma_fiyati": "178.00",
+      "canli_kontrol_fiyati": "178.00",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[26].liste_fiyati",
+      "urun": "Şampuan",
+      "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-hydra-hyaluronic-nem-dolduran-bakim-sampuani-300-ml-p-10207931",
+      "liste_fiyati": "249.00",
+      "karsilastirma_fiyati": "99.50",
+      "canli_kontrol_fiyati": "99.50",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[88].liste_fiyati",
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/bee-beauty-lilac-amethyst-edt-kadin-parfum-50-ml-p-10171460",
+      "liste_fiyati": "369.00",
+      "karsilastirma_fiyati": "147.50",
+      "canli_kontrol_fiyati": "147.50",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[89].liste_fiyati",
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/bee-beauty-pink-dream-edt-kadin-parfum-50-ml-p-10171461",
+      "liste_fiyati": "369.00",
+      "karsilastirma_fiyati": "147.50",
+      "canli_kontrol_fiyati": "147.50",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[90].liste_fiyati",
+      "urun": "Parfüm",
+      "urun_url": "https://www.gratis.com/kadin-parfum/jeanne-arthes-cassandra-roses-blanches-edp-kadin-parfum-100-ml-p-10211664",
+      "liste_fiyati": "899.00",
+      "karsilastirma_fiyati": "359.50",
+      "canli_kontrol_fiyati": "359.50",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[181].liste_fiyati",
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-hyalucica-su-bazli-gunes-kremi-spf-50-pa-50-ml-p-10205425",
+      "liste_fiyati": "1080.00",
+      "karsilastirma_fiyati": "432.00",
+      "canli_kontrol_fiyati": "432.00",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[182].liste_fiyati",
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/isntree-hyaluronik-asitli-su-bazli-gunes-jeli-yuksek-koruma-spf-50-pa-50-ml-p-10204005",
+      "liste_fiyati": "1000.00",
+      "karsilastirma_fiyati": "400.00",
+      "canli_kontrol_fiyati": "400.00",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[183].liste_fiyati",
+      "urun": "Güneş Kremi",
+      "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/maruderm-50-spf-pembe-ton-esitleyici-yuz-gunes-kremi-50-ml-p-10200162",
+      "liste_fiyati": "540.00",
+      "karsilastirma_fiyati": "216.00",
+      "canli_kontrol_fiyati": "216.00",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[249].liste_fiyati",
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-111-soft-kiss-p-10131752",
+      "liste_fiyati": "159.00",
+      "karsilastirma_fiyati": "63.50",
+      "canli_kontrol_fiyati": "63.50",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[251].liste_fiyati",
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-163-ice-mocha-p-10208439",
+      "liste_fiyati": "159.00",
+      "karsilastirma_fiyati": "63.50",
+      "canli_kontrol_fiyati": "63.50",
+      "eslesiyor": true
+    },
+    {
+      "alan": "satir[252].liste_fiyati",
+      "urun": "Ruj",
+      "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-272-warming-p-10131773",
+      "liste_fiyati": "159.00",
+      "karsilastirma_fiyati": "63.50",
+      "canli_kontrol_fiyati": "63.50",
+      "eslesiyor": true
+    }
+  ],
+  "urun_ozeti": {
+    "Güneş Kremi": {
+      "satir": 68,
+      "yeniden_islenen_kampanya_fiyati": 59,
+      "elenmeyen": 44,
+      "medyan_normal": 2755.0,
+      "medyan_indirimli": 252.0,
+      "elenmeyen_medyan": 343.75,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 59,
+        "normal": 9,
+        "liste_fiyati_medyani": 797.75,
+        "onceki_medyan": 625.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 27.6,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 625.00 → 797.75 TL; örneklem farklı (önceki 24, bugün 68 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "Masa Lambası": {
+      "satir": 93,
+      "yeniden_islenen_kampanya_fiyati": 0,
+      "elenmeyen": 19,
+      "medyan_normal": 1999.0,
+      "medyan_indirimli": 2649.0,
+      "elenmeyen_medyan": 849.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 4,
+        "normal": 89,
+        "liste_fiyati_medyani": 1999.0,
+        "onceki_medyan": 1699.0,
+        "onceki_n": 52,
+        "degisim_yuzde": 17.7,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 1699.00 → 1999.00 TL; örneklem farklı (önceki 52, bugün 93 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "Nemlendirici": {
+      "satir": 25,
+      "yeniden_islenen_kampanya_fiyati": 23,
+      "elenmeyen": 18,
+      "medyan_normal": 4605.0,
+      "medyan_indirimli": 268.5,
+      "elenmeyen_medyan": 306.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 23,
+        "normal": 2,
+        "liste_fiyati_medyani": 701.0,
+        "onceki_medyan": 560.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 25.2,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı yükseldi (560.00 → 701.00 TL)."
+      }
+    },
+    "Parfüm": {
+      "satir": 93,
+      "yeniden_islenen_kampanya_fiyati": 93,
+      "elenmeyen": 34,
+      "medyan_normal": null,
+      "medyan_indirimli": 259.5,
+      "elenmeyen_medyan": 519.5,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 93,
+        "normal": 0,
+        "liste_fiyati_medyani": 649.0,
+        "onceki_medyan": 1199.0,
+        "onceki_n": 24,
+        "degisim_yuzde": -45.9,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 1199.00 → 649.00 TL; örneklem farklı (önceki 24, bugün 93 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "Ruj": {
+      "satir": 84,
+      "yeniden_islenen_kampanya_fiyati": 84,
+      "elenmeyen": 69,
+      "medyan_normal": null,
+      "medyan_indirimli": 156.0,
+      "elenmeyen_medyan": 170.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 84,
+        "normal": 0,
+        "liste_fiyati_medyani": 390.0,
+        "onceki_medyan": 379.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 2.9,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı önceki taramayla aynı düzeyde; örneklem farklı (önceki 24, bugün 84 ürün)."
+      }
+    },
+    "Şampuan": {
+      "satir": 41,
+      "yeniden_islenen_kampanya_fiyati": 41,
+      "elenmeyen": 33,
+      "medyan_normal": null,
+      "medyan_indirimli": 154.0,
+      "elenmeyen_medyan": 191.5,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 41,
+        "normal": 0,
+        "liste_fiyati_medyani": 386.0,
+        "onceki_medyan": 266.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 45.1,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 266.00 → 386.00 TL; örneklem farklı (önceki 24, bugün 41 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    }
+  },
+  "sinir": "Şampuan sayfa 3, 21:23 taramasında HTTP 403 döndürdü. Tablo bu kategoride o koşunun 41 satırını içeriyor.",
+  "basarisiz": [
+    {
+      "site": "Gratis",
+      "urun": "Nemlendirici",
+      "gerekce": "robots.txt okunamadı (403); site açılmadı",
+      "neden": "erisim_engeli",
+      "aciklama": "Site isteği reddetti (HTTP 403); otomatik erişimi engelliyor olabilir.",
+      "oneri": "Bir süre bekleyip tekrar dene; sürerse sitenin erişim kurallarını kontrol et."
+    },
+    {
+      "site": "Gratis",
+      "urun": "Şampuan",
+      "gerekce": "robots.txt okunamadı (403); site açılmadı",
+      "neden": "erisim_engeli",
+      "aciklama": "Site isteği reddetti (HTTP 403); otomatik erişimi engelliyor olabilir.",
+      "oneri": "Bir süre bekleyip tekrar dene; sürerse sitenin erişim kurallarını kontrol et."
+    },
+    {
+      "site": "Gratis",
+      "urun": "Parfüm",
+      "gerekce": "robots.txt okunamadı (403); site açılmadı",
+      "neden": "erisim_engeli",
+      "aciklama": "Site isteği reddetti (HTTP 403); otomatik erişimi engelliyor olabilir.",
+      "oneri": "Bir süre bekleyip tekrar dene; sürerse sitenin erişim kurallarını kontrol et."
+    },
+    {
+      "site": "Gratis",
+      "urun": "Güneş Kremi",
+      "gerekce": "robots.txt okunamadı (403); site açılmadı",
+      "neden": "erisim_engeli",
+      "aciklama": "Site isteği reddetti (HTTP 403); otomatik erişimi engelliyor olabilir.",
+      "oneri": "Bir süre bekleyip tekrar dene; sürerse sitenin erişim kurallarını kontrol et."
+    },
+    {
+      "site": "Gratis",
+      "urun": "Ruj",
+      "gerekce": "robots.txt okunamadı (403); site açılmadı",
+      "neden": "erisim_engeli",
+      "aciklama": "Site isteği reddetti (HTTP 403); otomatik erişimi engelliyor olabilir.",
+      "oneri": "Bir süre bekleyip tekrar dene; sürerse sitenin erişim kurallarını kontrol et."
+    }
+  ],
+  "red_yanit": "runs/ajan1/2026-12-12T21-26-41+03-00-red-yanit.json",
+  "teslim": {
+    "zaman": "2026-12-12T21:31:25+03:00",
+    "sonuc": "gecti",
+    "dosya": "data/ajan1-cikti.csv",
+    "md5": "1fdffeaa4f937d3a6d8e6d91ba1063da",
+    "satir": 404,
+    "tekil_urun": 402,
+    "cok_islevli": {
+      "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-hyaluronik-asit-iceren-dolgunlastirici-hafif-yapili-spf30-korumali-nemlendirici-yuz-kremi-40-ml-p-10216467": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/ziaja-satin-glow-nemlendirici-spf30-gunduz-kremi-50-ml-p-10219228": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    "elenmeyen_satir": 217,
+    "urun_basina": {
+      "Parfüm": 93,
+      "Güneş Kremi": 68,
+      "Ruj": 84,
+      "Masa Lambası": 93,
+      "Nemlendirici": 25,
+      "Şampuan": 41
+    },
+    "en_eski_cekilme": "2026-12-12T21:15:06+03:00",
+    "ajan1_tazelik_sonu": "2026-12-13T21:15:06+03:00",
+    "ajan2_ajan3_72_saat_sonu": "2026-12-15T21:15:06+03:00",
+    "eksik_urunler": [],
+    "sorunlar": []
+  },
+  "zincir_dogrulamasi": {
+    "ajan2_cikis": 0,
+    "ajan2_zarf": {
+      "durum": "onay",
+      "hedef_ajan": "ajan3",
+      "gerekce": "404 rakip satırı alındı, 6 ürün analiz edildi; çıktı /private/var/folders/mb/66hjypk95f5bmfm0kxhcmt1m0000gn/T/sepetix-ajan1-denetim-itvkwq83/analiz.json, önerilen fiyat /private/var/folders/mb/66hjypk95f5bmfm0kxhcmt1m0000gn/T/sepetix-ajan1-denetim-itvkwq83/fiyat.csv (5 ürün).",
+      "sorunlu_alanlar": []
+    },
+    "ajan3_cikis": 2,
+    "ajan3_zarf": {
+      "durum": "red",
+      "hedef_ajan": "ajan2",
+      "gerekce": "4 alanda denetim düştü: Parfüm: 519.50 − 839.30 = -319.80 TL, birim kâr 0 TL'nin üstünde değil; Güneş Kremi: 343.75 − 433.30 = -89.55 TL, birim kâr 0 TL'nin üstünde değil; Ruj: 170.00 − 265.30 = -95.30 TL, birim kâr 0 TL'nin üstünde değil; Nemlendirici: 306.00 − 391.30 = -85.30 TL, birim kâr 0 TL'nin üstünde değil. Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez.",
+      "sorunlu_alanlar": [
+        "fiyat.satir[2].onerilen_fiyat_tl",
+        "fiyat.satir[3].onerilen_fiyat_tl",
+        "fiyat.satir[4].onerilen_fiyat_tl",
+        "fiyat.satir[5].onerilen_fiyat_tl"
+      ]
+    }
+  }
+}

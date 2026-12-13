@@ -1,0 +1,84 @@
+{
+  "arac": "src/ajan2_analiz.py",
+  "komut": "python src/ajan2_analiz.py --girdi data/ajan1-cikti.csv --urun_listesi data/urun-listesi-web.csv --siparisler data/siparisler-web.csv --cikti data/ajan2-cikti.json --zarf data/ajan2-zarf.json --fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2 --red_zarfi runs/20261212-213756-manuel-denetim/tur-1-red-ajan3-to-ajan2.json",
+  "baslangic": "2026-12-12T21:38:01+03:00",
+  "referans_zamani": "2026-12-12T21:38:01+03:00",
+  "girdiler": {
+    "data/ajan1-cikti.csv": "1fdffeaa4f937d3a6d8e6d91ba1063da",
+    "data/urun-listesi-web.csv": "9cabd5a99ae9e0597999b7d494791105",
+    "data/siparisler-web.csv": "628b4351250b4065b9669baf233449e7"
+  },
+  "ajan3_reddi": {
+    "zarf": "runs/20261212-213756-manuel-denetim/tur-1-red-ajan3-to-ajan2.json",
+    "md5": "01bce7264e9c371e87d87bfc06cfb1e0",
+    "gerekce": "4 alanda denetim düştü: Parfüm: 519.50 − 839.30 = -319.80 TL, birim kâr 0 TL'nin üstünde değil; Güneş Kremi: 343.75 − 433.30 = -89.55 TL, birim kâr 0 TL'nin üstünde değil; Ruj: 170.00 − 265.30 = -95.30 TL, birim kâr 0 TL'nin üstünde değil; Nemlendirici: 306.00 − 391.30 = -85.30 TL, birim kâr 0 TL'nin üstünde değil. Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez.",
+    "sorunlu_alanlar": [
+      "fiyat.satir[2].onerilen_fiyat_tl",
+      "fiyat.satir[3].onerilen_fiyat_tl",
+      "fiyat.satir[4].onerilen_fiyat_tl",
+      "fiyat.satir[5].onerilen_fiyat_tl"
+    ],
+    "duzeltmeler": [
+      {
+        "urun": "Parfüm",
+        "onceki_eylem": "kampanya_test_et",
+        "karar": "fiyati_koru"
+      },
+      {
+        "urun": "Güneş Kremi",
+        "onceki_eylem": "kampanya_test_et",
+        "karar": "fiyati_koru"
+      },
+      {
+        "urun": "Ruj",
+        "onceki_eylem": "kampanya_test_et",
+        "karar": "fiyati_koru"
+      },
+      {
+        "urun": "Nemlendirici",
+        "onceki_eylem": "kampanya_test_et",
+        "karar": "fiyati_koru"
+      }
+    ],
+    "eslenemeyen_alanlar": []
+  },
+  "asama": "teslim",
+  "sonuc": {
+    "durum": "onay",
+    "hedef_ajan": "ajan3",
+    "gerekce": "404 rakip satırı alındı, 6 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (5 ürün). Ajan 3 reddi (runs/20261212-213756-manuel-denetim/tur-1-red-ajan3-to-ajan2.json) üzerine yeniden hesaplandı: Parfüm kampanya_test_et → fiyati_koru; Güneş Kremi kampanya_test_et → fiyati_koru; Ruj kampanya_test_et → fiyati_koru; Nemlendirici kampanya_test_et → fiyati_koru.",
+    "sorunlu_alanlar": []
+  },
+  "ozet": {
+    "Parfüm": {
+      "fark": 130.8,
+      "eylem": "fiyati_koru"
+    },
+    "Güneş Kremi": {
+      "fark": 80.07,
+      "eylem": "fiyati_koru"
+    },
+    "Ruj": {
+      "fark": 122.94,
+      "eylem": "fiyati_koru"
+    },
+    "Masa Lambası": {
+      "fark": -53.0,
+      "eylem": "veri_topla"
+    },
+    "Nemlendirici": {
+      "fark": 82.68,
+      "eylem": "fiyati_koru"
+    },
+    "Şampuan": {
+      "fark": 40.47,
+      "eylem": "kampanya_test_et"
+    }
+  },
+  "cikti": {
+    "data/ajan2-cikti.json": "0414e21e06aacdf6d47857cc0b852114",
+    "data/ajan2-onerilen-fiyat.csv": "4a5f060af3f0cf9db1c32cfd2335887e",
+    "data/ajan2-zarf.json": "d0db13377aa044dadec5eed204edf9db"
+  },
+  "bitis": "2026-12-12T21:38:01+03:00"
+}
