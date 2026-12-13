@@ -435,9 +435,9 @@ def eslestir(ad, tanim, site_kategorisi=None, sozluk=None, markalar=(), urun=Non
     return "kararsiz", None
 
 
-def guven(dahil_ifadesi, birim_ok, karsilastirma, makul):
+def guven(dahil_ifadesi, birim_ok, normal_fiyat, makul):
     """eslesme-tanimlari kural 4; çok işlevli ürün ikinci kategorisinde orta (karar 8)."""
-    if not (makul[0] <= karsilastirma <= makul[1]):
+    if not (makul[0] <= normal_fiyat <= makul[1]):
         return "dusuk"
     if dahil_ifadesi == "cok_islevli":
         return "orta"
@@ -456,9 +456,12 @@ COKLU = re.compile(r"\b(\d+\s*'?\s*(li|lı|lu|lü)|\d+\s*x\s*\d+\s*(ml|gr|g|adet
                    r"|\d+\s*(ml|gr|g)\b[^+]*\+[^+]*\d+\s*(ml|gr|g))\b")
 
 
-def eleme_gerekcesi(urun, ad, karsilastirma, liste, stok):
-    """eslesme-tanimlari kural 2, 5, 6; bant web fiyatlı listeye göre, katı."""
-    if not (0.3 * liste <= karsilastirma <= 3 * liste):
+def eleme_gerekcesi(urun, ad, normal_fiyat, liste, stok):
+    """eslesme-tanimlari kural 2, 5, 6, 7; bant web fiyatlı listeye göre, katı.
+
+    normal_fiyat: rakibin normal (liste) fiyatı. Kampanya fiyatı bantta kullanılmaz: geçici indirim
+    ürünün türünü değiştirmez (Hilal, 12 Aralık; Ajan 2 ve Ajan 3 de aynı kuralla, #172)."""
+    if not (0.3 * liste <= normal_fiyat <= 3 * liste):
         return "fiyat bandı dışı"
     if urun != "Saklama Kabı Seti" and COKLU.search(_kucuk(hediyesiz(ad))):
         return "çoklu paket"
