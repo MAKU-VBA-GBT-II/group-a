@@ -12,9 +12,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import gratis, ikea, ortak, red
+from . import bauhaus, gratis, ikea, ortak, red
 
-SITELER = [gratis, ikea]   # yeni site: ajan1-kaynak-ekleme
+SITELER = [gratis, ikea, bauhaus]   # yeni site: ajan1-kaynak-ekleme
 
 CIKTI = ortak.KOK / "data" / "ajan1-cikti.csv"
 RAPOR_KLASORU = ortak.KOK / "runs" / "ajan1"
@@ -49,7 +49,8 @@ def isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, site, modul=g
             rapor["kararsiz"].append({"ad": k["ad"], "url": url})
             continue
 
-        stokta_yok = any(re.search(r"tükendi|stokta yok|gelince haber ver", s, re.I) for s in k["satirlar"])
+        # Bauhaus stokta olmayan ürünün kartında "Beni Bilgilendir" yazıyor (7 Aralık, 97 kartta 7).
+        stokta_yok = any(re.search(r"tükendi|stokta yok|gelince haber ver|beni bilgilendir", s, re.I) for s in k["satirlar"])
         f = modul.kart_fiyatlari(k["satirlar"], k["ad"], k.get("ustu_cizili", ()))
         if f is None:
             # Gratis stokta olmayan ürünün fiyatını göstermiyor, yerine "Gelince Haber Ver"
@@ -66,7 +67,7 @@ def isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, site, modul=g
         if not f["ustu_cizili_dogrulandi"]:
             rapor["ustu_cizili_dogrulanamadi"].append(url)
 
-        kampanya = bool(f.get("kampanya_bitis"))
+        kampanya = bool(f.get("kampanya_bitis") or f.get("kampanya_etiketi"))
         if f.get("kampanya_bitis"):
             # Kampanyanın bitişi kategori sayfasında görünüyorsa rapora yazılır (ajan1-isleme §5):
             # Ajan 3 fiyatı yeniden doğrularken kampanyanın bitmesinden doğan farkı hata sanmaz.
@@ -294,11 +295,18 @@ def nedenleri_yaz(rapor):
 def korunan_satirlar(okunan, toplanan):
     """Kısmi toplamada tablodan olduğu gibi kalan satırlar ve atılan bozuk satırların numaraları.
 
+    toplanan: (ürün, site) çiftleri ya da ürün adları (ürünün bütün siteleri). Bir ürün birden
+    çok siteden toplanıyorsa (Masa Lambası: IKEA + Bauhaus) eski satır, yalnız kendi sitesi
+    yeniden toplandıysa düşer. 7 Aralık: IKEA'nın listesi gelmeyince Bauhaus başarılı olduğu için
+    Masa Lambası "toplandı" sayılmış, 94 IKEA satırı silinip yerine 94 Bauhaus satırı geçmişti;
+    sayı tuttuğu için düşüş kontrolü de görmemişti.
+
     Sütun sayısı tutmayan satır korunmaz: sütunları kaymış olabilir, bizim_urun'una bile
     güvenilemez; ürünü red planında adresinden bulunup yeniden toplanır (C kuralı, #150).
     """
     bozuk = [no for no, r in enumerate(okunan, 2) if red.bozuk_mu(r)]
-    eski = [r for r in okunan if not red.bozuk_mu(r) and r["bizim_urun"] not in toplanan]
+    yenilendi = lambda r: r["bizim_urun"] in toplanan or (r["bizim_urun"], r.get("rakip_site")) in toplanan
+    eski = [r for r in okunan if not red.bozuk_mu(r) and not yenilendi(r)]
     return eski, bozuk
 
 
@@ -448,7 +456,9 @@ def main(argv=None):
     if sadece:
         # Kısmi toplama: diğer ürünlerin satırları tablodan olduğu gibi alınır. Toplanamayan
         # ürünün eski satırları silinmez: veri sessizce kaybolmasın, bayatsa tazelik kapısı yakalar.
-        eski, bozuk = korunan_satirlar(onceki_satirlar, toplanan)
+        # Site bazında: başarısız sitenin eski satırları kalır (7 Aralık, IKEA + Bauhaus).
+        ciftler = {tuple(reversed(k.split("/", 1))) for k, v in rapor["kategori"].items() if "site_kategorisi" in v}
+        eski, bozuk = korunan_satirlar(onceki_satirlar, ciftler)
         if bozuk:
             rapor["atilan_bozuk_satirlar"] = bozuk
         rapor["korunan_satir"] = len(eski)

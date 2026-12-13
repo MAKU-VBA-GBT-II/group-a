@@ -63,6 +63,11 @@ MARKA_JS = r"""
 FIYAT = re.compile(r"^[\d.,]+\s*TL$")
 KOSULLU = re.compile(r"gold|platinum|kart|kupon|banka|üye|uye|tutar|2\.|ikinci", re.I)
 SEPETTE = re.compile(r"sepet", re.I)
+# 12 Aralık: Gratis kartlarda sarı "Kampanya Fiyatı" kutusu çıktı (12 Aralık toplama raporunda 331 kayıt).
+# Hilal gizli pencerede ve Gratis Kart'sız hesapla sepette doğruladı: %60 indirim kartsız,
+# kuponsuz uygulanıyor (750 → 300 TL). Kart fiyatlarında şart kutuda yazar ("Gold&Platinum
+# Özel Fiyat" gibi; KOSULLU önce bakıldığı için onlar yine şartlı kalır). Şartsız sayılır.
+KAMPANYA_FIYATI = re.compile(r"kampanya fiyat", re.I)
 
 
 def kart_fiyatlari(satirlar, ad, ustu_cizili=()):
@@ -72,6 +77,7 @@ def kart_fiyatlari(satirlar, ad, ustu_cizili=()):
     sayfada görebildiğimiz en düşük fiyat. Şartlı fiyatlar yalnızca not olur.
     """
     duz, kosullu, bilinmeyen = [], [], []
+    kampanya_etiketi = False
     onceki = None
     for s in satirlar:
         if FIYAT.match(s):
@@ -83,6 +89,9 @@ def kart_fiyatlari(satirlar, ad, ustu_cizili=()):
                 kosullu.append((etiket, s))
             elif SEPETTE.search(etiket):
                 duz.append(s)  # şartsız sepette indirim sayılır
+            elif KAMPANYA_FIYATI.search(etiket):
+                duz.append(s)  # şartsız kampanya (12 Aralık, sepette doğrulandı)
+                kampanya_etiketi = True
             else:
                 bilinmeyen.append((etiket, s))
         onceki = s
@@ -98,7 +107,10 @@ def kart_fiyatlari(satirlar, ad, ustu_cizili=()):
         "ham": ham,
         "kosullu": kosullu,
         "bilinmeyen": bilinmeyen,
-        "ustu_cizili_dogrulandi": (not indirimli) or any(
+        "kampanya_etiketi": kampanya_etiketi,
+        # Kampanya Fiyatı kutusunda ana fiyatın üstü çizilmiyor; hangi fiyatın indirimli
+        # olduğunu etiketin kendisi gösteriyor.
+        "ustu_cizili_dogrulandi": (not indirimli) or kampanya_etiketi or any(
             ortak.fiyat_oku(u) == liste for u in ustu_cizili),
     }
 

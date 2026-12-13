@@ -1,0 +1,168 @@
+{
+  "baslangic": "2026-12-12T18:56:06+03:00",
+  "site": {
+    "IKEA": {
+      "robots_okundu": "2026-12-12T18:56:09+03:00",
+      "robots_durum": 200,
+      "crawl_delay": null
+    },
+    "Bauhaus": {
+      "robots_okundu": "2026-12-12T18:56:56+03:00",
+      "robots_durum": 200,
+      "crawl_delay": null
+    }
+  },
+  "kategori": {
+    "IKEA/Masa Lambası": {
+      "site_kategorisi": "Masa Lambaları",
+      "iz": [
+        {
+          "adres": "https://www.ikea.com.tr/kategori/masa-lambalari",
+          "zaman": "2026-12-12T18:56:09+03:00",
+          "robots": true,
+          "bekleme_sn": 3.3,
+          "durum": 200,
+          "yuklemeler": [
+            {
+              "kart": 48,
+              "zaman": "2026-12-12T18:56:41+03:00",
+              "sonraki_bekleme_sn": 5.0
+            },
+            {
+              "kart": 93,
+              "zaman": "2026-12-12T18:56:47+03:00",
+              "sonraki_bekleme_sn": 3.7
+            }
+          ],
+          "okunan": 93
+        }
+      ],
+      "okunan_kart": 93,
+      "haric": {},
+      "kararsiz": [],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 74
+      },
+      "kampanya_bitisleri": [
+        {
+          "ad": "STOCKHOLM 2025 abajur, 35 cm",
+          "url": "https://www.ikea.com.tr/urun/stockholm-2025-cok-renkli-35-cm-abajur-40585938",
+          "bitis": "2027-01-03",
+          "liste": 4299.0,
+          "indirimli": 3499.0
+        },
+        {
+          "ad": "VINDKRAFT abajur, 46 cm",
+          "url": "https://www.ikea.com.tr/urun/vindkraft-beyaz-46-cm-abajur-20492803",
+          "bitis": "2027-01-03",
+          "liste": 2399.0,
+          "indirimli": 1999.0
+        },
+        {
+          "ad": "STÄNKREGN çalışma lambası",
+          "url": "https://www.ikea.com.tr/urun/stankregn-turkuaz-calisma-lambasi-00542154",
+          "bitis": "2027-01-03",
+          "liste": 799.0,
+          "indirimli": 599.0
+        }
+      ],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 93,
+      "medyan_indirimli": 2649.0,
+      "medyan_normal": 1999.0,
+      "liste_fiyatimiz": 399.0,
+      "uyari": "medyan liste fiyatımızdan %50'den fazla sapıyor",
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 4,
+        "normal": 89,
+        "liste_fiyati_medyani": 1999.0,
+        "onceki_medyan": 1699.0,
+        "onceki_n": 52,
+        "degisim_yuzde": 17.7,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 1699.00 → 1999.00 TL; örneklem farklı (önceki 52, bugün 93 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "Bauhaus/Masa Lambası": {
+      "site_kategorisi": "Masa Lambası",
+      "iz": [
+        {
+          "adres": "https://www.bauhaus.com.tr/bauhaus-aydinlatma-ve-elektro-ev-aydinlatmalari-masa-lambasi?sayfa=5",
+          "zaman": "2026-12-12T18:56:56+03:00",
+          "robots": true,
+          "bekleme_sn": 4.0,
+          "durum": 200,
+          "okunan": 97,
+          "sadece_magazada": 9
+        }
+      ],
+      "okunan_kart": 97,
+      "haric": {},
+      "kararsiz": [
+        {
+          "ad": "Petrix Astronot Projektör Gece Lambası Bluetooth Kumandalı",
+          "url": "https://www.bauhaus.com.tr/petrix-astronot-projektor-gece-lambasi-bluetooth-kumandali-61548312"
+        },
+        {
+          "ad": "Mini Lamba Ledli 13 cm Amber",
+          "url": "https://www.bauhaus.com.tr/mini-lamba-ledli-13-cm-amber-61453009"
+        },
+        {
+          "ad": "Tek-iş Seyyar Lamba Kablosuz Düz",
+          "url": "https://www.bauhaus.com.tr/tek-is-seyyar-lamba-kablosuz-duz-12120346"
+        }
+      ],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 78
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 94,
+      "medyan_indirimli": 2490.0,
+      "medyan_normal": 2190.0,
+      "liste_fiyatimiz": 399.0,
+      "uyari": "medyan liste fiyatımızdan %50'den fazla sapıyor",
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 2,
+        "normal": 92,
+        "liste_fiyati_medyani": 2220.0,
+        "neden": "Önceki taramada bu ürün ve site yok; karşılaştırılamadı."
+      }
+    }
+  },
+  "basarisiz": [],
+  "kismi_toplama": [
+    "Masa Lambası"
+  ],
+  "bitis": "2026-12-12T18:57:16+03:00",
+  "korunan_satir": 393,
+  "cok_islevli": [],
+  "onceki_karsilastirma": {
+    "taban": "2026-12-07T20-41-44+03-00.json",
+    "urunler": {
+      "Masa Lambası": {
+        "onceki": 94,
+        "simdi": 187,
+        "supheli": false
+      }
+    }
+  }
+}
