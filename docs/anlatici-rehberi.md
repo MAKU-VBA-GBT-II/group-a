@@ -30,7 +30,8 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 - **Red gelince:** Zarfı `runs/<oturum>/tur-<n>-red-<kaynak>-to-<hedef>.json` olarak arşivler, hedef ajanı yeni oturumla gerekçe ve sorunlu alanlarla çağırır. Ajan 1 düzeltirse zincir Ajan 2'den, Ajan 2 düzeltirse Ajan 3'ten devam eder.
 - **Üst sınır:** `max_geri_gonderme = 2`. Sonra yine red gelirse çökmeden `red_ust_sinir` ile durur.
 - **Çıkış kodları (zincir):** `0` onay · `2` üst sınır aşıldı · `3` Ajan 3 beklemede (eksik girdi) · `1` hata.
-- **Zaman aşımı:** Ajan 1 600 sn (tarayıcıyla toplama), Ajan 2 180 sn, Ajan 3 300 sn (`config.example.json`).
+- **Zaman aşımı:** Ajan 1 600 sn (tarayıcıyla toplama), Ajan 2 300 sn, Ajan 3 300 sn (`config.example.json`). Ajan 2'ninki Codex koşusunda 180 sn yetmeyince 300'e çıkarıldı (`docs/coklu-arac-testi.md`).
+- **Araçtan bağımsız:** Aynı zincir Claude Code ve Codex ile gerçekten koşuldu, ikisi de `onay` (`docs/coklu-arac-testi.md`); Mistral Vibe ayarda hazır. Araç oturumu açık değilse (ör. `-32000`) Çekirdek hatanın açıklamasını da gösterir.
 - **Kurulum (`baslat.py`):** İzole `.venv`, paketler, Chromium; Çekirdek ajan sürecine `.venv`'i `PATH`'in başına ve `PYTHONUTF8=1`'i verir. Böylece her işletim sisteminde `python` `.venv`'dekidir ve Türkçe karakter Windows konsolunu çökertmez.
 - **Arayüzün 4 kartı:** iş girişi ve araç seçimi · canlı ilerleme (adım, tur, geri gönderme sayacı) · izin onay ekranı · son sonuç ve oturum özeti.
 
@@ -45,11 +46,11 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 **1 dakikada:**
 - **Kaynaklar:** Gratis (Nemlendirici, Şampuan, Parfüm, Güneş Kremi, Ruj), IKEA ve Bauhaus (Masa Lambası). Her site için `robots.txt`, kullanım koşulları ve tarayıcı gerekip gerekmediği kontrol edildi (`docs/oneri.md`).
 - **Alma (`ajan1-alma`):** Playwright ile kategori sayfaları; robots.txt'ye, Crawl-delay'e, 429 ve zaman aşımına uyarak bekler; kategori başına en fazla 100 ürün. Bauhaus'ta kaydırma servisi robots.txt'de yasak olduğu için `?sayfa=5` ile tek istek.
-- **İşleme (`ajan1-isleme`):** Karşılaştırma fiyatı **herkesin şartsız ödediği fiyat**tır. Kart/üyelik fiyatı ("Gold&Platinum Özel Fiyat") yalnız rapora gider. Gratis'in "Kampanya Fiyatı" kutusu sepette kartsız uygulandığı doğrulandığı için şartsız sayılır (`fiyat_turu = kampanya`). Eşleşme ürünün işlevine göre; çoklu paket ve fiyat bandı dışı (liste fiyatımızın 0,3–3 katı) satırlar silinmez, `elendi` ile işaretlenir.
+- **İşleme (`ajan1-isleme`):** Karşılaştırma fiyatı **herkesin şartsız ödediği fiyat**tır. Kart/üyelik fiyatı ("Gold&Platinum Özel Fiyat") yalnız rapora gider. Gratis'in "Kampanya Fiyatı" kutusu sepette kartsız uygulandığı doğrulandığı için şartsız sayılır (`fiyat_turu = kampanya`). Eşleşme ürünün işlevine göre; çoklu paket ve fiyat bandı dışı satırlar silinmez, `elendi` ile işaretlenir. **Bant rakibin normal fiyatıyla** (liste fiyatımızın 0,3–3 katı): geçici kampanya ürünün türünü değiştirmez; Ajan 2 ve Ajan 3 de aynı kuralı kullanır.
 - **Teslim (`ajan1-teslim`):** Göndermeden önce tabloyu Ajan 2'nin kendi kontrol fonksiyonundan geçirir. **24 saat tazelik kapısı:** eski ürünleri bir kez yeniden toplar. Eksik ürün, eksik kaynak (iki siteli üründe bir site düşerse) ve şüpheli satır düşüşü teslimi durdurur. MD5'i ve 72 saatin dolacağı zamanı rapora yazar; teslimden geçen tablonun özetini **fiyat hafızasına** ekler.
 - **Red gelince:** `--red <zarf>` yalnız sorunlu ürünleri yeniden toplar; her alan için sonucu (`duzeltildi`, `degismedi` …) `runs/ajan1/<zaman>-red-yanit.json`'a yazar.
 
-**Gösterilecek:** `data/ajan1-cikti.csv` (19 sütun; `urun_url`, `cekilme_zamani`, `arac = playwright`), `runs/ajan1/<zaman>.json` (açılan sayfalar, elenenler, teslim sonucu), `python -m src.ajan1.gecmis --ozet` (Gratis'in kampanyaya ne zaman girdiği).
+**Gösterilecek:** `data/ajan1-cikti.csv` (19 sütun; `urun_url`, `cekilme_zamani`, `arac = playwright`), `runs/ajan1/<zaman>.json` (açılan sayfalar, elenenler, teslim sonucu), `python -m src.ajan1.gecmis --ozet` (Gratis'in kampanyaya ne zaman girdiği; `--reel` ile fiyat düzeyi TÜİK TÜFE'ye göre düzeltilmiş).
 
 **Sorulabilir:** *Site engellerse?* Ajan 1 bekleme kurallarına uyar; yine gelmezse o sitenin eski satırları korunur, teslim kapısı bayat veriyi geçirmez ve zincir gerekçesiyle durur. · *Neden 24 saat, Ajan 2'de 72?* Aradaki 48 saat Ajan 2 ve 3'ün işleme payı. · *Kampanya Fiyatı'nın şartsız olduğunu nereden biliyorsunuz?* Gizli pencerede şart yok; Gratis Kart'sız hesapla sepette %60 indirim uygulandı (skill'in 12 Aralık karar kaydı).
 
@@ -59,14 +60,14 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 
 **1 dakikada:**
 - **Alma (`ajan2-alma`):** 19 sütun ve sırası, zorunlu alanlar, izinli değerler, fiyat biçimi, fiyat izi (`ham_fiyat_metni` = karşılaştırma fiyatı), adresler, **72 saat kuralı** (`0 ≤ referans − cekilme_zamani ≤ 72 saat`). Tek satır bile düşerse girdinin tamamı `red → ajan1`; hatalı her alan `satir[<n>].<alan>` yoluyla yazılır.
-- **İşleme (`ajan2-isleme`):** Elenmeyen satırlardan rakip medyanı; `fiyat_farki_yuzde = 100 × (bizim − medyan) / medyan`; siparişlerden satış adedi ve ciro (yalnız `Teslim Edildi`); fark–adet ve fark–ciro Pearson.
+- **İşleme (`ajan2-isleme`):** **Normal fiyat normal fiyatla:** bant ve rakip medyanı rakibin liste fiyatıyla; geçici indirim karşılaştırmaya girmez, ürün başına `kampanya_notu` olarak ayrı raporlanır (kaç rakip indirimde, ortalama indirim, indirimli medyan) ve öneri gerekçesinin sonuna not düşülür. Elenmeyen satırlardan rakip medyanı; `fiyat_farki_yuzde = 100 × (bizim − medyan) / medyan`; siparişlerden satış adedi ve ciro (yalnız `Teslim Edildi`); fark–adet ve fark–ciro Pearson.
 - **Öneri:** Medyan yoksa ya da Masa Lambası ise `veri_topla`; fark %10'dan büyükse `kampanya_test_et`; değilse `fiyati_koru`. Maliyet olmadığı için `kar_durumu = maliyet_eksik`; kâr kararı Ajan 3'ün.
 - **Teslim (`ajan2-teslim`):** `data/ajan2-cikti.json`, `data/ajan2-onerilen-fiyat.csv` (önerilen fiyat kaynağı izlenen bir sayı: liste fiyatımız ya da rakip medyanı), `data/ajan2-zarf.json`. Ajan 3 `red → ajan2` verirse `--red_zarfi` ile düzeltir.
 - **Çıkış:** `0` onay (`hedef_ajan: ajan3`) · `2` red (`hedef_ajan: ajan1`) · `1` hata.
 
 **Gösterilecek:** `data/ajan2-zarf.json`, `runs/ajan2/<zaman>-red.json` (7 Aralık: 72 saat reddi), `data/ajan2-cikti.json` içinde bir ürünün `kaynaklar` listesi.
 
-**Sorulabilir:** *Her sayının kaynağı nerede?* JSON'daki `kaynaklar`: alan, kaynak dosya/adres, seçim, üretim zamanı. · *Neden %10 eşiği?* Ajan 2'nin kararı (`KAMPANYA_ESIGI`), skill'de ve testlerde sabit.
+**Sorulabilir:** *Gratis %60 kampanyadayken neden fiyat düşürmüyoruz?* Kampanya geçici; bizim kalıcı liste fiyatımız rakibin normal fiyatıyla kıyaslanır, kampanya `kampanya_notu`'nda görünür. Eski kuralla Parfüm için 519,50 TL önerilirdi, birim maliyet 900 TL. · *Her sayının kaynağı nerede?* JSON'daki `kaynaklar`: alan, kaynak dosya/adres, seçim, üretim zamanı. · *Neden %10 eşiği?* Ajan 2'nin kararı (`KAMPANYA_ESIGI`), skill'de ve testlerde sabit.
 
 ---
 
@@ -74,7 +75,7 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 
 **1 dakikada:**
 - **Alma (`ajan3-alma`):** Ajan 1 CSV'sinin MD5'i Çekirdek'in verdiğiyle aynı mı; 72 saat kendi denetim anına göre; Ajan 2 zarfı `onay` ve `hedef_ajan = ajan3` mı.
-- **İşleme (`ajan3-isleme`):** Ajan 2'nin kodunu kullanmadan her şeyi **ham dosyalardan yeniden hesaplar** (medyan, fark, satış, Pearson, kaynak kayıtları). **Canlı kontrol:** Her ürün için medyana giren en az 3 rakip sayfası tarayıcıda yeniden açılır, fiyat tabloyla karşılaştırılır; kayıt `uretim_zamani ≥ cekilme_zamani` olmalı.
+- **İşleme (`ajan3-isleme`):** Ajan 2'nin kodunu kullanmadan her şeyi **ham dosyalardan yeniden hesaplar** (medyan, fark, satış, Pearson, kaynak kayıtları); bant ve medyan Ajan 2 ile aynı kuralla, rakibin normal fiyatıyla. **Canlı kontrol:** Her ürün için medyana giren en az 3 rakip sayfası tarayıcıda yeniden açılır, sayfada görünen fiyat tablodakiyle karşılaştırılır (kampanya varsa kampanya fiyatı); kayıt `uretim_zamani ≥ cekilme_zamani` olmalı.
 - **Kâr eşiği:** Birim kâr = önerilen fiyat − birim maliyet, 0 TL'nin üstünde olmalı; değilse `red → ajan2`. Fiyat dosyası, maliyet ya da canlı kontrol eksikse `beklemede` (zarf yazılmaz).
 - **Kime geri gönderir:** Veri yanlışsa (ör. sayfadaki fiyat tablodakinden farklı) `ajan1`; analiz ya da önerilen fiyat yanlışsa `ajan2`.
 - **Çıkış:** `0` onay (`hedef_ajan: null`, nihai rapor) · `2` red · `3` beklemede · `1` hata. Maliyet sentetik olduğu için rapor ve zarf bunu ayrıca yazar.
@@ -100,6 +101,7 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 | `runs/20261207-174045-zincir/` | Ajan 2 → Ajan 1 geri gönderme: 2 Aralık tablosu 72 saati geçmiş, Ajan 1 canlı yeniden topladı | `onay`, geri gönderme 1 |
 | `runs/20261207-175111-zincir/` | Geri göndermesiz temiz zincir | `onay`, geri gönderme 0 |
 | `runs/20261209-180206-zincir/` | Ajan 3 → Ajan 2 geri gönderme: Parfüm maliyeti 900 TL, önerilen fiyat 899 TL | `onay`, geri gönderme 1 |
+| `runs/20261212-183102-zincir/` | **Codex** ile aynı zincir (ikinci ACP aracı), 544 sn, 84 araç çağrısı | `onay`, geri gönderme 0 |
 | `tests/test-log.md`, İnşa 3 provası | Temiz klasörde Windows kurulumu; üst sınırlı geri gönderme | `red_ust_sinir`, 2/2 |
 
 Her oturumda: `ozet.json` (durum ve adımlar), `oturum.jsonl` (araç izleri), `tur-<n>-…` dosyaları (o turun zarfı).
