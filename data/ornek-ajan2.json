@@ -23,6 +23,12 @@
         "gerekce": "Üst bant 1197 TL olduğu için daha pahalı satırlar eleniyor. Örneklem dar, fiyat kararı için daha çok karşılaştırılabilir veri gerekir.",
         "kar_durumu": "maliyet_eksik"
       },
+      "kampanya_notu": {
+        "indirimli_rakip_sayisi": 0,
+        "indirimli_pay_yuzde": 0.0,
+        "ortalama_indirim_yuzde": null,
+        "indirimli_medyan_fiyati": null
+      },
       "kaynaklar": [
         {
           "alanlar": [
@@ -68,8 +74,8 @@
       "urun": "Saklama Kabı Seti",
       "kategori": "Ev & Yaşam",
       "bizim_liste_fiyati": 639.0,
-      "rakip_medyan_fiyati": 674.0,
-      "fiyat_farki_yuzde": -5.19,
+      "rakip_medyan_fiyati": 724.0,
+      "fiyat_farki_yuzde": -11.74,
       "kullanilan_rakip_sayisi": 2,
       "elenen_rakip_sayisi": 0,
       "satis_adedi": 646,
@@ -78,6 +84,12 @@
         "eylem": "fiyati_koru",
         "gerekce": "Benzer setler kullanıldı. Liste fiyatı rakip medyanına yakın, maliyet doğrulanınca yeniden değerlendir.",
         "kar_durumu": "maliyet_eksik"
+      },
+      "kampanya_notu": {
+        "indirimli_rakip_sayisi": 1,
+        "indirimli_pay_yuzde": 50.0,
+        "ortalama_indirim_yuzde": 14.31,
+        "indirimli_medyan_fiyati": 599.0
       },
       "kaynaklar": [
         {
@@ -103,10 +115,14 @@
             "rakip_medyan_fiyati",
             "fiyat_farki_yuzde",
             "kullanilan_rakip_sayisi",
-            "elenen_rakip_sayisi"
+            "elenen_rakip_sayisi",
+            "kampanya_notu.indirimli_rakip_sayisi",
+            "kampanya_notu.indirimli_pay_yuzde",
+            "kampanya_notu.ortalama_indirim_yuzde",
+            "kampanya_notu.indirimli_medyan_fiyati"
           ],
           "kaynak": "https://koctas.example/urun/set-a",
-          "secim": "data/ornek-ajan1.csv satır 4; indirimli_fiyat",
+          "secim": "data/ornek-ajan1.csv satır 4; liste_fiyati; indirimli_fiyat",
           "uretim_zamani": "2026-11-27T15:15:00+03:00"
         },
         {
@@ -136,6 +152,12 @@
         "eylem": "kampanya_test_et",
         "gerekce": "Sentetik rakip fiyatı liste fiyatımızdan düşük. Yalnız maliyet ve kâr eşiği doğrulanırsa kontrollü bir test planla.",
         "kar_durumu": "maliyet_eksik"
+      },
+      "kampanya_notu": {
+        "indirimli_rakip_sayisi": 0,
+        "indirimli_pay_yuzde": 0.0,
+        "ortalama_indirim_yuzde": null,
+        "indirimli_medyan_fiyati": null
       },
       "kaynaklar": [
         {
@@ -172,8 +194,8 @@
   ],
   "iliskiler": {
     "urun_sayisi": 3,
-    "pearson_fark_adet": 0.149544,
-    "pearson_fark_ciro": -0.049935,
+    "pearson_fark_adet": 0.016612,
+    "pearson_fark_ciro": -0.182422,
     "kaynaklar": [
       {
         "alanlar": [

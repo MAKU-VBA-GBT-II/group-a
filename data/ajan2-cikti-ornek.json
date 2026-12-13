@@ -23,6 +23,12 @@
         "gerekce": "Liste fiyatı 399 TL'de bırakıldı (karar 5); 1.197 TL üst bandı pahalı rakipleri eler, örneklem yanlıdır. 1 rakip kullanıldı, 1 elendi; fark %-42.92 ihtiyatla okunmalı.",
         "kar_durumu": "maliyet_eksik"
       },
+      "kampanya_notu": {
+        "indirimli_rakip_sayisi": 0,
+        "indirimli_pay_yuzde": 0.0,
+        "ortalama_indirim_yuzde": null,
+        "indirimli_medyan_fiyati": null
+      },
       "kaynaklar": [
         {
           "alanlar": [
@@ -68,16 +74,22 @@
       "urun": "Saklama Kabı Seti",
       "kategori": "Ev & Yaşam",
       "bizim_liste_fiyati": 639.0,
-      "rakip_medyan_fiyati": 674.0,
-      "fiyat_farki_yuzde": -5.19,
+      "rakip_medyan_fiyati": 724.0,
+      "fiyat_farki_yuzde": -11.74,
       "kullanilan_rakip_sayisi": 2,
       "elenen_rakip_sayisi": 0,
       "satis_adedi": 646,
       "ciro": 403147.1,
       "oneri": {
         "eylem": "fiyati_koru",
-        "gerekce": "Liste fiyatımız rakip medyanına göre %-5.19 (2 rakip); kampanya eşiğinin (%10) altında. Maliyet doğrulanınca yeniden değerlendirilir.",
+        "gerekce": "Liste fiyatımız rakip medyanına göre %-11.74 (2 rakip); kampanya eşiğinin (%10) altında. Maliyet doğrulanınca yeniden değerlendirilir. Not: karşılaştırılan rakiplerin %50.0 kadarı indirimde (1 rakip, ortalama indirim %14.31, indirimli medyan 599.0 TL); geçici indirim karşılaştırmaya alınmadı.",
         "kar_durumu": "maliyet_eksik"
+      },
+      "kampanya_notu": {
+        "indirimli_rakip_sayisi": 1,
+        "indirimli_pay_yuzde": 50.0,
+        "ortalama_indirim_yuzde": 14.31,
+        "indirimli_medyan_fiyati": 599.0
       },
       "kaynaklar": [
         {
@@ -103,10 +115,14 @@
             "rakip_medyan_fiyati",
             "fiyat_farki_yuzde",
             "kullanilan_rakip_sayisi",
-            "elenen_rakip_sayisi"
+            "elenen_rakip_sayisi",
+            "kampanya_notu.indirimli_rakip_sayisi",
+            "kampanya_notu.indirimli_pay_yuzde",
+            "kampanya_notu.ortalama_indirim_yuzde",
+            "kampanya_notu.indirimli_medyan_fiyati"
           ],
           "kaynak": "https://koctas.example/urun/set-a",
-          "secim": "data/ornek-ajan1.csv satır 4; indirimli_fiyat",
+          "secim": "data/ornek-ajan1.csv satır 4; liste_fiyati; indirimli_fiyat",
           "uretim_zamani": "2026-11-27T15:15:00+03:00"
         },
         {
@@ -136,6 +152,12 @@
         "eylem": "kampanya_test_et",
         "gerekce": "Liste fiyatımız rakip medyanından %12.55 yüksek (1 rakip). Maliyet ve kâr eşiği doğrulanırsa kontrollü bir kampanya testi planlanabilir.",
         "kar_durumu": "maliyet_eksik"
+      },
+      "kampanya_notu": {
+        "indirimli_rakip_sayisi": 0,
+        "indirimli_pay_yuzde": 0.0,
+        "ortalama_indirim_yuzde": null,
+        "indirimli_medyan_fiyati": null
       },
       "kaynaklar": [
         {
@@ -172,8 +194,8 @@
   ],
   "iliskiler": {
     "urun_sayisi": 3,
-    "pearson_fark_adet": 0.149544,
-    "pearson_fark_ciro": -0.049935,
+    "pearson_fark_adet": 0.016612,
+    "pearson_fark_ciro": -0.182422,
     "kaynaklar": [
       {
         "alanlar": [

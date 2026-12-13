@@ -279,7 +279,7 @@ def medyana_girer(satir, bizim_fiyat):
     if gerekce == "çoklu paket" and satir["bizim_urun"] in SET_ISTISNASI:
         gerekce = ""
     # eşleşme kuralı 2: işaretlenmemiş olsa da bant dışı fiyat medyana girmez
-    karsilastirma = Decimal(satir["indirimli_fiyat"] or satir["liste_fiyati"])
+    karsilastirma = Decimal(satir["liste_fiyati"])
     bantta = bizim_fiyat * Decimal("0.3") <= karsilastirma <= bizim_fiyat * 3
     return not gerekce and bantta and satir["stok_durumu"] != "yok" and satir["kdv_dahil"] == "evet"
 
@@ -326,7 +326,7 @@ def isleme(satirlar, veri, katalog_yolu, siparis_yolu, maliyetli=frozenset()):
         ad, yol = urun["urun"], f"urunler[{i}]"
         kendi = [(no, s) for no, s in enumerate(satirlar, 2) if s["bizim_urun"] == ad]
         liste = Decimal(katalog[ad]["liste_fiyati"])
-        gecerli = [Decimal(s["indirimli_fiyat"] or s["liste_fiyati"]) for _, s in kendi
+        gecerli = [Decimal(s["liste_fiyati"]) for _, s in kendi
                    if medyana_girer(s, liste)]
         medyan = statistics.median(gecerli) if gecerli else None
         fark = 100 * (liste - medyan) / medyan if medyan else None

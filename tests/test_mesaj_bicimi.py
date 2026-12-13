@@ -142,18 +142,20 @@ class MesajBicimiTest(unittest.TestCase):
         numeric = {"bizim_liste_fiyati", "rakip_medyan_fiyati", "fiyat_farki_yuzde",
                    "kullanilan_rakip_sayisi", "elenen_rakip_sayisi", "satis_adedi", "ciro"}
         for item in products:
-            self.assertEqual(set(item), numeric | {"urun", "kategori", "oneri", "kaynaklar"})
+            self.assertEqual(set(item), numeric | {"urun", "kategori", "oneri", "kampanya_notu", "kaynaklar"})
             name = item["urun"]
             self.assertEqual(item["kategori"], self.catalog[name]["kategori"])
             own = Decimal(self.catalog[name]["liste_fiyati"])
             rivals = [row for row in self.rivals if row["bizim_urun"] == name]
-            eligible = []
+            eligible, discounted = [], []
             for row in rivals:
-                price = Decimal(row["indirimli_fiyat"] or row["liste_fiyati"])
+                price = Decimal(row["liste_fiyati"])  # normal fiyat normal fiyatla; indirim ayrı not
                 outside_band = price < own * Decimal("0.3") or price > own * 3
                 self.assertEqual(row["elendi"], "fiyat bandı dışı" if outside_band else "")
                 if not outside_band:
                     eligible.append(price)
+                    if row["indirimli_fiyat"]:
+                        discounted.append((price, Decimal(row["indirimli_fiyat"])))
             median = statistics.median(eligible)
             gap = 100 * (own - median) / median
             sales = [row for row in orders if row["urun"] == name and row["durum"] == "Teslim Edildi"
@@ -168,7 +170,19 @@ class MesajBicimiTest(unittest.TestCase):
                 self.assertEqual(item[key], value, key)
             for key in ("kullanilan_rakip_sayisi", "elenen_rakip_sayisi", "satis_adedi"):
                 self.assertIs(type(item[key]), int)
-            self.assert_sources(item["kaynaklar"], numeric)
+            note = item["kampanya_notu"]
+            note_fields = {"indirimli_rakip_sayisi", "indirimli_pay_yuzde", "ortalama_indirim_yuzde",
+                           "indirimli_medyan_fiyati"}
+            self.assertEqual(set(note), note_fields)
+            self.assertEqual(note["indirimli_rakip_sayisi"], len(discounted))
+            if discounted:
+                self.assertEqual(note["indirimli_pay_yuzde"], round(100 * len(discounted) / len(eligible), 2))
+                self.assertEqual(note["indirimli_medyan_fiyati"],
+                                 float(statistics.median(d for _, d in discounted)))
+                self.assertEqual(note["ortalama_indirim_yuzde"], float(round(
+                    sum(100 * (p - d) / p for p, d in discounted) / len(discounted), 2)))
+            covered = numeric | ({f"kampanya_notu.{f}" for f in note_fields} if discounted else set())
+            self.assert_sources(item["kaynaklar"], covered)
             rival_sources = {(s["kaynak"], s["uretim_zamani"]) for s in item["kaynaklar"]
                              if s["kaynak"].startswith("https://")}
             self.assertEqual(rival_sources, {(r["urun_url"], r["cekilme_zamani"]) for r in rivals})

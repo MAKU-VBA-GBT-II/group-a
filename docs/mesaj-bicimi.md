@@ -40,11 +40,12 @@ UTF-8 JSON nesnesi. Aşağıdaki alanların tamamı zorunludur. `null` yalnız b
 |---|---|
 | `urun`, `kategori` | Metin. Ajan 1 tablosu, web fiyatlı ürün listesi ve sipariş verisiyle birebir. |
 | `bizim_liste_fiyati` | Sayı. Birleştirmede kullanılan web fiyatlı ürün listesindeki fiyat. |
-| `rakip_medyan_fiyati` | Sayı veya `null`. Elenmeyen satırlarda indirimli fiyat varsa o, yoksa liste fiyatı kullanılır. Çift gözlemde ortadaki iki değerin ortalaması alınır. Gözlem yoksa `null`. |
+| `rakip_medyan_fiyati` | Sayı veya `null`. Elenmeyen satırların liste (normal) fiyatı kullanılır; rakibin geçici indirimi karşılaştırmaya girmez (12 Aralık kararı, #169). Fiyat bandı da liste fiyatına uygulanır. Çift gözlemde ortadaki iki değerin ortalaması alınır. Gözlem yoksa `null`. |
 | `fiyat_farki_yuzde` | Sayı veya `null`. `100 × (bizim_liste_fiyati − rakip_medyan_fiyati) / rakip_medyan_fiyati`. Pozitif değer bizim fiyatın daha yüksek olduğunu gösterir. Medyan yoksa `null`. |
 | `kullanilan_rakip_sayisi`, `elenen_rakip_sayisi` | Sıfır veya pozitif tam sayı. Geçerli ve elenen CSV satırlarının ayrı adetleri. Toplamları ürüne ait tüm giriş satırlarıdır. |
 | `satis_adedi`, `ciro` | Sırasıyla sıfır veya pozitif tam sayı ve sayı. Dönemdeki `Teslim Edildi` satırlarının `adet` ve `toplam_tutar` toplamı. İade/iptal hariç. Eşleşen teslimat yoksa sıfır. |
 | `oneri` | `eylem`, `gerekce`, `kar_durumu` içeren nesne, tamamı metin. Eylem `fiyati_koru\|kampanya_test_et\|veri_topla`. Gerekçe ölçüme ve sınırlamalarına dayanır. Maliyet verisi yoksa `kar_durumu = maliyet_eksik`, otomatik onay veya kâr iddiası verilmez. Doğrulanmış ve kaynaklandırılmış maliyet varsa `denetim_bekliyor`; kâr kararını Ajan 3 verir. |
+| `kampanya_notu` | Nesne, bilgi amaçlı; öneriyi değiştirmez. Elenmeyen satırlardan `indirimli_fiyat` dolu olanlar: `indirimli_rakip_sayisi` (tam sayı), `indirimli_pay_yuzde` (elenmeyen satırlara oranı; elenmeyen yoksa `null`), `ortalama_indirim_yuzde` (`100 × (liste − indirimli) / liste` ortalaması), `indirimli_medyan_fiyati`. İndirimli satır yoksa son ikisi `null`. İndirimli satırların kaynak kaydı `kampanya_notu.<alan>` yollarını da kapsar. |
 | `kaynaklar` | Dolu dizi. Her kayıt aşağıdaki kaynak biçimini izler. |
 
 Pearson katsayıları ürün düzeyinde, fiyat farkı tanımlı kayıtlar üzerinden ayrı ayrı fiyat farkı–adet ve fiyat farkı–ciro için hesaplanır. `urun_sayisi` bu gözlemlerin sayısıdır. İkiden az ürün veya sıfır varyans varsa ilgili katsayı `null`. Ara hesaplar yuvarlanmaz. JSON'da para, medyan ve yüzde iki, korelasyon altı ondalığa yuvarlanır (eşit yarıda en yakın çift). Bu ilişki sentetik satış verisine aittir. Nedensellik veya gerçek satış etkisi çıkarılmaz.
