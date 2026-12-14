@@ -257,6 +257,29 @@ class Isleme(unittest.TestCase):
         self.assertEqual(satirlar[0]["urun_url"], "https://www.gratis.com/a-p-1")
         self.assertEqual(satirlar[0]["eslesme_guveni"], "yuksek")
 
+    def test_eslesme_normal_fiyatla_kampanya_fiyatiyla_degil(self):
+        # 12 Aralık (Hilal; Ajan 2/3 #172 ile aynı kural): bant ve makul aralık rakibin normal
+        # fiyatına bakar. Liste 269 TL → bant 80,70–807 TL, makul 110–670 TL.
+        kartlar = [
+            # normal 450 bantta; %60 kampanyayla 180 → eskiden de bantta, değişmez
+            kart("Elseve Şampuan 400 ml", ["Elseve Şampuan 400 ml", "Kampanya Fiyatı", "180,00 TL", "450,00 TL"],
+                 "/a-p-1"),
+            # normal 150 bantta; kampanya 60 bant altında → eskiden "fiyat bandı dışı", artık elenmez
+            kart("Dove Şampuan 400 ml", ["Dove Şampuan 400 ml", "Kampanya Fiyatı", "60,00 TL", "150,00 TL"],
+                 "/b-p-2"),
+            # normal 900 bant üstünde; kampanya 360 bantta → eskiden elenmezdi, artık elenir
+            kart("Kerastase Şampuan 400 ml", ["Kerastase Şampuan 400 ml", "Kampanya Fiyatı", "360,00 TL",
+                                              "900,00 TL"], "/c-p-3")]
+        satirlar, rapor = self.isle(kartlar)
+        s = {r["urun_url"].rsplit("/", 1)[1]: r for r in satirlar}
+        self.assertEqual(s["a-p-1"]["elendi"], "")
+        self.assertEqual(s["b-p-2"]["elendi"], "")
+        self.assertEqual((s["b-p-2"]["indirimli_fiyat"], s["b-p-2"]["fiyat_turu"]), ("60.00", "kampanya"))
+        self.assertEqual(s["b-p-2"]["eslesme_guveni"], "yuksek")     # makul aralık da normal fiyatla (150)
+        self.assertEqual(s["c-p-3"]["elendi"], "fiyat bandı dışı")
+        self.assertEqual(s["c-p-3"]["eslesme_guveni"], "dusuk")      # 900 makul aralığın dışında
+        self.assertEqual(rapor["elendi"]["fiyat bandı dışı"], 1)
+
     def test_adi_okunamayan_kart_sayilir(self):
         # 2 Aralık: Gratis adı <h5>'ten <h3>'e taşıdı, kartlar iz bırakmadan kayboluyordu
         kartlar = [kart("", ["Elseve Şampuan 400 ml", "149,00 TL"], "/a-p-1"),

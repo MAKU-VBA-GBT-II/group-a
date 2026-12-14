@@ -81,9 +81,11 @@ def isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, site, modul=g
             rapor["rozet"][bilgi["yazi"]] += 1
             kampanya = kampanya or bilgi["fiyati_etkiler"] == "evet"
 
-        karsilastirma = f["indirimli"] or f["liste"]
+        # Eşleşme (bant, makul aralık) rakibin normal fiyatıyla: geçici kampanya ürünün türünü
+        # değiştirmez; normal fiyat normal fiyatla kıyaslanır (Hilal, 12 Aralık; Ajan 2/3 #172 ile aynı).
+        normal = f["liste"]
         stok = "yok" if stokta_yok else "var"
-        elendi = ortak.eleme_gerekcesi(urun, k["ad"], karsilastirma, liste, stok)
+        elendi = ortak.eleme_gerekcesi(urun, k["ad"], normal, liste, stok)
         if elendi:
             rapor["elendi"][elendi] += 1
         fiyat_turu = "liste" if not f["indirimli"] else ("kampanya" if kampanya else "indirimli")
@@ -91,7 +93,7 @@ def isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, site, modul=g
             "bizim_urun": urun, "kategori": kategori, "rakip_urun_adi": k["ad"],
             "eslesme_yontemi": "benzer",
             "eslesme_guveni": ortak.guven(ayrinti, ortak.birim_uyumlu(t["birim"], k["ad"]),
-                                          karsilastirma, t["makul"]),
+                                          normal, t["makul"]),
             "birim_miktar": ortak.birim_miktar(k["ad"]),
             "ham_fiyat_metni": f["ham"],
             "liste_fiyati": ortak.iki_ondalik(f["liste"]),
@@ -134,11 +136,11 @@ def cok_islevli_satirlar(satirlar, tanim, liste_fiyatlari, sozluk):
             return
         t = tanim[hedef]
         kategori, liste_fiyati = liste_fiyatlari[hedef]
-        karsilastirma = float(kaynak["indirimli_fiyat"] or kaynak["liste_fiyati"])
+        normal = float(kaynak["liste_fiyati"])  # eşleşme normal fiyatla (12 Aralık)
         yeni = dict(kaynak, bizim_urun=hedef, kategori=kategori,
                     eslesme_guveni=ortak.guven(guven_ifadesi, ortak.birim_uyumlu(t["birim"], kaynak["rakip_urun_adi"]),
-                                               karsilastirma, t["makul"]),
-                    elendi=ortak.eleme_gerekcesi(hedef, kaynak["rakip_urun_adi"], karsilastirma,
+                                               normal, t["makul"]),
+                    elendi=ortak.eleme_gerekcesi(hedef, kaynak["rakip_urun_adi"], normal,
                                                  liste_fiyati, kaynak["stok_durumu"]))
         ek.append(yeni)
         var.add((hedef, kaynak["urun_url"]))
