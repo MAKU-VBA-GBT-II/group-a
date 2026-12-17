@@ -1,0 +1,66 @@
+{
+  "arac": "src/ajan2_analiz.py",
+  "komut": "python src/ajan2_analiz.py --girdi data/ajan1-cikti.csv --urun_listesi data/urun-listesi-web.csv --siparisler data/siparisler-web.csv --cikti data/ajan2-cikti.json --zarf data/ajan2-zarf.json --fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2 --red_zarfi runs/20261217-181143-zincir/tur-3-red-ajan3-to-ajan2.json",
+  "baslangic": "2026-12-17T21:19:16+03:00",
+  "referans_zamani": "2026-12-17T21:19:16+03:00",
+  "girdiler": {
+    "data/ajan1-cikti.csv": "b648e8a37814dee30058c46beb380ae1",
+    "data/urun-listesi-web.csv": "9cabd5a99ae9e0597999b7d494791105",
+    "data/siparisler-web.csv": "628b4351250b4065b9669baf233449e7"
+  },
+  "ajan3_reddi": {
+    "zarf": "runs/20261217-181143-zincir/tur-3-red-ajan3-to-ajan2.json",
+    "md5": "3dfad49a80985a9be6a5089563769e61",
+    "gerekce": "1 alanda denetim düştü: Parfüm: 724.00 − 839.30 = -115.30 TL, birim kâr 0 TL'nin üstünde değil. Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez.",
+    "sorunlu_alanlar": [
+      "fiyat.satir[4].onerilen_fiyat_tl"
+    ],
+    "duzeltmeler": [
+      {
+        "urun": "Parfüm",
+        "onceki_eylem": "kampanya_test_et",
+        "karar": "fiyati_koru"
+      }
+    ],
+    "eslenemeyen_alanlar": []
+  },
+  "asama": "teslim",
+  "sonuc": {
+    "durum": "onay",
+    "hedef_ajan": "ajan3",
+    "gerekce": "576 rakip satırı alındı, 6 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (5 ürün). Ajan 3 reddi (runs/20261217-181143-zincir/tur-3-red-ajan3-to-ajan2.json) üzerine yeniden hesaplandı: Parfüm kampanya_test_et → fiyati_koru.",
+    "sorunlu_alanlar": []
+  },
+  "ozet": {
+    "Nemlendirici": {
+      "fark": -16.82,
+      "eylem": "fiyati_koru"
+    },
+    "Şampuan": {
+      "fark": -3.58,
+      "eylem": "fiyati_koru"
+    },
+    "Parfüm": {
+      "fark": 65.61,
+      "eylem": "fiyati_koru"
+    },
+    "Güneş Kremi": {
+      "fark": -5.5,
+      "eylem": "fiyati_koru"
+    },
+    "Ruj": {
+      "fark": -14.64,
+      "eylem": "fiyati_koru"
+    },
+    "Masa Lambası": {
+      "fark": -42.92,
+      "eylem": "veri_topla"
+    }
+  },
+  "cikti": {
+    "data/ajan2-cikti.json": "856b3d5987cd01433daf419842dc2d00",
+    "data/ajan2-onerilen-fiyat.csv": "79d2f01f64ce04b35602cc05eb61a2fd",
+    "data/ajan2-zarf.json": "354f5a7a68d96232e84a6b71f2dacc36"
+  },
+  "bitis": "2026-12-17T21:19:16+03:00"
+}

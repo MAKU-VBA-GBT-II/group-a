@@ -576,6 +576,22 @@ print(json.dumps({"jsonrpc": "2.0", "id": p["id"], "result": {"stopReason": "end
             self.assertIn("ScheduleWakeup", prompt)
             self.assertIn("cd", prompt)
 
+    def test_17_prompts_enforce_role_boundaries(self):
+        prompts = {role: build_prompt(role, "Görev") for role in ("ajan1", "ajan2", "ajan3")}
+        for role, prompt in prompts.items():
+            with self.subTest(role=role):
+                self.assertIn("Rol sınırı", prompt)
+                self.assertIn("Çekirdek", prompt)
+                self.assertIn("yönetir", prompt)
+                self.assertIn("ASLA çağırma", prompt)
+
+        self.assertIn("src/ajan2_analiz.py", prompts["ajan1"])
+        self.assertIn("src/ajan3_denetim.py", prompts["ajan1"])
+        self.assertIn("src.ajan1", prompts["ajan2"])
+        self.assertIn("src/ajan3_denetim.py", prompts["ajan2"])
+        self.assertIn("src.ajan1", prompts["ajan3"])
+        self.assertIn("src/ajan2_analiz.py", prompts["ajan3"])
+
 
 if __name__ == "__main__":
     unittest.main()
