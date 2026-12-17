@@ -75,8 +75,11 @@ Depoda yer alan gerçek `claude` ve `codex` zincir koşuları hem geri gönderme
 2. **Ajan 3 → Ajan 2 maliyet reddi ve onay (`claude` — [`runs/20261209-180206-zincir/ozet.json`](runs/20261209-180206-zincir/ozet.json)):**
    - **Durum:** `onay` (`geri_gonderme_sayisi: 1`, `max_geri_gonderme: 2`, toplam 5 adım).
    - **Akış:** Tur 1'de Ajan 1 `487` satırla devretti (`d5cc595e3aee96191a5bb14a717e901c`), Ajan 2 `onay` verdi (`cikti_md5`: `90e064544cb913b12ef0599f87996ba4`). Ajan 3, Parfüm birim kârı `899.00 − 900.00 = -1.00 TL` olduğu için `hedef_ajan: "ajan2"` reddi (`sorunlu_alanlar`: `["fiyat.satir[4].onerilen_fiyat_tl"]`) üretti. Tur 2'de Çekirdek Ajan 1'i atlayıp yalnızca Ajan 2'yi çalıştırdı; Ajan 2 Parfüm önerisini `kampanya_test_et → fiyati_koru` (`1199.0` TL) olarak güncelledi (`cikti_md5`: `24399966c0fa30da8625b0270d6879a0`) ve Ajan 3 nihai raporu (`nihai_rapor_md5`: `274efb606cee3c470b235bd5f9176950`, Parfüm birim kârı `299.0` TL) onayladı.
-3. **İkinci Zed ACP aracıyla uçtan uca koşu (`codex` — [`runs/20261212-183102-zincir/ozet.json`](runs/20261212-183102-zincir/ozet.json)):**
-   - **Durum:** `onay` (`544.2 sn`, toplam 3 adım, `84` araç çağrısı). İlk denemede Ajan 2 `180 sn` sınırına takıldığı için `ajan2` zaman aşımı `300 sn`'ye çıkarılarak doğrulandı (ayrıntılar: [`docs/coklu-arac-testi.md`](docs/coklu-arac-testi.md)).
+3. **İkinci Zed ACP aracıyla rol sınırlı uçtan uca koşu (`codex` — [`runs/20261217-180333-zincir/ozet.json`](runs/20261217-180333-zincir/ozet.json)):**
+   - **Durum:** `onay` (`446.4 sn`, toplam 5 adım / `1` geri gönderme `ajan3 → ajan2`, `32` `tool_call`, `0` rol sınırı ihlali). `build_prompt` içindeki açık rol sınırı kuralı sonrası her ajan yalnız kendi betiğini çalıştırmış, Parfüm kâr reddi (`724.00 − 839.30 = -115.30 TL`) Çekirdek üzerinden Ajan 2'ye yönlendirilip `1199.0` TL ile onaylanmıştır (ayrıntılar: [`docs/coklu-arac-testi.md`](docs/coklu-arac-testi.md)).
+4. **Web arayüzü üzerinden canlı izin onaylı güncel koşu ve senkronize `data/` çıktıları (`claude` — [`runs/20261217-181143-zincir/ozet.json`](runs/20261217-181143-zincir/ozet.json)):**
+   - **Durum:** `onay` (`494.8 sn`, toplam 5 adım / `1` geri gönderme `ajan3 → ajan2`, `28` `tool_call`, **`24` `izin_istendi` / `24` `izin_yaniti` (`allow_once`)**).
+   - **Kanıt ve senkronizasyon:** `.claude/settings.local.json` (`ask: ["Bash"]`) aktifken yerel web arayüzünde üç rolde de izin onay ekranı canlı tetiklenmiştir (`ajan1`: 5, `ajan2`: 4, `ajan3`: 15). `data/ajan1-cikti.csv` (`576` satır: Gratis `389`, IKEA `93`, Bauhaus `94`, MD5 `b648e8a37814dee30058c46beb380ae1`), `data/ajan2-*` ve `data/ajan3-*` (`nihai_rapor_md5`: `768ce7ebff6790807f76001ee4857ec9`) dosyaları aynı koşudan üretilip birebir eşleşmektedir.
 
 ## Ekip Seçimi
 

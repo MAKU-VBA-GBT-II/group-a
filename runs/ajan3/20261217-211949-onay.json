@@ -1,0 +1,23 @@
+{
+  "arac": "src/ajan3_denetim.py",
+  "komut": "python src/ajan3_denetim.py --girdi data/ajan2-cikti.json --zarf data/ajan2-zarf.json --ajan1 data/ajan1-cikti.csv --ajan1_md5 b648e8a37814dee30058c46beb380ae1 --fiyat data/ajan2-onerilen-fiyat.csv --maliyet data/ajan3-maliyet-gercek-urunler.csv --canli_kontrol data/ajan3-canli-kontrol.csv --rapor data/ajan3-ara-rapor.json --nihai_rapor data/ajan3-nihai-rapor.json --cikis_zarf data/ajan3-zarf.json --iz_klasoru runs/ajan3",
+  "baslangic": "2026-12-17T21:19:49+03:00",
+  "referans_zamani": "2026-12-17T21:19:49+03:00",
+  "girdiler": {
+    "data/ajan2-cikti.json": "856b3d5987cd01433daf419842dc2d00",
+    "data/ajan2-zarf.json": "354f5a7a68d96232e84a6b71f2dacc36",
+    "data/ajan1-cikti.csv": "b648e8a37814dee30058c46beb380ae1",
+    "data/urun-listesi-web.csv": "9cabd5a99ae9e0597999b7d494791105",
+    "data/siparisler-web.csv": "628b4351250b4065b9669baf233449e7",
+    "data/ajan2-onerilen-fiyat.csv": "79d2f01f64ce04b35602cc05eb61a2fd",
+    "data/ajan3-maliyet-gercek-urunler.csv": "6b4b6a41a68e6ee09d97df48ab3f7d92",
+    "data/ajan3-canli-kontrol.csv": "d93a6b810b4933b1d42284c606ebedce"
+  },
+  "sonuc": "onay",
+  "cikis_kodu": 0,
+  "cikti": {
+    "data/ajan3-nihai-rapor.json": "768ce7ebff6790807f76001ee4857ec9",
+    "data/ajan3-zarf.json": "f62f72264dc6a92df024a98d354924c5"
+  },
+  "bitis": "2026-12-17T21:19:49+03:00"
+}

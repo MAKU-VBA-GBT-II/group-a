@@ -178,12 +178,20 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
                 f"1) Tam toplama için `{python} -m src.ajan1.calistir` (veya seçili/bayat ürünler için "
                 f"`{python} -m src.ajan1.calistir --urun <ÜRÜN> ...`)\n"
             )
+        rol_siniri = (
+            "Rol sınırı (KESİN KURAL): Yalnızca kendi rolüne (Ajan 1) ait `src.ajan1.calistir` ve "
+            "`src.ajan1.teslim` betiklerini çalıştırıp `data/ajan1-cikti.csv` ve `runs/ajan1/` çıktısını "
+            "yazarak turu hemen bitir. `src/ajan2_analiz.py`, `src/ajan3_denetim.py` veya başka ajanlara "
+            "ait betikleri ASLA çağırma; başka ajanların çıktı/zarf dosyalarına dokunma ve proje kaynak "
+            "kodunu değiştirme. Red veya geri gönderme akışını yalnızca Çekirdek yönetir.\n"
+        )
         return (
             f"Görev: {gorev}\n"
             "Rolün: Ajan 1 (Toplama).\n"
             "skills/ajan1-alma/SKILL.md, skills/ajan1-isleme/SKILL.md, skills/ajan1-teslim/SKILL.md "
             "ve docs/cagri-sozlesmesi.md kurallarına uy.\n"
             f"{calistirma_kurali}"
+            f"{rol_siniri}"
             "Komutlar (göreceli yollarla repo kökünden çalıştır):\n"
             f"{toplama_komutu}"
             f"2) Teslim kapısı için `{python} -m src.ajan1.teslim`\n"
@@ -193,12 +201,21 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
 
     if role == "ajan2":
         red_flag = f" --red_zarfi {red_info['zarf_yolu']}" if red_info else ""
+        rol_siniri = (
+            "Rol sınırı (KESİN KURAL): Yalnızca kendi rolüne (Ajan 2) ait `src/ajan2_analiz.py` "
+            "betiğini çalıştırıp `data/ajan2-*` ve `runs/ajan2/` çıktısını/zarfını yazarak turu hemen "
+            "bitir. `src.ajan1.*` veya `src/ajan3_denetim.py` gibi başka ajanların betiklerini ASLA "
+            "çağırma; yerel manuel red dosyası üretip kendi çıktını aynı turda yeniden hesaplama ve "
+            "proje kaynak kodunu değiştirme. Red gerekirse geri gönderme döngüsünü yalnızca Çekirdek "
+            "yönetir.\n"
+        )
         return (
             f"Görev: {gorev}\n"
             "Rolün: Ajan 2 (Analiz).\n"
             "skills/ajan2-alma/SKILL.md, skills/ajan2-isleme/SKILL.md, skills/ajan2-teslim/SKILL.md "
             "ve docs/cagri-sozlesmesi.md kurallarına uy.\n"
             f"{calistirma_kurali}"
+            f"{rol_siniri}"
             "Komut (repo kökünden çalıştır):\n"
             f"{python} src/ajan2_analiz.py --girdi data/ajan1-cikti.csv "
             "--urun_listesi data/urun-listesi-web.csv --siparisler data/siparisler-web.csv "
@@ -210,6 +227,14 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
         )
 
     md5_val = ajan1_info["md5"] if ajan1_info else "<md5>"
+    rol_siniri = (
+        "Rol sınırı (KESİN KURAL): Yalnızca kendi rolüne (Ajan 3) ait `src/ajan3_denetim.py` "
+        "betiğini (ve gerekiyorsa canlı fiyat kontrolüyle `data/ajan3-canli-kontrol.csv` "
+        "güncellemesini) çalıştırıp `data/ajan3-*` ve `runs/ajan3/` çıktısını/zarfını yazarak turu "
+        "hemen bitir. `src.ajan1.*` veya `src/ajan2_analiz.py` gibi başka ajanların betiklerini ASLA "
+        "çağırma; başka ajanların dosyalarına veya proje kaynak koduna dokunma. Red gerekirse geri "
+        "gönderme döngüsünü yalnızca Çekirdek yönetir.\n"
+    )
     return (
         f"Görev: {gorev}\n"
         "Rolün: Ajan 3 (Denetim).\n"
@@ -220,6 +245,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
         "kayıtlarını kabul eder; bu dosya bayatsa veya eksikse denetim betiğinden önce canlı fiyatları "
         "kontrol edip `data/ajan3-canli-kontrol.csv` dosyasını güncelle.\n"
         f"{calistirma_kurali}"
+        f"{rol_siniri}"
         "Komut (repo kökünden çalıştır):\n"
         f"{python} src/ajan3_denetim.py --girdi data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
         f"--ajan1 data/ajan1-cikti.csv --ajan1_md5 {md5_val} "
