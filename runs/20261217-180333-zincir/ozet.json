@@ -1,0 +1,97 @@
+{
+  "oturum_id": "20261217-180333-zincir",
+  "oturum_klasoru": "runs/20261217-180333-zincir",
+  "baslangic": "2026-12-17T18:03:33.683436+00:00",
+  "bitis": "2026-12-17T18:11:00.112724+00:00",
+  "gorev": "Gratis, IKEA ve Bauhaus rakip fiyatlarını topla, analiz et ve denetle",
+  "acp_araci": "codex",
+  "max_geri_gonderme": 2,
+  "geri_gonderme_sayisi": 1,
+  "durum": "onay",
+  "adimlar": [
+    {
+      "adim": 1,
+      "rol": "ajan1",
+      "tur": 1,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan1/2026-12-17T21-04-43+03-00.json",
+      "cikti": {
+        "yol": "data/ajan1-cikti.csv",
+        "md5": "00e82f2acde5c2edc44fc4db4b171615",
+        "satir": 576
+      },
+      "red_yanit": "runs/ajan1/2026-12-12T21-26-41+03-00-red-yanit.json"
+    },
+    {
+      "adim": 2,
+      "rol": "ajan2",
+      "tur": 1,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan2/20261217-210729-onay.json",
+      "zarf": {
+        "durum": "onay",
+        "hedef_ajan": "ajan3",
+        "gerekce": "576 rakip satırı alındı, 6 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (5 ürün).",
+        "sorunlu_alanlar": []
+      },
+      "zarf_arsiv": "runs/20261217-180333-zincir/tur-2-ajan2-zarf.json",
+      "cikti_md5": "efdf0ff5b889f6fa4748cd2888d95e44"
+    },
+    {
+      "adim": 3,
+      "rol": "ajan3",
+      "tur": 1,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan3/20261217-210949-red.json",
+      "zarf": {
+        "durum": "red",
+        "hedef_ajan": "ajan2",
+        "gerekce": "1 alanda denetim düştü: Parfüm: 724.00 − 839.30 = -115.30 TL, birim kâr 0 TL'nin üstünde değil. Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez.",
+        "sorunlu_alanlar": [
+          "fiyat.satir[4].onerilen_fiyat_tl"
+        ]
+      },
+      "zarf_arsiv": "runs/20261217-180333-zincir/tur-3-ajan3-zarf.json"
+    },
+    {
+      "adim": 4,
+      "rol": "ajan2",
+      "tur": 2,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan2/20261217-211018-onay.json",
+      "zarf": {
+        "durum": "onay",
+        "hedef_ajan": "ajan3",
+        "gerekce": "576 rakip satırı alındı, 6 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (5 ürün). Ajan 3 reddi (runs/20261217-180333-zincir/tur-3-red-ajan3-to-ajan2.json) üzerine yeniden hesaplandı: Parfüm kampanya_test_et → fiyati_koru.",
+        "sorunlu_alanlar": []
+      },
+      "zarf_arsiv": "runs/20261217-180333-zincir/tur-4-ajan2-zarf.json",
+      "cikti_md5": "938ad1179fb59b274ba33a120d43c76f"
+    },
+    {
+      "adim": 5,
+      "rol": "ajan3",
+      "tur": 2,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan3/20261217-211055-onay.json",
+      "zarf": {
+        "durum": "onay",
+        "hedef_ajan": null,
+        "gerekce": "Raporda listelenen 5 ürün kaynak, hesap ve kâr kontrollerini geçti. Karara bağlanmadı: Masa Lambası (veri_topla). Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez.",
+        "sorunlu_alanlar": []
+      },
+      "zarf_arsiv": "runs/20261217-180333-zincir/tur-5-ajan3-zarf.json",
+      "nihai_rapor_md5": "72811020632a63c4054711554e152912"
+    }
+  ],
+  "son_zarf": {
+    "durum": "onay",
+    "hedef_ajan": null,
+    "gerekce": "Raporda listelenen 5 ürün kaynak, hesap ve kâr kontrollerini geçti. Karara bağlanmadı: Masa Lambası (veri_topla). Maliyet sentetiktir (kaynak: sentetik_test); kâr sonucu gerçek maliyeti göstermez.",
+    "sorunlu_alanlar": []
+  },
+  "son_red_yanit": "runs/ajan1/2026-12-12T21-26-41+03-00-red-yanit.json",
+  "nihai_rapor_yolu": "runs/20261217-180333-zincir/tur-5-ajan3-nihai-rapor.json",
+  "ara_rapor_yolu": null,
+  "hata": null
+}
