@@ -60,7 +60,7 @@ Düzeltmeler `main`'e girdikten sonra prova aynı adımlarla tekrarlanacak (bekl
 | Alan | Değer |
 |---|---|
 | Tarih | 24 Aralık 2026, 22:45–22:54 TR (zincir 529 sn) |
-| Deneyen | Tuğba Tuana Kaygısız (Ajan 2; Çekirdeği yazmadı) |
+| Deneyen | Tuana (`@tugbatuanakaygisiz-web`, Ajan 2; Çekirdeği yazmadı) |
 | İşletim sistemi | Windows 11 (`10.0.26300.10251`, PowerShell 5.1) |
 | Python / Node.js | Python 3.12.9 / Node.js v24.15.0 |
 | Denenen sürüm | `main` `f3ddab7`, masaüstünde yeni boş klasöre `git clone` |
