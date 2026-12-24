@@ -52,3 +52,31 @@ Senaryolar Hafta 5'te `tests/test-cases.md`'ye yazılır; "Gerçekleşen/Geçti"
 4. **Veri:** Gratis "Kampanya Fiyatı" kutusu şartsız kampanya olarak tanındı, sepette doğrulandı (#169; Ajan 1 teslimi 12 Aralık 19:52'de GEÇTİ, 340 kampanya satırı).
 
 Düzeltmeler `main`'e girdikten sonra prova aynı adımlarla tekrarlanacak (beklenen: `onay`). Claude ile yapıldı.
+
+## Geri bildirim #176 — Güncel `main` üzerinde temiz klasör `onay` provası
+
+Çekirdeği yazmayan üye, güncel `main` dalını sıfırdan yeni bir klasöre klonlayıp yalnız `README.md` + `python baslat.py` adımlarıyla kurulumu ve web arayüzünden canlı bir uçtan uca koşuyu çalıştırdı.
+
+| Alan | Değer |
+|---|---|
+| Tarih | 24 Aralık 2026, 22:45–22:54 TR (zincir 529 sn) |
+| Deneyen | Tuana (`@tugbatuanakaygisiz-web`, Ajan 2; Çekirdeği yazmadı) |
+| İşletim sistemi | Windows 11 (`10.0.26300.10251`, PowerShell 5.1) |
+| Python / Node.js | Python 3.12.9 / Node.js v24.15.0 |
+| Denenen sürüm | `main` `f3ddab7`, masaüstünde yeni boş klasöre `git clone` |
+| Kurulum | `python baslat.py` **başarılı**: `.venv`, `requirements.txt`, Playwright Chromium indirildi; node, npx, `claude` ve `codex` bulundu, `vibe` PATH'te yok (bilgi); arayüz `http://127.0.0.1:8765` açıldı |
+| Ön koşul | Claude Code CLI bilgisayarda yoktu; README'deki adımla `npm install -g @anthropic-ai/claude-code` + `claude` ile giriş, `claude auth status` → `"loggedIn": true` |
+| ACP aracı | `claude` (`npx -y @agentclientprotocol/claude-agent-acp`) |
+| Görev | "Gratis, IKEA ve Bauhaus rakip fiyatlarını topla, analiz et ve denetle" |
+| Oturum | [`runs/20261224-194536-zincir/ozet.json`](../runs/20261224-194536-zincir/ozet.json) (oturum kaydı ve zarflar aynı klasörde) |
+| Sonuç | **`onay`**; 5 adım, geri gönderme 1/2 (`ajan3 → ajan2`), 31 `tool_call` |
+
+**Akış:** Ajan 1 canlı topladı (560 satır, MD5 `dd88176062bda46ce72a96eb3cb37350`) → Ajan 2 6 ürünü analiz etti, 5 ürüne fiyat önerdi, `onay` → Ajan 3 Parfüm kâr reddi (`799.00 − 839.30 = -40.30 TL`, `sorunlu_alanlar: fiyat.satir[4].onerilen_fiyat_tl`) → Çekirdek yalnız Ajan 2'yi yeniden çağırdı, Parfüm `kampanya_test_et → fiyati_koru` (1199 TL) → Ajan 3 5 ürünü onayladı (`nihai_rapor_md5` `406674df12b136d1c70743fc79b026f5`), Masa Lambası `veri_topla`. Ajan 3'ün 9 kontrolünün hepsi geçti, 15 adreste canlı fiyat kontrolü yazıldı.
+
+**Notlar:**
+1. 12 Aralık provasındaki `red_ust_sinir` bu koşuda görülmedi; #169/#172/#175 düzeltmeleri sonrası zincir `onay` ile bitti.
+2. Bu prova yerel izin sorma ayarı (`.claude/settings.local.json`) olmadan yapıldı; `izin_istendi = 0`. Canlı izin kanıtı ayrı koşuda: `runs/20261217-181143-zincir` (#178).
+3. Prova klasöründe üretilen `data/` çıktıları repoya konmadı; `data/` 17 Aralık koşusuyla senkron kalıyor (#179). Repoya yalnız oturum klasörü eklendi.
+4. Maliyetler sentetik (`sentetik_test`); kâr sonucu gerçek maliyeti göstermez.
+
+Kurulumu ve koşuyu Tuana kendi bilgisayarında yaptı; kayıt satırını Claude ile hazırladı.
