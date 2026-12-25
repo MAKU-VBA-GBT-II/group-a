@@ -495,6 +495,65 @@ class Ajan3RedTest(unittest.TestCase):
         self.assertEqual((kod, z3["durum"]), (0, "onay"))
 
 
+class AyniBoyTest(unittest.TestCase):
+    """#183: boyu yazan ürün yalnız aynı boydaki rakiplerle karşılaştırılır."""
+
+    def setUp(self):
+        with ORNEK.open(encoding="utf-8", newline="") as f:
+            self.sablon = next(r for r in csv.DictReader(f) if r["bizim_urun"] == "Şampuan")
+        with (KOK / "data/urun-listesi-web.csv").open(encoding="utf-8", newline="") as f:
+            self.katalog = {r["urun"]: dict(r) for r in csv.DictReader(f)}
+
+    def satirlar(self, boylar_fiyatlar):
+        return [{**self.sablon, "birim_miktar": boy, "liste_fiyati": fiyat,
+                 "urun_url": f"{self.sablon['urun_url']}?n={i}"} for i, (boy, fiyat) in enumerate(boylar_fiyatlar)]
+
+    def isle(self, satirlar, boy, asgari=a2.ASGARI_AYNI_BOY_RAKIP):
+        katalog = {**self.katalog, "Şampuan": {**self.katalog["Şampuan"], "birim_miktar": boy}}
+        urunler, _, _ = a2.isleme(satirlar, katalog, KOK / "data/siparisler-web.csv", ORNEK,
+                                  KOK / "data/urun-listesi-web.csv", REFERANS, asgari_rakip=asgari)
+        return urunler[0]
+
+    def test_boy_ayristir_birim_cevirir_ml_ile_gr_karismaz(self):
+        self.assertEqual(a2.boy_ayristir("300 ml"), (Decimal("300"), "ml"))
+        self.assertEqual(a2.boy_ayristir("0,5 L"), (Decimal("500"), "ml"))
+        self.assertEqual(a2.boy_ayristir("1 kg"), (Decimal("1000"), "gr"))
+        self.assertNotEqual(a2.boy_ayristir("50 ml"), a2.boy_ayristir("50 gr"))
+        for metin in ("", "1 adet", "1 set (3 parça)", None):
+            self.assertIsNone(a2.boy_ayristir(metin))
+
+    def test_yalniz_ayni_boy_ortancaya_girer(self):
+        """Issue örneğinin küçüğü: 300 ml ile 500 ml aynı ortancaya girmez."""
+        veri = self.satirlar([("300 ml", "280.00"), ("300 ml", "284.00"), ("300 ml", "290.00"),
+                              ("500 ml", "210.00"), ("500 ml", "219.00"), ("", "250.00")])
+        u = self.isle(veri, "300 ml")
+        self.assertEqual((u["rakip_medyan_fiyati"], u["kullanilan_rakip_sayisi"], u["elenen_rakip_sayisi"]),
+                         (284.0, 3, 3))
+        self.assertIn("300 ml boyunda 3 rakiple karşılaştırıldı (3 farklı ya da bilinmeyen boy elendi)",
+                      u["oneri"]["gerekce"])
+        secimler = [k["secim"] for k in u["kaynaklar"]]
+        self.assertTrue(any("elendi: farklı boy (500 ml, bizim boy 300 ml)" in x for x in secimler))
+        self.assertTrue(any("elendi: boy bilinmiyor" in x for x in secimler))
+        u = self.isle(veri, "500 ml", asgari=2)
+        self.assertEqual(u["rakip_medyan_fiyati"], 214.5)
+
+    def test_ayni_boyda_az_rakip_veri_yetersiz(self):
+        u = self.isle(self.satirlar([("300 ml", "280.00"), ("300 ml", "284.00"), ("500 ml", "219.00")]), "300 ml")
+        self.assertEqual(u["oneri"]["eylem"], "veri_topla")
+        self.assertIn("Veri yetersiz: 300 ml boyunda 2 geçerli rakip var, en az 3 gerekir", u["oneri"]["gerekce"])
+        self.assertEqual(a2.onerilen_fiyatlar([u], "c.json", "k.csv", REFERANS), [])
+
+    def test_boyu_yazmayan_urun_eskisi_gibi(self):
+        u = self.isle(self.satirlar([("300 ml", "280.00"), ("500 ml", "219.00")]), "")
+        self.assertEqual((u["kullanilan_rakip_sayisi"], u["rakip_medyan_fiyati"]), (2, 249.5))
+        self.assertNotIn("boyunda", u["oneri"]["gerekce"])
+
+    def test_asgari_rakip_sifir_kullanim_hatasi(self):
+        with self.assertRaises(SystemExit) as cm:
+            a2.main(["--girdi", str(ORNEK), "--asgari_rakip", "0"])
+        self.assertEqual(cm.exception.code, 1)
+
+
 class UcYonluKararTest(unittest.TestCase):
     """#185: artır / koru / düşür, eşik ±%10, tam %10'da koru."""
 

@@ -15,7 +15,7 @@ Uydurma sayı yazılmaz. Her sayı bir dosyadan ya da betik hesabından gelir ve
 |---|---|
 | Kontrol edilmiş rakip satırları | `ajan2-alma` çıktısı |
 | Eşleşme ve eleme kuralları | `docs/eslesme-tanimlari.md` |
-| Web fiyatlı ürün listesi | `data/urun-listesi-web.csv` (`kategori,urun,liste_fiyati`) |
+| Web fiyatlı ürün listesi | `data/urun-listesi-web.csv` (`kategori,urun,liste_fiyati`, isteğe bağlı `birim_miktar`, #183) |
 | Web fiyatlı sentetik siparişler | `data/siparisler-web.csv` (8.208 satır, MD5 `628b4351…`) |
 
 ## Hesaplar (`src/ajan2_analiz.py` → `isleme()`)
@@ -24,6 +24,7 @@ Uydurma sayı yazılmaz. Her sayı bir dosyadan ya da betik hesabından gelir ve
 2. **Eleme (satır silinmez).** Bir satır şu durumlarda medyana girmez:
    - Ajan 1'in `elendi` gerekçesi varsa.
    - **Saklama Kabı Seti istisnası:** Bu üründe `çoklu paket` gerekçesi yok sayılır, çünkü ürün zaten bir set (eşleşme kuralı 5). Tekli kap Ajan 1'de elenir.
+   - **Aynı boy (#183):** Ürün listesinde ürünün `birim_miktar`ı yazıyorsa (ör. `300 ml`) yalnız aynı boydaki rakip satırları medyana girer. Farklı boy `farklı boy (500 ml, bizim boy 300 ml)`, boyu boş ya da okunamayan satır `boy bilinmiyor` gerekçesiyle elenir. `l`/`lt` ml'ye, `kg` gr'a çevrilir; ml ile gr hiçbir zaman eşit sayılmaz. Fiyat ml'ye bölünmez: büyük boyun ml fiyatı genelde daha ucuzdur. Boyu boş olan ürün (Ruj, Masa Lambası, Saklama Kabı Seti) eskisi gibi tüm rakiplerle karşılaştırılır. Boy seçimi Ajan 1'in (Hilal) işidir ve `docs/eslesme-tanimlari.md`'de yazar.
    - Rakibin normal fiyatı (`liste_fiyati`) liste fiyatımızın 0,3 katından düşük ya da 3 katından yüksekse: `fiyat bandı dışı`. Ajan 1 işaretlemediyse Ajan 2 yakalar. **Karşılaştırma fiyatı 12 Aralık kararıyla (#169) her zaman `liste_fiyati`dır:** bizim yalnız normal fiyatımız var; rakibin geçici indirimi (ör. Gratis'in sitenin tamamındaki %60 "Kampanya Fiyatı") karşılaştırmaya alınmaz, ayrı not olarak raporlanır (adım 3a). Ajan 1 ve Ajan 3 aynı kuralı uygular.
    - `stok_durumu = yok` ise `stok yok`. `bilinmiyor` medyana girer.
    - `kdv_dahil = hayir` ise `KDV temeli karşılaştırılamaz`. Kaynaklı KDV oranı olmadan dönüşüm yapılmaz.
@@ -36,6 +37,7 @@ Uydurma sayı yazılmaz. Her sayı bir dosyadan ya da betik hesabından gelir ve
 6. **İlişki:** Fiyat farkı tanımlı ürünler üzerinden fark–adet ve fark–ciro Pearson katsayıları. İkiden az ürün ya da sıfır varyans varsa `null`. Ara hesap yuvarlanmaz. JSON'da para, medyan ve yüzde iki, korelasyon altı ondalığa yuvarlanır (eşit yarıda çifte).
 7. **Öneri (kural tabanlı):**
    - Medyan yok → `veri_topla`.
+   - **Veri yetersiz (#183):** Boyu yazan üründe aynı boyda `ASGARI_AYNI_BOY_RAKIP` (3, `--asgari_rakip`) kadar geçerli rakip yoksa → `veri_topla`, gerekçe "Veri yetersiz: 300 ml boyunda 2 geçerli rakip var, en az 3 gerekir". Neden 3: bir ya da iki rakipte "medyan" tek bir sitenin fiyatı ya da iki fiyatın ortalamasıdır; üç rakipte ortadaki değer iki yandan sınırlanır. Ajan 3'ün canlı kontrolündeki `CANLI_ASGARI` da 3'tür. Boyu yazan üründe gerekçe "300 ml boyunda 14 rakiple karşılaştırıldı (59 farklı ya da bilinmeyen boy elendi)" ile başlar.
    - **Masa Lambası** → her durumda `veri_topla`. Gerekçeye karar 5 sınırlaması yazılır: liste fiyatı 399 TL, 1.197 TL üst bant, yanlı örneklem.
    - Üç yönlü karar (#185): fark %10'dan büyük → `kampanya_test_et` (düşür); −%10'dan küçük → `fiyati_artir` (artır); arada, tam ±%10 dâhil → `fiyati_koru`. Gerekçe farkı ve kaç rakibe bakıldığını yazar. Eşikler Ajan 2'nin kararıdır (`KAMPANYA_ESIGI`, `ARTIRMA_ESIGI`); değişirse bu skill ve testler birlikte güncellenir. Masa Lambası (sınırlı ürün) yine `veri_topla`.
    - Maliyet verisi olmadığından `kar_durumu = maliyet_eksik`. Kâr iddiası ya da otomatik onay verilmez; kâr kararı Ajan 3'ündür.

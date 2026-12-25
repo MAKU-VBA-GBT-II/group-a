@@ -83,6 +83,14 @@ SET_ISTISNASI = {"Saklama Kabı Seti"}  # set olması elenme gerekçesi değildi
 SAYILMAYAN_SAYAC = "elenen"
 
 KAMPANYA_ESIGI = Decimal("10")  # bizim fiyat rakip medyanından %10'dan fazla yüksekse → düşür (kampanya_test_et)
+# #183: ürün listesinde boyu (birim_miktar) yazan ürün yalnız aynı boydaki rakiplerle karşılaştırılır.
+# Aynı boyda bundan az geçerli rakip varsa karar "veri yetersiz" (veri_topla) olur. 3: tek ya da iki
+# sitenin fiyatı medyan değil o sitenin fiyatıdır; üçte ortadaki değer en az iki gözlemle sınırlanır
+# (Ajan 3'ün canlı kontrolündeki CANLI_ASGARI ile aynı). --asgari_rakip ile değişir.
+ASGARI_AYNI_BOY_RAKIP = 3
+BOY = re.compile(r"^\s*(\d+(?:[.,]\d+)?)\s*(ml|l|lt|gr|g|kg)\s*$", re.IGNORECASE)
+BOY_CARPANI = {"ml": ("ml", 1), "l": ("ml", 1000), "lt": ("ml", 1000),
+               "gr": ("gr", 1), "g": ("gr", 1), "kg": ("gr", 1000)}
 ARTIRMA_ESIGI = Decimal("10")  # %10'dan fazla düşükse → fiyati_artir (#185); tam %10 iki yönde de koru
 
 
@@ -296,13 +304,35 @@ def _fiyat(metin):
 
 # ---------------------------------------------------------------- 2. işleme
 
-def eleme_gerekcesi(satir, bizim_fiyat):
+def boy_ayristir(metin):
+    """'300 ml' → (Decimal('300'), 'ml'); litre/kg ml/gr'a çevrilir. Boş ya da tanınmayan → None.
+
+    ml ile gr hiç eşit sayılmaz (#183: hacim ve ağırlık karıştırılmaz).
+    """
+    m = BOY.match(str(metin or ""))
+    if not m:
+        return None
+    birim, carpan = BOY_CARPANI[m.group(2).lower()]
+    return (Decimal(m.group(1).replace(",", ".")) * carpan).normalize(), birim
+
+
+def boy_metni(boy):
+    return f"{boy[0]:f} {boy[1]}"
+
+
+def eleme_gerekcesi(satir, bizim_fiyat, bizim_boy=None):
     """Satır medyana girmiyorsa gerekçesini, giriyorsa None döner."""
     gerekce = satir["elendi"].strip()
     if gerekce == "çoklu paket" and satir["bizim_urun"] in SET_ISTISNASI:
         gerekce = ""  # Saklama Kabı Seti istisnası: set elenmez
     if gerekce:
         return gerekce
+    if bizim_boy is not None:  # #183: yalnız aynı boy
+        rakip_boy = boy_ayristir(satir["birim_miktar"])
+        if rakip_boy is None:
+            return f"boy bilinmiyor (bizim boy {boy_metni(bizim_boy)})"
+        if rakip_boy != bizim_boy:
+            return f"farklı boy ({boy_metni(rakip_boy)}, bizim boy {boy_metni(bizim_boy)})"
     fiyat = Decimal(satir["liste_fiyati"])  # normal fiyat normal fiyatla (12 Ara kararı, #169)
     if fiyat < bizim_fiyat * Decimal("0.3") or fiyat > bizim_fiyat * 3:
         return "fiyat bandı dışı"
@@ -318,7 +348,8 @@ def sayilmayan(gerekce, satir):
     return not satir["elendi"].strip() and gerekce in {"stok yok", "KDV temeli karşılaştırılamaz"}
 
 
-def isleme(satirlar, katalog, siparis_yolu, girdi_yolu, katalog_yolu, uretim_zamani, donem=None):
+def isleme(satirlar, katalog, siparis_yolu, girdi_yolu, katalog_yolu, uretim_zamani, donem=None,
+           asgari_rakip=ASGARI_AYNI_BOY_RAKIP):
     _, siparisler = csv_oku(siparis_yolu)
     tarihler = [date.fromisoformat(s["siparis_tarihi"]) for s in siparisler]
     baslangic, bitis = donem or (min(tarihler), max(tarihler))
@@ -328,9 +359,12 @@ def isleme(satirlar, katalog, siparis_yolu, girdi_yolu, katalog_yolu, uretim_zam
     urunler, farklar, adetler, cirolar = [], [], [], []
     for ad in dict.fromkeys(s["bizim_urun"] for s in satirlar):
         bizim = Decimal(katalog[ad]["liste_fiyati"])
+        bizim_boy = boy_ayristir(katalog[ad].get("birim_miktar"))
+        farkli_boy = 0
         gecerli, kampanyali, elenen, ek_kullanilan, kaynaklar = [], [], 0, 0, [
             {"alanlar": ["bizim_liste_fiyati", "fiyat_farki_yuzde"], "kaynak": katalog_adi,
-             "secim": f"urun={ad}; liste_fiyati", "uretim_zamani": katalog_zamani},
+             "secim": f"urun={ad}; liste_fiyati" + (f"; birim_miktar={boy_metni(bizim_boy)}" if bizim_boy else ""),
+             "uretim_zamani": katalog_zamani},
             {"alanlar": ["satis_adedi", "ciro"], "kaynak": siparis_adi,
              "secim": f"urun={ad}; durum=Teslim Edildi; siparis_donemi dâhil",
              "uretim_zamani": siparis_zamani},
@@ -338,7 +372,9 @@ def isleme(satirlar, katalog, siparis_yolu, girdi_yolu, katalog_yolu, uretim_zam
         for no, satir in enumerate(satirlar, 2):
             if satir["bizim_urun"] != ad:
                 continue
-            gerekce = eleme_gerekcesi(satir, bizim)
+            gerekce = eleme_gerekcesi(satir, bizim, bizim_boy)
+            if gerekce and (gerekce.startswith("farklı boy") or gerekce.startswith("boy bilinmiyor")):
+                farkli_boy += 1
             sayaclar = ["kullanilan_rakip_sayisi", "elenen_rakip_sayisi"]
             if gerekce is None:
                 gecerli.append(Decimal(satir["liste_fiyati"]))
@@ -380,7 +416,9 @@ def isleme(satirlar, katalog, siparis_yolu, girdi_yolu, katalog_yolu, uretim_zam
             "elenen_rakip_sayisi": elenen,
             "satis_adedi": adet,
             "ciro": yuvarla(ciro, 2),
-            "oneri": oneri(ad, fark, kullanilan, elenen, notu),
+            "oneri": oneri(ad, fark, kullanilan, elenen, notu,
+                           boy={"boy": boy_metni(bizim_boy), "ayni": len(gecerli), "farkli": farkli_boy,
+                                "asgari": asgari_rakip} if bizim_boy else None),
             "kampanya_notu": notu,
             "kaynaklar": kaynaklar,
         })
@@ -434,13 +472,20 @@ def _pearson(x, y):
         return None
 
 
-def oneri(ad, fark, kullanilan, elenen, notu=None):
+def oneri(ad, fark, kullanilan, elenen, notu=None, boy=None):
     """Kural tabanlı üç yönlü öneri (#185). Maliyet verisi yok: kâr iddiası yapılmaz.
 
     fark > +%10 → kampanya_test_et (düşür, rakip medyanı); fark < −%10 → fiyati_artir (artır, rakip
     medyanına kadar); arada (sınırlar dâhil) → fiyati_koru. Karşılaştırma rakibin normal (liste)
-    fiyatıyladır; rakip indirimleri gerekçeye not olarak eklenir.
+    fiyatıyladır; rakip indirimleri gerekçeye not olarak eklenir. `boy` verilirse (#183) karşılaştırma
+    yalnız o boydaki rakiplerledir; aynı boyda `asgari`den az rakip varsa karar veri_topla olur.
     """
+    if boy and boy["ayni"] < boy["asgari"]:
+        eylem = "veri_topla"
+        gerekce = (f"Veri yetersiz: {boy['boy']} boyunda {boy['ayni']} geçerli rakip var, en az {boy['asgari']} "
+                   f"gerekir ({boy['farkli']} farklı ya da bilinmeyen boy elendi). Fiyat kararı için aynı boyda "
+                   "veri gerekir.")
+        return {"eylem": eylem, "gerekce": gerekce, "kar_durumu": "maliyet_eksik"}
     if fark is None:
         eylem = "veri_topla"
         gerekce = f"Karşılaştırılabilir rakip fiyatı yok ({elenen} satır elendi). Fiyat kararı için veri gerekir."
@@ -461,6 +506,9 @@ def oneri(ad, fark, kullanilan, elenen, notu=None):
         eylem = "fiyati_koru"
         gerekce = (f"Liste fiyatımız rakip medyanına göre %{yuvarla(fark, 2)} ({kullanilan} rakibe bakıldı); "
                    "±%10 eşiğinin içinde. Maliyet doğrulanınca yeniden değerlendirilir.")
+    if boy:
+        gerekce = (f"{boy['boy']} boyunda {boy['ayni']} rakiple karşılaştırıldı ({boy['farkli']} farklı ya da "
+                   f"bilinmeyen boy elendi). " + gerekce)
     if notu and notu["indirimli_rakip_sayisi"]:
         gerekce += (f" Not: karşılaştırılan rakiplerin %{notu['indirimli_pay_yuzde']} kadarı indirimde "
                     f"({notu['indirimli_rakip_sayisi']} rakip, ortalama indirim %{notu['ortalama_indirim_yuzde']}, "
@@ -736,7 +784,7 @@ def calistir(arg, argv=None):
     uretim = referans if arg.referans else datetime.now(TR).replace(microsecond=0)
     donem = (date.fromisoformat(arg.baslangic), date.fromisoformat(arg.bitis)) if arg.baslangic and arg.bitis else None
     urunler, iliskiler, (bas, bit) = isleme(satirlar, katalog, arg.siparisler, arg.girdi,
-                                            arg.urun_listesi, uretim.isoformat(), donem)
+                                            arg.urun_listesi, uretim.isoformat(), donem, arg.asgari_rakip)
     cikti = {
         "surum": "1",
         "veri_turu": "sentetik_test" if sentetik else "web_ve_sentetik_siparis",
@@ -820,7 +868,11 @@ def main(argv=None):
     p.add_argument("--max_geri_gonderme", type=int, default=MAX_GERI_GONDERME,
                    help="Çekirdek'in geri gönderme üst sınırı (config: max_geri_gonderme). Red sonrası ürün "
                         "başına en fazla bunun bir eksiği kadar ara fiyat denenir (#186)")
+    p.add_argument("--asgari_rakip", type=int, default=ASGARI_AYNI_BOY_RAKIP,
+                   help="Boyu yazan üründe aynı boyda gereken en az geçerli rakip; azsa veri_topla (#183)")
     arg = p.parse_args(argv)
+    if arg.asgari_rakip < 1:
+        p.error("--asgari_rakip en az 1 olmalı")
     if arg.max_geri_gonderme < 1:
         p.error("--max_geri_gonderme en az 1 olmalı")
     if arg.red_zarfi:
