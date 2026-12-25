@@ -187,7 +187,7 @@ class MesajBicimiTest(unittest.TestCase):
                              if s["kaynak"].startswith("https://")}
             self.assertEqual(rival_sources, {(r["urun_url"], r["cekilme_zamani"]) for r in rivals})
             self.assertEqual(set(item["oneri"]), {"eylem", "gerekce", "kar_durumu"})
-            self.assertIn(item["oneri"]["eylem"], ("fiyati_koru", "kampanya_test_et", "veri_topla"))
+            self.assertIn(item["oneri"]["eylem"], ("fiyati_koru", "kampanya_test_et", "fiyati_artir", "veri_topla"))
             self.assertTrue(item["oneri"]["gerekce"])
             self.assertEqual(item["oneri"]["kar_durumu"], "maliyet_eksik")
             gaps.append(float(gap))

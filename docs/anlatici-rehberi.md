@@ -61,7 +61,7 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 **1 dakikada:**
 - **Alma (`ajan2-alma`):** 19 sütun ve sırası, zorunlu alanlar, izinli değerler, fiyat biçimi, fiyat izi (`ham_fiyat_metni` = karşılaştırma fiyatı), adresler, **72 saat kuralı** (`0 ≤ referans − cekilme_zamani ≤ 72 saat`). Tek satır bile düşerse girdinin tamamı `red → ajan1`; hatalı her alan `satir[<n>].<alan>` yoluyla yazılır.
 - **İşleme (`ajan2-isleme`):** **Normal fiyat normal fiyatla:** bant ve rakip medyanı rakibin liste fiyatıyla; geçici indirim karşılaştırmaya girmez, ürün başına `kampanya_notu` olarak ayrı raporlanır (kaç rakip indirimde, ortalama indirim, indirimli medyan) ve öneri gerekçesinin sonuna not düşülür. Elenmeyen satırlardan rakip medyanı; `fiyat_farki_yuzde = 100 × (bizim − medyan) / medyan`; siparişlerden satış adedi ve ciro (yalnız `Teslim Edildi`); fark–adet ve fark–ciro Pearson.
-- **Öneri:** Medyan yoksa ya da Masa Lambası ise `veri_topla`; fark %10'dan büyükse `kampanya_test_et`; değilse `fiyati_koru`. Maliyet olmadığı için `kar_durumu = maliyet_eksik`; kâr kararı Ajan 3'ün.
+- **Öneri:** Medyan yoksa ya da Masa Lambası ise `veri_topla`; fark %10'dan büyükse `kampanya_test_et` (düşür), −%10'dan küçükse `fiyati_artir` (artır, rakip medyanına kadar); arada `fiyati_koru` (#185). Maliyet olmadığı için `kar_durumu = maliyet_eksik`; kâr kararı Ajan 3'ün.
 - **Teslim (`ajan2-teslim`):** `data/ajan2-cikti.json`, `data/ajan2-onerilen-fiyat.csv` (önerilen fiyat kaynağı izlenen bir sayı: liste fiyatımız ya da rakip medyanı), `data/ajan2-zarf.json`. Ajan 3 `red → ajan2` verirse `--red_zarfi` ile düzeltir.
 - **Çıkış:** `0` onay (`hedef_ajan: ajan3`) · `2` red (`hedef_ajan: ajan1`) · `1` hata.
 

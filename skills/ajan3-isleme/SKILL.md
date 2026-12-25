@@ -29,6 +29,7 @@ Kaynak ve hesap kontrolleri geçtikten sonra yalnız `--fiyat` dosyasındaki ür
 | Kâr ≤ 0, geçersiz fiyat satırı ya da veride olmayan ürün | Red → `ajan2`, bütün alan yolları |
 | Eylem `fiyati_koru` ve fiyat web liste fiyatına eşit değil | Red → `ajan2` |
 | Eylem `kampanya_test_et` ve fiyat web liste fiyatından düşük değil | Red → `ajan2` |
+| Eylem `fiyati_artir` ve fiyat web liste fiyatından yüksek değil ya da yeniden hesaplanan rakip medyanından yüksek (#185) | Red → `ajan2` |
 | Gerçek veride onaylanacak ürün için geçerli canlı kontrol kaydı 3 farklı rakip sayfasından (medyana giren sayfa azsa hepsinden) az | Beklemede |
 | Fiyat dosyası yok/boş, ürünün maliyeti yok ya da maliyet dosyasında geçersiz satır | Beklemede |
 | Listedeki bir ürünün Ajan 2 eylemi `veri_topla` (ör. Masa Lambası), kâr eşiğin üstünde olsa da | Beklemede |
