@@ -41,7 +41,7 @@ Uydurma sayı yazılmaz. Her sayı bir dosyadan ya da betik hesabından gelir ve
    - Maliyet verisi olmadığından `kar_durumu = maliyet_eksik`. Kâr iddiası ya da otomatik onay verilmez; kâr kararı Ajan 3'ündür.
 8. **Önerilen fiyat (Ajan 3'ün kâr denetimi için, #120 kararı, 28 Kasım):**
    - `fiyati_koru` → web liste fiyatı (kaynak: `data/urun-listesi-web.csv`).
-   - `kampanya_test_et` → rakip medyanı, iki ondalık (kaynak: Ajan 2 JSON'undaki `rakip_medyan_fiyati`). Fark %10'dan büyük olduğu için bu fiyat her zaman liste fiyatının altındadır.
+   - `kampanya_test_et` → rakip medyanı, iki ondalık (kaynak: Ajan 2 JSON'undaki `rakip_medyan_fiyati`). Fark %10'dan büyük olduğu için bu fiyat her zaman liste fiyatının altındadır. Ajan 3 reddinden sonra bu fiyat ara fiyatla değişebilir (kaynak `…; ara_fiyat; reddedilen=…`, bkz. `ajan2-teslim`).
    - `veri_topla` → fiyat yazılmaz; Ajan 3 bu ürüne onay vermez.
    - İndirim yüzdesi uydurulmaz: önerilen fiyat, kaynağı izlenen bir sayıdır. Maliyetin altında kalıyorsa Ajan 3 gerekçeli red (`ajan2`) döner.
 

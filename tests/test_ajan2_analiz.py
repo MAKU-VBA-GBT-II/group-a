@@ -3,6 +3,7 @@
 Çalıştırma: python3 -m unittest discover -s tests -p 'test_ajan2_analiz.py'
 """
 import csv
+from decimal import Decimal
 import json
 from pathlib import Path
 import sys
@@ -341,10 +342,12 @@ class Ajan3RedTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
 
-    def ajan2(self, red=None):
+    def ajan2(self, red=None, max_geri_gonderme=None):
         argv = ["--girdi", str(ORNEK), "--referans", REFERANS, "--cikti", str(self.tmp / "cikti.json"),
                 "--zarf", str(self.tmp / "zarf.json"), "--fiyat", str(self.tmp / "fiyat.csv"),
                 "--iz_klasoru", str(self.tmp / "runs")]
+        if max_geri_gonderme is not None:
+            argv += ["--max_geri_gonderme", str(max_geri_gonderme)]
         if red is not None:
             argv += ["--red_zarfi", str(red)]
         kod = a2.main(argv)
@@ -362,7 +365,7 @@ class Ajan3RedTest(unittest.TestCase):
     def eylem(self, cikti, ad):
         return next(u["oneri"] for u in cikti["urunler"] if u["urun"] == ad)
 
-    def test_kampanya_reddi_liste_fiyatina_doner_sonra_geri_cekilir(self):
+    def test_kampanya_reddi_ara_fiyat_sonra_liste_sonra_geri_cekilir(self):
         _, _, cikti, fiyat = self.ajan2()
         self.assertEqual(self.eylem(cikti, "Şampuan")["eylem"], "kampanya_test_et")
         self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "239.00")
@@ -370,14 +373,24 @@ class Ajan3RedTest(unittest.TestCase):
         kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-1.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
         self.assertEqual((kod, zarf["durum"], zarf["hedef_ajan"]), (0, "onay", "ajan3"))
         oneri = self.eylem(cikti, "Şampuan")
-        self.assertEqual(oneri["eylem"], "fiyati_koru")
+        self.assertEqual(oneri["eylem"], "kampanya_test_et")  # (239 + 269) ÷ 2 = 254 hâlâ liste altı
         self.assertTrue(oneri["gerekce"].startswith(a2.RED_ISARETI))
+        self.assertIn("reddettiği fiyatlar sırayla: 239.00 TL (son red: Şampuan: birim kâr eşik altı)", oneri["gerekce"])
+        self.assertIn("(239.00 + 269.00) ÷ 2 = 254.00 TL", oneri["gerekce"])
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "254.00")
+        self.assertTrue(fiyat["Şampuan"]["kaynak"].endswith("; ara_fiyat; reddedilen=239.00"))
+        self.assertIn("Şampuan kampanya_test_et → ara fiyat 254.00 TL", zarf["gerekce"])
+        self.assertEqual(fiyat["Saklama Kabı Seti"]["onerilen_fiyat_tl"], "639.00")  # dokunulmadı
+        # 2. tur: ara fiyat da reddedildi, varsayılan üst sınır 2 → hak bitti, liste fiyatı korunur
+        kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-2.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
+        oneri = self.eylem(cikti, "Şampuan")
+        self.assertEqual((kod, oneri["eylem"]), (0, "fiyati_koru"))
+        self.assertIn("reddettiği fiyatlar sırayla: 239.00 TL, 254.00 TL", oneri["gerekce"])
+        self.assertIn("ara fiyat hakkı bitti", oneri["gerekce"])
         self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "269.00")
         self.assertIn("liste_fiyati", fiyat["Şampuan"]["kaynak"])
-        self.assertIn("Şampuan kampanya_test_et → fiyati_koru", zarf["gerekce"])
-        self.assertEqual(fiyat["Saklama Kabı Seti"]["onerilen_fiyat_tl"], "639.00")  # dokunulmadı
-        # 2. tur: liste fiyatı da reddedildi → öneri geri çekilir
-        kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-2.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
+        # 3. tur: liste fiyatı da reddedildi → öneri geri çekilir
+        kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-3.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
         self.assertEqual(kod, 0)
         self.assertNotIn("Şampuan", fiyat)
         self.assertIn("Saklama Kabı Seti", fiyat)
@@ -386,33 +399,47 @@ class Ajan3RedTest(unittest.TestCase):
         self.assertEqual(iz["ajan3_reddi"]["sorunlu_alanlar"], ["fiyat.satir[3].onerilen_fiyat_tl"])
         self.assertEqual(iz["ajan3_reddi"]["duzeltmeler"][0]["karar"], "geri_cek")
 
+    def test_ust_sinir_buyukse_ara_fiyat_yeniden_ortalanir(self):
+        self.ajan2(max_geri_gonderme=3)
+        self.ajan2(self.red_yaz("tur-1.json", ["fiyat.satir[3].onerilen_fiyat_tl"]), 3)  # 254
+        _, _, cikti, fiyat = self.ajan2(self.red_yaz("tur-2.json", ["fiyat.satir[3].onerilen_fiyat_tl"]), 3)
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "261.50")  # (254 + 269) ÷ 2
+        self.assertTrue(fiyat["Şampuan"]["kaynak"].endswith("; ara_fiyat; reddedilen=239.00|254.00"))
+        _, _, cikti, fiyat = self.ajan2(self.red_yaz("tur-3.json", ["fiyat.satir[3].onerilen_fiyat_tl"]), 3)
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "269.00")
+        self.assertIn("239.00 TL, 254.00 TL, 261.50 TL", self.eylem(cikti, "Şampuan")["gerekce"])
+
     def test_onceki_tur_duzeltmesi_baska_urunun_reddinde_korunur(self):
         self.ajan2()
-        self.ajan2(self.red_yaz("tur-1.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))  # Şampuan → koru
+        self.ajan2(self.red_yaz("tur-1.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))  # Şampuan → ara 254
         _, _, cikti, fiyat = self.ajan2(self.red_yaz("tur-2.json", ["fiyat.satir[2].onerilen_fiyat_tl"]))
-        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "269.00")  # 1. tur kararı kaldı
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "254.00")  # 1. tur ara fiyatı kaldı
+        self.assertTrue(fiyat["Şampuan"]["kaynak"].endswith("; ara_fiyat; reddedilen=239.00"))
         self.assertNotIn("Saklama Kabı Seti", fiyat)  # liste fiyatı reddedildi → geri çekildi
 
     def test_cekirdek_onceki_cikti_json_u_silerse_fiyat_dosyasindan_okunur(self):
-        """Çekirdek Ajan 2 adımından önce ajan2-cikti.json'u siler (#152); fiyat CSV'si kalır."""
+        """Çekirdek Ajan 2 adımından önce ajan2-cikti.json'u silebilir (#152); fiyat CSV'si kalır."""
         self.ajan2()
         (self.tmp / "cikti.json").unlink()
         kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-1.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
-        self.assertEqual(self.eylem(cikti, "Şampuan")["eylem"], "fiyati_koru")
-        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "269.00")
-        # 2. tur: JSON yine yok; Şampuan liste fiyatıyla yazılmıştı ve reddedildi → geri çekilir
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "254.00")
         (self.tmp / "cikti.json").unlink()
         kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-2.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
+        self.assertEqual(self.eylem(cikti, "Şampuan")["eylem"], "fiyati_koru")
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "269.00")
+        # 3. tur: JSON yine yok; Şampuan liste fiyatıyla yazılmıştı ve reddedildi → geri çekilir
+        (self.tmp / "cikti.json").unlink()
+        kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-3.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
         self.assertEqual(kod, 0)
         self.assertNotIn("Şampuan", fiyat)
         self.assertIn("Saklama Kabı Seti", fiyat)
-        # başka ürünün reddinde 1. tur kararı JSON olmadan da korunur
+        # başka ürünün reddinde önceki ara fiyat JSON olmadan da korunur
         self.ajan2()
         (self.tmp / "cikti.json").unlink()
-        self.ajan2(self.red_yaz("tur-3.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
+        self.ajan2(self.red_yaz("tur-4.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
         (self.tmp / "cikti.json").unlink()
-        _, _, _, fiyat = self.ajan2(self.red_yaz("tur-4.json", ["fiyat.satir[2].onerilen_fiyat_tl"]))
-        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "269.00")
+        _, _, _, fiyat = self.ajan2(self.red_yaz("tur-5.json", ["fiyat.satir[2].onerilen_fiyat_tl"]))
+        self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "254.00")
         self.assertNotIn("Saklama Kabı Seti", fiyat)
 
     def test_fiyat_disi_red_yeniden_hesaplar_oneri_degismez(self):
@@ -455,6 +482,86 @@ class Ajan3RedTest(unittest.TestCase):
         self.assertEqual(self.ajan2(arsiv)[0], 0)
         kod, z3 = ajan3()
         self.assertEqual((kod, z3["durum"]), (0, "onay"))
+
+
+class AraFiyatTest(unittest.TestCase):
+    """#186: red sonrası reddedilen fiyat ile liste fiyatının ortası denenir."""
+
+    RED = {"durum": "red", "hedef_ajan": "ajan2", "sorunlu_alanlar": ["fiyat.satir[2].onerilen_fiyat_tl"],
+           "gerekce": "1 alanda denetim düştü: Parfüm: 799.00 − 839.30 = -40.30 TL, birim kâr 0 TL'nin üstünde değil."}
+
+    def parfum(self):
+        return [{"urun": "Parfüm", "bizim_liste_fiyati": 1199.0, "rakip_medyan_fiyati": 799.0,
+                 "oneri": {"eylem": "kampanya_test_et", "gerekce": "Liste fiyatımız yüksek.",
+                           "kar_durumu": "maliyet_eksik"}}]
+
+    def tur(self, onceki_fiyat, reddedilen, max_geri_gonderme=2):
+        eylemler, satir = {"Parfüm": "kampanya_test_et"}, {2: "Parfüm"}
+        duzeltilmis = {"Parfüm"} if reddedilen else set()
+        plan, red, _ = a2.duzeltme_plani(self.RED, eylemler, duzeltilmis, satir,
+                                         {"Parfüm": (Decimal(onceki_fiyat), [Decimal(f) for f in reddedilen])},
+                                         max_geri_gonderme)
+        urunler = self.parfum()
+        geri, ara, adimlar = a2.duzeltmeyi_uygula(urunler, plan, red, self.RED["gerekce"], max_geri_gonderme)
+        fiyatlar = a2.onerilen_fiyatlar(urunler, "cikti.json", "urun.csv", REFERANS, geri, ara)
+        return urunler[0]["oneri"], fiyatlar, adimlar
+
+    def test_issue_ornegi_799_red_999_denenir(self):
+        oneri, fiyatlar, adimlar = self.tur("799.00", [])
+        self.assertEqual(oneri["eylem"], "kampanya_test_et")
+        self.assertEqual(fiyatlar[0]["onerilen_fiyat_tl"], "999.00")
+        self.assertIn("799.00 TL (son red: Parfüm: 799.00 − 839.30 = -40.30 TL", oneri["gerekce"])
+        self.assertIn("(799.00 + 1199.00) ÷ 2 = 999.00 TL", oneri["gerekce"])
+        self.assertEqual(adimlar[0]["reddedilen_fiyatlar"], [799.0])
+        # 999 kâr eşiğini geçer (999 − 839,30 > 0): gerçek Ajan 3 denetimi
+        a3_kalemler, _ = self._ajan3_kar(fiyatlar[0]["onerilen_fiyat_tl"])
+        self.assertEqual(len(a3_kalemler), 1)
+
+    def _ajan3_kar(self, fiyat):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("a3", KOK / "src/ajan3_denetim.py")
+        a3 = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(a3)
+        kalemler, eksikler = a3.kar_denetimi({"Parfüm": ("kampanya_test_et", Decimal("1199.00"))},
+                                             {"Parfüm": {"satir": 2, "deger": Decimal(fiyat), "kaynak": "test",
+                                                         "uretim_zamani": REFERANS}}, [],
+                                             {"Parfüm": {"deger": Decimal("839.30"), "kaynak": "test",
+                                                         "uretim_zamani": REFERANS}}, [])
+        return kalemler, eksikler
+
+    def test_799_ajan3_reddeder(self):
+        with self.assertRaises(Exception) as cm:
+            self._ajan3_kar("799.00")
+        self.assertEqual(type(cm.exception).__name__, "Red")
+        self.assertIn("birim kâr", str(cm.exception.gerekce))
+
+    def test_hak_bitince_liste_fiyati_ve_gerekce(self):
+        oneri, fiyatlar, _ = self.tur("999.00", ["799.00"])
+        self.assertEqual(oneri["eylem"], "fiyati_koru")
+        self.assertEqual(fiyatlar[0]["onerilen_fiyat_tl"], "1199.00")
+        self.assertIn("799.00 TL, 999.00 TL", oneri["gerekce"])
+        self.assertIn("ara fiyat hakkı bitti", oneri["gerekce"])
+
+    def test_surekli_red_sonsuz_donguye_girmez(self):
+        """Üst sınır çok büyük olsa da orta nokta liste fiyatına yaklaşınca liste fiyatı korunur."""
+        fiyat, reddedilen = Decimal("799.00"), []
+        for tur in range(1, 60):
+            oneri, fiyatlar, _ = self.tur(str(fiyat), [str(f) for f in reddedilen], max_geri_gonderme=1000)
+            if oneri["eylem"] == "fiyati_koru":
+                break
+            reddedilen.append(fiyat)
+            yeni = Decimal(fiyatlar[0]["onerilen_fiyat_tl"])
+            self.assertTrue(fiyat < yeni < Decimal("1199.00"))
+            fiyat = yeni
+        self.assertEqual(oneri["eylem"], "fiyati_koru")
+        self.assertLess(tur, 20)
+        self.assertEqual(fiyatlar[0]["onerilen_fiyat_tl"], "1199.00")
+        self.assertIn("liste fiyatına çok yakın", oneri["gerekce"])
+
+    def test_max_geri_gonderme_sifir_kullanim_hatasi(self):
+        with self.assertRaises(SystemExit) as cm:
+            a2.main(["--girdi", str(ORNEK), "--max_geri_gonderme", "0"])
+        self.assertEqual(cm.exception.code, 1)
 
 
 class KonsolKodlamaTest(unittest.TestCase):

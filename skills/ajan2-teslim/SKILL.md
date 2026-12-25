@@ -41,12 +41,13 @@ description: Ajan 2'nin (analiz) son aşaması. Analiz sonucunu docs/mesaj-bicim
 2. Önceki turun çıktısı (`--cikti`, `--fiyat`) silinmeden okunur. Ajan 3'ün `fiyat.satir[N]` numarası bu fiyat dosyasına göredir (başlık 1).
 3. Analiz baştan yapılır; sayı ya da kaynak hataları (`urunler[i].…`, `iliskiler.…`) yeniden hesapla düzelir.
 4. `fiyat.satir[N].onerilen_fiyat_tl` ile işaretlenen ürünlerde (kâr eşiği altı ya da eylemle uyumsuz fiyat):
-   - `kampanya_test_et` → `fiyati_koru`, önerilen fiyat liste fiyatı olur.
+   - `kampanya_test_et` → **ara fiyat** (#186): reddedilen fiyat ile liste fiyatının ortası, iki ondalık, yarım kuruş yukarı. Örnek: liste 1.199 TL, rakip medyanı 799 TL reddedildi → (799 + 1.199) ÷ 2 = 999 TL. Eylem `kampanya_test_et` kalır, fiyat satırının kaynağı `…; ara_fiyat; reddedilen=799.00` olur. Ara fiyat da reddedilirse yeni orta nokta alınır; reddedilen fiyatlar kaynakta sırayla (`|` ile) taşınır, gerekçede "reddettiği fiyatlar sırayla" ve Ajan 3'ün o ürün için son red nedeni yazar.
+   - Ürün başına en fazla `--max_geri_gonderme − 1` ara fiyat denenir (varsayılan `2`, Çekirdek `config` değeriyle aynı → 1 ara fiyat). Hak biterse ya da ara fiyat liste fiyatına 1 kuruştan yakın kalırsa `fiyati_koru` olur, önerilen fiyat liste fiyatıdır; gerekçe denenen fiyatları ve nedeni yazar. Böylece son turda Çekirdek'in üst sınırı dolmadan Ajan 3'e liste fiyatı gider ve döngü sonsuza gitmez.
    - Liste fiyatı da reddedildiyse öneri geri çekilir: eylem `fiyati_koru` kalır, fiyat satırı yazılmaz. Ajan 3 bu ürünü "önerilen fiyat yok" diye karara bağlamaz.
    - Düzeltilen önerinin gerekçesi `[Ajan 3 reddi]` ile başlar; sonraki turda bu işaretli ürünlerin kararı korunur.
 5. Zarf yine `onay → ajan3` olur, gerekçesine hangi ürünün nasıl değiştiği eklenir. `runs/ajan2/` izinde `ajan3_reddi` alanı (zarf yolu, MD5, gerekçe, sorunlu alanlar, düzeltmeler, eşlenemeyen alanlar) bulunur.
 
-Ajan 2 maliyeti görmez ve fiyatı maliyetin üstüne kendisi çıkarmaz; liste fiyatını aşan bir öneri yapmaz. Geri gönderme en fazla 2 tur sürer (Çekirdek, `max_geri_gonderme`); kampanya → koru → geri çek sırası en fazla iki turda biter.
+Ajan 2 maliyeti görmez ve fiyatı maliyetin üstüne kendisi çıkarmaz; liste fiyatını aşan bir öneri yapmaz. Geri gönderme Çekirdek'in `max_geri_gonderme` değeriyle sınırlıdır (varsayılan 2): kampanya → ara fiyat → koru sırası bu sınırda biter. Liste fiyatı da reddedilirse öneri geri çekilir. Sınır bir ürün için sayılır; aynı koşuda farklı ürünler sırayla reddedilirse Çekirdek'in toplam sınırı önce dolabilir.
 
 ## Örnek dosyalar (sentetik)
 
@@ -73,3 +74,4 @@ Test: `python3 -m unittest discover -s tests -p 'test_ajan2_analiz.py'`
 27 Kasım 2026: Eski `ajan2-analiz` skill'inin 6. adımından, #115 için Claude (Claude Code) ile yazıldı; Tuğba Tuana Kaygısız'ın incelemesine sunuldu.
 28 Kasım 2026: Önerilen fiyat dosyası (`--fiyat`) #120'deki karardan sonra Claude (Claude Code) ile eklendi; Tuğba Tuana Kaygısız'ın incelemesine sunuldu.
 5 Aralık 2026: Ajan 3'ten red (`--red_zarfi`) #143 için Claude (Claude Code) ile eklendi; Tuğba Tuana Kaygısız'ın incelemesine sunuldu.
+25 Aralık 2026: Red sonrası ara fiyat (#186, `--max_geri_gonderme`) Claude (Claude Code) ile eklendi; Tuğba Tuana Kaygısız'ın incelemesine sunuldu.

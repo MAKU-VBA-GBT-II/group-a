@@ -38,7 +38,7 @@ import statistics
 import subprocess
 import sys
 from datetime import date, datetime, timedelta, timezone
-from decimal import ROUND_HALF_EVEN, Decimal, InvalidOperation
+from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -463,13 +463,16 @@ def oneri(ad, fark, kullanilan, elenen, notu=None):
 FIYAT_ALANLARI = ["urun", "onerilen_fiyat_tl", "kaynak", "uretim_zamani"]
 
 
-def onerilen_fiyatlar(urunler, cikti_adi, katalog_adi, uretim_zamani, haric=frozenset()):
+def onerilen_fiyatlar(urunler, cikti_adi, katalog_adi, uretim_zamani, haric=frozenset(), ara=None):
     """Ajan 3'ün kâr denetimi için önerilen fiyat satırları (#120 kararı, 28 Kasım).
 
     fiyati_koru → web liste fiyatı; kampanya_test_et → rakip medyanı (fark %10'dan
     büyük olduğu için her zaman liste fiyatının altındadır); veri_topla → satır yok.
+    Ajan 3 reddinden sonra `ara` (ürün → (ara fiyat, reddedilen fiyatlar)) verilen kampanya
+    ürününde fiyat ara fiyattır; kaynak reddedilen fiyatları sırayla taşır (#186).
     İndirim yüzdesi türetilmez: fiyat, kaynağı izlenen bir sayıdır.
     """
+    ara = ara or {}
     satirlar = []
     for u in urunler:
         eylem = u["oneri"]["eylem"]
@@ -477,6 +480,9 @@ def onerilen_fiyatlar(urunler, cikti_adi, katalog_adi, uretim_zamani, haric=froz
             continue
         if eylem == "fiyati_koru":
             fiyat, kaynak = u["bizim_liste_fiyati"], f"{katalog_adi}: urun={u['urun']}; liste_fiyati"
+        elif eylem == "kampanya_test_et" and u["urun"] in ara:
+            fiyat, reddedilen = ara[u["urun"]]
+            kaynak = f"{cikti_adi}: urun={u['urun']}; {ARA_FIYAT}; reddedilen={'|'.join(map(tl, reddedilen))}"
         elif eylem == "kampanya_test_et":
             fiyat, kaynak = u["rakip_medyan_fiyati"], f"{cikti_adi}: urun={u['urun']}; rakip_medyan_fiyati"
         else:
@@ -490,6 +496,26 @@ def onerilen_fiyatlar(urunler, cikti_adi, katalog_adi, uretim_zamani, haric=froz
 
 RED_ISARETI = "[Ajan 3 reddi]"  # düzeltilen önerinin gerekçesi bununla başlar; sonraki tur bunu okur
 FIYAT_ALANI = re.compile(r"^fiyat\.satir\[(\d+)\]\.onerilen_fiyat_tl$")
+ARA_FIYAT = "ara_fiyat"  # fiyat CSV kaynağında ara fiyat işareti (#186)
+ARA_KAYNAK = re.compile(r"; " + ARA_FIYAT + r"; reddedilen=([0-9.|]+)$")
+MAX_GERI_GONDERME = 2  # config.example.json'daki Çekirdek üst sınırıyla aynı; --max_geri_gonderme ile değişir
+
+
+def tl(deger):
+    """İki ondalıklı TL metni (ör. 999.00)."""
+    return f"{Decimal(str(deger)):.2f}"
+
+
+def ara_fiyat(reddedilen, liste):
+    """Son reddedilen fiyat ile liste fiyatının ortası, iki ondalık (yarım kuruş yukarı)."""
+    return ((Decimal(str(reddedilen)) + Decimal(str(liste))) / 2).quantize(Decimal("0.01"), ROUND_HALF_UP)
+
+
+def urun_red_nedeni(gerekce, ad):
+    """Ajan 3 gerekçesinden bu ürünün nedenleri ("<ürün>: ..." parçaları); bulunamazsa tamamı."""
+    metin = str(gerekce).split(": ", 1)[1] if "alanda denetim düştü: " in str(gerekce) else str(gerekce)
+    parcalar = [p.strip().rstrip(".") for p in metin.split("; ") if p.strip().startswith(f"{ad}:")]
+    return "; ".join(parcalar) if parcalar else str(gerekce).strip().rstrip(".")
 
 
 def red_zarfi_oku(yol):
@@ -508,7 +534,8 @@ def red_zarfi_oku(yol):
 
 
 def onceki_tur(cikti_yolu, fiyat_yolu):
-    """Bir önceki turun çıktısı: (ürün → eylem, düzeltilmiş ürünler, fiyat satırı no → ürün).
+    """Bir önceki turun çıktısı: (ürün → eylem, düzeltilmiş ürünler, fiyat satırı no → ürün,
+    ürün → (önerilen fiyat, daha önce reddedilen fiyatlar)).
 
     Fiyat satır numarası Ajan 3'ün saydığı gibidir: başlık 1, ilk veri satırı 2.
     Çekirdek `--cikti` dosyasını Ajan 2 adımından önce silebilir; bu durumda önceki eylem fiyat
@@ -517,7 +544,7 @@ def onceki_tur(cikti_yolu, fiyat_yolu):
     girdiyle aynı sonucu ürettiği için doğal fiyati_koru ürünü bundan etkilenmez
     (duzeltmeyi_uygula yalnız kampanya_test_et önerisini liste fiyatına çevirir).
     """
-    eylemler, duzeltilmis, satir_urun, csv_eylem = {}, set(), {}, {}
+    eylemler, duzeltilmis, satir_urun, csv_eylem, gecmis = {}, set(), {}, {}, {}
     try:
         for u in json.loads(Path(cikti_yolu).read_text(encoding="utf-8"))["urunler"]:
             eylemler[u["urun"]] = u["oneri"]["eylem"]
@@ -530,28 +557,51 @@ def onceki_tur(cikti_yolu, fiyat_yolu):
         for no, satir in enumerate(satirlar, 2):
             ad, kaynak = satir.get("urun"), str(satir.get("kaynak", ""))
             satir_urun[no] = ad
-            if kaynak.endswith("; rakip_medyan_fiyati"):
+            try:
+                fiyat = Decimal(str(satir.get("onerilen_fiyat_tl", "")))
+            except InvalidOperation:
+                fiyat = None
+            ara = ARA_KAYNAK.search(kaynak)
+            if ara and fiyat is not None:
+                csv_eylem[ad] = "kampanya_test_et"
+                gecmis[ad] = (fiyat, [Decimal(f) for f in ara.group(1).split("|") if f])
+                duzeltilmis.add(ad)
+            elif kaynak.endswith("; rakip_medyan_fiyati"):
                 csv_eylem[ad] = "kampanya_test_et"
             elif kaynak.endswith("; liste_fiyati"):
                 csv_eylem[ad] = "fiyati_koru"
-    except (OSError, UnicodeDecodeError, csv.Error):
+            if fiyat is not None and ad not in gecmis:
+                gecmis[ad] = (fiyat, [])
+    except (OSError, UnicodeDecodeError, csv.Error, InvalidOperation):
         pass
     for ad, eylem in csv_eylem.items():
         eylemler.setdefault(ad, eylem)
         if eylem == "fiyati_koru":
             duzeltilmis.add(ad)
-    return eylemler, duzeltilmis, satir_urun
+    return eylemler, duzeltilmis, satir_urun, gecmis
 
 
-def duzeltme_plani(red, eylemler, duzeltilmis, satir_urun):
-    """Ürün → 'fiyati_koru' | 'geri_cek', ve eşlenemeyen alanlar.
+def duzeltme_plani(red, eylemler, duzeltilmis, satir_urun, gecmis=None, max_geri_gonderme=MAX_GERI_GONDERME):
+    """(ürün → karar, ürün → reddedilen fiyatlar, eşlenemeyen alanlar). Karar 'ara_fiyat' |
+    'fiyati_koru' | 'geri_cek'.
 
-    Ajan 3 bir fiyat satırını kâr ya da eylem uyumu yüzünden reddettiyse:
-    kampanya_test_et → fiyati_koru (liste fiyatı); fiyati_koru zaten reddedildiyse öneri geri
-    çekilir (fiyat satırı yazılmaz). Önceki turlarda düzeltilen ürünler aynı kalır.
+    Ajan 3 bir kampanya fiyatını reddettiyse reddedilen fiyat ile liste fiyatının ortası denenir
+    (#186); ara fiyat da reddedilirse yeni orta nokta alınır. Ürün başına en fazla
+    `max_geri_gonderme - 1` ara fiyat denenir, böylece son turda Çekirdek'in üst sınırı dolmadan
+    liste fiyatı (fiyati_koru) gönderilir. fiyati_koru zaten reddedildiyse öneri geri çekilir
+    (fiyat satırı yazılmaz). Önceki turlarda düzeltilen ürünler aynı kalır.
     """
-    plan = {ad: ("fiyati_koru" if eylemler.get(ad) == "fiyati_koru" and ad in satir_urun.values() else "geri_cek")
-            for ad in duzeltilmis}
+    gecmis = gecmis or {}
+    ara_siniri = max(max_geri_gonderme - 1, 0)
+    plan, reddedilen = {}, {}
+    for ad in duzeltilmis:
+        onceki_red = gecmis.get(ad, (None, []))[1]
+        if onceki_red and eylemler.get(ad) == "kampanya_test_et":
+            plan[ad], reddedilen[ad] = "ara_fiyat", list(onceki_red)  # aynı ara fiyat yeniden yazılır
+        elif eylemler.get(ad) == "fiyati_koru" and ad in satir_urun.values():
+            plan[ad] = "fiyati_koru"
+        else:
+            plan[ad] = "geri_cek"
     eslenemeyen = []
     for alan in red["sorunlu_alanlar"]:
         m = FIYAT_ALANI.match(alan)
@@ -562,31 +612,67 @@ def duzeltme_plani(red, eylemler, duzeltilmis, satir_urun):
             eslenemeyen.append(alan)
             continue
         onceki = plan.get(ad, eylemler.get(ad))
-        plan[ad] = "fiyati_koru" if onceki == "kampanya_test_et" else "geri_cek"
-    return plan, eslenemeyen
+        if onceki in ("kampanya_test_et", "ara_fiyat"):
+            fiyat, onceki_red = gecmis.get(ad, (None, []))
+            reddedilen[ad] = list(onceki_red) + ([fiyat] if fiyat is not None else [])
+            denenen_ara = len(reddedilen[ad]) - 1  # ilki rakip medyanı, gerisi ara fiyat
+            plan[ad] = "ara_fiyat" if fiyat is not None and denenen_ara < ara_siniri else "fiyati_koru"
+        else:
+            plan[ad] = "geri_cek"
+    return plan, reddedilen, eslenemeyen
 
 
-def duzeltmeyi_uygula(urunler, plan):
-    """Planı yeni analizin önerilerine uygular. (fiyat yazılmayacak ürünler, uygulanan adımlar)."""
-    geri_cekilen, adimlar = set(), []
+def duzeltmeyi_uygula(urunler, plan, reddedilen=None, red_gerekcesi="", max_geri_gonderme=MAX_GERI_GONDERME):
+    """Planı yeni analizin önerilerine uygular.
+
+    (fiyat yazılmayacak ürünler, ürün → (ara fiyat, reddedilen fiyatlar), uygulanan adımlar).
+    Ara fiyat liste fiyatının altında kalmazsa ya da son reddedilenle aynı çıkarsa liste fiyatı korunur.
+    """
+    reddedilen = reddedilen or {}
+    geri_cekilen, ara, adimlar = set(), {}, []
     for u in urunler:
         karar, o = plan.get(u["urun"]), u["oneri"]
         if not karar or o["eylem"] == "veri_topla":
             continue
-        onceki = o["eylem"]
+        onceki, ad = o["eylem"], u["urun"]
+        liste = Decimal(str(u["bizim_liste_fiyati"]))
+        denenen = reddedilen.get(ad, [])
+        denenen_metin = ", ".join(f"{tl(f)} TL" for f in denenen)
+        neden = urun_red_nedeni(red_gerekcesi, ad) if red_gerekcesi else ""
+        neden_metin = f" (son red: {neden})" if neden else ""
+        adim = {"urun": ad, "onceki_eylem": onceki, "karar": karar,
+                "reddedilen_fiyatlar": [float(f) for f in denenen]}
+        if karar == "ara_fiyat" and onceki == "kampanya_test_et" and denenen:
+            fiyat = ara_fiyat(denenen[-1], liste)
+            if fiyat < liste and fiyat > Decimal(str(denenen[-1])):
+                ara[ad] = (fiyat, denenen)
+                o["gerekce"] = (f"{RED_ISARETI} Ajan 3'ün reddettiği fiyatlar sırayla: {denenen_metin}{neden_metin}. "
+                                f"Ara fiyat deneniyor: ({tl(denenen[-1])} + {tl(liste)}) ÷ 2 = {tl(fiyat)} TL "
+                                f"(liste fiyatı {tl(liste)} TL). " + o["gerekce"])
+                adim["ara_fiyat"] = float(fiyat)
+                adimlar.append(adim)
+                continue
+            karar = adim["karar"] = "fiyati_koru"
+            sebep = "ara fiyat liste fiyatına çok yakın"
+        else:
+            sebep = f"ara fiyat hakkı bitti (en fazla {max(max_geri_gonderme - 1, 0)} ara fiyat)"
         if karar == "fiyati_koru" and onceki == "kampanya_test_et":
             o["eylem"] = "fiyati_koru"
-            o["gerekce"] = (f"{RED_ISARETI} Kampanya fiyatı (rakip medyanı {u['rakip_medyan_fiyati']} TL) "
-                            "Ajan 3'ün kâr denetiminden geçmedi; liste fiyatı korunuyor. " + o["gerekce"])
+            if len(denenen) > 1:
+                o["gerekce"] = (f"{RED_ISARETI} Ajan 3'ün reddettiği fiyatlar sırayla: {denenen_metin}{neden_metin}; "
+                                f"{sebep}, liste fiyatı {tl(liste)} TL korunuyor. " + o["gerekce"])
+            else:
+                o["gerekce"] = (f"{RED_ISARETI} Kampanya fiyatı (rakip medyanı {u['rakip_medyan_fiyati']} TL) "
+                                f"Ajan 3'ün kâr denetiminden geçmedi{neden_metin}; liste fiyatı korunuyor. " + o["gerekce"])
         elif karar == "geri_cek":
             o["eylem"] = "fiyati_koru"
-            o["gerekce"] = (f"{RED_ISARETI} Liste fiyatı da Ajan 3'ün kâr denetiminden geçmedi; önerilen fiyat "
+            o["gerekce"] = (f"{RED_ISARETI} Liste fiyatı da Ajan 3'ün kâr denetiminden geçmedi{neden_metin}; önerilen fiyat "
                             "geri çekildi, fiyat kararı maliyet doğrulanınca verilir. " + o["gerekce"])
-            geri_cekilen.add(u["urun"])
+            geri_cekilen.add(ad)
         else:
             continue
-        adimlar.append({"urun": u["urun"], "onceki_eylem": onceki, "karar": karar})
-    return geri_cekilen, adimlar
+        adimlar.append(adim)
+    return geri_cekilen, ara, adimlar
 
 
 def yaz_fiyat(yol, satirlar):
@@ -643,20 +729,23 @@ def calistir(arg, argv=None):
         "urunler": urunler,
         "iliskiler": iliskiler,
     }
-    geri_cekilen, red_notu = set(), ""
+    geri_cekilen, ara, red_notu = set(), {}, ""
     if arg.red_zarfi:
-        plan, eslenemeyen = duzeltme_plani(arg.red, *arg.onceki)
-        geri_cekilen, adimlar = duzeltmeyi_uygula(urunler, plan)
+        plan, reddedilen, eslenemeyen = duzeltme_plani(arg.red, *arg.onceki, max_geri_gonderme=arg.max_geri_gonderme)
+        geri_cekilen, ara, adimlar = duzeltmeyi_uygula(urunler, plan, reddedilen, arg.red["gerekce"],
+                                                       arg.max_geri_gonderme)
         iz["ajan3_reddi"] = {"zarf": goreli(arg.red_zarfi), "md5": md5(arg.red_zarfi),
                              "gerekce": arg.red["gerekce"], "sorunlu_alanlar": arg.red["sorunlu_alanlar"],
                              "duzeltmeler": adimlar, "eslenemeyen_alanlar": eslenemeyen}
+        etiket = {"fiyati_koru": "fiyati_koru", "geri_cek": "öneri geri çekildi"}
         ozet = "; ".join(f"{a['urun']} {a['onceki_eylem']} → "
-                         f"{'fiyati_koru' if a['karar'] == 'fiyati_koru' else 'öneri geri çekildi'}" for a in adimlar)
+                         + (f"ara fiyat {tl(a['ara_fiyat'])} TL" if "ara_fiyat" in a else etiket[a["karar"]])
+                         for a in adimlar)
         red_notu = (f" Ajan 3 reddi ({goreli(arg.red_zarfi)}) üzerine yeniden hesaplandı"
                     + (f": {ozet}." if ozet else "; fiyat önerisinde değişiklik yok."))
     yaz_json(arg.cikti, cikti)
     fiyatlar = onerilen_fiyatlar(urunler, goreli(arg.cikti), goreli(arg.urun_listesi), uretim.isoformat(),
-                                 geri_cekilen)
+                                 geri_cekilen, ara)
     yaz_fiyat(arg.fiyat, fiyatlar)
     sonuc = zarf("onay", "ajan3",
                  f"{len(satirlar)} rakip satırı alındı, {len(urunler)} ürün analiz edildi; çıktı {goreli(arg.cikti)}, "
@@ -711,7 +800,12 @@ def main(argv=None):
     p.add_argument("--iz_klasoru", default=str(KOK / "runs/ajan2"))
     p.add_argument("--red_zarfi", help="Ajan 3'ün hedef_ajan: ajan2 red zarfı (Çekirdek'in arşivlediği "
                                        "runs/<oturum>/tur-<n>-red-*.json); verilirse analiz bu gerekçeyle düzeltilir")
+    p.add_argument("--max_geri_gonderme", type=int, default=MAX_GERI_GONDERME,
+                   help="Çekirdek'in geri gönderme üst sınırı (config: max_geri_gonderme). Red sonrası ürün "
+                        "başına en fazla bunun bir eksiği kadar ara fiyat denenir (#186)")
     arg = p.parse_args(argv)
+    if arg.max_geri_gonderme < 1:
+        p.error("--max_geri_gonderme en az 1 olmalı")
     if arg.red_zarfi:
         try:
             arg.red = red_zarfi_oku(arg.red_zarfi)
