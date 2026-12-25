@@ -56,7 +56,7 @@ CSV_ALANLARI = ("bizim_urun kategori ham_fiyat_metni liste_fiyati indirimli_fiya
 UST_ALANLAR = ("surum veri_turu para_birimi uretim_zamani siparis_donemi urunler iliskiler").split()
 URUN_ALANLARI = ("urun kategori bizim_liste_fiyati rakip_medyan_fiyati fiyat_farki_yuzde "
                  "kullanilan_rakip_sayisi elenen_rakip_sayisi satis_adedi ciro oneri kaynaklar").split()
-EYLEMLER = {"fiyati_koru", "kampanya_test_et", "veri_topla"}
+EYLEMLER = {"fiyati_koru", "kampanya_test_et", "fiyati_artir", "veri_topla"}
 PARA = re.compile(r"[0-9]+(\.[0-9]{1,2})?")
 KAR_ESIGI = Decimal(0)  # birim kâr kesin olarak bu değerin üstünde olmalı
 SENTETIK_KAYNAK = "sentetik_test"
@@ -434,7 +434,8 @@ def kar_denetimi(oneriler, fiyatlar, fiyat_sorunlari, maliyetler, maliyet_sorunl
     """(onaylanan kalemler, eksikler). oneriler: ürün → (Ajan 2 eylemi, web liste fiyatı).
 
     Geçersiz öneri, eylemle uyumsuz fiyat ya da eşik altı kâr → Red ajan2. fiyati_koru liste
-    fiyatına eşit, kampanya_test_et liste fiyatından düşük olmalı. veri_topla ürünü kâr
+    fiyatına eşit, kampanya_test_et liste fiyatından düşük olmalı; fiyati_artir liste fiyatından
+    yüksek, yeniden hesaplanan rakip medyanından yüksek olmamalı (#185). veri_topla ürünü kâr
     yeterli olsa da onaylanmaz.
     """
     sorunlar = list(fiyat_sorunlari)
@@ -444,12 +445,16 @@ def kar_denetimi(oneriler, fiyatlar, fiyat_sorunlari, maliyetler, maliyet_sorunl
         if ad not in oneriler:
             sorunlar.append((f"fiyat.satir[{f['satir']}].urun", f"{ad}: fiyat önerilen ürün denetlenen veride yok"))
             continue
-        eylem, liste = oneriler[ad]
+        eylem, liste, *ek = oneriler[ad]
+        medyan = ek[0] if ek else None
         alan = f"fiyat.satir[{f['satir']}].onerilen_fiyat_tl"
         uyumsuz = ((eylem == "fiyati_koru" and f["deger"] != liste)
-                   or (eylem == "kampanya_test_et" and f["deger"] >= liste))
+                   or (eylem == "kampanya_test_et" and f["deger"] >= liste)
+                   or (eylem == "fiyati_artir" and (f["deger"] <= liste or medyan is None or f["deger"] > medyan)))
         if uyumsuz:
-            kosul = "liste fiyatına eşit" if eylem == "fiyati_koru" else "liste fiyatından düşük"
+            kosul = {"fiyati_koru": "liste fiyatına eşit", "kampanya_test_et": "liste fiyatından düşük",
+                     "fiyati_artir": f"liste fiyatından yüksek ve rakip medyanından ({medyan} TL) yüksek olmayan"
+                     }.get(eylem, "eylemle uyumlu")
             sorunlar.append((alan, f"{ad}: Ajan 2 eylemi {eylem}, önerilen fiyat {f['deger']} TL "
                                    f"{kosul} olmalı (liste {liste:.2f} TL)"))
         if ad not in maliyetler:
@@ -521,7 +526,10 @@ def calistir(arg, referans, argv):
                 and any(m["kaynak"].startswith(SENTETIK_KAYNAK) for m in (maliyetler or {}).values())):
             sentetik_notu = {"maliyet_notu": SENTETIK_MALIYET}
         urunler, iliskiler = isleme(satirlar, veri, arg.urun_listesi, arg.siparisler, set(maliyetler or {}))
-        oneriler = {u["urun"]: (u["eylem"], Decimal(str(u["sayilar"]["bizim_liste_fiyati"]))) for u in urunler}
+        oneriler = {u["urun"]: (u["eylem"], Decimal(str(u["sayilar"]["bizim_liste_fiyati"])),
+                                None if u["sayilar"]["rakip_medyan_fiyati"] is None
+                                else Decimal(str(u["sayilar"]["rakip_medyan_fiyati"])))
+                    for u in urunler}
         kalemler, eksikler = kar_denetimi(oneriler, fiyatlar, fiyat_sorunlari, maliyetler, maliyet_sorunlari)
         # Canlı kontrol maliyetten bağımsızdır: fiyat önerilen her ürün (veri_topla dışında) sayılır.
         sayfa = {ad: canli_sayisi(ad, oneriler[ad][1], satirlar, canli)
