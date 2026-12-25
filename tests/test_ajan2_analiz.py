@@ -554,6 +554,58 @@ class AyniBoyTest(unittest.TestCase):
         self.assertEqual(cm.exception.code, 1)
 
 
+class MaliyetGerekcesiTest(unittest.TestCase):
+    """#184: maliyet girilmediyse kârlılık denetlenmez; girildiyse Ajan 3 denetler."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.maliyet = self.tmp / "maliyet.csv"
+        self.maliyet.write_text("urun,birim_maliyet_tl,kaynak,uretim_zamani\n"
+                                "Saklama Kabı Seti,400.00,kullanici,2026-11-29T17:00:00+03:00\n"
+                                "Şampuan,200.00,kullanici,2026-11-29T17:00:00+03:00\n", encoding="utf-8")
+
+    def ajan2(self, *ek):
+        argv = ["--girdi", str(ORNEK), "--referans", REFERANS, "--cikti", str(self.tmp / "c.json"),
+                "--zarf", str(self.tmp / "z.json"), "--fiyat", str(self.tmp / "f.csv"),
+                "--iz_klasoru", str(self.tmp / "runs"), *ek]
+        self.assertEqual(a2.main(argv), 0)
+        return {u["urun"]: u["oneri"] for u in json.loads((self.tmp / "c.json").read_text(encoding="utf-8"))["urunler"]}
+
+    def ajan3(self, maliyet=True):
+        komut = [sys.executable, str(KOK / "src/ajan3_denetim.py"), "--girdi", str(self.tmp / "c.json"),
+                 "--zarf", str(self.tmp / "z.json"), "--ajan1", str(ORNEK), "--ajan1_md5", a2.md5(ORNEK),
+                 "--fiyat", str(self.tmp / "f.csv"), "--referans", "2026-11-29T18:30:00+03:00",
+                 "--rapor", str(self.tmp / "ara.json"), "--nihai_rapor", str(self.tmp / "nihai.json"),
+                 "--cikis_zarf", str(self.tmp / "z3.json"), "--iz_klasoru", str(self.tmp / "runs3")]
+        if maliyet:
+            komut += ["--maliyet", str(self.maliyet)]
+        return subprocess.run(komut, cwd=KOK, capture_output=True, text=True).returncode
+
+    def test_maliyet_yoksa_kar_iddiasi_yok(self):
+        oneriler = self.ajan2()
+        for ad in ("Saklama Kabı Seti", "Şampuan"):
+            self.assertEqual(oneriler[ad]["kar_durumu"], "maliyet_eksik")
+            self.assertTrue(oneriler[ad]["gerekce"].endswith(a2.MALIYET_YOK))
+        self.assertNotIn("Maliyet", oneriler["Masa Lambası"]["gerekce"])  # veri_topla: fiyat önerisi yok
+
+    def test_maliyet_varsa_denetim_bekliyor_ve_ajan3_onaylar(self):
+        oneriler = self.ajan2("--maliyet", str(self.maliyet))
+        self.assertEqual(oneriler["Şampuan"]["kar_durumu"], "denetim_bekliyor")
+        self.assertTrue(oneriler["Şampuan"]["gerekce"].endswith(a2.MALIYET_VAR))
+        self.assertEqual(oneriler["Masa Lambası"]["kar_durumu"], "maliyet_eksik")
+        self.assertEqual(self.ajan3(), 0)
+        iz = json.loads(next((self.tmp / "runs").glob("*-onay.json")).read_text(encoding="utf-8"))
+        self.assertIn(a2.goreli(self.maliyet), iz["girdiler"])
+
+    def test_bozuk_maliyet_dosyasi_kullanim_hatasi(self):
+        bozuk = self.tmp / "bozuk.csv"
+        bozuk.write_text("urun,fiyat\nX,1\n", encoding="utf-8")
+        for yol in (bozuk, self.tmp / "yok.csv"):
+            with self.subTest(yol=yol.name), self.assertRaises(SystemExit) as cm:
+                a2.main(["--girdi", str(ORNEK), "--maliyet", str(yol)])
+            self.assertEqual(cm.exception.code, 1)
+
+
 class UcYonluKararTest(unittest.TestCase):
     """#185: artır / koru / düşür, eşik ±%10, tam %10'da koru."""
 
