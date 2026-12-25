@@ -110,6 +110,10 @@ class Ajan2Test(unittest.TestCase):
             if eylem == "fiyati_koru":
                 self.assertEqual(fiyat, u["bizim_liste_fiyati"])
                 self.assertIn("liste_fiyati", s["kaynak"])
+            elif eylem == "fiyati_artir":  # #185: liste üstü, medyanı geçmez
+                self.assertEqual(fiyat, u["rakip_medyan_fiyati"])
+                self.assertGreater(fiyat, u["bizim_liste_fiyati"])
+                self.assertTrue(s["kaynak"].endswith("; rakip_medyan_fiyati; fiyati_artir"))
             else:
                 self.assertEqual(fiyat, u["rakip_medyan_fiyati"])
                 self.assertLess(fiyat, u["bizim_liste_fiyati"])
@@ -380,7 +384,7 @@ class Ajan3RedTest(unittest.TestCase):
         self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "254.00")
         self.assertTrue(fiyat["Şampuan"]["kaynak"].endswith("; ara_fiyat; reddedilen=239.00"))
         self.assertIn("Şampuan kampanya_test_et → ara fiyat 254.00 TL", zarf["gerekce"])
-        self.assertEqual(fiyat["Saklama Kabı Seti"]["onerilen_fiyat_tl"], "639.00")  # dokunulmadı
+        self.assertEqual(fiyat["Saklama Kabı Seti"]["onerilen_fiyat_tl"], "724.00")  # fiyati_artir, dokunulmadı
         # 2. tur: ara fiyat da reddedildi, varsayılan üst sınır 2 → hak bitti, liste fiyatı korunur
         kod, zarf, cikti, fiyat = self.ajan2(self.red_yaz("tur-2.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
         oneri = self.eylem(cikti, "Şampuan")
@@ -415,7 +419,9 @@ class Ajan3RedTest(unittest.TestCase):
         _, _, cikti, fiyat = self.ajan2(self.red_yaz("tur-2.json", ["fiyat.satir[2].onerilen_fiyat_tl"]))
         self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "254.00")  # 1. tur ara fiyatı kaldı
         self.assertTrue(fiyat["Şampuan"]["kaynak"].endswith("; ara_fiyat; reddedilen=239.00"))
-        self.assertNotIn("Saklama Kabı Seti", fiyat)  # liste fiyatı reddedildi → geri çekildi
+        # artırma fiyatı (724) reddedildi → aşağı doğru ara fiyat (724 + 639) ÷ 2
+        self.assertEqual(fiyat["Saklama Kabı Seti"]["onerilen_fiyat_tl"], "681.50")
+        self.assertEqual(self.eylem(cikti, "Saklama Kabı Seti")["eylem"], "fiyati_artir")
 
     def test_cekirdek_onceki_cikti_json_u_silerse_fiyat_dosyasindan_okunur(self):
         """Çekirdek Ajan 2 adımından önce ajan2-cikti.json'u silebilir (#152); fiyat CSV'si kalır."""
@@ -438,9 +444,14 @@ class Ajan3RedTest(unittest.TestCase):
         (self.tmp / "cikti.json").unlink()
         self.ajan2(self.red_yaz("tur-4.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
         (self.tmp / "cikti.json").unlink()
-        _, _, _, fiyat = self.ajan2(self.red_yaz("tur-5.json", ["fiyat.satir[2].onerilen_fiyat_tl"]))
+        _, _, cikti, fiyat = self.ajan2(self.red_yaz("tur-5.json", ["fiyat.satir[2].onerilen_fiyat_tl"]))
         self.assertEqual(fiyat["Şampuan"]["onerilen_fiyat_tl"], "254.00")
-        self.assertNotIn("Saklama Kabı Seti", fiyat)
+        self.assertEqual(fiyat["Saklama Kabı Seti"]["onerilen_fiyat_tl"], "681.50")
+        # JSON yine silinirse artırma yönü CSV'den (ara fiyat reddedilenin altında) okunur
+        (self.tmp / "cikti.json").unlink()
+        _, _, cikti, fiyat = self.ajan2(self.red_yaz("tur-6.json", ["fiyat.satir[3].onerilen_fiyat_tl"]))
+        self.assertEqual(fiyat["Saklama Kabı Seti"]["onerilen_fiyat_tl"], "681.50")
+        self.assertEqual(self.eylem(cikti, "Saklama Kabı Seti")["eylem"], "fiyati_artir")
 
     def test_fiyat_disi_red_yeniden_hesaplar_oneri_degismez(self):
         _, _, ilk, ilk_fiyat = self.ajan2()
@@ -482,6 +493,52 @@ class Ajan3RedTest(unittest.TestCase):
         self.assertEqual(self.ajan2(arsiv)[0], 0)
         kod, z3 = ajan3()
         self.assertEqual((kod, z3["durum"]), (0, "onay"))
+
+
+class UcYonluKararTest(unittest.TestCase):
+    """#185: artır / koru / düşür, eşik ±%10, tam %10'da koru."""
+
+    def eylem(self, fark):
+        return a2.oneri("Nemlendirici", None if fark is None else Decimal(fark), 7, 1)["eylem"]
+
+    def test_uc_karar_ve_sinirlar(self):
+        for fark, beklenen in [("-16.82", "fiyati_artir"), ("-10.01", "fiyati_artir"), ("-10", "fiyati_koru"),
+                               ("-3.58", "fiyati_koru"), ("0", "fiyati_koru"), ("10", "fiyati_koru"),
+                               ("10.01", "kampanya_test_et"), ("65.61", "kampanya_test_et"), (None, "veri_topla")]:
+            with self.subTest(fark=fark):
+                self.assertEqual(self.eylem(fark), beklenen)
+
+    def test_artir_gerekcesi_farki_ve_rakip_sayisini_yazar(self):
+        o = a2.oneri("Nemlendirici", Decimal("-16.82"), 7, 1)
+        self.assertIn("%16.82 düşük (7 rakibe bakıldı)", o["gerekce"])
+        self.assertIn("rakip medyanını geçmez", o["gerekce"])
+
+    def test_ajan3_artir_fiyatini_listeden_yuksek_medyandan_yuksek_olmayan_ister(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("a3", KOK / "src/ajan3_denetim.py")
+        a3 = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(a3)
+        oneri = {"Nemlendirici": ("fiyati_artir", Decimal("559.00"), Decimal("672.00"))}
+        maliyet = {"Nemlendirici": {"deger": Decimal("300.00"), "kaynak": "test", "uretim_zamani": REFERANS}}
+
+        def denetle(fiyat):
+            f = {"Nemlendirici": {"satir": 2, "deger": Decimal(fiyat), "kaynak": "test", "uretim_zamani": REFERANS}}
+            return a3.kar_denetimi(oneri, f, [], maliyet, [])
+
+        self.assertEqual(len(denetle("672.00")[0]), 1)
+        for fiyat in ("559.00", "672.01"):
+            with self.subTest(fiyat=fiyat), self.assertRaises(a3.Red):
+                denetle(fiyat)
+
+    def test_masa_lambasi_artir_olmaz(self):
+        self.assertEqual(a2.oneri("Masa Lambası", Decimal("-42.92"), 3, 0)["eylem"], "veri_topla")
+
+    def test_artir_fiyati_listeden_yuksek_medyani_gecmez(self):
+        u = {"urun": "Nemlendirici", "bizim_liste_fiyati": 559.0, "rakip_medyan_fiyati": 672.0,
+             "oneri": {"eylem": "fiyati_artir"}}
+        s = a2.onerilen_fiyatlar([u], "c.json", "k.csv", REFERANS)
+        self.assertEqual(s[0]["onerilen_fiyat_tl"], "672.00")
+        self.assertTrue(559 < float(s[0]["onerilen_fiyat_tl"]) <= 672)
 
 
 class AraFiyatTest(unittest.TestCase):

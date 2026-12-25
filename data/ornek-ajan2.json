@@ -81,8 +81,8 @@
       "satis_adedi": 646,
       "ciro": 403147.1,
       "oneri": {
-        "eylem": "fiyati_koru",
-        "gerekce": "Benzer setler kullanıldı. Liste fiyatı rakip medyanına yakın, maliyet doğrulanınca yeniden değerlendir.",
+        "eylem": "fiyati_artir",
+        "gerekce": "Benzer setler kullanıldı. Liste fiyatı rakip medyanından %10'dan fazla düşük; fiyat rakip medyanını geçmeyecek şekilde artırılabilir.",
         "kar_durumu": "maliyet_eksik"
       },
       "kampanya_notu": {

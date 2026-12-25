@@ -82,7 +82,8 @@ SET_ISTISNASI = {"Saklama Kabı Seti"}  # set olması elenme gerekçesi değildi
 # "elenen" tarafında sayılır. Cevaba göre yalnız bu sabit değişir.
 SAYILMAYAN_SAYAC = "elenen"
 
-KAMPANYA_ESIGI = Decimal("10")  # bizim fiyat rakip medyanından %10'dan fazla yüksekse
+KAMPANYA_ESIGI = Decimal("10")  # bizim fiyat rakip medyanından %10'dan fazla yüksekse → düşür (kampanya_test_et)
+ARTIRMA_ESIGI = Decimal("10")  # %10'dan fazla düşükse → fiyati_artir (#185); tam %10 iki yönde de koru
 
 
 class Red(Exception):
@@ -434,9 +435,11 @@ def _pearson(x, y):
 
 
 def oneri(ad, fark, kullanilan, elenen, notu=None):
-    """Kural tabanlı öneri. Maliyet verisi yok: kâr iddiası yapılmaz.
+    """Kural tabanlı üç yönlü öneri (#185). Maliyet verisi yok: kâr iddiası yapılmaz.
 
-    Karşılaştırma rakibin normal (liste) fiyatıyladır; rakip indirimleri gerekçeye not olarak eklenir.
+    fark > +%10 → kampanya_test_et (düşür, rakip medyanı); fark < −%10 → fiyati_artir (artır, rakip
+    medyanına kadar); arada (sınırlar dâhil) → fiyati_koru. Karşılaştırma rakibin normal (liste)
+    fiyatıyladır; rakip indirimleri gerekçeye not olarak eklenir.
     """
     if fark is None:
         eylem = "veri_topla"
@@ -447,12 +450,17 @@ def oneri(ad, fark, kullanilan, elenen, notu=None):
                    f"fark %{yuvarla(fark, 2)} ihtiyatla okunmalı.")
     elif fark > KAMPANYA_ESIGI:
         eylem = "kampanya_test_et"
-        gerekce = (f"Liste fiyatımız rakip medyanından %{yuvarla(fark, 2)} yüksek ({kullanilan} rakip). "
-                   "Maliyet ve kâr eşiği doğrulanırsa kontrollü bir kampanya testi planlanabilir.")
+        gerekce = (f"Liste fiyatımız rakip medyanından %{yuvarla(fark, 2)} yüksek ({kullanilan} rakibe bakıldı). "
+                   "Fiyatı düşürme önerisi: rakip medyanına inen kontrollü bir kampanya testi; "
+                   "maliyet ve kâr eşiği doğrulanırsa uygulanabilir.")
+    elif fark < -ARTIRMA_ESIGI:
+        eylem = "fiyati_artir"
+        gerekce = (f"Liste fiyatımız rakip medyanından %{yuvarla(-fark, 2)} düşük ({kullanilan} rakibe bakıldı). "
+                   "Fiyatı artırma önerisi: yeni fiyat rakip medyanını geçmez.")
     else:
         eylem = "fiyati_koru"
-        gerekce = (f"Liste fiyatımız rakip medyanına göre %{yuvarla(fark, 2)} ({kullanilan} rakip); "
-                   "kampanya eşiğinin (%10) altında. Maliyet doğrulanınca yeniden değerlendirilir.")
+        gerekce = (f"Liste fiyatımız rakip medyanına göre %{yuvarla(fark, 2)} ({kullanilan} rakibe bakıldı); "
+                   "±%10 eşiğinin içinde. Maliyet doğrulanınca yeniden değerlendirilir.")
     if notu and notu["indirimli_rakip_sayisi"]:
         gerekce += (f" Not: karşılaştırılan rakiplerin %{notu['indirimli_pay_yuzde']} kadarı indirimde "
                     f"({notu['indirimli_rakip_sayisi']} rakip, ortalama indirim %{notu['ortalama_indirim_yuzde']}, "
@@ -461,13 +469,16 @@ def oneri(ad, fark, kullanilan, elenen, notu=None):
 
 
 FIYAT_ALANLARI = ["urun", "onerilen_fiyat_tl", "kaynak", "uretim_zamani"]
+FIYAT_EYLEMLERI = ("kampanya_test_et", "fiyati_artir")  # fiyatı liste fiyatından farklı olan kararlar
+ARTIR_ISARETI = "fiyati_artir"  # fiyat CSV kaynağında artırma önerisi işareti
 
 
 def onerilen_fiyatlar(urunler, cikti_adi, katalog_adi, uretim_zamani, haric=frozenset(), ara=None):
     """Ajan 3'ün kâr denetimi için önerilen fiyat satırları (#120 kararı, 28 Kasım).
 
     fiyati_koru → web liste fiyatı; kampanya_test_et → rakip medyanı (fark %10'dan
-    büyük olduğu için her zaman liste fiyatının altındadır); veri_topla → satır yok.
+    büyük olduğu için her zaman liste fiyatının altındadır); fiyati_artir → rakip medyanı
+    (her zaman liste fiyatının üstünde, medyanı geçmez; #185); veri_topla → satır yok.
     Ajan 3 reddinden sonra `ara` (ürün → (ara fiyat, reddedilen fiyatlar)) verilen kampanya
     ürününde fiyat ara fiyattır; kaynak reddedilen fiyatları sırayla taşır (#186).
     İndirim yüzdesi türetilmez: fiyat, kaynağı izlenen bir sayıdır.
@@ -480,11 +491,14 @@ def onerilen_fiyatlar(urunler, cikti_adi, katalog_adi, uretim_zamani, haric=froz
             continue
         if eylem == "fiyati_koru":
             fiyat, kaynak = u["bizim_liste_fiyati"], f"{katalog_adi}: urun={u['urun']}; liste_fiyati"
-        elif eylem == "kampanya_test_et" and u["urun"] in ara:
+        elif eylem in FIYAT_EYLEMLERI and u["urun"] in ara:
             fiyat, reddedilen = ara[u["urun"]]
             kaynak = f"{cikti_adi}: urun={u['urun']}; {ARA_FIYAT}; reddedilen={'|'.join(map(tl, reddedilen))}"
         elif eylem == "kampanya_test_et":
             fiyat, kaynak = u["rakip_medyan_fiyati"], f"{cikti_adi}: urun={u['urun']}; rakip_medyan_fiyati"
+        elif eylem == "fiyati_artir":
+            fiyat = u["rakip_medyan_fiyati"]
+            kaynak = f"{cikti_adi}: urun={u['urun']}; rakip_medyan_fiyati; {ARTIR_ISARETI}"
         else:
             continue
         satirlar.append({"urun": u["urun"], "onerilen_fiyat_tl": f"{Decimal(str(fiyat)):.2f}",
@@ -563,9 +577,12 @@ def onceki_tur(cikti_yolu, fiyat_yolu):
                 fiyat = None
             ara = ARA_KAYNAK.search(kaynak)
             if ara and fiyat is not None:
-                csv_eylem[ad] = "kampanya_test_et"
                 gecmis[ad] = (fiyat, [Decimal(f) for f in ara.group(1).split("|") if f])
+                # ara fiyat liste fiyatına doğru gider: reddedilenin üstündeyse düşürme, altındaysa artırma
+                csv_eylem[ad] = "kampanya_test_et" if gecmis[ad][1] and fiyat > gecmis[ad][1][-1] else "fiyati_artir"
                 duzeltilmis.add(ad)
+            elif kaynak.endswith(f"; rakip_medyan_fiyati; {ARTIR_ISARETI}"):
+                csv_eylem[ad] = "fiyati_artir"
             elif kaynak.endswith("; rakip_medyan_fiyati"):
                 csv_eylem[ad] = "kampanya_test_et"
             elif kaynak.endswith("; liste_fiyati"):
@@ -585,8 +602,8 @@ def duzeltme_plani(red, eylemler, duzeltilmis, satir_urun, gecmis=None, max_geri
     """(ürün → karar, ürün → reddedilen fiyatlar, eşlenemeyen alanlar). Karar 'ara_fiyat' |
     'fiyati_koru' | 'geri_cek'.
 
-    Ajan 3 bir kampanya fiyatını reddettiyse reddedilen fiyat ile liste fiyatının ortası denenir
-    (#186); ara fiyat da reddedilirse yeni orta nokta alınır. Ürün başına en fazla
+    Ajan 3 bir kampanya ya da artırma fiyatını reddettiyse reddedilen fiyat ile liste fiyatının ortası
+    denenir (#186); ara fiyat da reddedilirse yeni orta nokta alınır. Ürün başına en fazla
     `max_geri_gonderme - 1` ara fiyat denenir, böylece son turda Çekirdek'in üst sınırı dolmadan
     liste fiyatı (fiyati_koru) gönderilir. fiyati_koru zaten reddedildiyse öneri geri çekilir
     (fiyat satırı yazılmaz). Önceki turlarda düzeltilen ürünler aynı kalır.
@@ -596,7 +613,7 @@ def duzeltme_plani(red, eylemler, duzeltilmis, satir_urun, gecmis=None, max_geri
     plan, reddedilen = {}, {}
     for ad in duzeltilmis:
         onceki_red = gecmis.get(ad, (None, []))[1]
-        if onceki_red and eylemler.get(ad) == "kampanya_test_et":
+        if onceki_red and eylemler.get(ad) in FIYAT_EYLEMLERI:
             plan[ad], reddedilen[ad] = "ara_fiyat", list(onceki_red)  # aynı ara fiyat yeniden yazılır
         elif eylemler.get(ad) == "fiyati_koru" and ad in satir_urun.values():
             plan[ad] = "fiyati_koru"
@@ -612,7 +629,7 @@ def duzeltme_plani(red, eylemler, duzeltilmis, satir_urun, gecmis=None, max_geri
             eslenemeyen.append(alan)
             continue
         onceki = plan.get(ad, eylemler.get(ad))
-        if onceki in ("kampanya_test_et", "ara_fiyat"):
+        if onceki in FIYAT_EYLEMLERI + ("ara_fiyat",):
             fiyat, onceki_red = gecmis.get(ad, (None, []))
             reddedilen[ad] = list(onceki_red) + ([fiyat] if fiyat is not None else [])
             denenen_ara = len(reddedilen[ad]) - 1  # ilki rakip medyanı, gerisi ara fiyat
@@ -642,9 +659,9 @@ def duzeltmeyi_uygula(urunler, plan, reddedilen=None, red_gerekcesi="", max_geri
         neden_metin = f" (son red: {neden})" if neden else ""
         adim = {"urun": ad, "onceki_eylem": onceki, "karar": karar,
                 "reddedilen_fiyatlar": [float(f) for f in denenen]}
-        if karar == "ara_fiyat" and onceki == "kampanya_test_et" and denenen:
-            fiyat = ara_fiyat(denenen[-1], liste)
-            if fiyat < liste and fiyat > Decimal(str(denenen[-1])):
+        if karar == "ara_fiyat" and onceki in FIYAT_EYLEMLERI and denenen:
+            fiyat, son = ara_fiyat(denenen[-1], liste), Decimal(str(denenen[-1]))
+            if min(son, liste) < fiyat < max(son, liste):
                 ara[ad] = (fiyat, denenen)
                 o["gerekce"] = (f"{RED_ISARETI} Ajan 3'ün reddettiği fiyatlar sırayla: {denenen_metin}{neden_metin}. "
                                 f"Ara fiyat deneniyor: ({tl(denenen[-1])} + {tl(liste)}) ÷ 2 = {tl(fiyat)} TL "
@@ -656,12 +673,12 @@ def duzeltmeyi_uygula(urunler, plan, reddedilen=None, red_gerekcesi="", max_geri
             sebep = "ara fiyat liste fiyatına çok yakın"
         else:
             sebep = f"ara fiyat hakkı bitti (en fazla {max(max_geri_gonderme - 1, 0)} ara fiyat)"
-        if karar == "fiyati_koru" and onceki == "kampanya_test_et":
+        if karar == "fiyati_koru" and onceki in FIYAT_EYLEMLERI:
             o["eylem"] = "fiyati_koru"
-            if len(denenen) > 1:
+            if len(denenen) > 1 or onceki == "fiyati_artir":
                 o["gerekce"] = (f"{RED_ISARETI} Ajan 3'ün reddettiği fiyatlar sırayla: {denenen_metin}{neden_metin}; "
                                 f"{sebep}, liste fiyatı {tl(liste)} TL korunuyor. " + o["gerekce"])
-            else:
+            else:  # kampanya_test_et, tek red
                 o["gerekce"] = (f"{RED_ISARETI} Kampanya fiyatı (rakip medyanı {u['rakip_medyan_fiyati']} TL) "
                                 f"Ajan 3'ün kâr denetiminden geçmedi{neden_metin}; liste fiyatı korunuyor. " + o["gerekce"])
         elif karar == "geri_cek":
