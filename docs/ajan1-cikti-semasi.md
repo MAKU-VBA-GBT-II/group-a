@@ -61,6 +61,10 @@ bizim_urun,kategori,rakip_urun_adi,eslesme_yontemi,eslesme_guveni,birim_miktar,h
 Şampuan,Kozmetik,Örnek Marka Onarıcı Şampuan 400 ml,benzer,yuksek,400 ml,"₺249,90",299.90,249.90,indirimli,evet,TRY,var,Gratis,https://www.gratis.com/sampuan/ornek-marka-onarici-sampuan-400-ml-p-00000000,https://www.gratis.com/sac-bakim/sampuan-c-5030101 s.1,2026-11-25T14:05:00+03:00,playwright,
 ```
 
+## Ek bilgi dosyası (sözleşme dışı)
+
+26 Aralık'tan beri Ajan 1, paket, kampanya türü ve kargo bilgisini `data/ajan1-ek-bilgi.csv` dosyasına da yazar. Bu dosya sözleşmenin parçası değildir; 19 sütunlu tablo değişmez. Alanlar: `skills/ajan1-isleme/SKILL.md` §6.
+
 ## Değişiklik günlüğü
 
 | Tarih | Değişiklik | Kaynak |

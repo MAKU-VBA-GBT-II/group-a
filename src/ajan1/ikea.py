@@ -79,8 +79,8 @@ def kart_fiyatlari(satirlar, ad, ustu_cizili=()):
     }
 
 
-def kategori_oku(sayfa, urun, robots, bekleyici, iz):
-    """Sayfayı açar, adım adım kaydırarak en fazla 100 ürüne kadar yükler."""
+def kategori_oku(sayfa, urun, robots, bekleyici, iz, sinir=ortak.URUN_SINIRI):
+    """Sayfayı açar, adım adım kaydırarak en fazla `sinir` ürüne (varsayılan 100) kadar yükler."""
     kat_adi, taban = KATEGORILER[urun]
     kayit = {"adres": taban, "zaman": ortak.simdi(), "robots": robots.izin_var_mi(taban[len(ALAN):])}
     iz.append(kayit)
@@ -104,7 +104,7 @@ def kategori_oku(sayfa, urun, robots, bekleyici, iz):
             kayit["yuklemeler"].append({"kart": simdi, "zaman": ortak.simdi(),
                                         "sonraki_bekleme_sn": bekleyici.bekle()})
             onceki, durgun = simdi, 0
-            if simdi >= ortak.URUN_SINIRI:
+            if simdi >= sinir:
                 break
             continue
         en_altta = sayfa.evaluate("window.scrollY + window.innerHeight >= document.body.scrollHeight - 50")
@@ -123,7 +123,7 @@ def kategori_oku(sayfa, urun, robots, bekleyici, iz):
         k["bulma_yolu"] = f"{taban} s.{i // 24 + 1}"   # IKEA her yüklemede 24 ürün ekliyor (?page=N)
         k["cekilme_zamani"] = zaman
     kayit["okunan"] = len(kartlar)
-    return kat_adi, kartlar[: ortak.URUN_SINIRI]
+    return kat_adi, kartlar[:sinir]
 
 
 def _ac(sayfa, adres, bekleyici, kayit):

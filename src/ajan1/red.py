@@ -24,7 +24,7 @@ from . import ortak
 # gönderir (ajan2_analiz._satir_sorunlari: "sütun sayısı tutmuyor; alan alan bakılamaz").
 SATIR = re.compile(r"^satir\[(\d+)\](?:\.(\w+))?$")
 ADRES = re.compile(r"https://www\.[a-z.]+/[^\s,\"]+")
-URUN_NO = re.compile(r"-(?:p-)?(\d{5,})/?$")     # Gratis ...-p-10019034, IKEA ...-80499199
+URUN_NO = re.compile(r"(?:-(?:p-)?|urunno=)(\d{5,})/?$")   # Gratis ...-p-10019034, IKEA ...-80499199, D&R .../urunno=0002231787001
 FIYAT_IPUCU = re.compile(r"^\d+(?:[.,]\d{1,2})?$")
 
 # Yeniden toplanınca değişmesi beklenen, sayfadan okunan alanlar.

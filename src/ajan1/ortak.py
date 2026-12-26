@@ -129,10 +129,14 @@ def eslesme_tanimlari(yol=KOK / "docs" / "eslesme-tanimlari.md"):
         if len(h) != 9 or not h[0].isdigit():
             continue
         _, kategori, urun, liste, dahil, haric, birim, makul, _ = h
-        gratis_kat = None
-        m = re.match(r"Gratis kategori:\s*([^;]+);\s*(.*)", dahil)
+        gratis_kat = site_kat = None
+        # "Gratis kategori: X; ifadeler" ya da "D&R kategori: X" (26 Aralık): sitenin kendi
+        # kategorisindeki ürünler dahil sayılır (#122); ifadeler ayrıca aranır.
+        m = re.match(r"(Gratis|D&R) kategori:\s*([^;]+);?\s*(.*)", dahil)
         if m:
-            gratis_kat, dahil = m.group(1).strip(), m.group(2)
+            site_kat, dahil = (m.group(1), m.group(2).strip()), m.group(3)
+            if m.group(1) == "Gratis":
+                gratis_kat = site_kat[1]
         a, b = [float(x.replace(".", "").replace(",", ".")) for x in re.findall(r"[\d.,]+", makul)[:2]]
         tanim[urun] = {
             "kategori": kategori,
@@ -142,6 +146,7 @@ def eslesme_tanimlari(yol=KOK / "docs" / "eslesme-tanimlari.md"):
             "birim": birim,
             "makul": (a, b),
             "gratis_kategori": gratis_kat,
+            "site_kategori": site_kat,
         }
     return tanim
 
@@ -417,7 +422,8 @@ def eslestir(ad, tanim, site_kategorisi=None, sozluk=None, markalar=(), urun=Non
     dahil = any(_var(d, okumalar) for d in tanim["dahil"])
     if urun == "Güneş Kremi" and not dahil and any(TON_ESITLEYICI.search(o) for o in okumalar):
         return "haric", "ton eşitleyici krem"
-    kategori = bool(tanim.get("gratis_kategori") and site_kategorisi == tanim["gratis_kategori"])
+    site_kat = tanim.get("site_kategori") or ((None, tanim["gratis_kategori"]) if tanim.get("gratis_kategori") else None)
+    kategori = bool(site_kat and site_kategorisi == site_kat[1])
     if sozluk is not None and urun is not None:
         basl = bas_isimler(ad, sozluk, markalar)
         sahipler = {s for _, s in basl}
@@ -429,7 +435,7 @@ def eslestir(ad, tanim, site_kategorisi=None, sozluk=None, markalar=(), urun=Non
             return "haric", f"baş isim: {basl[0][0]}"
     if dahil:
         return "dahil", True
-    # Kategori kuralı (#122): Gratis'in kendi kategorisi dahil sayılır, ad tutmasa da.
+    # Kategori kuralı (#122): sitenin kendi kategorisi (Gratis, D&R) dahil sayılır, ad tutmasa da.
     if kategori:
         return "dahil", False
     return "kararsiz", None
@@ -451,8 +457,9 @@ def guven(dahil_ifadesi, birim_ok, normal_fiyat, makul):
 # Losyonu 100 ml". Miktarsız "+" bir niteliktir: "Kepek + Saç Dökülmesine Karşı Şampuan"
 # (Sema'nın #126 onay notu).
 # "6 Adet" çoklu pakettir, "1 Adet" tek üründür (Hilal, #129).
+# Kitap: "5 Kitap Takım", "Kitap Takım" birden çok kitaptır; "1.Kitap" serinin bir cildidir (26 Aralık, D&R).
 COKLU = re.compile(r"\b(\d+\s*'?\s*(li|lı|lu|lü)|\d+\s*x\s*\d+\s*(ml|gr|g|adet)|\d+\s*x\b"
-                   r"|(ml|gr|g|adet)\s*x\s*\d+|([2-9]|[1-9]\d+)\s*adet|set|kit(i|leri)?|paket|ikili|üçlü"
+                   r"|(ml|gr|g|adet)\s*x\s*\d+|([2-9]|[1-9]\d+)\s*(adet|kitap)|kitap\s+takım\w*|set(i|leri)?|kit(i|leri)?|paket|ikili|üçlü"
                    r"|\d+\s*(ml|gr|g)\b[^+]*\+[^+]*\d+\s*(ml|gr|g))\b")
 
 

@@ -82,10 +82,10 @@ def sayfa_adresi(taban, n):
     return taban if n == 1 else f"{taban}?sayfa={n}"
 
 
-def kategori_oku(sayfa, urun, robots, bekleyici, iz):
-    """Tek istekle ilk 100 ürünü açar (?sayfa=N); kaydırma yapılmaz (yasak servis adresi)."""
+def kategori_oku(sayfa, urun, robots, bekleyici, iz, sinir=ortak.URUN_SINIRI):
+    """Tek istekle ilk `sinir` ürünü açar (?sayfa=N); kaydırma yapılmaz (yasak servis adresi)."""
     kat_adi, taban = KATEGORILER[urun]
-    n = math.ceil(ortak.URUN_SINIRI / SAYFA_BOYU)
+    n = math.ceil(sinir / SAYFA_BOYU)
     adres = sayfa_adresi(taban, n)
     kayit = {"adres": adres, "zaman": ortak.simdi(), "robots": robots.izin_var_mi(adres[len(ALAN):])}
     iz.append(kayit)
@@ -121,7 +121,7 @@ def kategori_oku(sayfa, urun, robots, bekleyici, iz):
         k["cekilme_zamani"] = kayit["zaman"]
     kayit["okunan"] = len(kartlar)
     kayit["sadece_magazada"] = sum(1 for k in kartlar if k.get("sadece_magazada"))
-    return kat_adi, kartlar[: ortak.URUN_SINIRI]
+    return kat_adi, kartlar[:sinir]
 
 
 def _ac(sayfa, adres, bekleyici, kayit):
