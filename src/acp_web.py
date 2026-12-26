@@ -1,6 +1,8 @@
 """Dört bileşenli yerel web arayüzü (Python stdlib http.server + SSE)."""
+import csv
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import io
 import json
 from pathlib import Path
 import queue
@@ -9,7 +11,101 @@ import threading
 import uuid
 
 from src.acp_cekirdek import ACPError, load_chain_config, terminal_text, trace_input
-from src.acp_zincir import run_chain
+from src.acp_zincir import build_cost_template_csv, normalize_cost_csv_text, run_chain
+
+EYLEM_ETIKETLERI = {
+    "fiyati_artir": "Artır",
+    "fiyati_koru": "Koru",
+    "kampanya_test_et": "Düşür",
+    "veri_topla": "Veri Topla",
+}
+
+
+def _to_number(value):
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    try:
+        return float(str(value).strip())
+    except (ValueError, TypeError):
+        return None
+
+
+def build_decision_rows(ajan2_cikti, nihai_rapor=None, fiyat_satirlari=None):
+    """Ajan 2/3 çıktılarından 3 yönlü karar ve yan yana fiyat tablosu satırlarını üret."""
+    a2_items = ajan2_cikti.get("urunler", []) if isinstance(ajan2_cikti, dict) else []
+    if not isinstance(a2_items, list):
+        a2_items = []
+    fiyat_map = {}
+    for row in (fiyat_satirlari or []):
+        if isinstance(row, dict) and row.get("urun"):
+            fiyat_map[str(row["urun"])] = row
+    rapor_map = {}
+    rapor_items = nihai_rapor.get("urunler", []) if isinstance(nihai_rapor, dict) else []
+    if isinstance(rapor_items, list):
+        for item in rapor_items:
+            if isinstance(item, dict) and item.get("urun"):
+                rapor_map[str(item["urun"])] = item
+
+    rows = []
+    if a2_items:
+        for item in a2_items:
+            if not isinstance(item, dict) or not item.get("urun"):
+                continue
+            urun = str(item["urun"])
+            oneri = item.get("oneri") if isinstance(item.get("oneri"), dict) else {}
+            eylem = str(oneri.get("eylem") or "veri_topla")
+            etiket = EYLEM_ETIKETLERI.get(eylem, eylem)
+            mevcut = _to_number(item.get("bizim_liste_fiyati"))
+            medyan = _to_number(item.get("rakip_medyan_fiyati"))
+            fark = _to_number(item.get("fiyat_farki_yuzde"))
+            rapor_item = rapor_map.get(urun) or {}
+            fiyat_item = fiyat_map.get(urun) or {}
+            onerilen = _to_number(rapor_item.get("onerilen_fiyat_tl"))
+            if onerilen is None:
+                onerilen = _to_number(fiyat_item.get("onerilen_fiyat_tl"))
+            if onerilen is None:
+                if eylem == "fiyati_koru":
+                    onerilen = mevcut
+                elif eylem in ("fiyati_artir", "kampanya_test_et"):
+                    onerilen = medyan
+            maliyet = _to_number(rapor_item.get("birim_maliyet_tl"))
+            kar = _to_number(rapor_item.get("birim_kar_tl")) if maliyet is not None else None
+            gerekce = str(oneri.get("gerekce") or rapor_item.get("gerekce") or "")
+            rows.append({
+                "urun": urun,
+                "eylem": eylem,
+                "karar_etiketi": etiket,
+                "mevcut_fiyat_tl": mevcut,
+                "onerilen_fiyat_tl": onerilen,
+                "rakip_medyan_tl": medyan,
+                "fiyat_farki_yuzde": fark,
+                "birim_maliyet_tl": maliyet,
+                "birim_kar_tl": kar,
+                "denetim_karari": rapor_item.get("karar"),
+                "gerekce": gerekce,
+            })
+        return rows
+
+    # Ajan 2 özetinde ürün listesi yoksa (ör. minimal mock test) nihai rapor satırlarını göster.
+    for urun, rapor_item in rapor_map.items():
+        eylem = str(rapor_item.get("eylem") or "fiyati_koru")
+        maliyet = _to_number(rapor_item.get("birim_maliyet_tl"))
+        rows.append({
+            "urun": urun,
+            "eylem": eylem,
+            "karar_etiketi": EYLEM_ETIKETLERI.get(eylem, eylem),
+            "mevcut_fiyat_tl": _to_number(rapor_item.get("mevcut_fiyat_tl")),
+            "onerilen_fiyat_tl": _to_number(rapor_item.get("onerilen_fiyat_tl")),
+            "rakip_medyan_tl": _to_number(rapor_item.get("rakip_medyan_tl")),
+            "fiyat_farki_yuzde": _to_number(rapor_item.get("fiyat_farki_yuzde")),
+            "birim_maliyet_tl": maliyet,
+            "birim_kar_tl": _to_number(rapor_item.get("birim_kar_tl")) if maliyet is not None else None,
+            "denetim_karari": rapor_item.get("karar"),
+            "gerekce": str(rapor_item.get("gerekce") or ""),
+        })
+    return rows
 
 HTML_PAGE = """<!DOCTYPE html>
 <html lang="tr">
@@ -44,6 +140,17 @@ HTML_PAGE = """<!DOCTYPE html>
   .badge.onay { background: #14532d; color: #bbf7d0; }
   .badge.red, .badge.red_ust_sinir, .badge.hata { background: #7f1d1d; color: #fecaca; }
   .badge.beklemede { background: #78350f; color: #fde68a; }
+  .badge.fiyati_artir { background: #065f46; color: #a7f3d0; }
+  .badge.fiyati_koru { background: #1e3a5f; color: #bae6fd; }
+  .badge.kampanya_test_et { background: #7c2d12; color: #fed7aa; }
+  .badge.veri_topla { background: #334155; color: #cbd5e1; }
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; background: #0b1220; white-space: nowrap; }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  a.btn-link { display: inline-block; text-decoration: none; font-weight: 600; padding: 8px 12px; border-radius: 8px; background: #334155; color: var(--text); font-size: 13px; }
+  input[type="file"] { font-size: 13px; color: var(--muted); }
   .hidden { display: none; }
 </style>
 </head>
@@ -64,6 +171,13 @@ HTML_PAGE = """<!DOCTYPE html>
         <button id="startBtn">Zinciri Başlat</button>
         <span class="badge" id="runStateBadge">hazır</span>
       </div>
+      <div class="row" style="border-top:1px solid var(--border); padding-top:10px;">
+        <label class="muted" for="maliyetFile">Maliyet CSV (isteğe bağlı):</label>
+        <input type="file" id="maliyetFile" accept=".csv,text/csv">
+        <button type="button" class="sec" id="maliyetClearBtn" style="padding:6px 10px; font-size:12px;">Temizle</button>
+        <a class="btn-link" id="maliyetTemplateLink" href="/api/maliyet-sablonu" download="maliyet-sablonu.csv">Boş Maliyet Şablonu İndir</a>
+      </div>
+      <div class="muted" id="maliyetStatus">Maliyet dosyası seçilmedi (kârlılık denetlenmez).</div>
     </div>
   </div>
 
@@ -90,6 +204,24 @@ HTML_PAGE = """<!DOCTYPE html>
   <div class="card">
     <h2>4. Son Sonuç ve Birleşik Oturum Kaydı</h2>
     <div id="resultSummary" class="muted">Henüz bir koşu tamamlanmadı.</div>
+    <div id="decisionSummary" class="row" style="margin-top:8px;"></div>
+    <div class="table-wrap hidden" id="decisionTableWrap">
+      <table id="decisionTable">
+        <thead>
+          <tr>
+            <th>Ürün</th>
+            <th>Karar</th>
+            <th class="num">Mevcut Fiyat</th>
+            <th class="num">Önerilen Fiyat</th>
+            <th class="num">Rakip Ortancası</th>
+            <th class="num">Fark</th>
+            <th>Maliyet / Kâr</th>
+            <th>Gerekçe</th>
+          </tr>
+        </thead>
+        <tbody id="decisionTableBody"></tbody>
+      </table>
+    </div>
     <pre class="logbox" id="resultReport" style="height:130px; margin-top:10px;"></pre>
     <pre class="logbox" id="resultJson" style="height:170px; margin-top:10px;"></pre>
   </div>
@@ -98,6 +230,9 @@ HTML_PAGE = """<!DOCTYPE html>
 const gorevEl = document.getElementById("gorev");
 const ajanEl = document.getElementById("ajanSelect");
 const startBtn = document.getElementById("startBtn");
+const maliyetFile = document.getElementById("maliyetFile");
+const maliyetClearBtn = document.getElementById("maliyetClearBtn");
+const maliyetStatus = document.getElementById("maliyetStatus");
 const badgeEl = document.getElementById("runStateBadge");
 const turnEl = document.getElementById("turnInfo");
 const streamBox = document.getElementById("streamBox");
@@ -106,8 +241,107 @@ const permTitle = document.getElementById("permTitle");
 const permDetail = document.getElementById("permDetail");
 const permButtons = document.getElementById("permButtons");
 const resultSummary = document.getElementById("resultSummary");
+const decisionSummary = document.getElementById("decisionSummary");
+const decisionTableWrap = document.getElementById("decisionTableWrap");
+const decisionTableBody = document.getElementById("decisionTableBody");
 const resultReport = document.getElementById("resultReport");
 const resultJson = document.getElementById("resultJson");
+
+function fmtTl(val) {
+  if (typeof val !== "number" || !Number.isFinite(val)) return "-";
+  return val.toFixed(2).replace(".", ",") + " TL";
+}
+
+function fmtPct(val) {
+  if (typeof val !== "number" || !Number.isFinite(val)) return "-";
+  const sign = val > 0 ? "+" : "";
+  return sign + "%" + val.toFixed(2).replace(".", ",");
+}
+
+function renderDecisionTable(rows) {
+  decisionSummary.textContent = "";
+  decisionTableBody.textContent = "";
+  if (!Array.isArray(rows) || rows.length === 0) {
+    decisionTableWrap.classList.add("hidden");
+    return;
+  }
+  const counts = { fiyati_artir: 0, fiyati_koru: 0, kampanya_test_et: 0, veri_topla: 0 };
+  for (const r of rows) {
+    if (Object.prototype.hasOwnProperty.call(counts, r.eylem)) counts[r.eylem] += 1;
+    const tr = document.createElement("tr");
+
+    const tdUrun = document.createElement("td");
+    tdUrun.textContent = r.urun || "-";
+    tr.appendChild(tdUrun);
+
+    const tdKarar = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = "badge " + (r.eylem || "veri_topla");
+    badge.textContent = r.karar_etiketi || r.eylem || "-";
+    tdKarar.appendChild(badge);
+    tr.appendChild(tdKarar);
+
+    const tdMevcut = document.createElement("td");
+    tdMevcut.className = "num";
+    tdMevcut.textContent = fmtTl(r.mevcut_fiyat_tl);
+    tr.appendChild(tdMevcut);
+
+    const tdOnerilen = document.createElement("td");
+    tdOnerilen.className = "num";
+    tdOnerilen.textContent = fmtTl(r.onerilen_fiyat_tl);
+    tr.appendChild(tdOnerilen);
+
+    const tdMedyan = document.createElement("td");
+    tdMedyan.className = "num";
+    tdMedyan.textContent = fmtTl(r.rakip_medyan_tl);
+    tr.appendChild(tdMedyan);
+
+    const tdFark = document.createElement("td");
+    tdFark.className = "num";
+    tdFark.textContent = fmtPct(r.fiyat_farki_yuzde);
+    tr.appendChild(tdFark);
+
+    const tdMaliyet = document.createElement("td");
+    if (typeof r.birim_maliyet_tl === "number" && Number.isFinite(r.birim_maliyet_tl)) {
+      tdMaliyet.textContent = fmtTl(r.birim_maliyet_tl) +
+        (typeof r.birim_kar_tl === "number" ? " / Kâr: " + fmtTl(r.birim_kar_tl) : "");
+    } else {
+      tdMaliyet.textContent = "Maliyet girilmedi";
+      tdMaliyet.className = "muted";
+    }
+    tr.appendChild(tdMaliyet);
+
+    const tdGerekce = document.createElement("td");
+    tdGerekce.textContent = r.gerekce || "";
+    tr.appendChild(tdGerekce);
+
+    decisionTableBody.appendChild(tr);
+  }
+  const labels = [
+    ["fiyati_artir", "Artır"],
+    ["fiyati_koru", "Koru"],
+    ["kampanya_test_et", "Düşür"],
+    ["veri_topla", "Veri Topla"],
+  ];
+  for (const [key, label] of labels) {
+    const b = document.createElement("span");
+    b.className = "badge " + key;
+    b.textContent = label + ": " + counts[key];
+    decisionSummary.appendChild(b);
+  }
+  decisionTableWrap.classList.remove("hidden");
+}
+
+maliyetFile.onchange = () => {
+  const f = maliyetFile.files && maliyetFile.files[0];
+  maliyetStatus.textContent = f
+    ? "Seçilen maliyet dosyası: " + f.name
+    : "Maliyet dosyası seçilmedi (kârlılık denetlenmez).";
+};
+maliyetClearBtn.onclick = () => {
+  maliyetFile.value = "";
+  maliyetStatus.textContent = "Maliyet dosyası seçilmedi (kârlılık denetlenmez).";
+};
 
 function appendLog(line) {
   streamBox.textContent += line;
@@ -152,18 +386,25 @@ function renderState(st) {
   }
 
   if (st.ozet) {
+    const maliyetTxt = st.ozet.maliyet_dosyasi ? " · Maliyet: " + (st.maliyet_dosya_adi || st.ozet.maliyet_dosyasi) : " · Maliyet: girilmedi";
     resultSummary.textContent = "Durum: " + st.ozet.durum + " · Oturum: " + st.ozet.oturum_klasoru +
-      " · Geri gönderme: " + st.ozet.geri_gonderme_sayisi;
+      " · Geri gönderme: " + st.ozet.geri_gonderme_sayisi + maliyetTxt;
+    renderDecisionTable(st.karar_tablosu || []);
     if (st.nihai_rapor) {
       resultReport.textContent = JSON.stringify(st.nihai_rapor, null, 2);
+    } else if (st.ara_rapor) {
+      resultReport.textContent = JSON.stringify(st.ara_rapor, null, 2);
     } else if (st.ozet.son_zarf) {
       resultReport.textContent = JSON.stringify(st.ozet.son_zarf, null, 2);
     }
     resultJson.textContent = JSON.stringify(st.ozet, null, 2);
   } else if (st.durum === "hata" || st.hata) {
     resultSummary.textContent = "Hata: " + (st.hata || "Zincir hatayla durdu.");
+    renderDecisionTable([]);
     resultReport.textContent = "";
     resultJson.textContent = JSON.stringify({ durum: st.durum, hata: st.hata }, null, 2);
+  } else {
+    renderDecisionTable(st.karar_tablosu || []);
   }
 }
 
@@ -210,13 +451,20 @@ startBtn.onclick = async () => {
   if (!gorev) { alert("Lütfen bir görev girin."); return; }
   startBtn.disabled = true;
   streamBox.textContent = "";
+  renderDecisionTable([]);
   resultReport.textContent = "";
   resultJson.textContent = "";
   resultSummary.textContent = "Çalışıyor...";
+  const payload = { gorev, ajan: ajanEl.value };
+  const f = maliyetFile.files && maliyetFile.files[0];
+  if (f) {
+    payload.maliyet_dosya_adi = f.name;
+    payload.maliyet_csv = await f.text();
+  }
   const res = await fetch("/api/start", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ gorev, ajan: ajanEl.value })
+    body: JSON.stringify(payload)
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
@@ -253,8 +501,12 @@ class ChainSessionManager:
             "max_geri_gonderme": 2,
             "tamamlanan_roller": [],
             "bekleyen_izin": None,
+            "maliyet_dosya_adi": None,
+            "ajan2_cikti": None,
+            "karar_tablosu": [],
             "ozet": None,
             "nihai_rapor": None,
+            "ara_rapor": None,
             "hata": None,
         }
 
@@ -289,9 +541,12 @@ class ChainSessionManager:
                         continue
                 continue
 
-    def start(self, gorev, ajan=None):
+    def start(self, gorev, ajan=None, maliyet_csv_icerik=None, maliyet_dosya_adi=None):
         try:
             config = load_chain_config(self.config_path, selected_agent=ajan)
+            normalized_cost = None
+            if maliyet_csv_icerik is not None and str(maliyet_csv_icerik).strip():
+                normalized_cost = normalize_cost_csv_text(str(maliyet_csv_icerik))
         except ACPError as err:
             return False, str(err), HTTPStatus.BAD_REQUEST
 
@@ -306,14 +561,18 @@ class ChainSessionManager:
                 "max_geri_gonderme": config["max_geri_gonderme"],
                 "tamamlanan_roller": [],
                 "bekleyen_izin": None,
+                "maliyet_dosya_adi": maliyet_dosya_adi if normalized_cost is not None else None,
+                "ajan2_cikti": None,
+                "karar_tablosu": [],
                 "ozet": None,
                 "nihai_rapor": None,
+                "ara_rapor": None,
                 "hata": None,
             }
         self._broadcast("durum", self.snapshot())
         t = threading.Thread(
             target=self._run_worker,
-            args=(config, gorev),
+            args=(config, gorev, normalized_cost),
             daemon=True,
         )
         t.start()
@@ -411,7 +670,7 @@ class ChainSessionManager:
         if changed:
             self._broadcast("durum", self.snapshot())
 
-    def _run_worker(self, config, gorev):
+    def _run_worker(self, config, gorev, maliyet_csv_icerik=None):
         try:
             ozet = run_chain(
                 cwd=self.cwd,
@@ -421,6 +680,7 @@ class ChainSessionManager:
                 on_event=self._on_chain_event,
                 stream_stdout=False,
                 spawn_agent=self.spawn_agent,
+                maliyet_csv_icerik=maliyet_csv_icerik,
             )
             nihai_rapor = None
             nihai_yolu = ozet.get("nihai_rapor_yolu")
@@ -429,10 +689,36 @@ class ChainSessionManager:
                     nihai_rapor = json.loads((self.cwd / nihai_yolu).read_text(encoding="utf-8"))
                 except (OSError, ValueError):
                     nihai_rapor = None
+            ara_rapor = None
+            ara_yolu = ozet.get("ara_rapor_yolu")
+            if ara_yolu:
+                try:
+                    ara_rapor = json.loads((self.cwd / ara_yolu).read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    ara_rapor = None
+            ajan2_cikti = None
+            a2_yolu = ozet.get("ajan2_cikti_yolu")
+            if a2_yolu:
+                try:
+                    ajan2_cikti = json.loads((self.cwd / a2_yolu).read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    ajan2_cikti = None
+            fiyat_satirlari = []
+            fiyat_yolu = ozet.get("ajan2_fiyat_yolu")
+            if fiyat_yolu:
+                try:
+                    with open(self.cwd / fiyat_yolu, encoding="utf-8", newline="") as fh:
+                        fiyat_satirlari = list(csv.DictReader(fh))
+                except (OSError, UnicodeDecodeError, csv.Error):
+                    fiyat_satirlari = []
+            karar_tablosu = build_decision_rows(ajan2_cikti, nihai_rapor, fiyat_satirlari)
             with self._lock:
                 self._state["durum"] = ozet["durum"]
                 self._state["ozet"] = ozet
+                self._state["ajan2_cikti"] = ajan2_cikti
+                self._state["karar_tablosu"] = karar_tablosu
                 self._state["nihai_rapor"] = nihai_rapor
+                self._state["ara_rapor"] = ara_rapor
                 self._state["geri_gonderme"] = ozet["geri_gonderme_sayisi"]
                 self._state["bekleyen_izin"] = None
         except Exception as err:
@@ -515,6 +801,16 @@ def create_web_server(config_path, cwd, host="127.0.0.1", port=8765, spawn_agent
             if path == "/api/state":
                 self._send_json(HTTPStatus.OK, manager.snapshot())
                 return
+            if path == "/api/maliyet-sablonu":
+                body = build_cost_template_csv(manager.cwd).encode("utf-8")
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "text/csv; charset=utf-8")
+                self.send_header("Content-Disposition", 'attachment; filename="maliyet-sablonu.csv"')
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body)
+                return
             if path == "/api/events":
                 self.send_response(HTTPStatus.OK)
                 self.send_header("Content-Type", "text/event-stream; charset=utf-8")
@@ -561,7 +857,19 @@ def create_web_server(config_path, cwd, host="127.0.0.1", port=8765, spawn_agent
                     self._send_json(HTTPStatus.BAD_REQUEST, {"hata": "gorev alanı zorunludur."})
                     return
                 ajan = data.get("ajan") if isinstance(data.get("ajan"), str) else None
-                ok, msg, status = manager.start(gorev.strip(), ajan=ajan)
+                maliyet_csv = data.get("maliyet_csv")
+                if maliyet_csv is not None and not isinstance(maliyet_csv, str):
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"hata": "maliyet_csv metin olmalıdır."})
+                    return
+                maliyet_dosya_adi = data.get("maliyet_dosya_adi")
+                if maliyet_dosya_adi is not None and not isinstance(maliyet_dosya_adi, str):
+                    maliyet_dosya_adi = None
+                ok, msg, status = manager.start(
+                    gorev.strip(),
+                    ajan=ajan,
+                    maliyet_csv_icerik=maliyet_csv,
+                    maliyet_dosya_adi=maliyet_dosya_adi,
+                )
                 self._send_json(status, {"ok": ok, "mesaj": msg} if ok else {"hata": msg})
                 return
             if path == "/api/permission":
