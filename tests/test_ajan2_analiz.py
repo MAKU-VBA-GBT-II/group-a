@@ -481,7 +481,8 @@ class Ajan3RedTest(unittest.TestCase):
                      "--fiyat", str(self.tmp / "fiyat.csv"), "--maliyet", str(maliyet),
                      "--referans", "2026-11-29T18:30:00+03:00", "--rapor", str(self.tmp / "ara.json"),
                      "--nihai_rapor", str(self.tmp / "nihai.json"), "--cikis_zarf", str(self.tmp / "z3.json"),
-                     "--iz_klasoru", str(self.tmp / "runs3")]
+                     "--iz_klasoru", str(self.tmp / "runs3"),
+                     "--urun_listesi", str(boysuz_katalog_yaz(self.tmp))]
             kod = subprocess.run(komut, cwd=KOK, capture_output=True, text=True).returncode
             return kod, json.loads((self.tmp / "z3.json").read_text(encoding="utf-8"))
 
@@ -576,7 +577,8 @@ class MaliyetGerekcesiTest(unittest.TestCase):
                  "--zarf", str(self.tmp / "z.json"), "--ajan1", str(ORNEK), "--ajan1_md5", a2.md5(ORNEK),
                  "--fiyat", str(self.tmp / "f.csv"), "--referans", "2026-11-29T18:30:00+03:00",
                  "--rapor", str(self.tmp / "ara.json"), "--nihai_rapor", str(self.tmp / "nihai.json"),
-                 "--cikis_zarf", str(self.tmp / "z3.json"), "--iz_klasoru", str(self.tmp / "runs3")]
+                 "--cikis_zarf", str(self.tmp / "z3.json"), "--iz_klasoru", str(self.tmp / "runs3"),
+                 "--urun_listesi", str(boysuz_katalog_yaz(self.tmp))]
         if maliyet:
             komut += ["--maliyet", str(self.maliyet)]
         return subprocess.run(komut, cwd=KOK, capture_output=True, text=True).returncode
@@ -759,6 +761,24 @@ class KonsolKodlamaTest(unittest.TestCase):
         sonuc = self.calistir(ORNEK, "tarih-degil", "ascii")
         self.assertEqual(sonuc.returncode, 1)
         self.assertIn("saat dilimli ISO 8601".encode("utf-8"), sonuc.stderr)
+
+
+def boysuz_katalog_yaz(klasor):
+    """Ajan 3 bağımsız bir süreçtir; Ajan 2'nin kendi içindeki katalog yaması ona ulaşmaz. Ajan 3 de #183'ten
+    beri boyu ürün listesinden okur, bu yüzden örnek (boysuz) Ajan 1 verisiyle çalışan uçtan uca testlere
+    birim_miktar'ı boşaltılmış, aynı adlı (urun-listesi-web.csv) bir kopya `--urun_listesi` ile verilir."""
+    with (KOK / "data/urun-listesi-web.csv").open(encoding="utf-8", newline="") as f:
+        okuyucu = csv.DictReader(f)
+        alanlar, satirlar = list(okuyucu.fieldnames), list(okuyucu)
+    if "birim_miktar" not in alanlar:
+        alanlar.append("birim_miktar")
+    yol = Path(klasor) / "liste/urun-listesi-web.csv"
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    with yol.open("w", encoding="utf-8", newline="") as f:
+        yazici = csv.DictWriter(f, alanlar, lineterminator="\n")
+        yazici.writeheader()
+        yazici.writerows({**s, "birim_miktar": ""} for s in satirlar)
+    return yol
 
 
 if __name__ == "__main__":

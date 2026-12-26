@@ -17,12 +17,17 @@ description: Ajan 3'ün (denetim) ikinci aşaması. Ajan 2 çıktısındaki büt
 - Her CSV satırı için adresi, zamanı ve satır numarası uyan kaynak kaydı; liste ve sipariş dosyası için zamanlı kayıt.
 - Eylem izinli değerlerden biri (medyan yoksa yalnız `veri_topla`); gerekçe boş değil.
 - `kar_durumu = maliyet_eksik`; `denetim_bekliyor` yalnız o ürün için geçerli maliyet verilmişse kabul edilir.
+- **Boy (#183):** `data/urun-listesi-web.csv`'de ürünün `birim_miktar` değeri varsa medyana yalnız aynı boydaki rakipler girer. Boy kodda yeniden ayrıştırılır (`boy_ayristir`; Ajan 2'nin kodu kullanılmaz): `l` → `ml`, `kg` → `gr`; ml ile gr hiç eşit sayılmaz; rakibin boyu yazılı değilse ya da farklıysa satır elenir. Farklı boy karışmışsa sayılar tutmaz ve red → `ajan2` çıkar. Aynı boyda `ASGARI_AYNI_BOY_RAKIP = 3`'ten az geçerli rakip varsa Ajan 2'nin eylemi `veri_topla` olmalıdır, değilse red. Boyu olmayan ürünler (Ruj, Masa Lambası) eskisi gibi bütün rakiplerle karşılaştırılır. Raporda her ürün için `boy` ve kullanılan rakip sayısı görünür (onayda `karsilastirilan_boy`, `karsilastirilan_rakip_sayisi`).
 
-Medyana girmeyen satır: `elendi` dolu (Saklama Kabı Seti'nde `çoklu paket` hariç), `stok_durumu = yok`, `kdv_dahil ≠ evet` ya da işaretlenmemiş olsa da rakibin `liste_fiyati` değeri web liste fiyatımızın 0,3–3 katı dışında (eşleşme kuralı 2; sınırlar dahil). Hepsi "elenen" sayılır. Medyan da `liste_fiyati` ile yeniden hesaplanır; rakibin indirimli fiyatı karşılaştırmaya girmez (12 Aralık kararı, #169).
+Medyana girmeyen satır: boyu farklı ya da bilinmeyen (boylu üründe, #183), `elendi` dolu (Saklama Kabı Seti'nde `çoklu paket` hariç), `stok_durumu = yok`, `kdv_dahil ≠ evet` ya da işaretlenmemiş olsa da rakibin `liste_fiyati` değeri web liste fiyatımızın 0,3–3 katı dışında (eşleşme kuralı 2; sınırlar dahil). Hepsi "elenen" sayılır. Medyan da `liste_fiyati` ile yeniden hesaplanır; rakibin indirimli fiyatı karşılaştırmaya girmez (12 Aralık kararı, #169).
 
 ## Kâr eşiği (`girdi_tablosu()`, `kar_denetimi()`)
 
-Kaynak ve hesap kontrolleri geçtikten sonra yalnız `--fiyat` dosyasındaki ürünler denetlenir. Birim kâr = önerilen fiyat − birim maliyet; **0 TL'nin üstünde** olmalı. Kampanya cümlesinden indirim yüzdesi türetilmez.
+Kaynak ve hesap kontrolleri geçtikten sonra yalnız `--fiyat` dosyasındaki ürünler denetlenir. Birim kâr = önerilen fiyat − birim maliyet; **0 TL'nin üstünde** olmalı. Kampanya cümlesinden indirim yüzdesi türetilmez. Maliyeti kullanıcı girer (#184): maliyeti olmayan ürün kâr denetimine girmez.
+
+**Red mesajı (#186):** Reddedilen fiyat ve neden sayıyla yazılır, ör. `Parfüm: reddedilen fiyat 799.00 TL, 799.00 − 839.30 = -40.30 TL, birim kâr 0 TL'nin üstünde değil (birim maliyet 839.30 TL)`. Ara fiyat reddedilirse `reddedilen ara fiyat …` yazar. Ürün başına tek parça `Ürün: …` biçimindedir ve içinde `; ` bulunmaz (Ajan 2 bu parçayı ürün bazında okur).
+
+**Ara fiyat (#186):** Fiyat satırının kaynağı `…; ara_fiyat; reddedilen=799.00|999.00` ile biterse fiyat aynı kurallarla denetlenir (eylem uyumu, kâr eşiği) ve ayrıca (son reddedilen + liste fiyatı) ÷ 2 değerine, yarım kuruş yukarı yuvarlanarak, eşit olmalıdır; değilse red. Ara fiyat yalnız `kampanya_test_et` ve `fiyati_artir` eyleminde olur. Onayda kalem `reddedilen_fiyatlar_tl` ve `denenen_fiyatlar_tl` taşır.
 
 | Durum | Sonuç |
 |---|---|
@@ -31,18 +36,16 @@ Kaynak ve hesap kontrolleri geçtikten sonra yalnız `--fiyat` dosyasındaki ür
 | Eylem `kampanya_test_et` ve fiyat web liste fiyatından düşük değil | Red → `ajan2` |
 | Eylem `fiyati_artir` ve fiyat web liste fiyatından yüksek değil ya da yeniden hesaplanan rakip medyanından yüksek (#185) | Red → `ajan2` |
 | Gerçek veride onaylanacak ürün için geçerli canlı kontrol kaydı 3 farklı rakip sayfasından (medyana giren sayfa azsa hepsinden) az | Beklemede |
-| Fiyat dosyası yok/boş, ürünün maliyeti yok ya da maliyet dosyasında geçersiz satır | Beklemede |
+| Fiyat dosyası yok/boş ya da maliyet dosyasında geçersiz satır | Beklemede |
+| Ürünün maliyeti yok (maliyet dosyası hiç verilmedi ya da o ürün dosyada yok), eylem ve fiyat kontrolleri geçti (#184) | Kâr denetlenmeden onay: kalemde `kar_denetimi = yapilmadi`, TL kâr yazılmaz; raporda ve zarf gerekçesinde "Maliyet girilmedi, kârlılık denetlenmedi." |
+| Boylu üründe aynı boyda 3'ten az rakip varken eylem `veri_topla` değil, ya da farklı boy ortancaya karışmış (#183) | Red → `ajan2` |
+| Ara fiyat son reddedilen ile liste fiyatının ortası değil, ya da `kampanya_test_et`/`fiyati_artir` dışı eylemde (#186) | Red → `ajan2` |
 | Listedeki bir ürünün Ajan 2 eylemi `veri_topla` (ör. Masa Lambası), kâr eşiğin üstünde olsa da | Beklemede |
 | Listedeki bütün ürünler geçti | Onay (yalnız listelenen ürünler); kalan ürünler nihai raporda `karara_baglanmayan_urunler` altında ve zarf gerekçesinde |
 
-### Gerçek ürünlerin maliyeti (sentetik)
+### Maliyet (#184)
 
-PM kararı (#116, 29 Kasım): gerçek şirket maliyeti yok; maliyet sentetiktir. Dosya `data/ajan3-maliyet-gercek-urunler.csv`.
-
-- Kural: `birim_maliyet_tl` = Ajan 2 çıktısındaki `bizim_liste_fiyati` × 0,70 (iki hane); `kaynak` = `sentetik_test`; her satırın `kural` sütunu hesabı gösterir. Ajan 2 liste fiyatı değişirse dosya yeniden hesaplanır.
-- %70 bir varsayımdır. Karşılaştırma için (#128 notu): Ulta Beauty 2024 mali yılı brüt marjı %38,8 (maliyet ≈ %61), Migros 2025 brüt marjı %24,3 (maliyet ≈ %76).
-- Parfüm kararı maliyet oranına duyarlı; maliyet 899 TL'ye (liste fiyatının %74,98'i) ulaşırsa red (899 TL öneri, 1.199 TL liste).
-- Sunumda maliyetin sentetik olduğu açıkça söylenir.
+Maliyet artık uydurma değil: kullanıcı isterse `urun,birim_maliyet_tl,kaynak,uretim_zamani` CSV'si yükler (web arayüzü ya da `--maliyet`). Eski `data/ajan3-maliyet-gercek-urunler.csv` (liste fiyatı × 0,70, `sentetik_test`) 26 Aralık'ta kaldırıldı; gerekirse yalnız `tests/` altında sentetik örnek olarak durur. Dosya yoksa ya da ürün dosyada yoksa Ajan 3 diğer kontrolleri yapıp onay verir ve raporda **"Maliyet girilmedi, kârlılık denetlenmedi."** yazar (`kar_denetimi: yapilmadi`, kısmi girişte `kismen`); `kâr eşiği` geçen kontroller listesine girmez, `yapilmayan_kontroller` altında yazılır. Maliyet girilen ürünlerde kâr denetimi eskisi gibi çalışır, zararına fiyat reddedilir. Gerçek veride maliyet kaynağı `sentetik_test` ise `maliyet_notu` yine yazılır.
 
 Tutar biçimi: nokta ondalık, en çok iki hane. Ürün fiyat ve maliyet dosyasında tek satır. Zaman saat dilimli ISO 8601.
 
