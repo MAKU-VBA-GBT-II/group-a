@@ -85,4 +85,17 @@ Etiketler: `data/ajan1-eslesme-etiket-2aralik-test.csv`. Kaynak veri: `data/ajan
 - Tuana (2 Aralık): Test setini ön doldurma olmadan etiketledi; "2'si 1 arada" şampuanları Gratis'in şampuan kategorisinde satıldığı için Doğru saydı.
 - Claude (2 Aralık): Test setini "görülmemiş ürün ailesi" tanımıyla seçti; Gratis ad okuma hatasını teşhis etti.
 
+## Regresyon testi (26 Aralık)
+
+Ölçümden sonra eşleştirme kuralları değişmeye devam etti (ör. normal fiyat kuralı, 12 Aralık). Yeni etiketleme yapmadan bu değişikliklerin eski doğru eşleşmeleri bozmadığını göstermek için iki setin 407 satırı `data/ajan1-eslesme-regresyon.csv` dosyasında toplandı. `tests/test_ajan1_eslesme_regresyon.py` bu satırları her test koşusunda bugünkü kurallardan geçirir ve her satırda kural kararının etiketle aynı olmasını ister.
+
+- **26 Aralık sonucu:** geliştirme setinde 352 Doğru satırın hepsi kabul, 12 Yanlış satırın hepsi dışarıda; test setinde 43/43 kabul. Kural kararı 407 satırın hepsinde etiketle aynı.
+- **Veri:** etiketler iki etiket dosyasından; ad, normal fiyat ve stok etiketlenen anki `data/ajan1-cikti.csv`'den (29 Kasım MD5 `728c538d`, commit `6a60e15`; 2 Aralık MD5 `396697c0`, commit `f964f7b`). Test ayrıca regresyon dosyasının etiket dosyalarıyla aynı kaldığını kontrol eder.
+- **Ne ölçmez:** yeni veride doğruluğu ölçmez; o gün elenmiş satırlar sette olmadığı için yeni bir kuralın eskiden elenen ürünleri yanlışlıkla kabul etmesini de yakalamaz. Sunumda "kurallar değişti, eski doğru kararlar korunuyor" diye söylenir; "bugünkü doğruluk %100" diye söylenmez.
+- **Kırmızıya dönerse:** test uyuşmayan satırları listeler. Değişiklik bilerek yapıldıysa karar ekiple verilir ve buraya yazılır; etiket dosyaları değiştirilmez. Deneme: Ruj'un hariç listesinden "lip balm" çıkarılınca test 5 Golden Rose satırını gösterip düştü.
+
+Karar süreci (26 Aralık):
+- Hilal: Kurallar değiştiği için doğruluğun yeniden ölçülmesi önerildiğinde, her değişiklikte arkadaşlarıma yeniden etiketleme yaptırmanın zaman açısından mümkün olmadığını söyledim; mevcut etiketlerle her koşuda çalışan ucuz yolu seçtim.
+- Claude: Yeni etiketleme yerine mevcut 407 etiketin regresyon testine çevrilmesini önerdi; testin yeni veride doğruluk ölçmediğini ve sunumda buna göre konuşulması gerektiğini belirtti.
+
 (Claude yardımıyla hazırlandı.)

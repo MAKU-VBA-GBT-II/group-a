@@ -1,7 +1,9 @@
 """Üç ajanlık (Ajan 1 → Ajan 2 → Ajan 3) Zed ACP zinciri, geri gönderme ve birleşik oturum kaydı."""
 import csv
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
 import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
@@ -32,8 +34,85 @@ AJAN3_ZARF = Path("data/ajan3-zarf.json")
 
 def _python_command():
     return "python" if sys.platform.startswith("win") else "python3"
-AJAN3_MALIYET = Path("data/ajan3-maliyet-gercek-urunler.csv")
+
+
 AJAN3_CANLI = Path("data/ajan3-canli-kontrol.csv")
+MALIYET_SUTUNLARI = ("urun", "birim_maliyet_tl", "kaynak", "uretim_zamani")
+TR_TZ = timezone(timedelta(hours=3))
+DEFAULT_TEMPLATE_PRODUCTS = ("Nemlendirici", "Şampuan", "Parfüm", "Güneş Kremi", "Ruj", "Masa Lambası")
+
+
+def build_cost_template_csv(cwd=None):
+    """Kullanıcının doldurması için birim_maliyet_tl alanı boş CSV şablonu üret."""
+    now_iso = datetime.now(TR_TZ).replace(microsecond=0).isoformat()
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(MALIYET_SUTUNLARI)
+    for urun in DEFAULT_TEMPLATE_PRODUCTS:
+        writer.writerow([urun, "", "kullanici_girisi", now_iso])
+    return buf.getvalue()
+
+
+def normalize_cost_csv_text(text):
+    """Kullanıcının yüklediği maliyet CSV metnini doğrula ve temiz UTF-8 LF CSV döndür."""
+    if not isinstance(text, str):
+        raise ACPError("Maliyet CSV içeriği metin olmalıdır.")
+    cleaned = text.lstrip("\ufeff")
+    if not cleaned.strip():
+        raise ACPError("Maliyet CSV dosyası boş.")
+    try:
+        reader = csv.DictReader(io.StringIO(cleaned))
+        fields = [f.strip() for f in (reader.fieldnames or []) if isinstance(f, str)]
+        if not set(MALIYET_SUTUNLARI) <= set(fields):
+            raise ACPError(
+                "Maliyet CSV başlığı en az urun, birim_maliyet_tl, kaynak, uretim_zamani sütunlarını içermelidir."
+            )
+        rows = list(reader)
+    except csv.Error:
+        raise ACPError("Maliyet CSV biçimi geçersiz.") from None
+
+    now_iso = datetime.now(TR_TZ).replace(microsecond=0).isoformat()
+    seen = set()
+    valid_rows = []
+    for line_no, raw in enumerate(rows, start=2):
+        row = {str(k).strip(): (str(v).strip() if v is not None else "") for k, v in raw.items() if k is not None}
+        if not any(row.values()):
+            continue
+        raw_cost = row.get("birim_maliyet_tl", "")
+        if not raw_cost:
+            continue
+        urun = row.get("urun", "")
+        if not urun:
+            raise ACPError(f"Maliyet CSV satır {line_no}: urun alanı boş olamaz.")
+        if urun in seen:
+            raise ACPError(f"Maliyet CSV satır {line_no}: yinelenen ürün '{urun}'.")
+        try:
+            cost_val = Decimal(raw_cost)
+        except InvalidOperation:
+            raise ACPError(f"Maliyet CSV satır {line_no}: geçersiz birim_maliyet_tl '{raw_cost}'.") from None
+        if not cost_val.is_finite() or cost_val < 0:
+            raise ACPError(f"Maliyet CSV satır {line_no}: birim_maliyet_tl sonlu ve negatif olmayan sayı olmalıdır.")
+        kaynak = row.get("kaynak", "") or "kullanici_girisi"
+        uretim_zamani = row.get("uretim_zamani", "") or now_iso
+        try:
+            parsed_dt = datetime.fromisoformat(uretim_zamani.replace("Z", "+00:00"))
+            if parsed_dt.utcoffset() is None:
+                raise ValueError
+        except ValueError:
+            raise ACPError(
+                f"Maliyet CSV satır {line_no}: uretim_zamani saat dilimli ISO 8601 olmalıdır."
+            ) from None
+        seen.add(urun)
+        valid_rows.append([urun, f"{cost_val:.2f}", kaynak, uretim_zamani])
+
+    if not valid_rows:
+        raise ACPError("Maliyet CSV dosyasında en az bir ürün için geçerli birim_maliyet_tl girilmelidir.")
+
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(MALIYET_SUTUNLARI)
+    writer.writerows(valid_rows)
+    return buf.getvalue()
 
 
 def file_md5(path):
@@ -146,7 +225,7 @@ def latest_run_trace(cwd, role):
     return _relative_posix(files[-1], cwd)
 
 
-def build_prompt(role, gorev, ajan1_info=None, red_info=None):
+def build_prompt(role, gorev, ajan1_info=None, red_info=None, maliyet_yolu=None, max_geri_gonderme=2):
     """Rol, ortak sözleşme ve varsa geri gönderme zarfına göre ACP promptu kur."""
     python = _python_command()
     calistirma_kurali = (
@@ -201,6 +280,7 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
 
     if role == "ajan2":
         red_flag = f" --red_zarfi {red_info['zarf_yolu']}" if red_info else ""
+        maliyet_flag = f" --maliyet {maliyet_yolu}" if maliyet_yolu else ""
         rol_siniri = (
             "Rol sınırı (KESİN KURAL): Yalnızca kendi rolüne (Ajan 2) ait `src/ajan2_analiz.py` "
             "betiğini çalıştırıp `data/ajan2-*` ve `runs/ajan2/` çıktısını/zarfını yazarak turu hemen "
@@ -220,13 +300,20 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
             f"{python} src/ajan2_analiz.py --girdi data/ajan1-cikti.csv "
             "--urun_listesi data/urun-listesi-web.csv --siparisler data/siparisler-web.csv "
             "--cikti data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
-            f"--fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2{red_flag}\n"
+            "--fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2 "
+            f"--max_geri_gonderme {max_geri_gonderme}{maliyet_flag}{red_flag}\n"
             "Beklenen çıktılar: Onayda `data/ajan2-cikti.json`, `data/ajan2-onerilen-fiyat.csv` ve "
             "`data/ajan2-zarf.json`; redde yalnız `data/ajan2-zarf.json` (`durum: red`, `hedef_ajan: ajan1`)."
             f"{red_block}"
         )
 
     md5_val = ajan1_info["md5"] if ajan1_info else "<md5>"
+    maliyet_arg = f"--maliyet {maliyet_yolu} " if maliyet_yolu else ""
+    maliyet_notu = (
+        ""
+        if maliyet_yolu
+        else "Kullanıcı maliyet dosyası girmediği için `--maliyet` verilmedi; kârlılık denetimi yapılmadan diğer kontrollerle raporu üret.\n"
+    )
     rol_siniri = (
         "Rol sınırı (KESİN KURAL): Yalnızca kendi rolüne (Ajan 3) ait `src/ajan3_denetim.py` "
         "betiğini (ve gerekiyorsa canlı fiyat kontrolüyle `data/ajan3-canli-kontrol.csv` "
@@ -244,12 +331,13 @@ def build_prompt(role, gorev, ajan1_info=None, red_info=None):
         "olan ve ürün başına medyana giren en az 3 URL içeren `data/ajan3-canli-kontrol.csv` "
         "kayıtlarını kabul eder; bu dosya bayatsa veya eksikse denetim betiğinden önce canlı fiyatları "
         "kontrol edip `data/ajan3-canli-kontrol.csv` dosyasını güncelle.\n"
+        f"{maliyet_notu}"
         f"{calistirma_kurali}"
         f"{rol_siniri}"
         "Komut (repo kökünden çalıştır):\n"
         f"{python} src/ajan3_denetim.py --girdi data/ajan2-cikti.json --zarf data/ajan2-zarf.json "
         f"--ajan1 data/ajan1-cikti.csv --ajan1_md5 {md5_val} "
-        "--fiyat data/ajan2-onerilen-fiyat.csv --maliyet data/ajan3-maliyet-gercek-urunler.csv "
+        f"--fiyat data/ajan2-onerilen-fiyat.csv {maliyet_arg}"
         "--canli_kontrol data/ajan3-canli-kontrol.csv --rapor data/ajan3-ara-rapor.json "
         "--nihai_rapor data/ajan3-nihai-rapor.json --cikis_zarf data/ajan3-zarf.json "
         "--iz_klasoru runs/ajan3\n"
@@ -304,8 +392,25 @@ def run_chain(
     on_event=None,
     stream_stdout=True,
     spawn_agent=None,
+    maliyet_yolu=None,
+    maliyet_csv_icerik=None,
 ):
     """Ajan 1 → Ajan 2 → Ajan 3 ACP zincirini geri gönderme üst sınırıyla yürüt."""
+    if maliyet_yolu is not None and maliyet_csv_icerik is not None:
+        raise ACPError("maliyet_yolu ve maliyet_csv_icerik aynı anda verilemez.")
+
+    normalized_cost_csv = None
+    if maliyet_yolu is not None:
+        cost_src = Path(maliyet_yolu)
+        if not cost_src.is_file():
+            raise ACPError(f"Maliyet dosyası bulunamadı: {maliyet_yolu}")
+        try:
+            normalized_cost_csv = normalize_cost_csv_text(cost_src.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError):
+            raise ACPError(f"Maliyet dosyası UTF-8 olarak okunamadı: {maliyet_yolu}") from None
+    elif maliyet_csv_icerik is not None and str(maliyet_csv_icerik).strip():
+        normalized_cost_csv = normalize_cost_csv_text(str(maliyet_csv_icerik))
+
     cwd_path = Path(cwd).resolve()
     session_dir = _create_session_dir(cwd_path, oturum_klasoru)
     log_path = session_dir / "oturum.jsonl"
@@ -313,6 +418,13 @@ def run_chain(
     max_retries = config["max_geri_gonderme"]
     role_timeouts = config["rol_zaman_asimi_saniye"]
     started_at = datetime.now(timezone.utc).isoformat()
+
+    maliyet_rel = None
+    if normalized_cost_csv is not None:
+        saved_cost_path = session_dir / "kullanici-maliyet.csv"
+        saved_cost_path.write_text(normalized_cost_csv, encoding="utf-8", newline="\n")
+        saved_cost_path.chmod(0o600)
+        maliyet_rel = _relative_posix(saved_cost_path, cwd_path)
 
     ozet = {
         "oturum_id": session_dir.name,
@@ -323,6 +435,9 @@ def run_chain(
         "acp_araci": config["ajan"],
         "max_geri_gonderme": max_retries,
         "geri_gonderme_sayisi": 0,
+        "maliyet_dosyasi": maliyet_rel,
+        "ajan2_cikti_yolu": None,
+        "ajan2_fiyat_yolu": None,
         "durum": "calisiyor",
         "adimlar": [],
         "son_zarf": None,
@@ -348,6 +463,7 @@ def run_chain(
             oturum_id=session_dir.name,
             acp_araci=config["ajan"],
             max_geri_gonderme=max_retries,
+            maliyet_dosyasi=maliyet_rel,
         )
 
         role = "ajan1"
@@ -364,7 +480,14 @@ def run_chain(
                 if role == "ajan3" and ajan1_info is None:
                     ajan1_info = validate_ajan1_output(cwd_path)
 
-                prompt = build_prompt(role, gorev, ajan1_info=ajan1_info, red_info=red_info)
+                prompt = build_prompt(
+                    role,
+                    gorev,
+                    ajan1_info=ajan1_info,
+                    red_info=red_info,
+                    maliyet_yolu=maliyet_rel,
+                    max_geri_gonderme=max_retries,
+                )
                 emit("ajan_basladi", adim=step_no, rol=role, tur=geri_gonderme + 1, zaman_asimi=timeout)
                 if stream_stdout:
                     print(f"\n=== [Adım {step_no} · {role} · Tur {geri_gonderme + 1}] ===", flush=True)
@@ -446,6 +569,12 @@ def run_chain(
                     if zarf["durum"] == "onay":
                         if not (cwd_path / AJAN2_JSON).is_file():
                             raise ACPError("Ajan 2 onay verdi ancak data/ajan2-cikti.json dosyasını üretmedi.")
+                        archived_cikti = session_dir / f"tur-{step_no}-ajan2-cikti.json"
+                        _copy_if_exists(cwd_path / AJAN2_JSON, archived_cikti)
+                        ozet["ajan2_cikti_yolu"] = _relative_posix(archived_cikti, cwd_path)
+                        archived_fiyat = session_dir / f"tur-{step_no}-ajan2-fiyat.csv"
+                        if _copy_if_exists(cwd_path / AJAN2_FIYAT, archived_fiyat):
+                            ozet["ajan2_fiyat_yolu"] = _relative_posix(archived_fiyat, cwd_path)
                         step_record["cikti_md5"] = file_md5(cwd_path / AJAN2_JSON)
                         ozet["adimlar"].append(step_record)
                         emit("ajan_tamamlandi", adim=step_no, rol=role, sonuc="onay")
@@ -557,11 +686,17 @@ def run_chain(
     return ozet
 
 
-def run_chain_cli(config_path, cwd, gorev, oturum_klasoru=None, selected_agent=None):
+def run_chain_cli(config_path, cwd, gorev, oturum_klasoru=None, selected_agent=None, maliyet_yolu=None):
     """CLI giriş noktası: zinciri çalıştırır ve durum kodunu döndürür."""
     try:
         config = load_chain_config(config_path, selected_agent=selected_agent)
-        ozet = run_chain(cwd=cwd, config=config, gorev=gorev, oturum_klasoru=oturum_klasoru)
+        ozet = run_chain(
+            cwd=cwd,
+            config=config,
+            gorev=gorev,
+            oturum_klasoru=oturum_klasoru,
+            maliyet_yolu=maliyet_yolu,
+        )
     except ACPError as err:
         print(f"Hata: {err}", file=sys.stderr)
         return 1

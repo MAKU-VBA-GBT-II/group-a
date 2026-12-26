@@ -49,6 +49,8 @@ Kontrol tarihi: 24 Kasım 2026 (Hilal, Ajan 1). Her aday için `robots.txt` dosy
 
 **Hocaya not (giyim):** Giyim kategorisinde incelenen sitelerin hiçbiri tamamen temiz çıkmadı: LC Waikiki ve Decathlon otomatik erişimi açıkça yasaklıyor, Koton ve Mavi yalnız sunucuyu aşırı yüklemeyi yasaklıyor. Koton'u düşük hacim, istekler arasında bekleme ve yalnız fiyat bilgisiyle kullanmayı öneriyoruz; uygun görmezseniz giyim ürünlerini rakip verisiz bırakıp diğer dört kategoriyle ilerleriz.
 
+*(26 Aralık: hoca 26 Kasım dersinde kaynakları serbest saydı, #109. D&R, Ajan 1'e Roman, Deneme, Şiir Kitabı ve Çocuk Kitabı için eklendi; Ders Kitabı alınmadı. Ayrıntı: `skills/ajan1-alma/SKILL.md`.)*
+
 **Hocaya not (kitap):** D&R da Koton ile aynı durumda: açık bot yasağı yok, ama ziyaretçiyi de bağlayan üyelik sözleşmesi içeriği izlemek ve kopyalamak için yöntem kullanmayı yasaklıyor. Kitapyurdu'nun `robots.txt` dosyasına erişilemediği için temiz bir yedek yok. Aynı koşulları (düşük hacim, bekleme, yalnız ad ve fiyat) uyguluyoruz; uygun görmezseniz kitap ürünlerini rakip verisiz bırakırız.
 
 **Hocaya not (IKEA):** Tarayıcı gerektiren kaynağımız IKEA. Otomatik erişimi, robotu ya da kazımayı yasaklayan bir madde yok; üyelik sözleşmesi ise site materyalinin "önceden izin alınmadan ve kaynak gösterilmeden" kopyalanmasını yasaklıyor. Kaynak göstermek bu şartı tek başına karşılamayabileceği için Koton ve D&R gibi gri alan sayıyoruz ve aynı koşulları uyguluyoruz (düşük hacim, bekleme, yalnız ad ve fiyat, kaynak gösterilerek). Uygun görmezseniz Masa Lambası Koçtaş verisine döner ve tarayıcı gerektiren kaynak olarak başka bir site ararız.

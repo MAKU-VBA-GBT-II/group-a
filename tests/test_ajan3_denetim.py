@@ -18,6 +18,25 @@ KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / "src"))
 import ajan3_denetim as a3  # noqa: E402
 
+def katalog_yaz(yol, boylar=None):
+    """data/urun-listesi-web.csv'nin kopyası; birim_miktar yalnız `boylar` ile verilir. Sentetik örnek veri
+    (ornek-ajan1.csv) gerçek ürün listesindeki boylarla uyumlu değildir; boy kuralı testleri kendi boyunu verir."""
+    with (KOK / "data/urun-listesi-web.csv").open(encoding="utf-8", newline="") as f:
+        okuyucu = csv.DictReader(f)
+        alanlar = list(okuyucu.fieldnames)
+        satirlar = list(okuyucu)
+    if "birim_miktar" not in alanlar:
+        alanlar.append("birim_miktar")
+    Path(yol).parent.mkdir(parents=True, exist_ok=True)
+    with Path(yol).open("w", encoding="utf-8", newline="") as f:
+        yazici = csv.DictWriter(f, alanlar, lineterminator="\n")
+        yazici.writeheader()
+        for satir in satirlar:
+            satir["birim_miktar"] = (boylar or {}).get(satir["urun"], "")
+            yazici.writerow(satir)
+    return Path(yol)
+
+
 REFERANS = "2026-11-29T18:00:00+03:00"
 URETIM = "2026-11-29T17:00:00+03:00"
 
@@ -64,6 +83,7 @@ class Ajan3Test(unittest.TestCase):
             argv += ["--canli_kontrol", str(self.canli_tablosu(canli))]
         if referans:
             argv += ["--referans", referans]
+        argv += ["--urun_listesi", str(katalog_yaz(self.tmp / "liste/urun-listesi-web.csv", getattr(self, "boylar", None)))]
         return a3.main(argv + list(ek))
 
     def canli_tablosu(self, satirlar):
@@ -161,8 +181,42 @@ class Ajan3Test(unittest.TestCase):
     def test_md5_uyusmazsa_ajan1e_doner(self):
         self.red_bekle("ajan1", "ajan1_csv.md5", md5="0" * 32)
 
-    def test_maliyet_dosyasi_yoksa_beklemede(self):
-        self.beklemede_bekle("Şampuan için geçerli birim maliyet yok", fiyat=[("Şampuan", "250.00")])
+    def test_maliyet_dosyasi_yoksa_kar_denetlenmeden_onay_verilir(self):
+        self.assertEqual(self.calistir(fiyat=[("Şampuan", "250.00")]), 0)
+        rapor, zarf = self.oku("nihai.json"), self.oku("zarf.json")
+        self.assertEqual((zarf["durum"], rapor["kar_denetimi"], rapor["maliyet_dosyasi"]), ("onay", "yapilmadi", None))
+        self.assertIn(a3.MALIYET_YOK_NOTU, zarf["gerekce"])
+        self.assertIn(a3.MALIYET_YOK_NOTU, rapor["kar_denetimi_notu"])
+        self.assertNotIn("kâr eşiği", rapor["gecen_kontroller"])
+        self.assertTrue(any("kâr eşiği" in k for k in rapor["yapilmayan_kontroller"]))
+        kalem = rapor["urunler"][0]
+        self.assertEqual((kalem["urun"], kalem["kar_denetimi"]), ("Şampuan", "yapilmadi"))
+        for alan in ("birim_maliyet_tl", "birim_kar_tl", "esik_tl", "maliyet_kaynagi"):
+            self.assertNotIn(alan, kalem)  # TL kâr görünmez
+
+    def test_maliyetsiz_onayda_eyleme_uymayan_fiyat_yine_red(self):
+        self.red_bekle("ajan2", "fiyat.satir[2].onerilen_fiyat_tl", fiyat=[("Şampuan", "270.00")])
+
+    def test_maliyetsiz_onayda_veri_topla_urunu_onaylanmaz(self):
+        self.beklemede_bekle("Masa Lambası için Ajan 2 eylemi veri_topla", fiyat=[("Masa Lambası", "500.00")])
+
+    def test_maliyet_kismen_girildiyse_yalniz_girilen_urun_denetlenir(self):
+        self.assertEqual(self.calistir(fiyat=[("Şampuan", "250.00"), ("Saklama Kabı Seti", "639.00")],
+                                       maliyet=[("Şampuan", "220.00")]), 0)
+        rapor = self.oku("nihai.json")
+        kalemler = {k["urun"]: k for k in rapor["urunler"]}
+        self.assertEqual(kalemler["Şampuan"]["kar_denetimi"], "yapildi")
+        self.assertEqual(kalemler["Şampuan"]["birim_kar_tl"], 30.0)
+        self.assertEqual(kalemler["Saklama Kabı Seti"]["kar_denetimi"], "yapilmadi")
+        self.assertNotIn("birim_kar_tl", kalemler["Saklama Kabı Seti"])
+        self.assertEqual(rapor["kar_denetimi"], "kismen")
+        self.assertIn("kâr eşiği", rapor["gecen_kontroller"])
+        self.assertIn("Saklama Kabı Seti", rapor["kar_denetimi_notu"])
+
+    def test_maliyetli_urun_zararina_fiyatta_maliyetsiz_urun_onay_olsa_da_red(self):
+        self.red_bekle("ajan2", "fiyat.satir[2].onerilen_fiyat_tl",
+                       fiyat=[("Şampuan", "200.00"), ("Saklama Kabı Seti", "639.00")],
+                       maliyet=[("Şampuan", "220.00")])
 
     def test_fiyat_yoksa_beklemede(self):
         self.beklemede_bekle("önerilen fiyat girdisi yok", maliyet=[("Şampuan", "220.00")])
@@ -170,8 +224,8 @@ class Ajan3Test(unittest.TestCase):
     def test_bos_fiyat_dosyasi_onay_uretmez(self):
         self.beklemede_bekle("önerilen fiyat girdisi yok", fiyat=[], maliyet=[("Şampuan", "220.00")])
 
-    def test_bir_urunun_maliyeti_eksikse_kismi_onay_yok(self):
-        self.beklemede_bekle("Masa Lambası için geçerli birim maliyet yok",
+    def test_veri_topla_urununa_fiyat_verilirse_kismi_onay_yok(self):
+        self.beklemede_bekle("Masa Lambası için Ajan 2 eylemi veri_topla",
                              fiyat=[("Şampuan", "250.00"), ("Masa Lambası", "500.00")],
                              maliyet=[("Şampuan", "220.00")])
 
@@ -356,14 +410,14 @@ class Ajan3Test(unittest.TestCase):
         self.assertIn(a3.CANLI_KAYDI, rapor["gecen_kontroller"])
         self.assertEqual(rapor["urunler"][0]["canli_kontrol"][0]["sayfa_fiyati_tl"], 239.0)
 
-    def test_maliyet_yokken_gecerli_canli_kayit_ara_raporda_gorunur(self):
+    def test_maliyet_yokken_gecerli_canli_kayit_nihai_raporda_gorunur(self):
         simdi = self.gercek_veri()
         self.assertEqual(self.calistir(None, fiyat=[("Şampuan", "250.00")],
-                                       canli=[self.sampuan_kontrolu(simdi)]), 3)
-        rapor = self.oku("rapor.json")
+                                       canli=[self.sampuan_kontrolu(simdi)]), 0)
+        rapor = self.oku("nihai.json")
         self.assertIn(a3.CANLI_KAYDI, rapor["gecen_kontroller"])
-        self.assertEqual(rapor["yapilmayan_kontroller"], ["kâr eşiği (bütün kapsam için)"])
-        self.assertEqual(rapor["canli_kontrol"]["Şampuan"][0]["sayfa_fiyati_tl"], 239.0)
+        self.assertEqual(rapor["kar_denetimi"], "yapilmadi")
+        self.assertEqual(rapor["urunler"][0]["canli_kontrol"][0]["sayfa_fiyati_tl"], 239.0)
 
     def test_maliyet_yokken_eksik_canli_kayit_da_yazilir(self):
         self.gercek_veri()
@@ -469,6 +523,107 @@ class Ajan3Test(unittest.TestCase):
                        canli=[self.sampuan_kontrolu(an, sayfa_fiyati_tl="249.00")])
 
 
+    # ---------------------------------------------------------------- #186 ara fiyat ve sayılı red
+
+    ARA = "ajan2-cikti.json: urun=Şampuan; ara_fiyat; reddedilen="
+
+    def ara_satir(self, fiyat, reddedilen, urun="Şampuan"):
+        return (urun, fiyat, f"ajan2-cikti.json: urun={urun}; ara_fiyat; reddedilen={reddedilen}", URETIM)
+
+    def test_red_mesaji_reddedilen_fiyati_ve_nedeni_sayiyla_yazar(self):
+        self.red_bekle("ajan2", "fiyat.satir[2].onerilen_fiyat_tl",
+                       fiyat=[("Şampuan", "200.00")], maliyet=[("Şampuan", "220.00")])
+        gerekce = self.oku("zarf.json")["gerekce"]
+        self.assertIn("Şampuan: reddedilen fiyat 200.00 TL, 200.00 − 220.00 = -20.00 TL", gerekce)
+        self.assertIn("birim maliyet 220.00 TL", gerekce)
+
+    def test_ara_fiyat_ayni_kurallarla_denetlenir_ve_onaylanir(self):
+        self.assertEqual(self.calistir(fiyat=[self.ara_satir("254.00", "239.00")],
+                                       maliyet=[("Şampuan", "220.00")]), 0)
+        kalem = self.oku("nihai.json")["urunler"][0]
+        self.assertEqual((kalem["birim_kar_tl"], kalem["reddedilen_fiyatlar_tl"], kalem["denenen_fiyatlar_tl"]),
+                         (34.0, [239.0], [239.0, 254.0]))
+
+    def test_ara_fiyat_son_reddedilenle_liste_fiyatinin_ortasi_olmali(self):
+        self.red_bekle("ajan2", "fiyat.satir[2].onerilen_fiyat_tl",
+                       fiyat=[self.ara_satir("255.00", "239.00")], maliyet=[("Şampuan", "220.00")])
+        self.assertIn("(son reddedilen 239.00 TL + liste 269.00 TL) ÷ 2 = 254.00 TL olmalı",
+                      self.oku("zarf.json")["gerekce"])
+
+    def test_ikinci_ara_fiyat_son_reddedileni_kullanir_ve_yarim_kurus_yukari_yuvarlanir(self):
+        self.assertEqual(self.calistir(fiyat=[self.ara_satir("261.50", "239.00|254.00")],
+                                       maliyet=[("Şampuan", "220.00")]), 0)
+        self.assertEqual(self.oku("nihai.json")["urunler"][0]["denenen_fiyatlar_tl"], [239.0, 254.0, 261.5])
+        self.assertEqual(self.calistir(fiyat=[self.ara_satir("254.01", "239.01")],
+                                       maliyet=[("Şampuan", "220.00")]), 0)  # 254,005 → 254,01
+
+    def test_reddedilen_ara_fiyat_sayiyla_bildirilir(self):
+        self.red_bekle("ajan2", "fiyat.satir[2].onerilen_fiyat_tl",
+                       fiyat=[self.ara_satir("254.00", "239.00")], maliyet=[("Şampuan", "254.00")])
+        self.assertIn("reddedilen ara fiyat 254.00 TL, 254.00 − 254.00 = 0.00 TL",
+                      self.oku("zarf.json")["gerekce"])
+
+    def test_ara_fiyat_yalniz_kampanya_ya_da_artirma_eyleminde_olur(self):
+        self.red_bekle("ajan2", "fiyat.satir[2].onerilen_fiyat_tl",
+                       fiyat=[self.ara_satir("639.00", "600.00", urun="Saklama Kabı Seti")])
+        self.assertIn("ara fiyat yalnız kampanya_test_et ya da fiyati_artir", self.oku("zarf.json")["gerekce"])
+
+    # ---------------------------------------------------------------- #183 aynı boy
+
+    def test_boy_ayristir_birimleri_cevirir_ml_ile_gram_karismaz(self):
+        self.assertEqual(a3.boy_ayristir("0,3 l"), a3.boy_ayristir("300 ml"))
+        self.assertEqual(a3.boy_ayristir("1 kg"), a3.boy_ayristir("1000 gr"))
+        self.assertNotEqual(a3.boy_ayristir("300 ml"), a3.boy_ayristir("300 gr"))
+        for yok in ("", None, "1 adet", "1 set (3 parça)", "büyük"):
+            self.assertIsNone(a3.boy_ayristir(yok))
+
+    def test_medyana_yalniz_ayni_boydaki_rakip_girer(self):
+        satir = dict(next(s for s in self.satirlar if s["bizim_urun"] == "Şampuan"))
+        bizim = a3.Decimal("269")
+        for boy, girer in (("400 ml", True), ("0,4 l", True), ("500 ml", False), ("400 gr", False), ("", False)):
+            with self.subTest(boy=boy):
+                satir["birim_miktar"] = boy
+                self.assertEqual(a3.medyana_girer(satir, bizim, a3.boy_ayristir("400 ml")), girer)
+        self.assertTrue(a3.medyana_girer(satir, bizim))  # boyu olmayan ürün: davranış değişmez
+
+    def test_farkli_boy_ortancaya_karisirsa_red(self):
+        self.boylar = {"Şampuan": "300 ml"}  # örnek rakip 400 ml
+        self.assertEqual(self.calistir(fiyat=[("Şampuan", "250.00")], maliyet=[("Şampuan", "220.00")]), 2)
+        alanlar = self.oku("zarf.json")["sorunlu_alanlar"]
+        self.assertIn("urunler[2].kullanilan_rakip_sayisi", alanlar)
+        self.assertIn("urunler[2].rakip_medyan_fiyati", alanlar)
+
+    def test_ayni_boyda_yeterli_rakip_yoksa_eylem_veri_topla_olmali(self):
+        self.boylar = {"Şampuan": "400 ml"}  # 1 aynı boy rakip, en az 3 gerekir
+        self.assertEqual(self.calistir(fiyat=[("Şampuan", "250.00")], maliyet=[("Şampuan", "220.00")]), 2)
+        zarf = self.oku("zarf.json")
+        self.assertIn("urunler[2].oneri.eylem", zarf["sorunlu_alanlar"])
+        self.assertIn("400 ml boyunda 1 geçerli rakip var, en az 3 gerekir", zarf["gerekce"])
+
+    def test_ayni_boy_veri_topla_ve_rapor_boy_ile_rakip_sayisini_gosterir(self):
+        self.boylar = {"Şampuan": "400 ml"}
+        sampuan = next(u for u in self.veri["urunler"] if u["urun"] == "Şampuan")
+        sampuan["oneri"].update(eylem="veri_topla", kar_durumu="maliyet_eksik",
+                                gerekce="Veri yetersiz: 400 ml boyunda 1 geçerli rakip var, en az 3 gerekir.")
+        self.beklemede_bekle("Masa Lambası için Ajan 2 eylemi veri_topla",
+                             fiyat=[("Masa Lambası", "500.00")])
+        urunler = {u["urun"]: u for u in self.oku("rapor.json")["urunler"]}
+        self.assertEqual((urunler["Şampuan"]["boy"], urunler["Şampuan"]["sayilar"]["kullanilan_rakip_sayisi"]),
+                         ("400 ml", 1))
+        self.assertIsNone(urunler["Saklama Kabı Seti"]["boy"])
+        self.assertIsNone(urunler["Masa Lambası"]["boy"])
+
+    def test_boylu_urun_onayda_karsilastirilan_boyu_ve_rakip_sayisini_yazar(self):
+        self.boylar = {"Şampuan": "400 ml"}
+        sampuan = next(u for u in self.veri["urunler"] if u["urun"] == "Şampuan")
+        sampuan["oneri"].update(eylem="veri_topla", kar_durumu="maliyet_eksik",
+                                gerekce="Veri yetersiz: 400 ml boyunda 1 geçerli rakip var, en az 3 gerekir.")
+        self.assertEqual(self.calistir(fiyat=[("Saklama Kabı Seti", "639.00")]), 0)
+        kalem = self.oku("nihai.json")["urunler"][0]
+        self.assertEqual((kalem["urun"], kalem["karsilastirilan_boy"], kalem["karsilastirilan_rakip_sayisi"]),
+                         ("Saklama Kabı Seti", None, 2))
+
+
 class KonsolKodlamaTest(unittest.TestCase):
     """Windows konsolu UTF-8 değilken (cp1252/ascii) ekrana → ve Türkçe yazmak çökmemeli (#158)."""
 
@@ -490,6 +645,7 @@ class KonsolKodlamaTest(unittest.TestCase):
                 "--nihai_rapor", str(tmp / "nihai.json"),
                 "--cikis_zarf", str(tmp / "zarf.json"),
                 "--iz_klasoru", str(tmp / "runs"),
+                "--urun_listesi", str(katalog_yaz(tmp / "liste/urun-listesi-web.csv")),
                 *ek,
             ]
             return subprocess.run(komut, cwd=KOK, env=env, capture_output=True)

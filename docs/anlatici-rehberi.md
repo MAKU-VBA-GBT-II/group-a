@@ -1,8 +1,8 @@
 # Final demosu · Anlatıcı rehberi
 
-**Şirket:** Sepetix Analitik (Grup A) · **Görev:** Duyuru-14 §6, İnşa Haftası 3 · **Demo:** 17 Aralık 2026 Perşembe 13:00
+**Şirket:** Sepetix Analitik (Grup A) · **Görev:** Duyuru-14 / Duyuru-15 · **Sunum:** 31 Aralık 2026 Perşembe
 
-Demoda Çekirdek'i ya da Ajan 1, 2, 3'ten hangisini kimin anlatacağını öğretim elemanı o anda seçer. Bu rehber herkesin her bölümü anlatabilmesi içindir: her bölümde **1 dakikalık anlatım**, **gösterilecek dosya** ve **sorulabilecek sorular** var. Kurulum adımları, görev metni ve demo akışı PM'in demo planındadır; burada yalnız anlatım vardır.
+Duyuru 15 ile rastgele anlatıcı seçimi kalktı: **Çekirdek (`Ali Haydar Polat`)** grubun sözcüsüdür ve programın tamamını baştan sona anlatır; **her ajan sahibi kendi ajanını** (ne alıyor, ne yapıyor, ne veriyor) kendi cümleleriyle anlatır. Bu rehber hem sözcünün tüm akışı özetlemesi hem de sunum öncesi ortak prova içindir: her bölümde **1 dakikalık anlatım**, **gösterilecek dosya** ve **sorulabilecek sorular** var. Kurulum adımları, görev metni ve demo akışı PM'in demo planındadır; burada yalnız anlatım vardır.
 
 Kaynaklar: [ortak çağrı sözleşmesi](cagri-sozlesmesi.md), [ortak mesaj biçimi](mesaj-bicimi.md), [ACP Çekirdeği](acp-cekirdek.md), [eşleşme tanımları](eslesme-tanimlari.md), `skills/ajan*-*/SKILL.md`.
 
@@ -33,7 +33,9 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 - **Zaman aşımı:** Ajan 1 600 sn (tarayıcıyla toplama), Ajan 2 300 sn, Ajan 3 300 sn (`config.example.json`). Ajan 2'ninki Codex koşusunda 180 sn yetmeyince 300'e çıkarıldı (`docs/coklu-arac-testi.md`).
 - **Araçtan bağımsız:** Aynı zincir Claude Code ve Codex ile gerçekten koşuldu, ikisi de `onay` (`docs/coklu-arac-testi.md`); Mistral Vibe ayarda hazır. Araç oturumu açık değilse (ör. `-32000`) Çekirdek hatanın açıklamasını da gösterir.
 - **Kurulum (`baslat.py`):** İzole `.venv`, paketler, Chromium; Çekirdek ajan sürecine `.venv`'i `PATH`'in başına ve `PYTHONUTF8=1`'i verir. Böylece her işletim sisteminde `python` `.venv`'dekidir ve Türkçe karakter Windows konsolunu çökertmez.
-- **Arayüzün 4 kartı:** iş girişi ve araç seçimi · canlı ilerleme (adım, tur, geri gönderme sayacı) · izin onay ekranı · son sonuç ve oturum özeti.
+- **Rol sınırı (`#177`):** `build_prompt` her ajana yalnızca kendi betiğini çalıştırmasını, başka ajanın betiğini çağırmamasını ve red döngüsünü yalnız Çekirdek'e bırakmasını kesin kural olarak iletir.
+- **İsteğe bağlı maliyet girişi (`#184`) ve `max_geri_gonderme` (`#186`):** Sabit `%70` uydurma maliyet dosyası (`data/ajan3-maliyet-gercek-urunler.csv`) kaldırıldı. Kullanıcı isterse web arayüzünden boş şablonu indirip (`/api/maliyet-sablonu`) maliyet CSV yükleyebilir veya terminalde `--zincir --maliyet <dosya.csv>` verebilir; Çekirdek bu dosyayı oturuma arşivleyip hem Ajan 2'ye hem Ajan 3'e `--maliyet` ile aktarır (verilmezse göndermez). Ajan 2'ye her çağrıda `--max_geri_gonderme <N>` geçirilir.
+- **Arayüzün 4 kartı:** iş girişi, araç seçimi ve isteğe bağlı maliyet CSV yükleme / şablon indirme · canlı ilerleme (adım, tur, geri gönderme sayacı) · izin onay ekranı · üç yönlü karar tablosu (**Artır** / **Koru** / **Düşür** / **Veri Topla**, mevcut ve önerilen fiyat yan yana, `#185`), nihai / `beklemede` ara raporu ve oturum özeti.
 
 **Gösterilecek:** Arayüzde geri gönderme sayacı; `runs/<oturum>/ozet.json` (`durum`, `geri_gonderme_sayisi`, `adimlar`) ve `oturum.jsonl` (her ACP mesajı, araç çağrıları).
 
@@ -75,12 +77,12 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 
 **1 dakikada:**
 - **Alma (`ajan3-alma`):** Ajan 1 CSV'sinin MD5'i Çekirdek'in verdiğiyle aynı mı; 72 saat kendi denetim anına göre; Ajan 2 zarfı `onay` ve `hedef_ajan = ajan3` mı.
-- **İşleme (`ajan3-isleme`):** Ajan 2'nin kodunu kullanmadan her şeyi **ham dosyalardan yeniden hesaplar** (medyan, fark, satış, Pearson, kaynak kayıtları); bant ve medyan Ajan 2 ile aynı kuralla, rakibin normal fiyatıyla. **Canlı kontrol:** Her ürün için medyana giren en az 3 rakip sayfası tarayıcıda yeniden açılır, sayfada görünen fiyat tablodakiyle karşılaştırılır (kampanya varsa kampanya fiyatı); kayıt `uretim_zamani ≥ cekilme_zamani` olmalı.
-- **Kâr eşiği:** Birim kâr = önerilen fiyat − birim maliyet, 0 TL'nin üstünde olmalı; değilse `red → ajan2`. Fiyat dosyası, maliyet ya da canlı kontrol eksikse `beklemede` (zarf yazılmaz).
+- **İşleme (`ajan3-isleme`):** Ajan 2'nin kodunu kullanmadan her şeyi **ham dosyalardan yeniden hesaplar** (medyan, fark, satış, Pearson, kaynak kayıtları); bant ve medyan Ajan 2 ile aynı kuralla, rakibin normal fiyatıyla; boyu yazılı üründe (Şampuan 300 ml, Parfüm 50 ml…) yalnız aynı boydaki rakiplerle (#183), aynı boyda 3'ten az rakip varsa `veri_topla` şart. **Canlı kontrol:** Her ürün için medyana giren en az 3 rakip sayfası tarayıcıda yeniden açılır, sayfada görünen fiyat tablodakiyle karşılaştırılır (kampanya varsa kampanya fiyatı); kayıt `uretim_zamani ≥ cekilme_zamani` olmalı.
+- **Kâr eşiği:** Maliyeti kullanıcı girer (#184). Girilen ürün için birim kâr = önerilen fiyat − birim maliyet, 0 TL'nin üstünde olmalı; değilse `red → ajan2` ve mesaj reddedilen fiyatı ve nedeni sayıyla yazar (#186). Maliyet girilmediyse Ajan 3 diğer kontrolleri yapıp onaylar ve rapora "Maliyet girilmedi, kârlılık denetlenmedi." yazar, TL kâr göstermez. **Ara fiyat (#186):** Ajan 2 reddedilen fiyat ile liste fiyatının ortasını önerirse Ajan 3 onu aynı kurallarla denetler ve ortanın doğru hesaplandığına bakar. Fiyat dosyası ya da canlı kontrol eksikse `beklemede` (zarf yazılmaz).
 - **Kime geri gönderir:** Veri yanlışsa (ör. sayfadaki fiyat tablodakinden farklı) `ajan1`; analiz ya da önerilen fiyat yanlışsa `ajan2`.
-- **Çıkış:** `0` onay (`hedef_ajan: null`, nihai rapor) · `2` red · `3` beklemede · `1` hata. Maliyet sentetik olduğu için rapor ve zarf bunu ayrıca yazar.
+- **Çıkış:** `0` onay (`hedef_ajan: null`, nihai rapor) · `2` red · `3` beklemede · `1` hata. Maliyet girilmediyse rapor ve zarf bunu yazar; `sentetik_test` kaynaklı maliyette sentetik olduğu da ayrıca yazılır.
 
-**Gösterilecek:** `data/ajan3-nihai-rapor.json` (ürün başına fiyat, maliyet, kâr, karar; karara bağlanmayan ürünler), `data/ajan3-canli-kontrol.csv`, `runs/20261209-180206-zincir/tur-3-red-ajan3-to-ajan2.json` (Parfüm: 899 − 900 = −1 TL).
+**Gösterilecek:** `data/ajan3-nihai-rapor.json` (ürün başına fiyat, karar, karşılaştırılan boy ve rakip sayısı; maliyet girildiyse kâr; karara bağlanmayan ürünler), `data/ajan3-canli-kontrol.csv`, `runs/20261209-180206-zincir/tur-3-red-ajan3-to-ajan2.json` (Parfüm: 899 − 900 = −1 TL).
 
 **Sorulabilir:** *Ajan 2'ye neden güvenmiyor?* Denetçi bağımsız olmalı; aynı kodu kullansaydı aynı hatayı onaylardı. · *Masa Lambası neden karara bağlanmıyor?* Liste fiyatımız 399 TL'de kaldığı için örneklem yanlı (eşleşme tanımları, karar 5); Ajan 2 `veri_topla` diyor.
 
@@ -101,8 +103,9 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 | `runs/20261207-174045-zincir/` | Ajan 2 → Ajan 1 geri gönderme: 2 Aralık tablosu 72 saati geçmiş, Ajan 1 canlı yeniden topladı | `onay`, geri gönderme 1 |
 | `runs/20261207-175111-zincir/` | Geri göndermesiz temiz zincir | `onay`, geri gönderme 0 |
 | `runs/20261209-180206-zincir/` | Ajan 3 → Ajan 2 geri gönderme: Parfüm maliyeti 900 TL, önerilen fiyat 899 TL | `onay`, geri gönderme 1 |
-| `runs/20261212-183102-zincir/` | **Codex** ile aynı zincir (ikinci ACP aracı), 544 sn, 84 araç çağrısı | `onay`, geri gönderme 0 |
-| `tests/test-log.md`, İnşa 3 provası | Temiz klasörde Windows kurulumu; üst sınırlı geri gönderme | `red_ust_sinir`, 2/2 |
+| `runs/20261217-180333-zincir/` | **Codex** ile rol sınırı düzeltmeli temiz uçtan uca koşu (ikinci ACP aracı, `#177`), 446 sn, 32 araç çağrısı, 0 rol ihlali | `onay`, geri gönderme 1 |
+| `runs/20261217-181143-zincir/` | Yerel web arayüzünde canlı izin onaylı **Claude** koşusu (`#178`), 24/24 `izin_istendi`/`izin_yaniti` (`allow_once`), 0 rol ihlali | `onay`, geri gönderme 1 |
+| `runs/20261224-194536-zincir/` | Windows 11 temiz klasör `onay` provası (`#176`, PR `#182`, `tests/test-log.md`) | `onay`, geri gönderme 1 |
 
 Her oturumda: `ozet.json` (durum ve adımlar), `oturum.jsonl` (araç izleri), `tur-<n>-…` dosyaları (o turun zarfı).
 

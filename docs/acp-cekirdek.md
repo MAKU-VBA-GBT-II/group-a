@@ -37,13 +37,19 @@ python3 src/acp_cekirdek.py --demo --log /tmp/sepetix-acp-demo.jsonl
 python3 src/acp_cekirdek.py --zincir --gorev "Gratis ve IKEA verilerini topla, analiz et ve denetle"
 ```
 
+Kullanıcı kendi ürün maliyetlerini denetletmek isterse isteğe bağlı `--maliyet <dosya.csv>` parametresi eklenebilir (verilmezse `--maliyet` ajanlara aktarılmaz ve sabit %70 uydurma maliyet kullanılmaz):
+
+```sh
+python3 src/acp_cekirdek.py --zincir --maliyet kullanici-maliyet.csv --gorev "Gratis ve IKEA verilerini topla, analiz et ve denetle"
+```
+
 **Yerel web arayüzü ile çalıştırma (`--web`):**
 
 ```sh
 python3 src/acp_cekirdek.py --web --port 8765
 ```
 
-Tarayıcıda `http://127.0.0.1:8765` adresi açılır. Arayüz dört bileşeni sunar: (1) iş girişi ve Zed ACP araç seçimi, (2) canlı ilerleme (`Ajan 1 → Ajan 2 → Ajan 3`, geri gönderme tur sayısı, canlı yanıt/araç akışı), (3) tek tıkla izin onay/red ekranı ve (4) son sonuç ile `runs/<oturum-id>/` birleşik oturum özeti.
+Tarayıcıda `http://127.0.0.1:8765` adresi açılır. Arayüz dört bileşeni sunar: (1) iş girişi, Zed ACP araç seçimi, isteğe bağlı maliyet CSV yükleme ve boş şablon indirme (`/api/maliyet-sablonu`), (2) canlı ilerleme (`Ajan 1 → Ajan 2 → Ajan 3`, geri gönderme tur sayısı, canlı yanıt/araç akışı), (3) tek tıkla izin onay/red ekranı ve (4) üç yönlü karar tablosu (**Artır** / **Koru** / **Düşür** / **Veri Topla**, mevcut ve önerilen fiyat yan yana) ile `runs/<oturum-id>/` birleşik oturum özeti.
 
 Demo Claude'dan `docs/oneri.md` içindeki satırları gerçekten saymasını ister. Kendi göreviniz için `--demo` yerine `--prompt "sorunuz"` veya tam zincir için `--zincir --gorev "..."` kullanın. Çalışma dizinini `--cwd` ile seçebilirsiniz. Her çalıştırma için yeni bir kayıt yolu veya `--oturum-klasoru` kullanın. Zincir modunda çıkış kodları: `0` onay, `2` geri gönderme üst sınırı aşıldı, `3` Ajan 3 `beklemede` (eksik girdi), `1` hata.
 

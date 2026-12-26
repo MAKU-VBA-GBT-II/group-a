@@ -11,7 +11,7 @@ description: Ajan 3'ün (denetim) son aşaması. Denetim sonucunu nihai rapor ve
 
 | Sonuç | Çıkış | Yazılan |
 |---|---|---|
-| Onay | 0 | `--nihai_rapor` (ürün başına fiyat, maliyet, kâr, eşik, kaynak, karar, gerekçe; onaylanmayan ürünler `karara_baglanmayan_urunler`: ürün, eylem, neden) ve `--cikis_zarf`: `durum = onay`, `hedef_ajan = null` |
+| Onay | 0 | `--nihai_rapor` (ürün başına fiyat, maliyet ve kâr (maliyet girildiyse; girilmediyse `kar_denetimi: yapilmadi` ve "Maliyet girilmedi, kârlılık denetlenmedi."), eşik, kaynak, karar, gerekçe, boylu ürünlerde `karsilastirilan_boy` ve rakip sayısı, ara fiyatta `denenen_fiyatlar_tl`; onaylanmayan ürünler `karara_baglanmayan_urunler`: ürün, eylem, neden) ve `--cikis_zarf`: `durum = onay`, `hedef_ajan = null` |
 | Red | 2 | `--cikis_zarf`: `durum = red`, `hedef_ajan = ajan1` veya `ajan2`, gerekçe, alan yolları |
 | Beklemede | 3 | `--rapor`: bekleme nedeni ve yapılmayan kontroller. **Zarf yazılmaz.** |
 | Kullanım hatası (verilen dosya bulunamadı dahil) | 1 | Hiçbir sonuç; eski rapor ve zarf silinmiş olur (argümanlar ayrıştırılabildiyse) |
@@ -24,16 +24,24 @@ Gerçek veride onay için `--canli_kontrol <dosya>` gerekir (`ajan3-isleme`); ra
 
 ## Çalıştırma (sentetik örnekler)
 
+Örnek veri boy kuralından (#183) önce yazıldı (Şampuan rakibi 400 ml). `data/urun-listesi-web.csv`'de Şampuan'a boy yazılıysa (300 ml) bu örnekler red alır; o durumda `birim_miktar` sütunu boşaltılmış, aynı adlı (`urun-listesi-web.csv`) bir kopya `--urun_listesi` ile verilir. Testler böyle yapar.
+
 Onay:
 
 ```
 python src/ajan3_denetim.py --girdi data/ajan2-cikti-ornek.json --zarf data/ajan2-zarf-ornek.json --ajan1 data/ornek-ajan1.csv --ajan1_md5 7ae26d1c10de56d617b95e241ec6639b --fiyat data/ajan3-fiyat-ornek.csv --maliyet data/ajan3-maliyet-ornek.csv --referans 2026-11-29T18:00:00+03:00 --nihai_rapor data/ajan3-nihai-rapor-ornek.json --cikis_zarf data/ajan3-zarf-onay-ornek.json
 ```
 
-Beklemede (maliyet verilmedi):
+Onay (maliyet verilmedi, kâr denetlenmez, #184):
 
 ```
-python src/ajan3_denetim.py --girdi data/ajan2-cikti-ornek.json --zarf data/ajan2-zarf-ornek.json --ajan1 data/ornek-ajan1.csv --ajan1_md5 7ae26d1c10de56d617b95e241ec6639b --fiyat data/ajan3-fiyat-ornek.csv --referans 2026-11-29T18:00:00+03:00 --rapor data/ajan3-ara-rapor-ornek.json --cikis_zarf data/ajan3-zarf-ornek.json
+python src/ajan3_denetim.py --girdi data/ajan2-cikti-ornek.json --zarf data/ajan2-zarf-ornek.json --ajan1 data/ornek-ajan1.csv --ajan1_md5 7ae26d1c10de56d617b95e241ec6639b --fiyat data/ajan3-fiyat-ornek.csv --referans 2026-11-29T18:00:00+03:00 --nihai_rapor data/ajan3-nihai-rapor-maliyetsiz-ornek.json --cikis_zarf data/ajan3-zarf-maliyetsiz-ornek.json
+```
+
+Beklemede (önerilen fiyat verilmedi):
+
+```
+python src/ajan3_denetim.py --girdi data/ajan2-cikti-ornek.json --zarf data/ajan2-zarf-ornek.json --ajan1 data/ornek-ajan1.csv --ajan1_md5 7ae26d1c10de56d617b95e241ec6639b --referans 2026-11-29T18:00:00+03:00 --rapor data/ajan3-ara-rapor-ornek.json --cikis_zarf data/ajan3-zarf-ornek.json
 ```
 
 Red (72 saat aşıldı, `ajan1`):

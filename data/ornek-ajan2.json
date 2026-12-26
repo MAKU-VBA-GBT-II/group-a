@@ -37,7 +37,7 @@
           ],
           "kaynak": "data/urun-listesi-web.csv",
           "secim": "urun=Masa Lambası; liste_fiyati",
-          "uretim_zamani": "2026-11-24T12:25:43+00:00"
+          "uretim_zamani": "2026-12-26T00:31:50+00:00"
         },
         {
           "alanlar": [
@@ -99,7 +99,7 @@
           ],
           "kaynak": "data/urun-listesi-web.csv",
           "secim": "urun=Saklama Kabı Seti; liste_fiyati",
-          "uretim_zamani": "2026-11-24T12:25:43+00:00"
+          "uretim_zamani": "2026-12-26T00:31:50+00:00"
         },
         {
           "alanlar": [
@@ -167,7 +167,7 @@
           ],
           "kaynak": "data/urun-listesi-web.csv",
           "secim": "urun=Şampuan; liste_fiyati",
-          "uretim_zamani": "2026-11-24T12:25:43+00:00"
+          "uretim_zamani": "2026-12-26T00:31:50+00:00"
         },
         {
           "alanlar": [

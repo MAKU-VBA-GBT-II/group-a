@@ -26,7 +26,9 @@ from src.acp_cekirdek import (
 from src.acp_web import create_web_server
 from src.acp_zincir import (
     _prepare_clean_outputs,
+    build_cost_template_csv,
     build_prompt,
+    normalize_cost_csv_text,
     run_chain,
     validate_ajan1_output,
 )
@@ -591,6 +593,295 @@ print(json.dumps({"jsonrpc": "2.0", "id": p["id"], "result": {"stopReason": "end
         self.assertIn("src/ajan3_denetim.py", prompts["ajan2"])
         self.assertIn("src.ajan1", prompts["ajan3"])
         self.assertIn("src/ajan2_analiz.py", prompts["ajan3"])
+
+    def test_18_prompts_cost_optional_and_max_retry_passed(self):
+        prompts_no_cost = {
+            role: build_prompt(role, "Görev", maliyet_yolu=None, max_geri_gonderme=3)
+            for role in ("ajan1", "ajan2", "ajan3")
+        }
+        for role, prompt in prompts_no_cost.items():
+            with self.subTest(role=role):
+                self.assertNotIn("ajan3-maliyet-gercek-urunler.csv", prompt)
+        self.assertIn("--max_geri_gonderme 3", prompts_no_cost["ajan2"])
+        self.assertNotIn("--maliyet ", prompts_no_cost["ajan2"])
+        self.assertNotIn("--maliyet ", prompts_no_cost["ajan3"])
+        self.assertIn("maliyet dosyası girmediği için", prompts_no_cost["ajan3"])
+
+        cost_rel = "runs/ornek/kullanici-maliyet.csv"
+        prompts_with_cost = {
+            role: build_prompt(role, "Görev", maliyet_yolu=cost_rel, max_geri_gonderme=4)
+            for role in ("ajan1", "ajan2", "ajan3")
+        }
+        self.assertIn(f"--maliyet {cost_rel}", prompts_with_cost["ajan2"])
+        self.assertIn("--max_geri_gonderme 4", prompts_with_cost["ajan2"])
+        self.assertIn(f"--maliyet {cost_rel}", prompts_with_cost["ajan3"])
+        self.assertNotIn("maliyet dosyası girmediği için", prompts_with_cost["ajan3"])
+
+    def test_19_cost_template_and_csv_normalization(self):
+        tpl = build_cost_template_csv(self.root)
+        lines = tpl.strip().splitlines()
+        self.assertEqual(lines[0], "urun,birim_maliyet_tl,kaynak,uretim_zamani")
+        self.assertGreaterEqual(len(lines), 2)
+        for line in lines[1:]:
+            self.assertEqual(line.split(",")[1], "")
+
+        # Boş şablon satırları atlanmalı, geçerli satırlar korunmalı.
+        sample = (
+            "\ufeffurun,birim_maliyet_tl,kaynak,uretim_zamani\n"
+            "Nemlendirici,,kullanici_girisi,2026-12-26T01:00:00+03:00\n"
+            "Parfüm,850.5,kullanici_girisi,2026-12-26T01:00:00+03:00\n"
+        )
+        normalized = normalize_cost_csv_text(sample)
+        out_lines = normalized.strip().splitlines()
+        self.assertEqual(out_lines[0], "urun,birim_maliyet_tl,kaynak,uretim_zamani")
+        self.assertEqual(len(out_lines), 2)
+        self.assertTrue(out_lines[1].startswith("Parfüm,850.50,kullanici_girisi,"))
+
+        # Eksik başlık, negatif değer, yinelenen ürün ve tamamen boş maliyet reddedilmeli.
+        with self.assertRaises(ACPError):
+            normalize_cost_csv_text("urun,maliyet\nParfüm,100\n")
+        with self.assertRaises(ACPError):
+            normalize_cost_csv_text(
+                "urun,birim_maliyet_tl,kaynak,uretim_zamani\nParfüm,-5,kullanici_girisi,2026-12-26T01:00:00+03:00\n"
+            )
+        with self.assertRaises(ACPError):
+            normalize_cost_csv_text(
+                "urun,birim_maliyet_tl,kaynak,uretim_zamani\n"
+                "Parfüm,500,kullanici_girisi,2026-12-26T01:00:00+03:00\n"
+                "Parfüm,600,kullanici_girisi,2026-12-26T01:00:00+03:00\n"
+            )
+        with self.assertRaises(ACPError):
+            normalize_cost_csv_text(tpl)
+
+    def test_20_run_chain_with_and_without_cost_file(self):
+        # Maliyet dosyası verilmediğinde: maliyet_dosyasi None ve promptlarda --maliyet yok.
+        ozet_bos = run_chain(
+            cwd=self.root,
+            config=self.config,
+            gorev="Maliyetsiz test",
+            oturum_klasoru=self.root / "runs" / "oturum-bos",
+            stream_stdout=False,
+            spawn_agent=self.make_spawner("happy"),
+        )
+        self.assertEqual(ozet_bos["durum"], "onay")
+        self.assertIsNone(ozet_bos["maliyet_dosyasi"])
+        p2_bos = json.loads((self.root / "prompts_ajan2.json").read_text(encoding="utf-8"))[-1]
+        p3_bos = json.loads((self.root / "prompts_ajan3.json").read_text(encoding="utf-8"))[-1]
+        self.assertNotIn("--maliyet ", p2_bos)
+        self.assertNotIn("--maliyet ", p3_bos)
+        self.assertIn("--max_geri_gonderme 2", p2_bos)
+
+        # Maliyet dosyası verildiğinde: oturum klasörüne arşivlenir ve Ajan 2 & 3'e aktarılır.
+        cost_src = self.root / "user-costs.csv"
+        cost_src.write_text(
+            "urun,birim_maliyet_tl,kaynak,uretim_zamani\n"
+            "Parfüm,850,kullanici_girisi,2026-12-26T01:00:00+03:00\n",
+            encoding="utf-8",
+        )
+        ozet_dolu = run_chain(
+            cwd=self.root,
+            config=self.config,
+            gorev="Maliyetli test",
+            oturum_klasoru=self.root / "runs" / "oturum-dolu",
+            stream_stdout=False,
+            spawn_agent=self.make_spawner("happy"),
+            maliyet_yolu=cost_src,
+        )
+        self.assertEqual(ozet_dolu["durum"], "onay")
+        self.assertEqual(ozet_dolu["maliyet_dosyasi"], "runs/oturum-dolu/kullanici-maliyet.csv")
+        self.assertTrue((self.root / ozet_dolu["maliyet_dosyasi"]).is_file())
+        p2_dolu = json.loads((self.root / "prompts_ajan2.json").read_text(encoding="utf-8"))[-1]
+        p3_dolu = json.loads((self.root / "prompts_ajan3.json").read_text(encoding="utf-8"))[-1]
+        self.assertIn("--maliyet runs/oturum-dolu/kullanici-maliyet.csv", p2_dolu)
+        self.assertIn("--maliyet runs/oturum-dolu/kullanici-maliyet.csv", p3_dolu)
+
+    def test_21_web_cost_template_upload_and_three_way_decision_table(self):
+        cfg_file = self.root / "config.json"
+        cfg_file.write_text(json.dumps({
+            "ajan": "mock",
+            "zaman_asimi_saniye": 10,
+            "max_geri_gonderme": 2,
+            "rol_zaman_asimi_saniye": {"ajan1": 10, "ajan2": 10, "ajan3": 10},
+            "ajanlar": {"mock": {"komut": [sys.executable, "-c", "pass"]}},
+        }), encoding="utf-8")
+
+        rich_agent = r"""
+import json, sys
+from pathlib import Path
+role = sys.argv[1]
+cwd = Path(sys.argv[2])
+assert json.loads(sys.stdin.readline())["method"] == "initialize"
+print(json.dumps({"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": 1}}), flush=True)
+assert json.loads(sys.stdin.readline())["method"] == "session/new"
+print(json.dumps({"jsonrpc": "2.0", "id": 2, "result": {"sessionId": f"s-{role}"}}), flush=True)
+prompt_msg = json.loads(sys.stdin.readline())
+data = cwd / "data"
+data.mkdir(parents=True, exist_ok=True)
+(cwd / "runs" / role).mkdir(parents=True, exist_ok=True)
+if role == "ajan1":
+    (data / "ajan1-cikti.csv").write_text("bizim_urun,kategori\nNemlendirici,Kozmetik\n", encoding="utf-8")
+elif role == "ajan2":
+    (data / "ajan2-cikti.json").write_text(json.dumps({
+        "urunler": [
+            {"urun": "Nemlendirici", "bizim_liste_fiyati": 559.0, "rakip_medyan_fiyati": 672.0, "fiyat_farki_yuzde": -16.82, "oneri": {"eylem": "fiyati_artir", "gerekce": "Ucuz"}},
+            {"urun": "Şampuan", "bizim_liste_fiyati": 269.0, "rakip_medyan_fiyati": 284.0, "fiyat_farki_yuzde": -5.28, "oneri": {"eylem": "fiyati_koru", "gerekce": "Dengede"}},
+            {"urun": "Parfüm", "bizim_liste_fiyati": 1199.0, "rakip_medyan_fiyati": 799.0, "fiyat_farki_yuzde": 50.06, "oneri": {"eylem": "kampanya_test_et", "gerekce": "Yüksek"}},
+            {"urun": "Masa Lambası", "bizim_liste_fiyati": 399.0, "rakip_medyan_fiyati": None, "fiyat_farki_yuzde": None, "oneri": {"eylem": "veri_topla", "gerekce": "Eksik"}},
+        ]
+    }, ensure_ascii=False), encoding="utf-8")
+    (data / "ajan2-onerilen-fiyat.csv").write_text(
+        "urun,onerilen_fiyat_tl,kaynak,uretim_zamani\n"
+        "Nemlendirici,672.00,test,2026-12-26T01:00:00+03:00\n"
+        "Şampuan,269.00,test,2026-12-26T01:00:00+03:00\n"
+        "Parfüm,999.00,test,2026-12-26T01:00:00+03:00\n",
+        encoding="utf-8",
+    )
+    (data / "ajan2-zarf.json").write_text(json.dumps({
+        "durum": "onay", "hedef_ajan": "ajan3", "gerekce": "OK", "sorunlu_alanlar": []
+    }), encoding="utf-8")
+else:
+    (data / "ajan3-nihai-rapor.json").write_text(json.dumps({
+        "durum": "onay",
+        "urunler": [
+            {"urun": "Nemlendirici", "onerilen_fiyat_tl": 672.0, "birim_maliyet_tl": 400.0, "birim_kar_tl": 272.0, "karar": "onay", "gerekce": "OK"},
+            {"urun": "Şampuan", "onerilen_fiyat_tl": 269.0, "birim_maliyet_tl": None, "birim_kar_tl": None, "karar": "onay", "gerekce": "Maliyet girilmedi"},
+            {"urun": "Parfüm", "onerilen_fiyat_tl": 999.0, "birim_maliyet_tl": 800.0, "birim_kar_tl": 199.0, "karar": "onay", "gerekce": "OK"},
+        ]
+    }, ensure_ascii=False), encoding="utf-8")
+    (data / "ajan3-zarf.json").write_text(json.dumps({
+        "durum": "onay", "hedef_ajan": None, "gerekce": "OK", "sorunlu_alanlar": []
+    }), encoding="utf-8")
+print(json.dumps({"jsonrpc": "2.0", "id": prompt_msg["id"], "result": {"stopReason": "end_turn"}}), flush=True)
+"""
+        def spawn(role, cfg, cwd):
+            return subprocess.Popen(
+                [sys.executable, "-u", "-c", rich_agent, role, str(cwd)],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, **popen_session_kwargs(),
+            )
+
+        server = create_web_server(cfg_file, self.root, host="127.0.0.1", port=0, spawn_agent=spawn)
+        port = server.server_address[1]
+        base = f"http://127.0.0.1:{port}"
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            html = urllib.request.urlopen(f"{base}/").read().decode("utf-8")
+            for marker in ("maliyetFile", "/api/maliyet-sablonu", "decisionTable", "Artır", "Koru", "Düşür"):
+                self.assertIn(marker, html)
+
+            with urllib.request.urlopen(f"{base}/api/maliyet-sablonu") as resp:
+                self.assertEqual(resp.status, 200)
+                self.assertIn("text/csv", resp.headers.get("Content-Type", ""))
+                tpl_body = resp.read().decode("utf-8")
+                self.assertTrue(tpl_body.startswith("urun,birim_maliyet_tl,kaynak,uretim_zamani\n"))
+
+            bad_req = urllib.request.Request(
+                f"{base}/api/start",
+                data=json.dumps({"gorev": "Test", "ajan": "mock", "maliyet_csv": "bozuk,baslik\n1,2\n"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(bad_req)
+            self.assertEqual(ctx.exception.code, 400)
+
+            good_cost = (
+                "urun,birim_maliyet_tl,kaynak,uretim_zamani\n"
+                "Nemlendirici,400,kullanici_girisi,2026-12-26T01:00:00+03:00\n"
+                "Parfüm,800,kullanici_girisi,2026-12-26T01:00:00+03:00\n"
+            )
+            req = urllib.request.Request(
+                f"{base}/api/start",
+                data=json.dumps({
+                    "gorev": "Karar tablosu testi",
+                    "ajan": "mock",
+                    "maliyet_dosya_adi": "maliyetim.csv",
+                    "maliyet_csv": good_cost,
+                }).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req) as resp:
+                self.assertEqual(resp.status, 202)
+
+            final_state = None
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline:
+                st = json.loads(urllib.request.urlopen(f"{base}/api/state").read().decode("utf-8"))
+                if st.get("durum") not in ("hazir", "calisiyor"):
+                    final_state = st
+                    break
+                time.sleep(0.05)
+
+            self.assertIsNotNone(final_state)
+            self.assertEqual(final_state["durum"], "onay")
+            self.assertEqual(final_state["maliyet_dosya_adi"], "maliyetim.csv")
+            self.assertIsNotNone(final_state["ozet"]["maliyet_dosyasi"])
+            rows = {r["urun"]: r for r in final_state["karar_tablosu"]}
+            self.assertEqual(rows["Nemlendirici"]["karar_etiketi"], "Artır")
+            self.assertEqual(rows["Nemlendirici"]["mevcut_fiyat_tl"], 559.0)
+            self.assertEqual(rows["Nemlendirici"]["onerilen_fiyat_tl"], 672.0)
+            self.assertEqual(rows["Şampuan"]["karar_etiketi"], "Koru")
+            self.assertIsNone(rows["Şampuan"]["birim_maliyet_tl"])
+            self.assertEqual(rows["Parfüm"]["karar_etiketi"], "Düşür")
+            self.assertEqual(rows["Parfüm"]["mevcut_fiyat_tl"], 1199.0)
+            self.assertEqual(rows["Parfüm"]["onerilen_fiyat_tl"], 999.0)
+            self.assertEqual(rows["Masa Lambası"]["karar_etiketi"], "Veri Topla")
+        finally:
+            server.stop_event.set()
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+
+    def test_22_web_beklemede_exposes_ara_rapor(self):
+        cfg_file = self.root / "config.json"
+        cfg_file.write_text(json.dumps({
+            "ajan": "mock",
+            "zaman_asimi_saniye": 10,
+            "max_geri_gonderme": 2,
+            "rol_zaman_asimi_saniye": {"ajan1": 10, "ajan2": 10, "ajan3": 10},
+            "ajanlar": {"mock": {"komut": [sys.executable, "-c", "pass"]}},
+        }), encoding="utf-8")
+        server = create_web_server(
+            cfg_file,
+            self.root,
+            host="127.0.0.1",
+            port=0,
+            spawn_agent=self.make_spawner("beklemede"),
+        )
+        port = server.server_address[1]
+        base = f"http://127.0.0.1:{port}"
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            req = urllib.request.Request(
+                f"{base}/api/start",
+                data=json.dumps({"gorev": "Beklemede raporu", "ajan": "mock"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req) as resp:
+                self.assertEqual(resp.status, 202)
+
+            final_state = None
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline:
+                st = json.loads(urllib.request.urlopen(f"{base}/api/state").read().decode("utf-8"))
+                if st.get("durum") not in ("hazir", "calisiyor"):
+                    final_state = st
+                    break
+                time.sleep(0.05)
+
+            self.assertIsNotNone(final_state)
+            self.assertEqual(final_state["durum"], "beklemede")
+            self.assertIsNone(final_state["nihai_rapor"])
+            self.assertEqual(final_state["ara_rapor"]["durum"], "beklemede")
+            self.assertEqual(final_state["ara_rapor"]["bekleme_nedeni"], "canlı kontrol kaydı eksik")
+        finally:
+            server.stop_event.set()
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
 
 
 if __name__ == "__main__":

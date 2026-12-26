@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / "src"))
@@ -25,9 +26,24 @@ ORNEK = KOK / "data/ornek-ajan1.csv"
 REFERANS = "2026-11-29T18:00:00+03:00"
 
 
+def boysuz_katalog(test):
+    """Örnek Ajan 1 verisi (#112, 29 Kasım) boy kuralından (#183) önce yazıldı: tek şampuan rakibi 400 ml.
+    Ürün listesindeki boy (Şampuan 300 ml) bu örnekte bütün şampuan rakiplerini eler. Boyla ilgisi olmayan
+    testler katalogdaki birim_miktar'ı yok sayar; boy kuralının kendisi AyniBoyTest'te gerçek boyla denenir."""
+    gercek = a2.alma
+
+    def alma(*arg, **kw):
+        satirlar, katalog = gercek(*arg, **kw)
+        return satirlar, {ad: {**s, "birim_miktar": ""} for ad, s in katalog.items()}
+    yama = mock.patch.object(a2, "alma", side_effect=alma)
+    yama.start()
+    test.addCleanup(yama.stop)
+
+
 class Ajan2Test(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
+        boysuz_katalog(self)
         with ORNEK.open(encoding="utf-8", newline="") as f:
             self.satirlar = list(csv.DictReader(f))
 
@@ -333,7 +349,7 @@ class Ajan2Test(unittest.TestCase):
 
     @TAM_GECMIS
     def test_dosya_zamani_repo_ici_goreli_yol_ve_depo_disi_mtime(self):
-        self.assertEqual(a2.dosya_zamani(KOK / "data/urun-listesi-web.csv"), "2026-11-24T12:25:43+00:00")
+        self.assertEqual(a2.dosya_zamani(KOK / "data/urun-listesi-web.csv"), "2026-12-26T00:31:50+00:00")
         dis = self.tmp / "dis.csv"
         dis.write_text("x\n", encoding="utf-8")
         self.assertRegex(a2.dosya_zamani(dis), r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+03:00$")
@@ -345,6 +361,7 @@ class Ajan3RedTest(unittest.TestCase):
 
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
+        boysuz_katalog(self)
 
     def ajan2(self, red=None, max_geri_gonderme=None):
         argv = ["--girdi", str(ORNEK), "--referans", REFERANS, "--cikti", str(self.tmp / "cikti.json"),
@@ -481,7 +498,8 @@ class Ajan3RedTest(unittest.TestCase):
                      "--fiyat", str(self.tmp / "fiyat.csv"), "--maliyet", str(maliyet),
                      "--referans", "2026-11-29T18:30:00+03:00", "--rapor", str(self.tmp / "ara.json"),
                      "--nihai_rapor", str(self.tmp / "nihai.json"), "--cikis_zarf", str(self.tmp / "z3.json"),
-                     "--iz_klasoru", str(self.tmp / "runs3")]
+                     "--iz_klasoru", str(self.tmp / "runs3"),
+                     "--urun_listesi", str(boysuz_katalog_yaz(self.tmp))]
             kod = subprocess.run(komut, cwd=KOK, capture_output=True, text=True).returncode
             return kod, json.loads((self.tmp / "z3.json").read_text(encoding="utf-8"))
 
@@ -559,6 +577,7 @@ class MaliyetGerekcesiTest(unittest.TestCase):
 
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
+        boysuz_katalog(self)
         self.maliyet = self.tmp / "maliyet.csv"
         self.maliyet.write_text("urun,birim_maliyet_tl,kaynak,uretim_zamani\n"
                                 "Saklama Kabı Seti,400.00,kullanici,2026-11-29T17:00:00+03:00\n"
@@ -576,7 +595,8 @@ class MaliyetGerekcesiTest(unittest.TestCase):
                  "--zarf", str(self.tmp / "z.json"), "--ajan1", str(ORNEK), "--ajan1_md5", a2.md5(ORNEK),
                  "--fiyat", str(self.tmp / "f.csv"), "--referans", "2026-11-29T18:30:00+03:00",
                  "--rapor", str(self.tmp / "ara.json"), "--nihai_rapor", str(self.tmp / "nihai.json"),
-                 "--cikis_zarf", str(self.tmp / "z3.json"), "--iz_klasoru", str(self.tmp / "runs3")]
+                 "--cikis_zarf", str(self.tmp / "z3.json"), "--iz_klasoru", str(self.tmp / "runs3"),
+                 "--urun_listesi", str(boysuz_katalog_yaz(self.tmp))]
         if maliyet:
             komut += ["--maliyet", str(self.maliyet)]
         return subprocess.run(komut, cwd=KOK, capture_output=True, text=True).returncode
@@ -759,6 +779,24 @@ class KonsolKodlamaTest(unittest.TestCase):
         sonuc = self.calistir(ORNEK, "tarih-degil", "ascii")
         self.assertEqual(sonuc.returncode, 1)
         self.assertIn("saat dilimli ISO 8601".encode("utf-8"), sonuc.stderr)
+
+
+def boysuz_katalog_yaz(klasor):
+    """Ajan 3 bağımsız bir süreçtir; Ajan 2'nin kendi içindeki katalog yaması ona ulaşmaz. Ajan 3 de #183'ten
+    beri boyu ürün listesinden okur, bu yüzden örnek (boysuz) Ajan 1 verisiyle çalışan uçtan uca testlere
+    birim_miktar'ı boşaltılmış, aynı adlı (urun-listesi-web.csv) bir kopya `--urun_listesi` ile verilir."""
+    with (KOK / "data/urun-listesi-web.csv").open(encoding="utf-8", newline="") as f:
+        okuyucu = csv.DictReader(f)
+        alanlar, satirlar = list(okuyucu.fieldnames), list(okuyucu)
+    if "birim_miktar" not in alanlar:
+        alanlar.append("birim_miktar")
+    yol = Path(klasor) / "liste/urun-listesi-web.csv"
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    with yol.open("w", encoding="utf-8", newline="") as f:
+        yazici = csv.DictWriter(f, alanlar, lineterminator="\n")
+        yazici.writeheader()
+        yazici.writerows({**s, "birim_miktar": ""} for s in satirlar)
+    return yol
 
 
 if __name__ == "__main__":
