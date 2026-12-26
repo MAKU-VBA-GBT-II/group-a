@@ -1,6 +1,6 @@
 {
   "durum": "beklemede",
-  "bekleme_nedeni": "Şampuan için geçerli birim maliyet yok. Onay verilmedi.",
+  "bekleme_nedeni": "önerilen fiyat girdisi yok. Onay verilmedi.",
   "veri_turu": "sentetik_test",
   "denetim_zamani": "2026-11-29T18:00:00+03:00",
   "ajan1_csv": {
@@ -32,20 +32,22 @@
         "elenen_rakip_sayisi": 1,
         "satis_adedi": 524,
         "ciro": 205723.88
-      }
+      },
+      "boy": null
     },
     {
       "urun": "Saklama Kabı Seti",
       "eylem": "fiyati_koru",
       "sayilar": {
         "bizim_liste_fiyati": 639.0,
-        "rakip_medyan_fiyati": 674.0,
-        "fiyat_farki_yuzde": -5.19,
+        "rakip_medyan_fiyati": 724.0,
+        "fiyat_farki_yuzde": -11.74,
         "kullanilan_rakip_sayisi": 2,
         "elenen_rakip_sayisi": 0,
         "satis_adedi": 646,
         "ciro": 403147.1
-      }
+      },
+      "boy": null
     },
     {
       "urun": "Şampuan",
@@ -58,12 +60,13 @@
         "elenen_rakip_sayisi": 0,
         "satis_adedi": 516,
         "ciro": 135773.81
-      }
+      },
+      "boy": null
     }
   ],
   "iliskiler": {
     "urun_sayisi": 3,
-    "pearson_fark_adet": 0.149544,
-    "pearson_fark_ciro": -0.049935
+    "pearson_fark_adet": 0.016612,
+    "pearson_fark_ciro": -0.182422
   }
 }
