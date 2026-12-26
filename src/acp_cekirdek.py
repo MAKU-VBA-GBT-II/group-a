@@ -576,6 +576,7 @@ def main():
     parser.add_argument("--log", type=Path)
     parser.add_argument("--gorev", help="--zincir için görev metni")
     parser.add_argument("--oturum-klasoru", type=Path, help="--zincir için isteğe bağlı çıktı klasörü")
+    parser.add_argument("--maliyet", type=Path, default=None, help="--zincir için isteğe bağlı kullanıcı maliyet CSV dosyası")
     parser.add_argument("--ajan", help="--config içinden kullanılacak ACP aracı adı")
     parser.add_argument("--host", default="127.0.0.1", help="--web için dinleme adresi")
     parser.add_argument("--port", type=int, default=8765, help="--web için port")
@@ -597,6 +598,7 @@ def main():
             gorev=args.gorev.strip(),
             oturum_klasoru=args.oturum_klasoru,
             selected_agent=args.ajan,
+            maliyet_yolu=args.maliyet,
         )
     if args.web:
         from src.acp_web import serve_web
