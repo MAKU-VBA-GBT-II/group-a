@@ -393,6 +393,30 @@ class Ajan3Test(unittest.TestCase):
                 self.red_bekle("ajan2", "fiyat.satir[2].onerilen_fiyat_tl",
                                fiyat=[("Şampuan", deger)], maliyet=maliyet)
 
+    def test_fiyati_artir_liste_ustu_ve_medyan_alti_onaylanir(self):
+        oneriler = {"Şampuan": ("fiyati_artir", a3.Decimal("269.00"), a3.Decimal("310.00"))}
+        maliyet = {"Şampuan": {"deger": a3.Decimal("220.00"), "kaynak": "kullanici", "uretim_zamani": URETIM}}
+        for deger in ("269.01", "300.00", "310.00"):
+            with self.subTest(onay=deger):
+                fiyatlar = {"Şampuan": {"deger": a3.Decimal(deger), "satir": 2, "kaynak": "test", "uretim_zamani": URETIM}}
+                kalemler, eksikler = a3.kar_denetimi(oneriler, fiyatlar, [], maliyet, [])
+                self.assertEqual(eksikler, [])
+                self.assertEqual(kalemler[0]["onerilen_fiyat_tl"], float(deger))
+                self.assertEqual(kalemler[0]["kar_denetimi"], "yapildi")
+                # Maliyetsiz onay da geçer, TL kâr yazılmaz (#184)
+                kalemler_yok, eksikler_yok = a3.kar_denetimi(oneriler, fiyatlar, [], {}, [])
+                self.assertEqual(eksikler_yok, [])
+                self.assertEqual(kalemler_yok[0]["kar_denetimi"], "yapilmadi")
+                self.assertNotIn("birim_kar_tl", kalemler_yok[0])
+        for deger in ("250.00", "269.00", "310.01"):
+            with self.subTest(red=deger):
+                fiyatlar = {"Şampuan": {"deger": a3.Decimal(deger), "satir": 2, "kaynak": "test", "uretim_zamani": URETIM}}
+                with self.assertRaises(a3.Red) as hata:
+                    a3.kar_denetimi(oneriler, fiyatlar, [], maliyet, [])
+                self.assertEqual(hata.exception.hedef, "ajan2")
+                self.assertEqual(hata.exception.alanlar, ["fiyat.satir[2].onerilen_fiyat_tl"])
+                self.assertIn("fiyati_artir", str(hata.exception))
+
     def test_eyleme_uymayan_fiyat_maliyet_eksik_olsa_da_red(self):
         self.red_bekle("ajan2", "fiyat.satir[2].onerilen_fiyat_tl", fiyat=[("Şampuan", "300.00")])
 

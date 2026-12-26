@@ -30,7 +30,7 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 - **Red gelince:** Zarfı `runs/<oturum>/tur-<n>-red-<kaynak>-to-<hedef>.json` olarak arşivler, hedef ajanı yeni oturumla gerekçe ve sorunlu alanlarla çağırır. Ajan 1 düzeltirse zincir Ajan 2'den, Ajan 2 düzeltirse Ajan 3'ten devam eder.
 - **Üst sınır:** `max_geri_gonderme = 2`. Sonra yine red gelirse çökmeden `red_ust_sinir` ile durur.
 - **Çıkış kodları (zincir):** `0` onay · `2` üst sınır aşıldı · `3` Ajan 3 beklemede (eksik girdi) · `1` hata.
-- **Zaman aşımı:** Ajan 1 600 sn (tarayıcıyla toplama), Ajan 2 300 sn, Ajan 3 300 sn (`config.example.json`). Ajan 2'ninki Codex koşusunda 180 sn yetmeyince 300'e çıkarıldı (`docs/coklu-arac-testi.md`).
+- **Zaman aşımı:** Ajan 1 600 sn (tarayıcıyla toplama), Ajan 2 300 sn, Ajan 3 600 sn (`config.example.json`). Ajan 2'ninki Codex koşusunda 180 sn yetmeyince 300'e çıkarıldı (`docs/coklu-arac-testi.md`); Ajan 3'ünki D&R kitaplarının eklediği canlı kontrol sayfaları nedeniyle 600 sn'ye yükseltildi.
 - **Araçtan bağımsız:** Aynı zincir Claude Code ve Codex ile gerçekten koşuldu, ikisi de `onay` (`docs/coklu-arac-testi.md`); Mistral Vibe ayarda hazır. Araç oturumu açık değilse (ör. `-32000`) Çekirdek hatanın açıklamasını da gösterir.
 - **Kurulum (`baslat.py`):** İzole `.venv`, paketler, Chromium; Çekirdek ajan sürecine `.venv`'i `PATH`'in başına ve `PYTHONUTF8=1`'i verir. Böylece her işletim sisteminde `python` `.venv`'dekidir ve Türkçe karakter Windows konsolunu çökertmez.
 - **Rol sınırı (`#177`):** `build_prompt` her ajana yalnızca kendi betiğini çalıştırmasını, başka ajanın betiğini çağırmamasını ve red döngüsünü yalnız Çekirdek'e bırakmasını kesin kural olarak iletir.
@@ -46,7 +46,7 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 ## 2. Ajan 1 · Toplama (Hilal)
 
 **1 dakikada:**
-- **Kaynaklar:** Gratis (Nemlendirici, Şampuan, Parfüm, Güneş Kremi, Ruj), IKEA ve Bauhaus (Masa Lambası). Her site için `robots.txt`, kullanım koşulları ve tarayıcı gerekip gerekmediği kontrol edildi (`docs/oneri.md`).
+- **Kaynaklar:** Gratis (Nemlendirici, Şampuan, Parfüm, Güneş Kremi, Ruj), IKEA ve Bauhaus (Masa Lambası), D&R (Roman, Deneme, Şiir Kitabı, Çocuk Kitabı). Her site için `robots.txt`, kullanım koşulları ve tarayıcı gerekip gerekmediği kontrol edildi (`docs/oneri.md`).
 - **Alma (`ajan1-alma`):** Playwright ile kategori sayfaları; robots.txt'ye, Crawl-delay'e, 429 ve zaman aşımına uyarak bekler; kategori başına en fazla 100 ürün. Bauhaus'ta kaydırma servisi robots.txt'de yasak olduğu için `?sayfa=5` ile tek istek.
 - **İşleme (`ajan1-isleme`):** Karşılaştırma fiyatı **herkesin şartsız ödediği fiyat**tır. Kart/üyelik fiyatı ("Gold&Platinum Özel Fiyat") yalnız rapora gider. Gratis'in "Kampanya Fiyatı" kutusu sepette kartsız uygulandığı doğrulandığı için şartsız sayılır (`fiyat_turu = kampanya`). Eşleşme ürünün işlevine göre; çoklu paket ve fiyat bandı dışı satırlar silinmez, `elendi` ile işaretlenir. **Bant rakibin normal fiyatıyla** (liste fiyatımızın 0,3–3 katı): geçici kampanya ürünün türünü değiştirmez; Ajan 2 ve Ajan 3 de aynı kuralı kullanır.
 - **Teslim (`ajan1-teslim`):** Göndermeden önce tabloyu Ajan 2'nin kendi kontrol fonksiyonundan geçirir. **24 saat tazelik kapısı:** eski ürünleri bir kez yeniden toplar. Eksik ürün, eksik kaynak (iki siteli üründe bir site düşerse) ve şüpheli satır düşüşü teslimi durdurur. MD5'i ve 72 saatin dolacağı zamanı rapora yazar; teslimden geçen tablonun özetini **fiyat hafızasına** ekler.
