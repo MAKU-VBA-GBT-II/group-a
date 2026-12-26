@@ -110,6 +110,24 @@ Ajan 1'in Gratis'teki ilk gerçek çalışmasında (428 ürün, 330 satır) çı
    - Site de aynı ayrımı yapıyor: Gratis'in şampuan filtrelerinde "Nemlendirici" bir **etki**, "200 ml / 400 ml" bir **hacim** seçeneğidir.
    - Deneme (28 Kasım verisi, marka listeleri Gratis filtre panelinden): Şampuan'da 78 satırın 76'sında, Güneş Kremi'nde 81 satırın 70'inde kural kelime listeleriyle aynı sonuca vardı. Ayrılan Güneş Kremi satırlarının hepsi SPF'li cilt bakım ürünleridir ve karar 10'a göre çok işlevlidir. Bu kural Ajan 1 koduna PR birleştikten sonra eklenecek; Sema'nın #123 notlarındaki "Güneş Pudrası" ve "Nemlendirici Şampuan / Duş Jeli / Mat Ruj / Fondöten" örnekleri kelime eklemeden bu kuralla çözülür.
 
+## Kararlar (26 Aralık 2026, #183)
+
+12. **Ürünlerimizin boyu: en çok rakibi olan boy.** Rakip ortancası yalnız aynı boydaki rakiplerden hesaplanıyor (Ajan 2, #183). Ürünlerimiz simülasyon olduğu için gerçek bir boyları yok; boyu **rakip verisinden biz seçtik.** Kural: her ürüne, rakip verisinde en çok rakibi olan boy verilir. Boy `data/urun-listesi-web.csv` içindeki `birim_miktar` sütununa, Ajan 1'in yazdığı biçimde (`300 ml`) yazılır.
+   - **Gerekçe:** Ortanca en kalabalık grupta en güvenilir sonucu verir; karşılaştırma için en fazla veri bu boyda var. Tek kural bütün ürünlere aynı uygulanır, ürün ürün tercih yapılmaz.
+   - **Sayım:** 17 Aralık taraması (`data/ajan1-cikti.csv`), yalnız elenmemiş satırlar:
+
+     | Ürün | Seçilen boy | Rakip | Sonraki boylar |
+     |---|---|---:|---|
+     | Nemlendirici | 50 ml | 27 | 40 ml (1) |
+     | Şampuan | 300 ml | 14 | 400 ml (10), 500 ml (9), 330 ml (8) |
+     | Parfüm | 50 ml | 37 | 100 ml (16) |
+     | Güneş Kremi | 50 ml | 54 | 40 ml (12), 20 gr (4) |
+
+   - **Şampuan:** Boylar birbirine en yakın olan ürün bu; seçim kararı değiştirebiliyor (500 ml seçilseydi fiyatımız rakiplerden yüksek görünürdü). 300 ml hem en çok rakibi olan boy hem de liste fiyatımıza (269 TL) en uygun boy: 300 ml rakip ortancası 284 TL, 500 ml'ninki 219 TL.
+   - **Boyu yazılmayan ürünler:** Ruj ve Masa Lambası'nda rakip verisinde boy yok (Ruj'un 80 satırında da boş); bunlar şimdiki gibi bütün rakiplerle karşılaştırılır. Diğer 19 ürünün (Kozmetik dışı, Masa Lambası hariç) bu taramada rakip verisi yok; boyları boş kalır.
+   - **ml ile gr karışmaz:** Güneş Kremi 50 ml olduğu için 20 gr'lık stik ürünleri ortancaya girmez. Fiyat ml'ye bölünmez; büyük boyun ml fiyatı genelde daha ucuz olduğu için ml fiyatı yanıltır (karar 4'teki ml başı karşılaştırma bu kararla gereksiz hâle geldi).
+   - **Güncelleme:** Boylar yeni bir taramada kendiliğinden değişmez. Yeni taramada en çok rakibi olan boy değişirse liste elle güncellenir ve bu tablo yenilenir. Liste değişince Ajan 3 de aynı boy kuralıyla yeniden hesaplar (#183, Denetim).
+
 ---
 
-Üretim: Bu tablo Claude ile taslaklandı, Tuğba Tuana Kaygısız gözden geçirip onayladı. Prompt özeti: "src/simulasyon.py'deki 25 ürün için benzer eşleşme tanımı taslakla: dahil/hariç anahtar kelimeler, beklenen birim/miktar, liste fiyatına göre makul rakip fiyat aralığı." 25 Kasım güncellemesi (Masa Lambası notu, karar 5) Claude ile yazıldı, Tuğba Tuana Kaygısız onayladı. 28 Kasım güncellemesi (kararlar 6–11, Kozmetik satırlarındaki İngilizce karşılıklar ve Masa Lambası'na "abajur") Hilal Elçin Şahin'in #115'teki toplu önerisinden Claude ile yazıldı; Tuğba Tuana Kaygısız ve Sema Nur Doğan'ın incelemesine sunuldu.
+Üretim: Bu tablo Claude ile taslaklandı, Tuğba Tuana Kaygısız gözden geçirip onayladı. Prompt özeti: "src/simulasyon.py'deki 25 ürün için benzer eşleşme tanımı taslakla: dahil/hariç anahtar kelimeler, beklenen birim/miktar, liste fiyatına göre makul rakip fiyat aralığı." 25 Kasım güncellemesi (Masa Lambası notu, karar 5) Claude ile yazıldı, Tuğba Tuana Kaygısız onayladı. 28 Kasım güncellemesi (kararlar 6–11, Kozmetik satırlarındaki İngilizce karşılıklar ve Masa Lambası'na "abajur") Hilal Elçin Şahin'in #115'teki toplu önerisinden Claude ile yazıldı; Tuğba Tuana Kaygısız ve Sema Nur Doğan'ın incelemesine sunuldu. 26 Aralık güncellemesi (karar 12, ürün boyları) Hilal Elçin Şahin'in #183 kararıyla Claude ile yazıldı; Tuğba Tuana Kaygısız ve Sema Nur Doğan'ın incelemesine sunuldu.
