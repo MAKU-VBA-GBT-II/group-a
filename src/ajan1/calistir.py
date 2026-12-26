@@ -12,12 +12,13 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import bauhaus, gratis, ikea, ortak, red
+from . import bauhaus, derin, gratis, ikea, ortak, red
 
 SITELER = [gratis, ikea, bauhaus]   # yeni site: ajan1-kaynak-ekleme
 
 CIKTI = ortak.KOK / "data" / "ajan1-cikti.csv"
 RAPOR_KLASORU = ortak.KOK / "runs" / "ajan1"
+AJAN2_CIKTI = ortak.KOK / "data" / "ajan2-cikti.json"
 
 
 def isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, site, modul=gratis, onceki=None, sozluk=None):
@@ -345,6 +346,11 @@ def secenekler(argv=None):
                    help="Ajan 2 ya da Ajan 3'ün Ajan 1'e gönderdiği red zarfı (Çekirdeğin "
                         "runs/<oturum>/tur-<n>-red-*.json arşivi). Sorunlu ürünler yeniden toplanır ve "
                         "runs/ajan1/ altına red yanıt raporu yazılır (#142).")
+    p.add_argument("--ajan2_cikti", default=str(AJAN2_CIKTI), metavar="JSON",
+                   help="Derin toplama için Ajan 2'nin son çıktısı (varsayılan data/ajan2-cikti.json). Ajan 2 "
+                        "bir ürüne veri_topla dediyse ve son toplama 100 sınırına takıldıysa o site ve ürün "
+                        f"için sınır {derin.DERIN_SINIR} olur (src/ajan1/derin.py).")
+    p.add_argument("--derin_yok", action="store_true", help="Derin toplamayı kapat; her kategoride 100 sınırı.")
     return p.parse_args(argv)
 
 
@@ -389,6 +395,14 @@ def main(argv=None):
     rapor = {"baslangic": baslangic, "site": {}, "kategori": {}, "basarisiz": []}
     if sadece:
         rapor["kismi_toplama"] = sorted(sadece)
+    # Derin toplama (Hilal, 26 Aralık): plan toplamadan önce, önceki raporlardan çıkarılır.
+    if arg.derin_yok:
+        derin_plani, derin_notlari = {}, ["--derin_yok verildi; her kategoride 100 sınırı"]
+    else:
+        derin_plani, derin_notlari = derin.plan_cikar(arg.ajan2_cikti, RAPOR_KLASORU, SITELER)
+    rapor["derin_toplama"] = derin.rapora(derin_plani, derin_notlari, None if arg.derin_yok else arg.ajan2_cikti)
+    for (site, urun), d in sorted(derin_plani.items()):
+        print(f"Derin toplama: {site} / {urun} için sınır {d['sinir']} ({d['son_toplama']})")
     tum_satirlar = []
 
     # Ne olursa olsun o ana kadar okunanlar yazılır (28 Kasım: Ruj'daki zaman aşımı
@@ -422,8 +436,9 @@ def main(argv=None):
                 rapor["site"][modul.SITE]["crawl_delay"] = robots.crawl_delay
                 for i, urun in enumerate(urunler):
                     iz = []
+                    sinir = derin_plani.get((modul.SITE, urun), {}).get("sinir", ortak.URUN_SINIRI)
                     try:
-                        kat_adi, kartlar = modul.kategori_oku(sayfa, urun, robots, bekleyici, iz)
+                        kat_adi, kartlar = modul.kategori_oku(sayfa, urun, robots, bekleyici, iz, sinir)
                     except ortak.SiteBirakildi as e:
                         rapor["basarisiz"].append({"site": modul.SITE, "urun": urun, "gerekce": f"site bırakıldı ({e})"})
                         for kalan in urunler[i + 1:]:
@@ -440,7 +455,7 @@ def main(argv=None):
                         continue
                     satirlar, notlar = isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, modul.SITE, modul, onceki, sozluk.get(tanim[urun]["kategori"]))
                     tum_satirlar.extend(satirlar)
-                    rapor["kategori"][f"{modul.SITE}/{urun}"] = {"site_kategorisi": kat_adi, "iz": iz, **notlar}
+                    rapor["kategori"][f"{modul.SITE}/{urun}"] = {"site_kategorisi": kat_adi, "sinir": sinir, "iz": iz, **notlar}
                     print(f"{modul.SITE} / {urun}: {len(kartlar)} kart, {len(satirlar)} satır")
             tarayici.close()
     except Exception as e:

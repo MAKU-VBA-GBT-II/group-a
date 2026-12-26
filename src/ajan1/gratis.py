@@ -119,12 +119,14 @@ def sayfa_adresi(taban, n):
     return taban if n == 1 else f"{taban}?page={n}"
 
 
-def kategori_oku(sayfa, urun, robots, bekleyici, iz):
-    """Bir kategorinin sayfalarını gezer; ham kartları döner. Hata olursa iz'e yazar."""
+def kategori_oku(sayfa, urun, robots, bekleyici, iz, sinir=ortak.URUN_SINIRI):
+    """Bir kategorinin sayfalarını gezer; ham kartları döner. Hata olursa iz'e yazar.
+
+    sinir: okunacak en fazla ürün; derin toplamada (derin.py) yalnız o ürün için yükselir."""
     kat_adi, taban = KATEGORILER[urun]
     kartlar, markalar = [], []
     n = 1
-    while len(kartlar) < ortak.URUN_SINIRI:
+    while len(kartlar) < sinir:
         adres = sayfa_adresi(taban, n)
         yol = adres[len(ALAN):]
         kayit = {"adres": adres, "zaman": ortak.simdi(), "robots": robots.izin_var_mi(yol)}
@@ -165,7 +167,7 @@ def kategori_oku(sayfa, urun, robots, bekleyici, iz):
         n += 1
     for k in kartlar:
         k["markalar"] = markalar
-    return kat_adi, kartlar[: ortak.URUN_SINIRI]
+    return kat_adi, kartlar[:sinir]
 
 
 def _ac(sayfa, adres, bekleyici, kayit):
