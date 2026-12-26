@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / "src"))
@@ -25,9 +26,24 @@ ORNEK = KOK / "data/ornek-ajan1.csv"
 REFERANS = "2026-11-29T18:00:00+03:00"
 
 
+def boysuz_katalog(test):
+    """Örnek Ajan 1 verisi (#112, 29 Kasım) boy kuralından (#183) önce yazıldı: tek şampuan rakibi 400 ml.
+    Ürün listesindeki boy (Şampuan 300 ml) bu örnekte bütün şampuan rakiplerini eler. Boyla ilgisi olmayan
+    testler katalogdaki birim_miktar'ı yok sayar; boy kuralının kendisi AyniBoyTest'te gerçek boyla denenir."""
+    gercek = a2.alma
+
+    def alma(*arg, **kw):
+        satirlar, katalog = gercek(*arg, **kw)
+        return satirlar, {ad: {**s, "birim_miktar": ""} for ad, s in katalog.items()}
+    yama = mock.patch.object(a2, "alma", side_effect=alma)
+    yama.start()
+    test.addCleanup(yama.stop)
+
+
 class Ajan2Test(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
+        boysuz_katalog(self)
         with ORNEK.open(encoding="utf-8", newline="") as f:
             self.satirlar = list(csv.DictReader(f))
 
@@ -333,7 +349,7 @@ class Ajan2Test(unittest.TestCase):
 
     @TAM_GECMIS
     def test_dosya_zamani_repo_ici_goreli_yol_ve_depo_disi_mtime(self):
-        self.assertEqual(a2.dosya_zamani(KOK / "data/urun-listesi-web.csv"), "2026-11-24T12:25:43+00:00")
+        self.assertEqual(a2.dosya_zamani(KOK / "data/urun-listesi-web.csv"), "2026-12-26T00:31:50+00:00")
         dis = self.tmp / "dis.csv"
         dis.write_text("x\n", encoding="utf-8")
         self.assertRegex(a2.dosya_zamani(dis), r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+03:00$")
@@ -345,6 +361,7 @@ class Ajan3RedTest(unittest.TestCase):
 
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
+        boysuz_katalog(self)
 
     def ajan2(self, red=None, max_geri_gonderme=None):
         argv = ["--girdi", str(ORNEK), "--referans", REFERANS, "--cikti", str(self.tmp / "cikti.json"),
@@ -559,6 +576,7 @@ class MaliyetGerekcesiTest(unittest.TestCase):
 
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
+        boysuz_katalog(self)
         self.maliyet = self.tmp / "maliyet.csv"
         self.maliyet.write_text("urun,birim_maliyet_tl,kaynak,uretim_zamani\n"
                                 "Saklama Kabı Seti,400.00,kullanici,2026-11-29T17:00:00+03:00\n"
