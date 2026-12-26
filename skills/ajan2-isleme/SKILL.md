@@ -41,7 +41,6 @@ Uydurma sayı yazılmaz. Her sayı bir dosyadan ya da betik hesabından gelir ve
    - **Maliyet (#184):** Ajan 2 kâr hesaplamaz ve maliyet uydurmaz. `--maliyet` (kullanıcının yüklediği `urun,birim_maliyet_tl,kaynak,uretim_zamani` CSV'si) verilmezse fiyat önerisi olan her gerekçenin sonuna "Maliyet girilmedi: kârlılık denetlenmez…" yazılır, `kar_durumu = maliyet_eksik`. Verilirse ve ürünün geçerli maliyeti varsa "Maliyet girildi: önerilen fiyatın kârlılığını Ajan 3 denetler…" yazılır, `kar_durumu = denetim_bekliyor`. Ajan 3'e aynı dosya verilmelidir; Ajan 2 tutarı okumaz.
    - **Masa Lambası** → her durumda `veri_topla`. Gerekçeye karar 5 sınırlaması yazılır: liste fiyatı 399 TL, 1.197 TL üst bant, yanlı örneklem.
    - Üç yönlü karar (#185): fark %10'dan büyük → `kampanya_test_et` (düşür); −%10'dan küçük → `fiyati_artir` (artır); arada, tam ±%10 dâhil → `fiyati_koru`. Gerekçe farkı ve kaç rakibe bakıldığını yazar. Eşikler Ajan 2'nin kararıdır (`KAMPANYA_ESIGI`, `ARTIRMA_ESIGI`); değişirse bu skill ve testler birlikte güncellenir. Masa Lambası (sınırlı ürün) yine `veri_topla`.
-   - Maliyet verisi olmadığından `kar_durumu = maliyet_eksik`. Kâr iddiası ya da otomatik onay verilmez; kâr kararı Ajan 3'ündür.
 8. **Önerilen fiyat (Ajan 3'ün kâr denetimi için, #120 kararı, 28 Kasım):**
    - `fiyati_koru` → web liste fiyatı (kaynak: `data/urun-listesi-web.csv`).
    - `fiyati_artir` → rakip medyanı, iki ondalık; fark −%10'dan küçük olduğu için her zaman liste fiyatının üstündedir ve medyanı geçmez. Kaynak `…; rakip_medyan_fiyati; fiyati_artir`.
