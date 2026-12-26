@@ -647,7 +647,9 @@ class AlininIncelemesi(unittest.TestCase):
         rapor = next(r for r in (self.tmp / "r").glob("*.json") if not r.name.endswith("-red-yanit.json"))
         veri = self.json.loads(rapor.read_text(encoding="utf-8"))
         self.assertNotIn("kismi_toplama", veri)
-        self.assertEqual({b["urun"] for b in veri["basarisiz"]}, self.bilinen)
+        # Tam toplamada Ajan 1'in bütün ürünleri denenir (D&R eklenince kitaplar da, 26 Aralık).
+        self.assertEqual({b["urun"] for b in veri["basarisiz"]},
+                         {u for m in calistir.SITELER for u in m.KATEGORILER})
 
 
 

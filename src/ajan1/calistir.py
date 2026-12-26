@@ -12,9 +12,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import bauhaus, derin, gratis, ikea, ortak, red
+from . import bauhaus, derin, dr, gratis, ikea, ortak, red
 
-SITELER = [gratis, ikea, bauhaus]   # yeni site: ajan1-kaynak-ekleme
+SITELER = [gratis, ikea, bauhaus, dr]   # yeni site: ajan1-kaynak-ekleme (D&R: 26 Aralık)
 
 CIKTI = ortak.KOK / "data" / "ajan1-cikti.csv"
 RAPOR_KLASORU = ortak.KOK / "runs" / "ajan1"
@@ -453,7 +453,9 @@ def main(argv=None):
                         rapor["basarisiz"].append({"site": modul.SITE, "urun": urun, "gerekce": (iz[-1] if iz else {}).get("sonuc", "ürün okunamadı")})
                         rapor["kategori"][f"{modul.SITE}/{urun}"] = {"iz": iz}
                         continue
-                    satirlar, notlar = isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, modul.SITE, modul, onceki, sozluk.get(tanim[urun]["kategori"]))
+                    # Baş isim kuralı kitaplarda uygulanmaz (dr.BAS_ISIM_KURALI): kitap adı türünü söylemez.
+                    bas_isim = sozluk.get(tanim[urun]["kategori"]) if getattr(modul, "BAS_ISIM_KURALI", True) else None
+                    satirlar, notlar = isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, modul.SITE, modul, onceki, bas_isim)
                     tum_satirlar.extend(satirlar)
                     rapor["kategori"][f"{modul.SITE}/{urun}"] = {"site_kategorisi": kat_adi, "sinir": sinir, "iz": iz, **notlar}
                     print(f"{modul.SITE} / {urun}: {len(kartlar)} kart, {len(satirlar)} satır")

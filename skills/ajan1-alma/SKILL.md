@@ -18,6 +18,7 @@ description: Ajan 1'in (toplama) ilk aşaması. Rakip sitelerin kategori sayfala
 | Parfüm | Gratis | Parfüm | Gerekmez |
 | Güneş Kremi | Gratis | Güneş Ürünleri | Gerekmez |
 | Ruj | Gratis | Ruj | Gerekmez |
+| Roman, Deneme, Şiir Kitabı, Çocuk Kitabı | D&R (26 Aralık) | Roman, Deneme Yazın, Şiir, Çocuk ve Gençlik | Gerekmez (kartlar ham HTML'de, sayfa başına 40); sayfalar `?Page=N` ile gezilir. `?SortOrder=` robots.txt'de yasak, kullanılmaz. Ders Kitabı alınmadı: D&R'ın "Ders ve Sınav Kitapları" kategorisi çoğunlukla soru bankası ve deneme |
 
 Kod bütün siteleri aynı Playwright tarayıcısıyla açar (`arac = playwright`); "Gerekmez", ürünlerin JavaScript olmadan da sayfada olduğu anlamına gelir.
 
@@ -96,3 +97,5 @@ Açılan her sayfanın adresi, zamanı, robots.txt kontrolünün sonucu ve kaç 
 - **Derin toplama (Hilal):** Ajan 2 aynı boyda yeterli rakip bulamayınca (`veri_topla`) o ürünün bir sonraki toplamada daha derin taranmasını, sınırın yalnız o ürün için 200'e çıkmasını seçtim. Diğer ürünler 100'de kalır; siteye gereksiz yük binmez.
 - **Paralel toplamayı bırakma (Hilal):** Ölçülen kazanç (en fazla 35 saniye; toplamanın 1 dk 43 sn'si Gratis'te ve Gratis'in içi kural gereği sıralı) eklenecek riske değmediği için paralel toplamayı yapmamaya karar verdim.
 - *Claude'un katkısı:* Mevcut red işleyişinin zaten yalnız sorunlu ürünü yeniden topladığını, asıl boşluğun `veri_topla` ürünleri olduğunu buldu. Sınırın yalnız son toplamada 100'e takılan yerde yükselmesini önerdi, böylece kategorinin tamamı zaten okunan Masa Lambası'nda boşuna derin tarama yapılmaz. Ajan 2 çıktısı için 7 günlük tazelik penceresini önerdi.
+- **D&R'ı ekleme (Hilal, 26 Aralık):** Kitap ürünlerinin rakip fiyatı yoktu; D&R için eşleşme kuralları 24 Kasım'dan beri hazırdı ve hoca 26 Kasım dersinde D&R'ı kaynak olarak onaylamıştı (#109, Sema'nın notu: düşük hacim, bekleme, yalnız ad ve fiyat). D&R'ın "Sepette" fiyatını şartsız olduğunu ben gizli pencerede doğrulayana kadar karşılaştırmaya almamaya karar verdim; o zamana kadar normal fiyat kullanılıyor, sepette fiyatı koşullu olarak rapora yazılıyor.
+- *Claude'un katkısı:* robots.txt'yi ve kategori sayfalarını Hilal'in bilgisayarındaki tarayıcıyla inceledi; sayfalamanın `?Page=N` ile serbest, sıralama filtresinin yasak olduğunu buldu. "Ders ve Sınav Kitapları" kategorisinin ders kitabı değil çoğunlukla soru bankası olduğunu gösterip Ders Kitabı'nın dışarıda bırakılmasını önerdi. Kitap adı türünü söylemediği için baş isim kuralının kitaplarda uygulanmamasını, "Kitap Takım" ve "Seti" adlı ürünlerin çoklu paket sayılmasını önerdi.
