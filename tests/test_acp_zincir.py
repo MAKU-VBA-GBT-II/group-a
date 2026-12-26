@@ -833,6 +833,56 @@ print(json.dumps({"jsonrpc": "2.0", "id": prompt_msg["id"], "result": {"stopReas
             server.server_close()
             thread.join(timeout=2)
 
+    def test_22_web_beklemede_exposes_ara_rapor(self):
+        cfg_file = self.root / "config.json"
+        cfg_file.write_text(json.dumps({
+            "ajan": "mock",
+            "zaman_asimi_saniye": 10,
+            "max_geri_gonderme": 2,
+            "rol_zaman_asimi_saniye": {"ajan1": 10, "ajan2": 10, "ajan3": 10},
+            "ajanlar": {"mock": {"komut": [sys.executable, "-c", "pass"]}},
+        }), encoding="utf-8")
+        server = create_web_server(
+            cfg_file,
+            self.root,
+            host="127.0.0.1",
+            port=0,
+            spawn_agent=self.make_spawner("beklemede"),
+        )
+        port = server.server_address[1]
+        base = f"http://127.0.0.1:{port}"
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            req = urllib.request.Request(
+                f"{base}/api/start",
+                data=json.dumps({"gorev": "Beklemede raporu", "ajan": "mock"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req) as resp:
+                self.assertEqual(resp.status, 202)
+
+            final_state = None
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline:
+                st = json.loads(urllib.request.urlopen(f"{base}/api/state").read().decode("utf-8"))
+                if st.get("durum") not in ("hazir", "calisiyor"):
+                    final_state = st
+                    break
+                time.sleep(0.05)
+
+            self.assertIsNotNone(final_state)
+            self.assertEqual(final_state["durum"], "beklemede")
+            self.assertIsNone(final_state["nihai_rapor"])
+            self.assertEqual(final_state["ara_rapor"]["durum"], "beklemede")
+            self.assertEqual(final_state["ara_rapor"]["bekleme_nedeni"], "canlı kontrol kaydı eksik")
+        finally:
+            server.stop_event.set()
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+
 
 if __name__ == "__main__":
     unittest.main()

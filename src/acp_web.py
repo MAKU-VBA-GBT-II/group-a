@@ -392,6 +392,8 @@ function renderState(st) {
     renderDecisionTable(st.karar_tablosu || []);
     if (st.nihai_rapor) {
       resultReport.textContent = JSON.stringify(st.nihai_rapor, null, 2);
+    } else if (st.ara_rapor) {
+      resultReport.textContent = JSON.stringify(st.ara_rapor, null, 2);
     } else if (st.ozet.son_zarf) {
       resultReport.textContent = JSON.stringify(st.ozet.son_zarf, null, 2);
     }
@@ -504,6 +506,7 @@ class ChainSessionManager:
             "karar_tablosu": [],
             "ozet": None,
             "nihai_rapor": None,
+            "ara_rapor": None,
             "hata": None,
         }
 
@@ -563,6 +566,7 @@ class ChainSessionManager:
                 "karar_tablosu": [],
                 "ozet": None,
                 "nihai_rapor": None,
+                "ara_rapor": None,
                 "hata": None,
             }
         self._broadcast("durum", self.snapshot())
@@ -685,6 +689,13 @@ class ChainSessionManager:
                     nihai_rapor = json.loads((self.cwd / nihai_yolu).read_text(encoding="utf-8"))
                 except (OSError, ValueError):
                     nihai_rapor = None
+            ara_rapor = None
+            ara_yolu = ozet.get("ara_rapor_yolu")
+            if ara_yolu:
+                try:
+                    ara_rapor = json.loads((self.cwd / ara_yolu).read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    ara_rapor = None
             ajan2_cikti = None
             a2_yolu = ozet.get("ajan2_cikti_yolu")
             if a2_yolu:
@@ -707,6 +718,7 @@ class ChainSessionManager:
                 self._state["ajan2_cikti"] = ajan2_cikti
                 self._state["karar_tablosu"] = karar_tablosu
                 self._state["nihai_rapor"] = nihai_rapor
+                self._state["ara_rapor"] = ara_rapor
                 self._state["geri_gonderme"] = ozet["geri_gonderme_sayisi"]
                 self._state["bekleyen_izin"] = None
         except Exception as err:

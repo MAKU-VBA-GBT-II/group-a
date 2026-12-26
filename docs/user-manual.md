@@ -37,10 +37,10 @@ python baslat.py --sadece-kur
 
 Tarayıcıda açılan arayüz (`src/acp_web.py`) dört karttan oluşur:
 
-1. **İş Girişi ve Zed ACP Aracı:** Görev metni kutusu, `ACP Aracı` seçimi, `Zinciri Başlat` düğmesi ve canlı durum rozeti (`hazır`, `calisiyor`, `onay`, `red_ust_sinir`, `beklemede`, `hata`).
+1. **İş Girişi, Zed ACP Aracı ve İsteğe Bağlı Maliyet CSV:** Görev metni kutusu, `ACP Aracı` seçimi, `Zinciri Başlat` düğmesi, canlı durum rozeti (`hazır`, `calisiyor`, `onay`, `red_ust_sinir`, `beklemede`, `hata`), isteğe bağlı kullanıcı maliyet CSV yükleme / temizleme (`#maliyetFile`) ve **`Boş Maliyet Şablonu İndir`** (`/api/maliyet-sablonu`) bağlantısı.
 2. **Canlı İlerleme:** `Ajan 1` (Toplama) → `Ajan 2` (Analiz) → `Ajan 3` (Denetim) adım kartları, tur ve geri gönderme sayacı, canlı yanıt/araç akışı günlüğü.
 3. **İzin Onay Ekranı:** Ajan bir araç çalıştırmak için izin istediğinde ekranda açılır; tek tıkla onay veya red verir (Windows dahil tüm işletim sistemlerinde çalışır).
-4. **Son Sonuç ve Birleşik Oturum Kaydı:** Nihai karar özeti, Ajan 3 raporu ve `runs/<oturum-id>/ozet.json` oturum kaydı özeti.
+4. **Son Sonuç ve Birleşik Oturum Kaydı:** Üç yönlü karar özeti ve tablosu (**Artır**, **Koru**, **Düşür**, **Veri Topla**; **Mevcut Fiyat** ve **Önerilen Fiyat** yan yana; maliyet girilmediyse `Maliyet girilmedi` notu), Ajan 3 nihai raporu veya `beklemede` ara raporu ve `runs/<oturum-id>/ozet.json` oturum kaydı özeti.
 
 ### 3 Zed ACP aracı seçimi (`config.example.json`)
 
