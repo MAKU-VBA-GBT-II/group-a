@@ -12,7 +12,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import bauhaus, derin, dr, gratis, ikea, ortak, red
+from . import bauhaus, derin, dr, ek_bilgi, gratis, ikea, ortak, red
 
 SITELER = [gratis, ikea, bauhaus, dr]   # yeni site: ajan1-kaynak-ekleme (D&R: 26 Aralık)
 
@@ -30,7 +30,7 @@ def isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, site, modul=g
              "kosullu_fiyat": Counter(), "kosullu_ornek": [], "bilinmeyen_fiyat_etiketi": [],
              "rozet": Counter(), "taninmayan_rozet": [], "fiyat_okunamadi": [], "stokta_yok_fiyatsiz": [],
              "ustu_cizili_dogrulanamadi": [], "tekrar": 0, "elendi": Counter(),
-             "kampanya_bitisleri": [], "ad_ya_da_adres_yok": 0}
+             "kampanya_bitisleri": [], "ad_ya_da_adres_yok": 0, "ek_bilgi": []}
     for k in kartlar:
         if not k.get("url") or not k.get("ad"):
             # Sessizce atlanmaz: 2 Aralık'ta site yapısı değişince 430 kart iz bırakmadan kayboldu.
@@ -104,6 +104,8 @@ def isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, site, modul=g
             "bulma_yolu": k["bulma_yolu"], "cekilme_zamani": k["cekilme_zamani"],
             "arac": "playwright", "elendi": elendi,
         })
+        # Sözleşmeye girmeyen paket, kampanya türü ve kargo bilgisi ayrı dosyaya (ek_bilgi.py, 26 Aralık).
+        rapor["ek_bilgi"].append(ek_bilgi.satir(satirlar[-1], f["kosullu"], k.get("kargo", "")))
 
     # Fiyat değişimi notu (ajan1-isleme §5): indirimli ve normal ürünlerin medyanı
     karsi = lambda s: float(s["indirimli_fiyat"] or s["liste_fiyati"])
@@ -403,7 +405,7 @@ def main(argv=None):
     rapor["derin_toplama"] = derin.rapora(derin_plani, derin_notlari, None if arg.derin_yok else arg.ajan2_cikti)
     for (site, urun), d in sorted(derin_plani.items()):
         print(f"Derin toplama: {site} / {urun} için sınır {d['sinir']} ({d['son_toplama']})")
-    tum_satirlar = []
+    tum_satirlar, ek_satirlar = [], []
 
     # Ne olursa olsun o ana kadar okunanlar yazılır (28 Kasım: Ruj'daki zaman aşımı
     # ilk dört kategorinin verisini de kaybettirmişti).
@@ -457,6 +459,7 @@ def main(argv=None):
                     bas_isim = sozluk.get(tanim[urun]["kategori"]) if getattr(modul, "BAS_ISIM_KURALI", True) else None
                     satirlar, notlar = isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, modul.SITE, modul, onceki, bas_isim)
                     tum_satirlar.extend(satirlar)
+                    ek_satirlar.extend(notlar.pop("ek_bilgi", []))
                     rapor["kategori"][f"{modul.SITE}/{urun}"] = {"site_kategorisi": kat_adi, "sinir": sinir, "iz": iz, **notlar}
                     print(f"{modul.SITE} / {urun}: {len(kartlar)} kart, {len(satirlar)} satır")
             tarayici.close()
@@ -493,6 +496,12 @@ def main(argv=None):
     tablo_yazildi = True
     try:
         ortak.tablo_yaz(tum_satirlar, CIKTI)
+        # Ek bilgi yalnız tablo yazıldıysa güncellenir; tablodaki adreslerden fazlasını içermez.
+        ciftler_ek = {tuple(reversed(k.split("/", 1))) for k, v in rapor["kategori"].items() if "site_kategorisi" in v}
+        ek_yol = CIKTI.with_name(ek_bilgi.YOL.name)   # ana tablonun yanında
+        ek = ek_bilgi.birlestir(ek_bilgi.oku(ek_yol), ek_satirlar, ciftler_ek, tum_satirlar)
+        ek_bilgi.yaz(ek, ek_yol)
+        rapor["ek_bilgi"] = {"dosya": ek_yol.name, "satir": len(ek)}
     except ortak.TabloBozuk as e:
         tablo_yazildi = False
         rapor["basarisiz"].append({"urun": "-", "gerekce": f"tablo yazılamadı: {e}; eski tablo yerinde bırakıldı",

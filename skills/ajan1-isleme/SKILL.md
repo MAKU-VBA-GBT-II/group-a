@@ -60,6 +60,17 @@ Her ürün için rapora yazılır:
 
 Bu notlar 19 sütunlu tabloya eklenmez; tablo ortak sözleşmeye (#117) bağlı. Notlar `runs/ajan1/` raporunda durur, Ajan 2 ve 3 oradan okur.
 
+## 6. Ek bilgi dosyası (sözleşme dışı, 26 Aralık)
+
+Ana tablo 19 sütunda kalır; Ajan 2 fazladan sütunu kabul etmiyor. Paket, kampanya türü ve kargo bilgisi her satır için `data/ajan1-ek-bilgi.csv` dosyasına yazılır (`src/ajan1/ek_bilgi.py`). Anahtar `rakip_site` + `urun_url`; dosya ana tablodaki adreslerden fazlasını içermez, kısmi toplamada toplanmayan ürünlerin eski satırları kalır.
+
+- `paket_turu` (`tek` / `coklu` / `set`), `paket_adedi`, `paket_birim_miktar`, `birim_basi_fiyat` (karşılaştırma fiyatı / adet).
+- `kampanya_turu`: karşılaştırmaya giren fiyatın türü (`indirim`, `kampanya`) ve karşılaştırmaya girmeyen koşullu fiyatların türleri (`kart_uyelik`, `kupon`, `banka`, `coklu_alim`, `sepet_tutari`, `sepette_dogrulanmadi`, `diger_kosullu`); `kosullu_fiyat`: koşullu fiyatların en düşüğü.
+- `kargo`: kartta "Kargo Bedava" yazıyorsa `ucretsiz`, yazmıyorsa boş (bilinmiyor). Kargo eşikleri kategori sayfasında yazmadığı için toplanmaz.
+- `kaynak` = `urun_url`, `uretim_zamani` = `cekilme_zamani`.
+
+Ajan 2 bu dosyayı henüz kullanmıyor; birim fiyat karşılaştırması istenirse dosya `rakip_site` + `urun_url` ile birleştirilir.
+
 ## Karar kaydı (28 Kasım 2026)
 
 - **Fiyat değişiminin nedeni (Hilal):** 3 günlük bir indirim ya da zam medyanı bir anda kaydırırsa, değişimin sitenin yaptığı bir işlemden kaynaklandığı bildirilmeli; böylece fiyat karşılaştırması yanlış yorumlanmaz. Kampanya değilse, rakibin artık gerçekten daha düşük fiyattan sattığını da bilmeliyiz.
@@ -100,3 +111,8 @@ Bu notlar 19 sütunlu tabloya eklenmez; tablo ortak sözleşmeye (#117) bağlı.
 - **Bant ve makul aralık normal fiyatla (Hilal):** Ajan 2 ve Ajan 3 artık bant ve medyanı rakibin normal fiyatıyla hesaplıyor (#172). Ajan 1 de normal fiyatı alır; yoksa kampanya yüzünden işaretlediğimiz satırlar onların analizinden de düşer.
 - *Claude'un katkısı:* Ajan 2 ve Ajan 3'ün Ajan 1'in `elendi` işaretine uyduğunu, bu yüzden Ajan 1'deki eski kuralın 12 Aralık tablosunda 83 satırı dışarıda bıraktığını gösterdi. Aynı gerekçe eşleşme güveninin makul aralığı için de geçerli olduğundan ikisini birlikte normal fiyata geçirdi.
 - **Sonuç:** `eleme_gerekcesi` ve `guven` rakibin liste fiyatını alır. Repodaki 12 Aralık tablosu değiştirilmedi (demo planı bayat tabloyla başlıyor); bir sonraki canlı toplamada yeni kural uygulanır.
+
+## Karar kaydı (26 Aralık 2026)
+- **Ek bilgiyi ayrı dosyaya yazma (Hilal):** Paket adedi, kampanya türü ve kargo bilgisinin sözleşmeyi değiştirmeden ayrı bir dosyaya yazılmasını seçtim; ana tablo 19 sütunda kalıyor, Tuana'nın ve Sema'nın kodu değişmiyor. Ajan 2 isterse sonra bağlanır.
+- **Ekran görüntüsünü bırakma (Hilal):** Her ürün için kanıt olarak ekran görüntüsü saklanamayacağını söyleyip bunu yalnız kategorisinden emin olunmayan ve çoklu sette karşılaştırması zor ürünlerle sınırlamayı önerdim. Sonra Ajan 3 fiyatı kaynağa dönüp canlı doğruluyorsa ekran görüntüsüne gerek olup olmadığını sordum; canlı kontrolün fiyatı doğruladığını, paket adedinin de bu dosyayla kodda çözüldüğünü görünce ekran görüntüsünü yapmamaya karar verdim.
+- *Claude'un katkısı:* Ajan 2'nin başlığı tam 19 sütun istediğini, fazladan sütunun bütün tabloyu reddettireceğini buldu. Ek dosyanın ana tablodaki adreslerle sınırlı kalmasını ve her sayının kaynak ile üretim zamanını taşımasını önerdi.

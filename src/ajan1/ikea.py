@@ -80,7 +80,7 @@ def kart_fiyatlari(satirlar, ad, ustu_cizili=()):
 
 
 def kategori_oku(sayfa, urun, robots, bekleyici, iz, sinir=ortak.URUN_SINIRI):
-    """Sayfayı açar, adım adım kaydırarak en fazla 100 ürüne kadar yükler."""
+    """Sayfayı açar, adım adım kaydırarak en fazla `sinir` ürüne (varsayılan 100) kadar yükler."""
     kat_adi, taban = KATEGORILER[urun]
     kayit = {"adres": taban, "zaman": ortak.simdi(), "robots": robots.izin_var_mi(taban[len(ALAN):])}
     iz.append(kayit)
