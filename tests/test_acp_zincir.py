@@ -645,7 +645,10 @@ print(json.dumps({"jsonrpc": "2.0", "id": p["id"], "result": {"stopReason": "end
         tpl = build_cost_template_csv(self.root)
         lines = tpl.strip().splitlines()
         self.assertEqual(lines[0], "urun,birim_maliyet_tl,kaynak,uretim_zamani")
-        self.assertGreaterEqual(len(lines), 2)
+        self.assertEqual(len(lines), 11)
+        tpl_products = [line.split(",")[0] for line in lines[1:]]
+        for kitap in ("Roman", "Deneme", "Şiir Kitabı", "Çocuk Kitabı"):
+            self.assertIn(kitap, tpl_products)
         for line in lines[1:]:
             self.assertEqual(line.split(",")[1], "")
 
@@ -747,10 +750,10 @@ if role == "ajan1":
 elif role == "ajan2":
     (data / "ajan2-cikti.json").write_text(json.dumps({
         "urunler": [
-            {"urun": "Nemlendirici", "bizim_liste_fiyati": 559.0, "rakip_medyan_fiyati": 672.0, "fiyat_farki_yuzde": -16.82, "oneri": {"eylem": "fiyati_artir", "gerekce": "Ucuz"}},
-            {"urun": "Şampuan", "bizim_liste_fiyati": 269.0, "rakip_medyan_fiyati": 284.0, "fiyat_farki_yuzde": -5.28, "oneri": {"eylem": "fiyati_koru", "gerekce": "Dengede"}},
-            {"urun": "Parfüm", "bizim_liste_fiyati": 1199.0, "rakip_medyan_fiyati": 799.0, "fiyat_farki_yuzde": 50.06, "oneri": {"eylem": "kampanya_test_et", "gerekce": "Yüksek"}},
-            {"urun": "Masa Lambası", "bizim_liste_fiyati": 399.0, "rakip_medyan_fiyati": None, "fiyat_farki_yuzde": None, "oneri": {"eylem": "veri_topla", "gerekce": "Eksik"}},
+            {"urun": "Nemlendirici", "boy": "50 ml", "kullanilan_rakip_sayisi": 18, "bizim_liste_fiyati": 559.0, "rakip_medyan_fiyati": 672.0, "fiyat_farki_yuzde": -16.82, "oneri": {"eylem": "fiyati_artir", "gerekce": "Ucuz"}},
+            {"urun": "Şampuan", "boy": "300 ml", "kullanilan_rakip_sayisi": 8, "bizim_liste_fiyati": 269.0, "rakip_medyan_fiyati": 284.0, "fiyat_farki_yuzde": -5.28, "oneri": {"eylem": "fiyati_koru", "gerekce": "Dengede"}},
+            {"urun": "Parfüm", "boy": "50 ml", "kullanilan_rakip_sayisi": 50, "bizim_liste_fiyati": 1199.0, "rakip_medyan_fiyati": 799.0, "fiyat_farki_yuzde": 50.06, "oneri": {"eylem": "kampanya_test_et", "gerekce": "Yüksek"}},
+            {"urun": "Masa Lambası", "boy": None, "kullanilan_rakip_sayisi": 35, "bizim_liste_fiyati": 399.0, "rakip_medyan_fiyati": None, "fiyat_farki_yuzde": None, "oneri": {"eylem": "veri_topla", "gerekce": "Eksik"}},
         ]
     }, ensure_ascii=False), encoding="utf-8")
     (data / "ajan2-onerilen-fiyat.csv").write_text(
@@ -767,9 +770,9 @@ else:
     (data / "ajan3-nihai-rapor.json").write_text(json.dumps({
         "durum": "onay",
         "urunler": [
-            {"urun": "Nemlendirici", "onerilen_fiyat_tl": 672.0, "birim_maliyet_tl": 400.0, "birim_kar_tl": 272.0, "karar": "onay", "gerekce": "OK"},
-            {"urun": "Şampuan", "onerilen_fiyat_tl": 269.0, "birim_maliyet_tl": None, "birim_kar_tl": None, "karar": "onay", "gerekce": "Maliyet girilmedi"},
-            {"urun": "Parfüm", "onerilen_fiyat_tl": 999.0, "birim_maliyet_tl": 800.0, "birim_kar_tl": 199.0, "karar": "onay", "gerekce": "OK"},
+            {"urun": "Nemlendirici", "karsilastirilan_boy": "50 ml", "karsilastirilan_rakip_sayisi": 18, "onerilen_fiyat_tl": 672.0, "birim_maliyet_tl": 400.0, "birim_kar_tl": 272.0, "karar": "onay", "gerekce": "OK"},
+            {"urun": "Şampuan", "karsilastirilan_boy": "300 ml", "karsilastirilan_rakip_sayisi": 8, "onerilen_fiyat_tl": 269.0, "birim_maliyet_tl": None, "birim_kar_tl": None, "karar": "onay", "gerekce": "Maliyet girilmedi"},
+            {"urun": "Parfüm", "karsilastirilan_boy": "50 ml", "karsilastirilan_rakip_sayisi": 50, "onerilen_fiyat_tl": 999.0, "denenen_fiyatlar_tl": [799.0, 999.0], "birim_maliyet_tl": 800.0, "birim_kar_tl": 199.0, "karar": "onay", "gerekce": "OK"},
         ]
     }, ensure_ascii=False), encoding="utf-8")
     (data / "ajan3-zarf.json").write_text(json.dumps({
@@ -790,7 +793,7 @@ print(json.dumps({"jsonrpc": "2.0", "id": prompt_msg["id"], "result": {"stopReas
         thread.start()
         try:
             html = urllib.request.urlopen(f"{base}/").read().decode("utf-8")
-            for marker in ("maliyetFile", "/api/maliyet-sablonu", "decisionTable", "Artır", "Koru", "Düşür"):
+            for marker in ("maliyetFile", "/api/maliyet-sablonu", "decisionTable", "Boy / Rakip", "Artır", "Koru", "Düşür"):
                 self.assertIn(marker, html)
 
             with urllib.request.urlopen(f"{base}/api/maliyet-sablonu") as resp:
@@ -843,6 +846,8 @@ print(json.dumps({"jsonrpc": "2.0", "id": prompt_msg["id"], "result": {"stopReas
             self.assertIsNotNone(final_state["ozet"]["maliyet_dosyasi"])
             rows = {r["urun"]: r for r in final_state["karar_tablosu"]}
             self.assertEqual(rows["Nemlendirici"]["karar_etiketi"], "Artır")
+            self.assertEqual(rows["Nemlendirici"]["karsilastirilan_boy"], "50 ml")
+            self.assertEqual(rows["Nemlendirici"]["karsilastirilan_rakip_sayisi"], 18)
             self.assertEqual(rows["Nemlendirici"]["mevcut_fiyat_tl"], 559.0)
             self.assertEqual(rows["Nemlendirici"]["onerilen_fiyat_tl"], 672.0)
             self.assertEqual(rows["Şampuan"]["karar_etiketi"], "Koru")
@@ -850,6 +855,7 @@ print(json.dumps({"jsonrpc": "2.0", "id": prompt_msg["id"], "result": {"stopReas
             self.assertEqual(rows["Parfüm"]["karar_etiketi"], "Düşür")
             self.assertEqual(rows["Parfüm"]["mevcut_fiyat_tl"], 1199.0)
             self.assertEqual(rows["Parfüm"]["onerilen_fiyat_tl"], 999.0)
+            self.assertEqual(rows["Parfüm"]["denenen_fiyatlar_tl"], [799.0, 999.0])
             self.assertEqual(rows["Masa Lambası"]["karar_etiketi"], "Veri Topla")
         finally:
             server.stop_event.set()

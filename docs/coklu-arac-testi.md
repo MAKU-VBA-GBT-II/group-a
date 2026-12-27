@@ -23,6 +23,9 @@ Bu belge, **Duyuru 14 §1** (*"Model / araç değişince bozuluyor mu?"*) gereks
 | [`runs/20261212-183102-zincir/ozet.json`](../runs/20261212-183102-zincir/ozet.json) | `codex` *(eski — #177 öncesi)* | 2026-12-12 | `onay` | `544.2 sn` | 3 / 0 | 84 | 0 |
 | [`runs/20261217-180333-zincir/ozet.json`](../runs/20261217-180333-zincir/ozet.json) | `codex` *(temiz rol sınırı — #177)* | 2026-12-17 | `onay` | `446.4 sn` | 5 / 1 (`ajan3 → ajan2`) | 32 | 0 |
 | [`runs/20261217-181143-zincir/ozet.json`](../runs/20261217-181143-zincir/ozet.json) | `claude` *(web + canlı izin — #178)* | 2026-12-17 | `onay` | `494.8 sn` | 5 / 1 (`ajan3 → ajan2`) | 28 | **24** (`24` `allow_once`) |
+| [`runs/20261226-212139-zincir/ozet.json`](../runs/20261226-212139-zincir/ozet.json) | `claude` *(4 site + D&R, #183–#185 maliyetsiz)* | 2026-12-26 | `onay` | `671.3 sn` | 3 / 0 | 16 | 0 |
+| [`runs/20261226-213358-zincir/ozet.json`](../runs/20261226-213358-zincir/ozet.json) | `claude` *(kullanıcı maliyet CSV'si — #184)* | 2026-12-26 | `onay` | `173.2 sn` | 3 / 0 | 12 | 0 |
+| [`runs/20261226-213658-zincir/ozet.json`](../runs/20261226-213658-zincir/ozet.json) | `claude` *(canlı ara fiyat + üst sınır — #186)* | 2026-12-26 | `red_ust_sinir` | `270.9 sn` | 7 / 2 (`ajan3 → ajan2`) | 23 | 0 |
 
 ### Temiz Codex Koşusu (`runs/20261217-180333-zincir`, #177 Sonrası) Adım Dökümü
 
