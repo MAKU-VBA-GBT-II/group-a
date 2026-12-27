@@ -238,6 +238,23 @@ class Robots(unittest.TestCase):
         self.assertFalse(r.izin_var_mi("/arama/sampuan"))
         self.assertEqual(r.crawl_delay, 2.0)
 
+    def test_crawl_delay_baska_bottan_alinmaz(self):
+        # Bingbot'a yazılan 30 sn bize uygulanmaz; bizim grubumuzun 5 sn'si geçerli.
+        r = ortak.Robots("User-agent: Bingbot\nCrawl-delay: 30\nDisallow: /x\n\n"
+                         "User-agent: *\nCrawl-delay: 5\nDisallow: /arama/\n")
+        self.assertEqual(r.crawl_delay, 5.0)
+        self.assertFalse(r.izin_var_mi("/arama/ruj"))
+
+    def test_crawl_delay_yalniz_baska_botta(self):
+        # Bizim grupta süre yoksa crawl_delay boş kalır (3-5 sn rastgele bekleme kullanılır).
+        r = ortak.Robots("User-agent: *\nDisallow: /arama/\n\nUser-agent: Yandex\nCrawl-delay: 20\n")
+        self.assertIsNone(r.crawl_delay)
+
+    def test_crawl_delay_kuralsiz_grup_ve_bozuk_deger(self):
+        r = ortak.Robots("User-agent: *\nCrawl-delay: 4\n\nUser-agent: Bingbot\nCrawl-delay: 30\n")
+        self.assertEqual(r.crawl_delay, 4.0)
+        self.assertIsNone(ortak.Robots("User-agent: *\nCrawl-delay: yarim\n").crawl_delay)
+
 
 class Isleme(unittest.TestCase):
     def isle(self, kartlar, urun="Şampuan", onceki=None):

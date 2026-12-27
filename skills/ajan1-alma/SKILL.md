@@ -30,7 +30,7 @@ Kaynak seçimi ve robots.txt / kullanım şartları kontrolü: `docs/oneri.md` �
 
 1. **Yalnızca kategori ve ürün sayfaları.** Arama sayfaları (`/search`, `/arama/`, `q=`, `query=`) robots.txt ile yasak; açılmaz.
 2. **Bekleme, şu sırayla:**
-   - robots.txt'de `Crawl-delay` varsa ona uyulur (28 Kasım kontrolünde Gratis ve IKEA'da yok).
+   - robots.txt'de bizim gruba (`User-agent: *`) yazılmış `Crawl-delay` varsa ona uyulur; başka bir bota (ör. Bingbot) yazılan süre bize uygulanmaz (28 Kasım kontrolünde Gratis ve IKEA'da yok).
    - Site 429 (çok fazla istek) dönerse sitenin istediği kadar beklenir; ikinci 429'da o site bırakılır.
    - Sayfa hiç cevap vermezse (zaman aşımı, bağlantı hatası) site "yavaşla" diyor sayılır: **30 saniye** beklenip bir kez daha denenir; ikinci zaman aşımında o site bırakılır, sıradaki siteye geçilir. *(28 Kasım: Gratis Ruj sayfasında zaman aşımı alındı.)*
    - Sunucu hatası (5xx) bir kez daha denenir.

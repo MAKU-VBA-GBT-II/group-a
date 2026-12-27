@@ -43,6 +43,9 @@ class Robots:
 
     def __init__(self, metin, ajan="*"):
         self.kurallar = []
+        # Crawl-delay yalnız bizim gruptan ('*') okunur. Önceden dosyadaki ilk
+        # Crawl-delay alınıyordu; başka bir bota yazılmış süre bize uygulanabiliyordu.
+        self.crawl_delay = None
         grup, aktif = [], False
         for satir in metin.splitlines():
             satir = satir.split("#", 1)[0].strip()
@@ -51,16 +54,17 @@ class Robots:
             anahtar, deger = [s.strip() for s in satir.split(":", 1)]
             anahtar = anahtar.lower()
             if anahtar == "user-agent":
-                if grup and self.kurallar:
+                if grup and (self.kurallar or self.crawl_delay is not None):
                     break  # '*' grubu bitti
                 aktif = deger == ajan
                 grup.append(deger)
             elif aktif and anahtar in ("allow", "disallow") and deger:
                 self.kurallar.append((anahtar == "allow", deger))
-        self.crawl_delay = None
-        m = re.search(r"(?im)^crawl-delay:\s*([\d.]+)", metin)
-        if m:
-            self.crawl_delay = float(m.group(1))
+            elif aktif and anahtar == "crawl-delay":
+                try:
+                    self.crawl_delay = float(deger)
+                except ValueError:
+                    pass  # okunamayan süre yok sayılır; 3-5 sn rastgele bekleme geçerli kalır
 
     @staticmethod
     def _desen(kural):
