@@ -9,16 +9,26 @@ import json
 import re
 import statistics
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
-from . import bauhaus, derin, dr, ek_bilgi, gratis, ikea, ortak, red
+from . import bauhaus, derin, dr, ek_bilgi, gratis, ikea, neden, ortak, red
 
 SITELER = [gratis, ikea, bauhaus, dr]   # yeni site: ajan1-kaynak-ekleme (D&R: 26 Aralık)
 
 CIKTI = ortak.KOK / "data" / "ajan1-cikti.csv"
 RAPOR_KLASORU = ortak.KOK / "runs" / "ajan1"
 AJAN2_CIKTI = ortak.KOK / "data" / "ajan2-cikti.json"
+# Aynı koşuda derin toplama (Hilal, 27 Aralık): vitrin (ilk 100 ürün) bizim boyumuzda yeterli
+# güvenilir rakip vermezse aynı kategori DERIN_SINIR'a kadar yeniden okunur. Ajan 1'in süre sınırı
+# 600 sn (config rol_zaman_asimi_saniye); koşunun bu saniyesinden sonra derin okuma başlatılmaz.
+DERIN_ZAMAN_SINIRI = 300
+
+
+def _kart_url(modul, k):
+    """isle() ile aynı adres biçimi (sorgu kısmı atılır)."""
+    return (k["url"] if k["url"].startswith("http") else modul.ALAN + k["url"]).split("?")[0]
 
 
 def isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, site, modul=gratis, onceki=None, sozluk=None):
@@ -406,6 +416,14 @@ def main(argv=None):
     for (site, urun), d in sorted(derin_plani.items()):
         print(f"Derin toplama: {site} / {urun} için sınır {d['sinir']} ({d['son_toplama']})")
     tum_satirlar, ek_satirlar = [], []
+    t0 = time.monotonic()
+    try:
+        katalog = neden.katalog()   # bizim fiyat ve boy (derin tetiği ve değişim nedeni için)
+    except Exception as e:
+        katalog = None
+        rapor["degisim_nedeni"] = {"hata": f"ürün listesi okunamadı: {str(e).splitlines()[0][:200]}"}
+    vitrin_disi = {}                 # ürün -> vitrinin (ilk 100) dışından gelen adresler
+    rapor["derin_ayni_kosu"] = []
 
     # Ne olursa olsun o ana kadar okunanlar yazılır (28 Kasım: Ruj'daki zaman aşımı
     # ilk dört kategorinin verisini de kaybettirmişti).
@@ -458,10 +476,47 @@ def main(argv=None):
                     # Baş isim kuralı kitaplarda uygulanmaz (dr.BAS_ISIM_KURALI): kitap adı türünü söylemez.
                     bas_isim = sozluk.get(tanim[urun]["kategori"]) if getattr(modul, "BAS_ISIM_KURALI", True) else None
                     satirlar, notlar = isle(urun, kat_adi, kartlar, tanim, liste_fiyatlari, rozetler, modul.SITE, modul, onceki, bas_isim)
+                    # Aynı koşuda derin toplama: vitrin sınıra takıldı ve bizim boyumuzda az güvenilir rakip var.
+                    birakildi = None
+                    if katalog and urun in katalog and len(kartlar) >= sinir and sinir < derin.DERIN_SINIR:
+                        guvenilir = neden.guvenilir_say(satirlar, urun, katalog)
+                        if guvenilir < neden.AZ_RAKIP:
+                            gecen = round(time.monotonic() - t0)
+                            kayit = {"site": modul.SITE, "urun": urun, "vitrin_kart": len(kartlar),
+                                     "guvenilir_once": guvenilir, "esik": neden.AZ_RAKIP, "gecen_sn": gecen}
+                            if gecen > DERIN_ZAMAN_SINIRI:
+                                kayit["sonuc"] = f"yapılmadı: koşu {gecen} sn sürmüştü (sınır {DERIN_ZAMAN_SINIRI} sn)"
+                            else:
+                                iz_derin = []
+                                try:
+                                    kat_adi2, kartlar2 = modul.kategori_oku(sayfa, urun, robots, bekleyici, iz_derin, derin.DERIN_SINIR)
+                                except ortak.SiteBirakildi as e:
+                                    kartlar2, birakildi = [], e
+                                    kayit["sonuc"] = f"yapılmadı: site bırakıldı ({e}); vitrin sonucu kullanıldı"
+                                except Exception as e:
+                                    kartlar2 = []
+                                    kayit["sonuc"] = f"yapılmadı: {str(e).splitlines()[0][:200]}; vitrin sonucu kullanıldı"
+                                iz.extend(iz_derin)
+                                if len(kartlar2) > len(kartlar):
+                                    vitrin = {_kart_url(modul, k) for k in kartlar if k.get("url")}
+                                    satirlar, notlar = isle(urun, kat_adi2, kartlar2, tanim, liste_fiyatlari, rozetler, modul.SITE, modul, onceki, bas_isim)
+                                    kat_adi, kartlar, sinir = kat_adi2, kartlar2, derin.DERIN_SINIR
+                                    vitrin_disi.setdefault(urun, set()).update(s["urun_url"] for s in satirlar if s["urun_url"] not in vitrin)
+                                    kayit.update(sonuc="yapıldı", okunan_kart=len(kartlar2),
+                                                 guvenilir_sonra=neden.guvenilir_say(satirlar, urun, katalog),
+                                                 vitrin_disi_satir=len(vitrin_disi[urun]))
+                                elif "sonuc" not in kayit:
+                                    kayit["sonuc"] = f"yapılmadı: kategoride vitrinden fazla ürün yok ({len(kartlar2)} kart)"
+                            rapor["derin_ayni_kosu"].append(kayit)
+                            print(f"Aynı koşuda derin toplama: {modul.SITE} / {urun}: {kayit['sonuc']}")
                     tum_satirlar.extend(satirlar)
                     ek_satirlar.extend(notlar.pop("ek_bilgi", []))
                     rapor["kategori"][f"{modul.SITE}/{urun}"] = {"site_kategorisi": kat_adi, "sinir": sinir, "iz": iz, **notlar}
                     print(f"{modul.SITE} / {urun}: {len(kartlar)} kart, {len(satirlar)} satır")
+                    if birakildi is not None:
+                        for kalan in urunler[i + 1:]:
+                            rapor["basarisiz"].append({"site": modul.SITE, "urun": kalan, "gerekce": f"denenmedi: site bırakıldı ({birakildi})"})
+                        break
             tarayici.close()
     except Exception as e:
         rapor["basarisiz"].append({"urun": "-", "gerekce": f"çalışma yarıda kaldı: {str(e).splitlines()[0][:200]}"})
@@ -495,6 +550,8 @@ def main(argv=None):
         rapor["supheli_fiyat_degisimi"] = sicrama
     tablo_yazildi = True
     try:
+        # Değişim nedeni için karşılaştırma tabanı: yazılmadan önceki tablo (Hilal, 27 Aralık).
+        neden.onceki_sakla(CIKTI, CIKTI.with_name(neden.ONCEKI.name))   # ana tablonun yanında
         ortak.tablo_yaz(tum_satirlar, CIKTI)
         # Ek bilgi yalnız tablo yazıldıysa güncellenir; tablodaki adreslerden fazlasını içermez.
         ciftler_ek = {tuple(reversed(k.split("/", 1))) for k, v in rapor["kategori"].items() if "site_kategorisi" in v}
@@ -506,10 +563,25 @@ def main(argv=None):
         tablo_yazildi = False
         rapor["basarisiz"].append({"urun": "-", "gerekce": f"tablo yazılamadı: {e}; eski tablo yerinde bırakıldı",
                                    "neden": e.neden, **dict(zip(("aciklama", "oneri"), ortak.NEDENLER[e.neden]))})
+    nedenler = []
+    if tablo_yazildi and katalog:
+        # Rapor toplamayı düşürmez: hata olursa yalnız not düşülür.
+        try:
+            nedenler = neden.hesapla(onceki_satirlar, tum_satirlar, toplanan, tanim, katalog, vitrin_disi)
+            neden.yaz(nedenler, CIKTI.with_name(neden.CIKTI.name))
+            rapor["degisim_nedeni"] = {"taban": neden.ONCEKI.name, "dosya": neden.CIKTI.name,
+                                       "esikler": {"az_rakip": neden.AZ_RAKIP, "vitrin_ortak_orani": neden.VITRIN_ORTAK_ORANI,
+                                                   "degisim": neden.DEGISIM_ESIGI},
+                                       "urunler": nedenler}
+        except Exception as e:
+            nedenler = []
+            rapor["degisim_nedeni"] = {"hata": f"değişim nedeni hesaplanamadı: {str(e).splitlines()[0][:200]}"}
     RAPOR_KLASORU.mkdir(parents=True, exist_ok=True)
     rapor_yolu = RAPOR_KLASORU / (baslangic.replace(":", "-") + ".json")
     rapor_yolu.write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Tablo: {CIKTI}\nRapor: {rapor_yolu}")
+    for satir in neden.ozet_satirlari(nedenler):
+        print(f"DEĞİŞİM NEDENİ: {satir}")
     for urun, d in dusus.items():
         if d["supheli"]:
             print(f"ŞÜPHELİ DÜŞÜŞ: {urun} {d['onceki']} → {d['simdi']} satır (taban: {taban_kaynagi})")
