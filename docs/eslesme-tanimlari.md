@@ -112,7 +112,7 @@ Ajan 1'in Gratis'teki ilk gerçek çalışmasında (428 ürün, 330 satır) çı
 
 ## Kararlar (26 Aralık 2026, #183)
 
-12. **Ürünlerimizin boyu: en çok rakibi olan boy.** Rakip ortancası yalnız aynı boydaki rakiplerden hesaplanıyor (Ajan 2, #183). Ürünlerimiz simülasyon olduğu için gerçek bir boyları yok; boyu **rakip verisinden biz seçtik.** Kural: her ürüne, rakip verisinde en çok rakibi olan boy verilir. Boy `data/urun-listesi-web.csv` içindeki `birim_miktar` sütununa, Ajan 1'in yazdığı biçimde (`300 ml`) yazılır.
+12. **Ürünlerimizin boyu: en çok rakibi olan boy.** Rakip ortancası yalnız aynı boydaki rakiplerden hesaplanıyor (Ajan 2, #183). Ürünlerimiz simülasyon olduğu için gerçek bir boyları yok; boyu **rakip verisinden biz seçtik.** Kural: her ürüne, boyun seçildiği taramada en çok rakibi olan boy verilir; boy sonra sabit kalır (aşağıda Güncelleme). Boy `data/urun-listesi-web.csv` içindeki `birim_miktar` sütununa, Ajan 1'in yazdığı biçimde (`300 ml`) yazılır.
    - **Gerekçe:** Ortanca en kalabalık grupta en güvenilir sonucu verir; karşılaştırma için en fazla veri bu boyda var. Tek kural bütün ürünlere aynı uygulanır, ürün ürün tercih yapılmaz.
    - **Sayım:** 17 Aralık taraması (`data/ajan1-cikti.csv`), yalnız elenmemiş satırlar:
 
@@ -126,7 +126,10 @@ Ajan 1'in Gratis'teki ilk gerçek çalışmasında (428 ürün, 330 satır) çı
    - **Şampuan:** Boylar birbirine en yakın olan ürün bu; seçim kararı değiştirebiliyor (500 ml seçilseydi fiyatımız rakiplerden yüksek görünürdü). 300 ml hem en çok rakibi olan boy hem de liste fiyatımıza (269 TL) en uygun boy: 300 ml rakip ortancası 284 TL, 500 ml'ninki 219 TL.
    - **Boyu yazılmayan ürünler:** Ruj ve Masa Lambası'nda rakip verisinde boy yok (Ruj'un 80 satırında da boş); bunlar şimdiki gibi bütün rakiplerle karşılaştırılır. Diğer 19 ürünün (Kozmetik dışı, Masa Lambası hariç) bu taramada rakip verisi yok; boyları boş kalır.
    - **ml ile gr karışmaz:** Güneş Kremi 50 ml olduğu için 20 gr'lık stik ürünleri ortancaya girmez. Fiyat ml'ye bölünmez; büyük boyun ml fiyatı genelde daha ucuz olduğu için ml fiyatı yanıltır (karar 4'teki ml başı karşılaştırma bu kararla gereksiz hâle geldi).
-   - **Güncelleme:** Boylar yeni bir taramada kendiliğinden değişmez. Yeni taramada en çok rakibi olan boy değişirse liste elle güncellenir ve bu tablo yenilenir. Liste değişince Ajan 3 de aynı boy kuralıyla yeniden hesaplar (#183, Denetim).
+   - **Güncelleme (27 Aralık'ta değişti):** Boy bir kez seçilir ve sabit kalır. Sonraki taramalarda en çok rakibi olan boy değişse de liste güncellenmez. Aynı boyda rakip sayısı Ajan 2'nin en az rakip sınırının (3) altına düşerse Ajan 2 `veri_topla` der, Ajan 1 o ürünü derin toplamayla (sınır 200) yeniden tarar. Ajan 3 aynı boy kuralıyla yeniden hesaplar (#183, Denetim).
+     - Hilal: 27 Aralık taramasında Şampuan'da en çok rakibi olan boy 400 ml'ye geçti, 300 ml 4 rakibe düştü. 300 ml'de kalmayı seçti.
+     - Claude: Düşüşün piyasadan değil 100 ürün sınırından geldiğini çalışma raporundan gösterdi: Gratis Şampuan'da 5 sayfada 100 karta ulaşılıp durulmuş, bunların 27'si kuru şampuan olarak elenmiş; hangi boyların ilk 100'e girdiği Gratis'in sıralamasına bağlı. Ürünün boyunun bu örneklemeye göre değişmemesini, fiyat hafızasında aynı ürünün aynı boyla izlenmesini ve sunumdan önce Ajan 2'nin kararının ve diğer ajanların testlerinin yerinden oynamamasını gerekçe olarak sundu.
+     - Sonuç: Şampuan 300 ml'de kalır. 27 Aralık taramasında 300 ml'de 4 rakip var (ortanca 289 TL; 400 ml'de 15, 350 ml'de 13). Bu 4 satırın hiçbiri profesyonel seri değil. Nemlendirici, Parfüm ve Güneş Kremi'nde en çok rakibi olan boy değişmedi (50 ml).
 
 ---
 
