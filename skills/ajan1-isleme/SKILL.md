@@ -7,6 +7,15 @@ description: Ajan 1'in (toplama) ikinci aşaması. ajan1-alma'nın getirdiği ha
 
 **Sahibi:** Hilal Elçin Şahin · **Issue:** #114 · **Önceki:** `ajan1-alma` · **Sonraki:** `ajan1-teslim`
 
+## Kısaca
+
+- **Fiyat:** Herkesin şartsız ödediği en düşük fiyat karşılaştırma fiyatıdır. Kart, kupon, çoklu alım gibi koşullu fiyatlar yalnız rapora yazılır.
+- **Eşleştirme:** `docs/eslesme-tanimlari.md`'deki dahil/hariç ifadeleri ve baş isim doğrulaması. Kitaplarda D&R'ın kendi kategorisi esas alınır.
+- **Eleme:** Satır silinmez, `elendi` alanına gerekçe yazılır: fiyat bandı dışı (rakibin normal fiyatı bizimkinin 0,3–3 katı dışında), çoklu paket, stok yok.
+- **Tekrar:** Aynı adres bir kez yazılır; çok işlevli ürün (ör. SPF'li nemlendirici) iki kategoride de yer alır.
+- **Rapor notları:** Kampanya bitişi, önceki taramaya göre fiyat değişiminin nedeni, şüpheli fiyat sıçraması.
+- **Çıktısı:** 19 sütunlu tablo (ve sözleşme dışı ek bilgi dosyası) `ajan1-teslim`'e gider.
+
 ## 1. Fiyat okuma
 - Sayfada görünen fiyat metni olduğu gibi `ham_fiyat_metni`'ne yazılır (`₺1.299,90`).
 - Türkçe biçim sayıya çevrilir: nokta binlik, virgül kuruş → `1299.90`.

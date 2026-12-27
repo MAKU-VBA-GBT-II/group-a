@@ -7,6 +7,15 @@ description: Ajan 1'in (toplama) ilk aşaması. Rakip sitelerin kategori sayfala
 
 **Sahibi:** Hilal Elçin Şahin · **Issue:** #114 · **Sonraki aşama:** `ajan1-isleme`
 
+## Kısaca
+
+- **Ne alır:** Gratis (5 kozmetik ürünü), IKEA ve Bauhaus (Masa Lambası), D&R (4 kitap ürünü) kategori sayfaları.
+- **Nasıl:** Playwright ile açar. Arama sayfası açmaz; kategori başına en fazla 100 ürün okur (Ajan 2 bir ürüne `veri_topla` derse o ürün için 200).
+- **Kurallara uyar:** Her sayfadan önce robots.txt'ye bakar. Bekleme sırası: Crawl-delay → 429'un istediği süre → 3–5 sn rastgele. İkinci 429'da ya da ikinci zaman aşımında siteyi bırakır.
+- **Sayfa gerçekten geldi mi bakar:** Ürün yoksa boş tablo üretmez; nedenini ve öneriyi yazar. Bot doğrulamasını aşmaya çalışmaz.
+- **Kişisel veri almaz:** Yorum, kullanıcı adı, satıcı profili yok.
+- **Çıktısı:** Ham ürün kartları `ajan1-isleme`'ye gider; açılan her sayfanın izi `runs/ajan1/` raporuna yazılır.
+
 ## Kaynaklar (İnşa Haftası 1)
 
 | Ürün | Site | Kategori sayfası | Tarayıcı |
