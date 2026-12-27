@@ -1,0 +1,1204 @@
+{
+  "baslangic": "2026-12-27T18:48:54+03:00",
+  "site": {
+    "Gratis": {
+      "robots_okundu": "2026-12-27T18:48:55+03:00",
+      "robots_durum": 200,
+      "crawl_delay": null
+    },
+    "IKEA": {
+      "robots_okundu": "2026-12-27T18:50:44+03:00",
+      "robots_durum": 200,
+      "crawl_delay": null
+    },
+    "Bauhaus": {
+      "robots_okundu": "2026-12-27T18:51:28+03:00",
+      "robots_durum": 200,
+      "crawl_delay": null
+    },
+    "D&R": {
+      "robots_okundu": "2026-12-27T18:51:34+03:00",
+      "robots_durum": 200,
+      "crawl_delay": null
+    }
+  },
+  "kategori": {
+    "Gratis/Nemlendirici": {
+      "site_kategorisi": "Yüz Nemlendirici Gece Kremleri",
+      "sinir": 100,
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/cilt-bakim/yuz-nemlendirici-gece-kremleri-c-5020132",
+          "zaman": "2026-12-27T18:48:55+03:00",
+          "robots": true,
+          "bekleme_sn": 4.6,
+          "durum": 200,
+          "marka_sayisi": 15,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/cilt-bakim/yuz-nemlendirici-gece-kremleri-c-5020132?page=2",
+          "zaman": "2026-12-27T18:49:00+03:00",
+          "robots": true,
+          "bekleme_sn": 4.6,
+          "durum": 200,
+          "okunan": 2
+        }
+      ],
+      "okunan_kart": 26,
+      "haric": {
+        "serum": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Gold&Platinum Özel Fiyat": 14
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Loreal Paris Revitalift Lazer X3 Yoğun Yaşlanma Karşıtı Gece Bakım Kremi 50 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "979,00 TL",
+          "karsilastirma": "1.175,50 TL"
+        },
+        {
+          "ad": "Bee Beauty Vitamin C Gece Kremi 50 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "210,00 TL",
+          "karsilastirma": "250,00 TL"
+        },
+        {
+          "ad": "Nivea Q10 Energy C Vitamini Kırışıklık Karşıtı Nemlendirici Gece Bakım Kremi 50 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "560,00 TL",
+          "karsilastirma": "672,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {
+        "Gratis'e Özel": 1
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [
+        "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/anyong-bariyer-yenileyici-gece-kremi-50-ml-p-10213933"
+      ],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 1
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 24,
+      "medyan_indirimli": null,
+      "medyan_normal": 651.0,
+      "liste_fiyatimiz": 559.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 24,
+        "liste_fiyati_medyani": 651.0,
+        "onceki_medyan": 560.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 16.2,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı yükseldi (560.00 → 651.00 TL)."
+      }
+    },
+    "Gratis/Şampuan": {
+      "site_kategorisi": "Şampuanlar",
+      "sinir": 100,
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301",
+          "zaman": "2026-12-27T18:49:05+03:00",
+          "robots": true,
+          "bekleme_sn": 4.3,
+          "durum": 200,
+          "marka_sayisi": 53,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=2",
+          "zaman": "2026-12-27T18:49:12+03:00",
+          "robots": true,
+          "bekleme_sn": 3.8,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=3",
+          "zaman": "2026-12-27T18:49:16+03:00",
+          "robots": true,
+          "bekleme_sn": 3.8,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=4",
+          "zaman": "2026-12-27T18:49:20+03:00",
+          "robots": true,
+          "bekleme_sn": 3.1,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/sac-bakim/sampuanlar-c-50301?page=5",
+          "zaman": "2026-12-27T18:49:24+03:00",
+          "robots": true,
+          "bekleme_sn": 4.6,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "kuru şampuan": 27,
+        "saç kremi": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Gold&Platinum Özel Fiyat": 62
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Head & Shoulders 2'si 1 Arada İpeksi Yumuşaklık Kepek Karşıtı Şampuan 300 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "219,00 TL",
+          "karsilastirma": "279,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Elseve Hydra Hyaluronic Nem Dolduran Bakım Şampuanı 300 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "209,00 TL",
+          "karsilastirma": "299,00 TL"
+        },
+        {
+          "ad": "Loreal Paris Elseve Hydra Hyaluronic Pure Salisilik Asit İçeren Yağlanma Karşıtı Arındırıcı Şampuan 300 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "209,00 TL",
+          "karsilastirma": "299,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {
+        "Gratis'e Özel": 5,
+        "Online Özel": 5
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 3
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 72,
+      "medyan_indirimli": null,
+      "medyan_normal": 266.0,
+      "liste_fiyatimiz": 269.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 72,
+        "liste_fiyati_medyani": 266.0,
+        "onceki_medyan": 266.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 0.0,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı önceki taramayla aynı düzeyde; örneklem farklı (önceki 24, bugün 72 ürün)."
+      }
+    },
+    "Gratis/Parfüm": {
+      "site_kategorisi": "Parfüm",
+      "sinir": 100,
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401",
+          "zaman": "2026-12-27T18:49:29+03:00",
+          "robots": true,
+          "bekleme_sn": 3.4,
+          "durum": 200,
+          "marka_sayisi": 62,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=2",
+          "zaman": "2026-12-27T18:49:35+03:00",
+          "robots": true,
+          "bekleme_sn": 4.8,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=3",
+          "zaman": "2026-12-27T18:49:42+03:00",
+          "robots": true,
+          "bekleme_sn": 3.7,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=4",
+          "zaman": "2026-12-27T18:49:46+03:00",
+          "robots": true,
+          "bekleme_sn": 4.4,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/parfum-deodorant/parfum-c-50401?page=5",
+          "zaman": "2026-12-27T18:49:51+03:00",
+          "robots": true,
+          "bekleme_sn": 3.0,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "deodorant": 1,
+        "vücut spreyi": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Gold&Platinum Özel Fiyat": 98
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Bee Beauty Pink Dream EDT Kadın Parfüm 50 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "184,50 TL",
+          "karsilastirma": "369,00 TL"
+        },
+        {
+          "ad": "Puccini Donna Black EDP Kadın Parfüm 100 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "649,50 TL",
+          "karsilastirma": "1.299,00 TL"
+        },
+        {
+          "ad": "Bee Beauty Mandarin Spirit EDT Kadın Parfüm 50 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "184,50 TL",
+          "karsilastirma": "369,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {
+        "Gratis'e Özel": 11,
+        "Online Özel": 11
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 40,
+        "çoklu paket": 2
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 98,
+      "medyan_indirimli": null,
+      "medyan_normal": 799.0,
+      "liste_fiyatimiz": 1199.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 98,
+        "liste_fiyati_medyani": 799.0,
+        "onceki_medyan": 1199.0,
+        "onceki_n": 24,
+        "degisim_yuzde": -33.4,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 1199.00 → 799.00 TL; örneklem farklı (önceki 24, bugün 98 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "Gratis/Güneş Kremi": {
+      "site_kategorisi": "Güneş Ürünleri",
+      "sinir": 100,
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516",
+          "zaman": "2026-12-27T18:49:55+03:00",
+          "robots": true,
+          "bekleme_sn": 4.9,
+          "durum": 200,
+          "marka_sayisi": 51,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=2",
+          "zaman": "2026-12-27T18:50:00+03:00",
+          "robots": true,
+          "bekleme_sn": 4.2,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=3",
+          "zaman": "2026-12-27T18:50:05+03:00",
+          "robots": true,
+          "bekleme_sn": 4.5,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=4",
+          "zaman": "2026-12-27T18:50:10+03:00",
+          "robots": true,
+          "bekleme_sn": 3.6,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/gunes-urunleri-c-516?page=5",
+          "zaman": "2026-12-27T18:50:14+03:00",
+          "robots": true,
+          "bekleme_sn": 4.1,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "güneş sonrası": 2,
+        "bronzlaştırıcı": 2,
+        "after sun": 1,
+        "ton eşitleyici krem": 2
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Gold&Platinum Özel Fiyat": 37
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Loreal Paris Revitalift Clinical SPF 50+ Günlük Yüksek UV Korumalı Yüz Güneş Kremi 50 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "749,50 TL",
+          "karsilastirma": "899,50 TL"
+        },
+        {
+          "ad": "Isntree Hyalüronik Asitli Su Bazlı Güneş Jeli Yüksek Koruma SPF 50 PA++++ 50 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "500,00 TL",
+          "karsilastirma": "1.000,00 TL"
+        },
+        {
+          "ad": "Maruderm 50+SPF Pembe Ton Eşitleyici Yüz Güneş Kremi 50 ml",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "399,00 TL",
+          "karsilastirma": "559,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {
+        "Gratis'e Özel": 20,
+        "Korean Beauty": 9,
+        "Online Özel": 4
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 9
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 93,
+      "medyan_indirimli": null,
+      "medyan_normal": 635.0,
+      "liste_fiyatimiz": 619.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 93,
+        "liste_fiyati_medyani": 635.0,
+        "onceki_medyan": 625.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 1.6,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı önceki taramayla aynı düzeyde; örneklem farklı (önceki 24, bugün 93 ürün)."
+      }
+    },
+    "Gratis/Ruj": {
+      "site_kategorisi": "Ruj",
+      "sinir": 100,
+      "iz": [
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101",
+          "zaman": "2026-12-27T18:50:19+03:00",
+          "robots": true,
+          "bekleme_sn": 3.2,
+          "durum": 200,
+          "marka_sayisi": 25,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=2",
+          "zaman": "2026-12-27T18:50:23+03:00",
+          "robots": true,
+          "bekleme_sn": 4.0,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=3",
+          "zaman": "2026-12-27T18:50:29+03:00",
+          "robots": true,
+          "bekleme_sn": 4.3,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=4",
+          "zaman": "2026-12-27T18:50:34+03:00",
+          "robots": true,
+          "bekleme_sn": 4.4,
+          "durum": 200,
+          "okunan": 24
+        },
+        {
+          "adres": "https://www.gratis.com/makyaj/ruj-c-5010101?page=5",
+          "zaman": "2026-12-27T18:50:39+03:00",
+          "robots": true,
+          "bekleme_sn": 4.6,
+          "durum": 200,
+          "okunan": 24
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "dudak balmı": 6,
+        "lip balm": 5
+      },
+      "kararsiz": [
+        {
+          "ad": "Beaulis Kiss Care Lip Oil Stick 280 Adored",
+          "url": "https://www.gratis.com/ruj/beaulis-kiss-care-lip-oil-stick-280-adored-p-10223962"
+        }
+      ],
+      "kosullu_fiyat": {
+        "Gold&Platinum Özel Fiyat": 88
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 111 Soft Kiss",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "128,00 TL",
+          "karsilastirma": "159,00 TL"
+        },
+        {
+          "ad": "Beaulis Must Have It Mini Mat Ruj Kiti 227 Favourites",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "149,00 TL",
+          "karsilastirma": "185,00 TL"
+        },
+        {
+          "ad": "Beaulis Kiss It Mat Ruj 163 Ice Mocha",
+          "etiket": "Gold&Platinum Özel Fiyat",
+          "fiyat": "128,00 TL",
+          "karsilastirma": "159,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {
+        "Gratis'e Özel": 17,
+        "Online Özel": 2,
+        "Korean Beauty": 1
+      },
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "çoklu paket": 1,
+        "fiyat bandı dışı": 6
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 88,
+      "medyan_indirimli": null,
+      "medyan_normal": 453.0,
+      "liste_fiyatimiz": 379.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 0,
+        "normal": 88,
+        "liste_fiyati_medyani": 453.0,
+        "onceki_medyan": 379.0,
+        "onceki_n": 24,
+        "degisim_yuzde": 19.5,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 379.00 → 453.00 TL; örneklem farklı (önceki 24, bugün 88 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "IKEA/Masa Lambası": {
+      "site_kategorisi": "Masa Lambaları",
+      "sinir": 100,
+      "iz": [
+        {
+          "adres": "https://www.ikea.com.tr/kategori/masa-lambalari",
+          "zaman": "2026-12-27T18:50:44+03:00",
+          "robots": true,
+          "bekleme_sn": 3.2,
+          "durum": 200,
+          "yuklemeler": [
+            {
+              "kart": 24,
+              "zaman": "2026-12-27T18:50:51+03:00",
+              "sonraki_bekleme_sn": 4.7
+            },
+            {
+              "kart": 48,
+              "zaman": "2026-12-27T18:51:01+03:00",
+              "sonraki_bekleme_sn": 4.2
+            },
+            {
+              "kart": 72,
+              "zaman": "2026-12-27T18:51:08+03:00",
+              "sonraki_bekleme_sn": 3.5
+            },
+            {
+              "kart": 93,
+              "zaman": "2026-12-27T18:51:15+03:00",
+              "sonraki_bekleme_sn": 4.1
+            }
+          ],
+          "okunan": 93
+        }
+      ],
+      "okunan_kart": 93,
+      "haric": {},
+      "kararsiz": [],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 74
+      },
+      "kampanya_bitisleri": [
+        {
+          "ad": "VARMBLIXT masa lambası, 30 cm",
+          "url": "https://www.ikea.com.tr/urun/varmblixt-cok-renkli-30-cm-masa-lambasi-70612940",
+          "bitis": "2027-01-25",
+          "liste": 5999.0,
+          "indirimli": 4999.0
+        },
+        {
+          "ad": "FORSÅ çalışma lambası",
+          "url": "https://www.ikea.com.tr/urun/forsa-beyaz-calisma-lambasi-30439117",
+          "bitis": "2027-01-25",
+          "liste": 2399.0,
+          "indirimli": 1999.0
+        },
+        {
+          "ad": "FORSÅ çalışma lambası",
+          "url": "https://www.ikea.com.tr/urun/forsa-nikelaj-kaplama-calisma-lambasi-80146763",
+          "bitis": "2027-01-25",
+          "liste": 2399.0,
+          "indirimli": 1999.0
+        },
+        {
+          "ad": "FORSÅ çalışma lambası",
+          "url": "https://www.ikea.com.tr/urun/forsa-siyah-calisma-lambasi-00146776",
+          "bitis": "2027-01-25",
+          "liste": 2399.0,
+          "indirimli": 1999.0
+        },
+        {
+          "ad": "MISTERHULT abajur, 36 cm",
+          "url": "https://www.ikea.com.tr/urun/misterhult-bambu-36-cm-abajur-50437626",
+          "bitis": "2027-01-25",
+          "liste": 3299.0,
+          "indirimli": 2499.0
+        },
+        {
+          "ad": "STOCKHOLM 2025 abajur, 35 cm",
+          "url": "https://www.ikea.com.tr/urun/stockholm-2025-cok-renkli-35-cm-abajur-40585938",
+          "bitis": "2027-01-03",
+          "liste": 4299.0,
+          "indirimli": 3499.0
+        },
+        {
+          "ad": "VINDKRAFT abajur, 46 cm",
+          "url": "https://www.ikea.com.tr/urun/vindkraft-beyaz-46-cm-abajur-20492803",
+          "bitis": "2027-01-03",
+          "liste": 2399.0,
+          "indirimli": 1999.0
+        },
+        {
+          "ad": "STÄNKREGN çalışma lambası",
+          "url": "https://www.ikea.com.tr/urun/stankregn-turkuaz-calisma-lambasi-00542154",
+          "bitis": "2027-01-03",
+          "liste": 799.0,
+          "indirimli": 599.0
+        },
+        {
+          "ad": "FLYGHÖJD abajur, 54 cm",
+          "url": "https://www.ikea.com.tr/urun/flyghojd-pirinc-bej-54-cm-abajur-00501262",
+          "bitis": "2027-01-25",
+          "liste": 1499.0,
+          "indirimli": 1199.0
+        }
+      ],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 93,
+      "medyan_indirimli": 1999.0,
+      "medyan_normal": 1799.0,
+      "liste_fiyatimiz": 399.0,
+      "uyari": "medyan liste fiyatımızdan %50'den fazla sapıyor",
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 10,
+        "normal": 83,
+        "liste_fiyati_medyani": 1999.0,
+        "onceki_medyan": 1699.0,
+        "onceki_n": 52,
+        "degisim_yuzde": 17.7,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 1699.00 → 1999.00 TL; örneklem farklı (önceki 52, bugün 93 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "Bauhaus/Masa Lambası": {
+      "site_kategorisi": "Masa Lambası",
+      "sinir": 100,
+      "iz": [
+        {
+          "adres": "https://www.bauhaus.com.tr/bauhaus-aydinlatma-ve-elektro-ev-aydinlatmalari-masa-lambasi?sayfa=5",
+          "zaman": "2026-12-27T18:51:28+03:00",
+          "robots": true,
+          "bekleme_sn": 4.7,
+          "durum": 200,
+          "okunan": 97,
+          "sadece_magazada": 9
+        }
+      ],
+      "okunan_kart": 97,
+      "haric": {},
+      "kararsiz": [
+        {
+          "ad": "Petrix Astronot Projektör Gece Lambası Bluetooth Kumandalı",
+          "url": "https://www.bauhaus.com.tr/petrix-astronot-projektor-gece-lambasi-bluetooth-kumandali-61548312"
+        },
+        {
+          "ad": "Mini Lamba Ledli 13 cm Amber",
+          "url": "https://www.bauhaus.com.tr/mini-lamba-ledli-13-cm-amber-61453009"
+        },
+        {
+          "ad": "Tek-iş Seyyar Lamba Kablosuz Düz",
+          "url": "https://www.bauhaus.com.tr/tek-is-seyyar-lamba-kablosuz-duz-12120346"
+        }
+      ],
+      "kosullu_fiyat": {},
+      "kosullu_ornek": [],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 78
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 94,
+      "medyan_indirimli": 2490.0,
+      "medyan_normal": 2190.0,
+      "liste_fiyatimiz": 399.0,
+      "uyari": "medyan liste fiyatımızdan %50'den fazla sapıyor",
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 2,
+        "normal": 92,
+        "liste_fiyati_medyani": 2220.0,
+        "neden": "Önceki taramada bu ürün ve site yok; karşılaştırılamadı."
+      }
+    },
+    "D&R/Roman": {
+      "site_kategorisi": "Roman",
+      "sinir": 100,
+      "iz": [
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/edebiyat/roman/grupno=00211",
+          "zaman": "2026-12-27T18:51:34+03:00",
+          "robots": true,
+          "bekleme_sn": 3.2,
+          "durum": 200,
+          "okunan": 40
+        },
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/edebiyat/roman/grupno=00211?Page=2",
+          "zaman": "2026-12-27T18:51:39+03:00",
+          "robots": true,
+          "bekleme_sn": 4.5,
+          "durum": 200,
+          "okunan": 40
+        },
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/edebiyat/roman/grupno=00211?Page=3",
+          "zaman": "2026-12-27T18:51:46+03:00",
+          "robots": true,
+          "bekleme_sn": 4.3,
+          "durum": 200,
+          "okunan": 40
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "kutulu": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Sepette (şartsız olduğu doğrulanmadı)": 45
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Portakal ve Ekmek Bıçağı",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "157,25 TL",
+          "karsilastirma": "250,00 TL"
+        },
+        {
+          "ad": "Bülbül",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "329,45 TL",
+          "karsilastirma": "550,00 TL"
+        },
+        {
+          "ad": "Roma'nın Beş Günü - Bir Yıldız Karasu Kitabı",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "324,50 TL",
+          "karsilastirma": "500,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 8
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 99,
+      "medyan_indirimli": 179.0,
+      "medyan_normal": 287.5,
+      "liste_fiyatimiz": 299.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 7,
+        "normal": 92,
+        "liste_fiyati_medyani": 279.5,
+        "onceki_medyan": 300.0,
+        "onceki_n": 40,
+        "degisim_yuzde": -6.8,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 300.00 → 279.50 TL; örneklem farklı (önceki 40, bugün 99 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "D&R/Deneme": {
+      "site_kategorisi": "Deneme Yazın",
+      "sinir": 100,
+      "iz": [
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/edebiyat/deneme-yazin/grupno=00129",
+          "zaman": "2026-12-27T18:51:52+03:00",
+          "robots": true,
+          "bekleme_sn": 3.1,
+          "durum": 200,
+          "okunan": 40
+        },
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/edebiyat/deneme-yazin/grupno=00129?Page=2",
+          "zaman": "2026-12-27T18:51:56+03:00",
+          "robots": true,
+          "bekleme_sn": 3.4,
+          "durum": 200,
+          "okunan": 40
+        },
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/edebiyat/deneme-yazin/grupno=00129?Page=3",
+          "zaman": "2026-12-27T18:52:02+03:00",
+          "robots": true,
+          "bekleme_sn": 3.0,
+          "durum": 200,
+          "okunan": 40
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {},
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Sepette (şartsız olduğu doğrulanmadı)": 36
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Uygarlıkların Batışı",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "129,80 TL",
+          "karsilastirma": "200,00 TL"
+        },
+        {
+          "ad": "Sisifos Söyleni",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "197,67 TL",
+          "karsilastirma": "330,00 TL"
+        },
+        {
+          "ad": "Ölümcül Kimlikler",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "116,82 TL",
+          "karsilastirma": "180,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "fiyat bandı dışı": 3
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 100,
+      "medyan_indirimli": 266.33,
+      "medyan_normal": 224.0,
+      "liste_fiyatimiz": 249.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 5,
+        "normal": 95,
+        "liste_fiyati_medyani": 224.5,
+        "onceki_medyan": 250.0,
+        "onceki_n": 40,
+        "degisim_yuzde": -10.2,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı medyanı 250.00 → 224.50 TL; örneklem farklı (önceki 40, bugün 100 ürün), fark fiyattan değil örneklemden olabilir."
+      }
+    },
+    "D&R/Şiir Kitabı": {
+      "site_kategorisi": "Şiir",
+      "sinir": 100,
+      "iz": [
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/edebiyat/siir/grupno=00225",
+          "zaman": "2026-12-27T18:52:08+03:00",
+          "robots": true,
+          "bekleme_sn": 4.7,
+          "durum": 200,
+          "okunan": 40
+        },
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/edebiyat/siir/grupno=00225?Page=2",
+          "zaman": "2026-12-27T18:52:14+03:00",
+          "robots": true,
+          "bekleme_sn": 3.1,
+          "durum": 200,
+          "okunan": 40
+        },
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/edebiyat/siir/grupno=00225?Page=3",
+          "zaman": "2026-12-27T18:52:19+03:00",
+          "robots": true,
+          "bekleme_sn": 3.6,
+          "durum": 200,
+          "okunan": 40
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "kutulu": 2
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Sepette (şartsız olduğu doğrulanmadı)": 28
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Bütün Şiirleri - Sabahattin Ali",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "38,94 TL",
+          "karsilastirma": "60,00 TL"
+        },
+        {
+          "ad": "Bütün Şiirleri - Orhan Veli",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "77,88 TL",
+          "karsilastirma": "120,00 TL"
+        },
+        {
+          "ad": "Lavinia - Aşk Şiirleri",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "51,92 TL",
+          "karsilastirma": "80,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "çoklu paket": 1,
+        "fiyat bandı dışı": 7
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 98,
+      "medyan_indirimli": 152.9,
+      "medyan_normal": 186.75,
+      "liste_fiyatimiz": 189.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 6,
+        "normal": 92,
+        "liste_fiyati_medyani": 186.75,
+        "onceki_medyan": 192.14,
+        "onceki_n": 40,
+        "degisim_yuzde": -2.8,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı önceki taramayla aynı düzeyde; örneklem farklı (önceki 40, bugün 98 ürün)."
+      }
+    },
+    "D&R/Çocuk Kitabı": {
+      "site_kategorisi": "Çocuk ve Gençlik",
+      "sinir": 100,
+      "iz": [
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/cocuk-ve-genclik/grupno=00884",
+          "zaman": "2026-12-27T18:52:26+03:00",
+          "robots": true,
+          "bekleme_sn": 3.9,
+          "durum": 200,
+          "okunan": 40
+        },
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/cocuk-ve-genclik/grupno=00884?Page=2",
+          "zaman": "2026-12-27T18:52:32+03:00",
+          "robots": true,
+          "bekleme_sn": 3.9,
+          "durum": 200,
+          "okunan": 40
+        },
+        {
+          "adres": "https://www.dr.com.tr/kategori/kitap/cocuk-ve-genclik/grupno=00884?Page=3",
+          "zaman": "2026-12-27T18:52:39+03:00",
+          "robots": true,
+          "bekleme_sn": 3.4,
+          "durum": 200,
+          "okunan": 40
+        }
+      ],
+      "okunan_kart": 100,
+      "haric": {
+        "set": 1
+      },
+      "kararsiz": [],
+      "kosullu_fiyat": {
+        "Sepette (şartsız olduğu doğrulanmadı)": 40
+      },
+      "kosullu_ornek": [
+        {
+          "ad": "Telefon Melefon Yok!",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "176,70 TL",
+          "karsilastirma": "295,00 TL"
+        },
+        {
+          "ad": "Küçük Prens",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "80,86 TL",
+          "karsilastirma": "135,00 TL"
+        },
+        {
+          "ad": "Büyüdüm Ben!",
+          "etiket": "Sepette (şartsız olduğu doğrulanmadı)",
+          "fiyat": "206,66 TL",
+          "karsilastirma": "345,00 TL"
+        }
+      ],
+      "bilinmeyen_fiyat_etiketi": [],
+      "rozet": {},
+      "taninmayan_rozet": [],
+      "fiyat_okunamadi": [],
+      "stokta_yok_fiyatsiz": [],
+      "ustu_cizili_dogrulanamadi": [],
+      "tekrar": 0,
+      "elendi": {
+        "çoklu paket": 1,
+        "fiyat bandı dışı": 9
+      },
+      "kampanya_bitisleri": [],
+      "ad_ya_da_adres_yok": 0,
+      "satir": 99,
+      "medyan_indirimli": 78.0,
+      "medyan_normal": 225.16,
+      "liste_fiyatimiz": 179.0,
+      "fiyat_degisimi": {
+        "kampanyali_ya_da_indirimli": 17,
+        "normal": 82,
+        "liste_fiyati_medyani": 175.0,
+        "onceki_medyan": 175.0,
+        "onceki_n": 40,
+        "degisim_yuzde": 0.0,
+        "kaynak": "data/web-fiyat-taramasi.csv (önceki tarama ilk sayfa ürünleriyle yapıldı)",
+        "neden": "Liste fiyatı önceki taramayla aynı düzeyde; örneklem farklı (önceki 40, bugün 99 ürün)."
+      }
+    }
+  },
+  "basarisiz": [],
+  "derin_toplama": {
+    "kaynak": "data/ajan2-cikti.json",
+    "sinir": 200,
+    "tazelik_gun": 7,
+    "uygulanan": {},
+    "notlar": [
+      "Ajan 2 çıktısı (2026-12-17T21:19:16+03:00) 7 günlük pencerenin dışında; derin toplama yapılmadı"
+    ]
+  },
+  "bitis": "2026-12-27T18:52:44+03:00",
+  "cok_islevli": [
+    {
+      "ad": "The Purest Solutions Görünmez UV Koruması Günlük Yoğun Nemlendirici SPF 50+ 50 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/the-purest-solutions-gorunmez-uv-korumasi-gunluk-yogun-nemlendirici-spf-50-50-ml-p-10072927",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "Loreal Paris Revitalift Hyalüronik Asit İçeren Dolgunlaştırıcı Hafif Yapılı SPF30 Korumalı Nemlendirici Yüz Kremi 40 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-hyaluronik-asit-iceren-dolgunlastirici-hafif-yapili-spf30-korumali-nemlendirici-yuz-kremi-40-ml-p-10216467",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "Neutrogena Hydro Boost SPF 50 Güneş Koruyucu Nemlendirici 50 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-hydro-boost-spf-50-gunes-koruyucu-nemlendirici-50-ml-p-10203087",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "Neutrogena Collagen Bank Nemlendirici Gündüz Kremi 30SPF 50 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-collagen-bank-nemlendirici-gunduz-kremi-30spf-50-ml-p-10213281",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    {
+      "ad": "Ziaja Satin Glow Nemlendirici SPF30 Gündüz Kremi 50 ml",
+      "url": "https://www.gratis.com/yuz-gunes-kremleri/ziaja-satin-glow-nemlendirici-spf30-gunduz-kremi-50-ml-p-10219228",
+      "urunler": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    }
+  ],
+  "onceki_karsilastirma": {
+    "taban": "2026-12-17T21-12-35+03-00.json",
+    "urunler": {
+      "Güneş Kremi": {
+        "onceki": 94,
+        "simdi": 93,
+        "supheli": false
+      },
+      "Masa Lambası": {
+        "onceki": 187,
+        "simdi": 187,
+        "supheli": false
+      },
+      "Nemlendirici": {
+        "onceki": 31,
+        "simdi": 29,
+        "supheli": false
+      },
+      "Parfüm": {
+        "onceki": 100,
+        "simdi": 98,
+        "supheli": false
+      },
+      "Ruj": {
+        "onceki": 88,
+        "simdi": 88,
+        "supheli": false
+      },
+      "Şampuan": {
+        "onceki": 76,
+        "simdi": 72,
+        "supheli": false
+      }
+    }
+  },
+  "ek_bilgi": {
+    "dosya": "ajan1-ek-bilgi.csv",
+    "satir": 958
+  },
+  "teslim": {
+    "zaman": "2026-12-27T18:52:45+03:00",
+    "sonuc": "gecti",
+    "dosya": "data/ajan1-cikti.csv",
+    "md5": "47c74c05176b691d52220ab063764ce4",
+    "satir": 963,
+    "tekil_urun": 958,
+    "cok_islevli": {
+      "https://www.gratis.com/yuz-gunes-kremleri/the-purest-solutions-gorunmez-uv-korumasi-gunluk-yogun-nemlendirici-spf-50-50-ml-p-10072927": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/loreal-paris-revitalift-hyaluronik-asit-iceren-dolgunlastirici-hafif-yapili-spf30-korumali-nemlendirici-yuz-kremi-40-ml-p-10216467": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-hydro-boost-spf-50-gunes-koruyucu-nemlendirici-50-ml-p-10203087": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/neutrogena-collagen-bank-nemlendirici-gunduz-kremi-30spf-50-ml-p-10213281": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ],
+      "https://www.gratis.com/yuz-gunes-kremleri/ziaja-satin-glow-nemlendirici-spf30-gunduz-kremi-50-ml-p-10219228": [
+        "Güneş Kremi",
+        "Nemlendirici"
+      ]
+    },
+    "elenmeyen_satir": 720,
+    "urun_basina": {
+      "Nemlendirici": 29,
+      "Şampuan": 72,
+      "Parfüm": 98,
+      "Güneş Kremi": 93,
+      "Ruj": 88,
+      "Masa Lambası": 187,
+      "Roman": 99,
+      "Deneme": 100,
+      "Şiir Kitabı": 98,
+      "Çocuk Kitabı": 99
+    },
+    "en_eski_cekilme": "2026-12-27T18:48:55+03:00",
+    "ajan1_tazelik_sonu": "2026-12-28T18:48:55+03:00",
+    "ajan2_ajan3_72_saat_sonu": "2026-12-30T18:48:55+03:00",
+    "eksik_urunler": [],
+    "eksik_kaynaklar": [],
+    "sorunlar": []
+  }
+}
