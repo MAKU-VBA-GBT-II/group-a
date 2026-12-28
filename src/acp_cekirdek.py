@@ -61,7 +61,21 @@ def trace_url(value):
         return "[maskeli]"
 
 
-def trace_command(value):
+_PYTHON_NAMES = {"python", "python.exe", "python3", "python3.exe"}
+_SHELL_NAMES = {"sh", "bash", "zsh", "dash"}
+_SHELL_SEPARATORS = {";", "&&", "||", "|"}
+
+
+def _normalize_python_token(word):
+    if not word or word.startswith("-") or "=" in word:
+        return None
+    raw_name = Path(word.replace("\\", "/")).name.lower()
+    if raw_name in _PYTHON_NAMES:
+        return "python3" if raw_name.startswith("python3") else "python"
+    return None
+
+
+def trace_command(value, _depth=0):
     if value == DEMO_COMMAND:
         return value
     try:
@@ -72,22 +86,59 @@ def trace_command(value):
         return "[maskeli]"
     # Serbest argümanlar; kod, belirteç veya kişisel dosya yolu içerebilir.
     programs = {"python", "python3", "git", "curl", "node", "npm", "ls", "cat", "wc", "head", "grep", "playwright"}
-    raw_name = Path(words[0].replace("\\", "/")).name.lower()
+    raw_program = Path(words[0].replace("\\", "/")).name.lower()
+    py_program = _normalize_python_token(words[0])
     if words[0] in programs:
         program = words[0]
-    elif raw_name in {"python", "python.exe", "python3"}:
-        program = "python3" if raw_name == "python3" else "python"
+    elif py_program:
+        program = py_program
     else:
         program = "[maskeli]"
     safe = [program]
+    seen_python = program in {"python", "python3"}
+    in_python_c = False
+    shell_c_pending = False
+    is_shell = raw_program in _SHELL_NAMES
     for index, word in enumerate(words[1:], 1):
-        if (index == 1 and program in {"python", "python3"}
-                and re.fullmatch(r"(?:src|tests)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.py", word)):
-            safe.append(word)
-        elif (index == 2 and program in {"python", "python3"} and words[1] == "-m"
-              and re.fullmatch(r"(?:src|tests)(?:\.[A-Za-z0-9_]+)+", word)):
-            safe.append(word)
-        elif word.startswith(("https://", "http://")):
+        if shell_c_pending:
+            shell_c_pending = False
+            safe.append(trace_command(word, _depth=_depth + 1) if _depth < 2 else "[maskeli]")
+            continue
+        if is_shell and word in {"-c", "-lc"}:
+            shell_c_pending = True
+            safe.append(word if word == "-c" else "[maskeli]")
+            continue
+        if word in _SHELL_SEPARATORS:
+            seen_python = False
+            in_python_c = False
+            safe.append("[maskeli]")
+            continue
+        py_word = None if in_python_c else _normalize_python_token(word)
+        if py_word:
+            seen_python = True
+            in_python_c = False
+            safe.append(py_word)
+            continue
+        if seen_python and not in_python_c:
+            prev_word = words[index - 1]
+            if prev_word == "-m":
+                mod_match = re.fullmatch(r"((?:src|tests)(?:\.[A-Za-z0-9_]+)+)([;|&>].*)?", word)
+                if mod_match:
+                    safe.append(mod_match.group(1))
+                    if mod_match.group(2):
+                        safe.append("[maskeli]")
+                        if any(sep in mod_match.group(2) for sep in (";", "&", "|")):
+                            seen_python = False
+                            in_python_c = False
+                    continue
+            elif (_normalize_python_token(prev_word) or (index == 1 and program in {"python", "python3"})) and (
+                re.fullmatch(r"(?:src|tests)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.py", word)
+            ):
+                safe.append(word)
+                continue
+        if seen_python and word == "-c":
+            in_python_c = True
+        if word.startswith(("https://", "http://")):
             safe.append(trace_url(word))
         elif word in {"-m", "-c", "-l", "--version", "status", "diff", "log", "show", "unittest", "discover"}:
             safe.append(word)

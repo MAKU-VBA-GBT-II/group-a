@@ -263,6 +263,30 @@ class ACPChainTests(unittest.TestCase):
             "python3 -m src.ajan1.teslim",
         )
         self.assertEqual(
+            trace_command("python -u -m src.ajan1.calistir --urun Ruj"),
+            "python [maskeli] -m src.ajan1.calistir [maskeli] [maskeli]",
+        )
+        self.assertEqual(
+            trace_command("PYTHONUTF8=1 python3 -m src.ajan1.teslim"),
+            "[maskeli] python3 -m src.ajan1.teslim",
+        )
+        self.assertEqual(
+            trace_command("python -m src.ajan1.teslim; echo exit status $?"),
+            "python -m src.ajan1.teslim [maskeli] [maskeli] [maskeli] status [maskeli]",
+        )
+        self.assertEqual(
+            trace_command("python -m src.ajan1.calistir&&echo ok"),
+            "python -m src.ajan1.calistir [maskeli] [maskeli]",
+        )
+        self.assertEqual(
+            trace_command("python3 -c 'print(1)' && python3 -m src.ajan1.teslim"),
+            "python3 -c [maskeli] [maskeli] python3 -m src.ajan1.teslim",
+        )
+        self.assertEqual(
+            trace_command('/bin/zsh -lc "python3 -m src.ajan1.calistir --urun Ruj"'),
+            "[maskeli] [maskeli] python3 -m src.ajan1.calistir [maskeli] [maskeli]",
+        )
+        self.assertEqual(
             trace_command("python3 -m os.system"),
             "python3 -m [maskeli]",
         )

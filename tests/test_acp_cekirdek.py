@@ -131,6 +131,18 @@ class ACPPipeTest(unittest.TestCase):
             trace_command("C:/Users/private/.venv/Scripts/python.exe src/ajan2_analiz.py"),
             "python src/ajan2_analiz.py",
         )
+        self.assertEqual(
+            trace_command("C:/Users/private/.venv/Scripts/python3.exe -m src.ajan1.calistir"),
+            "python3 -m src.ajan1.calistir",
+        )
+        self.assertEqual(
+            trace_command("grep -m src.private /home/private/file.txt"),
+            "grep -m [maskeli] [maskeli]",
+        )
+        self.assertEqual(
+            trace_command("/bin/zsh -lc 'echo PRIVATE_VALUE'"),
+            "[maskeli] [maskeli] [maskeli] [maskeli]",
+        )
 
     def test_general_tool_trace(self):
         client, events = self.client("eof")
