@@ -7,6 +7,15 @@ description: Ajan 1'in (toplama) ilk aşaması. Rakip sitelerin kategori sayfala
 
 **Sahibi:** Hilal Elçin Şahin · **Issue:** #114 · **Sonraki aşama:** `ajan1-isleme`
 
+## Kısaca
+
+- **Ne alır:** Gratis (5 kozmetik ürünü), IKEA ve Bauhaus (Masa Lambası), D&R (4 kitap ürünü) kategori sayfaları.
+- **Nasıl:** Playwright ile açar. Arama sayfası açmaz; kategori başına en fazla 100 ürün okur (Ajan 2 bir ürüne `veri_topla` derse o ürün için 200).
+- **Kurallara uyar:** Her sayfadan önce robots.txt'ye bakar. Bekleme sırası: Crawl-delay → 429'un istediği süre → 3–5 sn rastgele. İkinci 429'da ya da ikinci zaman aşımında siteyi bırakır.
+- **Sayfa gerçekten geldi mi bakar:** Ürün yoksa boş tablo üretmez; nedenini ve öneriyi yazar. Bot doğrulamasını aşmaya çalışmaz.
+- **Kişisel veri almaz:** Yorum, kullanıcı adı, satıcı profili yok.
+- **Çıktısı:** Ham ürün kartları `ajan1-isleme`'ye gider; açılan her sayfanın izi `runs/ajan1/` raporuna yazılır.
+
 ## Kaynaklar (İnşa Haftası 1)
 
 | Ürün | Site | Kategori sayfası | Tarayıcı |
@@ -30,7 +39,7 @@ Kaynak seçimi ve robots.txt / kullanım şartları kontrolü: `docs/oneri.md` �
 
 1. **Yalnızca kategori ve ürün sayfaları.** Arama sayfaları (`/search`, `/arama/`, `q=`, `query=`) robots.txt ile yasak; açılmaz.
 2. **Bekleme, şu sırayla:**
-   - robots.txt'de `Crawl-delay` varsa ona uyulur (28 Kasım kontrolünde Gratis ve IKEA'da yok).
+   - robots.txt'de bizim gruba (`User-agent: *`) yazılmış `Crawl-delay` varsa ona uyulur; başka bir bota (ör. Bingbot) yazılan süre bize uygulanmaz (28 Kasım kontrolünde Gratis ve IKEA'da yok).
    - Site 429 (çok fazla istek) dönerse sitenin istediği kadar beklenir; ikinci 429'da o site bırakılır.
    - Sayfa hiç cevap vermezse (zaman aşımı, bağlantı hatası) site "yavaşla" diyor sayılır: **30 saniye** beklenip bir kez daha denenir; ikinci zaman aşımında o site bırakılır, sıradaki siteye geçilir. *(28 Kasım: Gratis Ruj sayfasında zaman aşımı alındı.)*
    - Sunucu hatası (5xx) bir kez daha denenir.

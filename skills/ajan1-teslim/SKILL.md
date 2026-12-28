@@ -7,6 +7,15 @@ description: Ajan 1'in (toplama) son aşaması. 19 sütunlu rakip fiyat tablosun
 
 **Sahibi:** Hilal Elçin Şahin · **Issue:** #114 · **Önceki:** `ajan1-isleme` · **Alıcılar:** Ajan 2 (Tuğba, #115), Ajan 3 (Sema, #116)
 
+## Kısaca
+
+- **Aynı kapı:** Tabloyu Ajan 2'nin kendi `alma()` fonksiyonundan geçirir, Ajan 3'ün ek kuralını da kontrol eder. Kurallar kopyalanmadığı için kapılar ayrışmaz.
+- **Tazelik:** 24 saati geçen ürün bir kez yeniden toplanır; yine olmazsa dosya gönderilmez.
+- **Eksik ve düşüş:** Her ürünün ve her sitenin satırı var mı, ürün başına satır sayısı yarıdan fazla düştü mü bakar.
+- **Kayıt:** Tabloyu güvenli yazar; MD5'i ve Ajan 2/3'ün 72 saatinin dolacağı zamanı rapora yazar; özeti fiyat hafızasına ekler.
+- **Red gelirse:** Yalnız sorunlu ürünleri yeniden toplar ve her alan için sonucu yazar (düzeltildi, değişmedi, toplanamadı…).
+- **Çıktısı:** `data/ajan1-cikti.csv` ve `runs/ajan1/` raporu Ajan 2'ye ve Ajan 3'e gider.
+
 ## 1. Ajan 2 ve Ajan 3'ün kapılarıyla aynı kontroller
 Ajan 2'nin `ajan2-alma` ve Ajan 3'ün `ajan3-alma` skill'lerinde dosyayı reddettiren her kural, göndermeden önce burada da kontrol edilir (sözleşme: `docs/mesaj-bicimi.md`, `docs/ajan1-cikti-semasi.md`):
 1. Dosyada en az bir satır var; 19 sütun, şemadaki sırayla; zorunlu alanlar dolu.

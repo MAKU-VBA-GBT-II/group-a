@@ -7,6 +7,14 @@ description: Ajan 1'e yeni bir rakip site ekleme kılavuzu (köprü). Sonraki ha
 
 **Sahibi:** Hilal Elçin Şahin · **Issue:** #114
 
+## Kısaca
+
+- **Ne için:** Ajan 1'e yeni rakip site eklerken izlenecek yol. Ortak iskelet değişmez, yalnız küçük bir site parçası eklenir.
+- **Önce izin:** robots.txt ve kullanım şartları okunur. Otomatik erişimi yasaklayan ya da 403 veren site eklenmez, engel aşılmaz.
+- **Önce sözleşme:** Site adı şemaya ve Ajan 2 ile Ajan 3'ün site listesine ekip onayıyla eklenir; eklenmezse tablonun tamamı reddedilir.
+- **Sonra kod:** Kategori sayfası (arama değil) → tarayıcı testi → site parçası → eşleşme kontrolü → tek başına deneme → kayıt.
+- **Bu yolla eklenenler:** Bauhaus (7 Aralık), D&R (26 Aralık).
+
 Kod iki katmanlıdır: ortak iskelet (bekleme, fiyat okuma, eşleşme, tablo, tazelik kapısı) değişmez; her site için yalnızca küçük bir site parçası eklenir.
 
 ## Adımlar
