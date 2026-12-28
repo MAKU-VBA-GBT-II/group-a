@@ -1,0 +1,11 @@
+urun,boy,onceki_n,simdi_n,onceki_ortanca,simdi_ortanca,degisim_yuzde,ortak_n,ortak_fiyati_degisen,ortak_onceki_ortanca,ortak_simdi_ortanca,giren_n,giren_ortanca,cikan_n,cikan_ortanca,kuralla_cikan_n,guvenilir_n,dusuk_guven_n,dusuksuz_ortanca,vitrin_disi_n,vitrin_ortanca,uyarilar,sonuc
+Deneme,tümü,97,98,227.62,244.82,7.6,81,2,233.48,233.48,17,270.0,16,222.0,0,87,11,245.0,0,244.82,,"Ortanca 227,62 → 244,82 TL (+%7,6). İki koşuda ortak 81 üründe fiyatı değişen: 2 (ortak ortanca 233,48 → 233,48 TL); değişim fiyattan değil ürün kümesinden: giren 17 ürün (ortanca 270 TL), çıkan 16 ürün (ortanca 222 TL)."
+Güneş Kremi,50 ml,50,51,734.0,769.0,4.8,48,0,769.0,769.0,3,1080.0,2,479.5,0,47,4,780.0,0,769.0,,Ortanca 734 → 769 TL (aynı düzey).
+Masa Lambası,tümü,35,35,699.0,699.0,0.0,35,0,699.0,699.0,0,,0,,0,31,4,659.0,0,699.0,düşük güven etkisi (4 düşük güvenli satır çıkınca ortanca 699 → 659 TL),Ortanca 699 → 699 TL (aynı düzey).
+Nemlendirici,50 ml,27,25,672.0,672.0,0.0,25,0,672.0,672.0,0,,2,697.25,0,25,0,672.0,0,672.0,,Ortanca 672 → 672 TL (aynı düzey).
+Parfüm,50 ml,40,38,849.0,799.0,-5.9,38,0,799.0,799.0,0,,2,1199.0,0,34,4,849.0,0,799.0,düşük güven etkisi (4 düşük güvenli satır çıkınca ortanca 799 → 849 TL),"Ortanca 849 → 799 TL (-%5,9). İki koşuda ortak 38 üründe fiyatı değişen: 0 (ortak ortanca 799 → 799 TL); değişim fiyattan değil ürün kümesinden: çıkan 2 ürün (ortanca 1.199 TL)."
+Roman,tümü,91,90,285.2,296.05,3.8,85,0,295.0,295.0,5,360.0,6,271.5,0,83,7,300.0,0,296.05,,"Ortanca 285,20 → 296,05 TL (aynı düzey)."
+Ruj,tümü,81,81,453.0,453.0,0.0,78,0,453.0,453.0,3,444.0,3,453.0,0,78,3,444.0,0,453.0,,Ortanca 453 → 453 TL (aynı düzey).
+Çocuk Kitabı,tümü,89,90,175.0,169.94,-2.9,82,0,171.98,171.98,8,154.5,7,223.44,0,70,20,169.94,0,169.94,,"Ortanca 175 → 169,94 TL (aynı düzey)."
+Şampuan,300 ml,4,23,289.0,384.0,32.9,3,0,299.0,299.0,20,461.5,1,239.0,0,23,0,384.0,16,299.0,,"Ortanca 289 → 384 TL (+%32,9). İki koşuda ortak 3 üründe fiyatı değişen: 0 (ortak ortanca 299 → 299 TL); değişim fiyattan değil ürün kümesinden: giren 20 ürün (ortanca 461,50 TL), çıkan 1 ürün (ortanca 239 TL)."
+Şiir Kitabı,tümü,90,89,183.38,184.75,0.7,73,0,185.0,185.0,16,182.38,17,173.67,0,79,10,180.0,0,184.75,,"Ortanca 183,38 → 184,75 TL (aynı düzey)."

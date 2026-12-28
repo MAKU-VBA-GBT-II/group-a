@@ -1,0 +1,100 @@
+{
+  "oturum_id": "20261228-181843-zincir",
+  "oturum_klasoru": "runs/20261228-181843-zincir",
+  "baslangic": "2026-12-28T18:18:43.273271+00:00",
+  "bitis": "2026-12-28T18:21:17.359258+00:00",
+  "gorev": "Mevcut taze data/ajan1-cikti.csv tablosunu teslim kapısından geçir (24 saat içinde tazeyse yeniden tarama yapma); kullanıcı maliyet CSV'si ile analiz et ve kâr denetimi uygula; Ajan 3'ten kâr reddi gelirse ara fiyat kuralını çalıştır.",
+  "acp_araci": "claude",
+  "max_geri_gonderme": 2,
+  "geri_gonderme_sayisi": 1,
+  "maliyet_dosyasi": "runs/20261228-181843-zincir/kullanici-maliyet.csv",
+  "ajan2_cikti_yolu": "runs/20261228-181843-zincir/tur-4-ajan2-cikti.json",
+  "ajan2_fiyat_yolu": "runs/20261228-181843-zincir/tur-4-ajan2-fiyat.csv",
+  "durum": "onay",
+  "adimlar": [
+    {
+      "adim": 1,
+      "rol": "ajan1",
+      "tur": 1,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan1/2026-12-28T21-06-40+03-00.json",
+      "cikti": {
+        "yol": "data/ajan1-cikti.csv",
+        "md5": "f7795f802d5911356826f8e0e622b116",
+        "satir": 1058
+      },
+      "red_yanit": "runs/ajan1/2026-12-12T21-26-41+03-00-red-yanit.json"
+    },
+    {
+      "adim": 2,
+      "rol": "ajan2",
+      "tur": 1,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan2/20261228-211925-onay.json",
+      "zarf": {
+        "durum": "onay",
+        "hedef_ajan": "ajan3",
+        "gerekce": "1058 rakip satırı alındı, 10 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (9 ürün).",
+        "sorunlu_alanlar": []
+      },
+      "zarf_arsiv": "runs/20261228-181843-zincir/tur-2-ajan2-zarf.json",
+      "cikti_md5": "57a0c5c7a699a0d758f7ac3f81ae3e4b"
+    },
+    {
+      "adim": 3,
+      "rol": "ajan3",
+      "tur": 1,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan3/20261228-211959-red.json",
+      "zarf": {
+        "durum": "red",
+        "hedef_ajan": "ajan2",
+        "gerekce": "1 alanda denetim düştü: Parfüm: reddedilen fiyat 799.00 TL, 799.00 − 850.00 = -51.00 TL, birim kâr 0 TL'nin üstünde değil (birim maliyet 850.00 TL).",
+        "sorunlu_alanlar": [
+          "fiyat.satir[4].onerilen_fiyat_tl"
+        ]
+      },
+      "zarf_arsiv": "runs/20261228-181843-zincir/tur-3-ajan3-zarf.json"
+    },
+    {
+      "adim": 4,
+      "rol": "ajan2",
+      "tur": 2,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan2/20261228-212026-onay.json",
+      "zarf": {
+        "durum": "onay",
+        "hedef_ajan": "ajan3",
+        "gerekce": "1058 rakip satırı alındı, 10 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (9 ürün). Ajan 3 reddi (runs/20261228-181843-zincir/tur-3-red-ajan3-to-ajan2.json) üzerine yeniden hesaplandı: Parfüm kampanya_test_et → ara fiyat 999.00 TL.",
+        "sorunlu_alanlar": []
+      },
+      "zarf_arsiv": "runs/20261228-181843-zincir/tur-4-ajan2-zarf.json",
+      "cikti_md5": "d2c388637813896aa83b1792c7cca1c5"
+    },
+    {
+      "adim": 5,
+      "rol": "ajan3",
+      "tur": 2,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan3/20261228-212103-onay.json",
+      "zarf": {
+        "durum": "onay",
+        "hedef_ajan": null,
+        "gerekce": "Raporda listelenen 9 ürün kaynak ve hesap kontrollerini geçti, kâr eşiğini geçti. Karara bağlanmadı: Masa Lambası (veri_topla). Maliyet girilmedi, kârlılık denetlenmedi. (Roman, Deneme, Şiir Kitabı, Çocuk Kitabı)",
+        "sorunlu_alanlar": []
+      },
+      "zarf_arsiv": "runs/20261228-181843-zincir/tur-5-ajan3-zarf.json",
+      "nihai_rapor_md5": "d4dd9d94d280cb19bb4ce17743208712"
+    }
+  ],
+  "son_zarf": {
+    "durum": "onay",
+    "hedef_ajan": null,
+    "gerekce": "Raporda listelenen 9 ürün kaynak ve hesap kontrollerini geçti, kâr eşiğini geçti. Karara bağlanmadı: Masa Lambası (veri_topla). Maliyet girilmedi, kârlılık denetlenmedi. (Roman, Deneme, Şiir Kitabı, Çocuk Kitabı)",
+    "sorunlu_alanlar": []
+  },
+  "son_red_yanit": "runs/ajan1/2026-12-12T21-26-41+03-00-red-yanit.json",
+  "nihai_rapor_yolu": "runs/20261228-181843-zincir/tur-5-ajan3-nihai-rapor.json",
+  "ara_rapor_yolu": null,
+  "hata": null
+}

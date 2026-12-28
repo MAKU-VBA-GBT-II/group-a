@@ -1,0 +1,8 @@
+{
+  "durum": "red",
+  "hedef_ajan": "ajan2",
+  "gerekce": "1 alanda denetim düştü: Parfüm: reddedilen fiyat 799.00 TL, 799.00 − 850.00 = -51.00 TL, birim kâr 0 TL'nin üstünde değil (birim maliyet 850.00 TL).",
+  "sorunlu_alanlar": [
+    "fiyat.satir[4].onerilen_fiyat_tl"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "durum": "onay",
+  "hedef_ajan": "ajan3",
+  "gerekce": "1058 rakip satırı alındı, 10 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (9 ürün). Ajan 3 reddi (runs/20261228-181843-zincir/tur-3-red-ajan3-to-ajan2.json) üzerine yeniden hesaplandı: Parfüm kampanya_test_et → ara fiyat 999.00 TL.",
+  "sorunlu_alanlar": []
+}

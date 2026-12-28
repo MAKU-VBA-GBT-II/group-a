@@ -1,0 +1,69 @@
+{
+  "oturum_id": "20261228-180621-zincir",
+  "oturum_klasoru": "runs/20261228-180621-zincir",
+  "baslangic": "2026-12-28T18:06:21.546602+00:00",
+  "bitis": "2026-12-28T18:17:55.016248+00:00",
+  "gorev": "Gratis, IKEA, Bauhaus ve D&R rakip fiyatlarını taze olarak topla; aynı boy ve 3 yönlü karar kurallarıyla analiz et ve maliyetsiz olarak canlı denetleyip onayla.",
+  "acp_araci": "claude",
+  "max_geri_gonderme": 2,
+  "geri_gonderme_sayisi": 0,
+  "maliyet_dosyasi": null,
+  "ajan2_cikti_yolu": "runs/20261228-180621-zincir/tur-2-ajan2-cikti.json",
+  "ajan2_fiyat_yolu": "runs/20261228-180621-zincir/tur-2-ajan2-fiyat.csv",
+  "durum": "onay",
+  "adimlar": [
+    {
+      "adim": 1,
+      "rol": "ajan1",
+      "tur": 1,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan1/2026-12-28T21-06-40+03-00.json",
+      "cikti": {
+        "yol": "data/ajan1-cikti.csv",
+        "md5": "f7795f802d5911356826f8e0e622b116",
+        "satir": 1058
+      },
+      "red_yanit": "runs/ajan1/2026-12-12T21-26-41+03-00-red-yanit.json"
+    },
+    {
+      "adim": 2,
+      "rol": "ajan2",
+      "tur": 1,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan2/20261228-211152-onay.json",
+      "zarf": {
+        "durum": "onay",
+        "hedef_ajan": "ajan3",
+        "gerekce": "1058 rakip satırı alındı, 10 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (9 ürün).",
+        "sorunlu_alanlar": []
+      },
+      "zarf_arsiv": "runs/20261228-180621-zincir/tur-2-ajan2-zarf.json",
+      "cikti_md5": "56018252c643cffff514b4473d6ba4e0"
+    },
+    {
+      "adim": 3,
+      "rol": "ajan3",
+      "tur": 1,
+      "stop_reason": "end_turn",
+      "alt_iz": "runs/ajan3/20261228-211738-onay.json",
+      "zarf": {
+        "durum": "onay",
+        "hedef_ajan": null,
+        "gerekce": "Raporda listelenen 9 ürün kaynak ve hesap kontrollerini geçti. Karara bağlanmadı: Masa Lambası (veri_topla). Maliyet girilmedi, kârlılık denetlenmedi.",
+        "sorunlu_alanlar": []
+      },
+      "zarf_arsiv": "runs/20261228-180621-zincir/tur-3-ajan3-zarf.json",
+      "nihai_rapor_md5": "b1965c92a7faf309c988936e022d30ce"
+    }
+  ],
+  "son_zarf": {
+    "durum": "onay",
+    "hedef_ajan": null,
+    "gerekce": "Raporda listelenen 9 ürün kaynak ve hesap kontrollerini geçti. Karara bağlanmadı: Masa Lambası (veri_topla). Maliyet girilmedi, kârlılık denetlenmedi.",
+    "sorunlu_alanlar": []
+  },
+  "son_red_yanit": "runs/ajan1/2026-12-12T21-26-41+03-00-red-yanit.json",
+  "nihai_rapor_yolu": "runs/20261228-180621-zincir/tur-3-ajan3-nihai-rapor.json",
+  "ara_rapor_yolu": null,
+  "hata": null
+}

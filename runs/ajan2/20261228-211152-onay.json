@@ -1,0 +1,66 @@
+{
+  "arac": "src/ajan2_analiz.py",
+  "komut": "python src/ajan2_analiz.py --girdi data/ajan1-cikti.csv --urun_listesi data/urun-listesi-web.csv --siparisler data/siparisler-web.csv --cikti data/ajan2-cikti.json --zarf data/ajan2-zarf.json --fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2 --max_geri_gonderme 2",
+  "baslangic": "2026-12-28T21:11:52+03:00",
+  "referans_zamani": "2026-12-28T21:11:52+03:00",
+  "girdiler": {
+    "data/ajan1-cikti.csv": "f7795f802d5911356826f8e0e622b116",
+    "data/urun-listesi-web.csv": "be61c79843122d0a49ab3b200aacb306",
+    "data/siparisler-web.csv": "628b4351250b4065b9669baf233449e7"
+  },
+  "asama": "teslim",
+  "sonuc": {
+    "durum": "onay",
+    "hedef_ajan": "ajan3",
+    "gerekce": "1058 rakip satırı alındı, 10 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (9 ürün).",
+    "sorunlu_alanlar": []
+  },
+  "ozet": {
+    "Nemlendirici": {
+      "fark": -16.82,
+      "eylem": "fiyati_artir"
+    },
+    "Şampuan": {
+      "fark": -29.95,
+      "eylem": "fiyati_artir"
+    },
+    "Parfüm": {
+      "fark": 50.06,
+      "eylem": "kampanya_test_et"
+    },
+    "Güneş Kremi": {
+      "fark": -19.51,
+      "eylem": "fiyati_artir"
+    },
+    "Ruj": {
+      "fark": -16.34,
+      "eylem": "fiyati_artir"
+    },
+    "Masa Lambası": {
+      "fark": -42.92,
+      "eylem": "veri_topla"
+    },
+    "Roman": {
+      "fark": 1.0,
+      "eylem": "fiyati_koru"
+    },
+    "Deneme": {
+      "fark": 1.71,
+      "eylem": "fiyati_koru"
+    },
+    "Şiir Kitabı": {
+      "fark": 2.3,
+      "eylem": "fiyati_koru"
+    },
+    "Çocuk Kitabı": {
+      "fark": 5.33,
+      "eylem": "fiyati_koru"
+    }
+  },
+  "cikti": {
+    "data/ajan2-cikti.json": "56018252c643cffff514b4473d6ba4e0",
+    "data/ajan2-onerilen-fiyat.csv": "a2f0e2f5cd32c189e2085c14548fba53",
+    "data/ajan2-zarf.json": "9cf4b06a9ec3cedcdc750f242c9bed0e"
+  },
+  "bitis": "2026-12-28T21:11:52+03:00"
+}
