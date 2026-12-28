@@ -190,7 +190,8 @@ def birim_uyumlu(beklenen, ad):
 # İngilizce ifadelerin kelimeleri. Yeni İngilizce ifade eklenince kelimesi de buraya eklenir.
 INGILIZCE = set("""after balm body bronzer car carpet cat conditioner contour cream de dog dry eau edp
 edt eye foundation gloss hair hand humidifier lip lipstick liner liquid lotion mask matte mist
-moisturiser moisturizer moisturizing night parfum perfume pet protection room self set shampoo
+moisturiser moisturizer moisturizing night parfum perfume pet professionals
+professionnel protection room self set shampoo
 spray stick sun sunblock sunglasses sunscreen tan tanning tester toilette""".split())
 
 TR_HARF = "a-zçğıöşü"
