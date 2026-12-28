@@ -61,6 +61,27 @@ def trace_url(value):
         return "[maskeli]"
 
 
+_SAFE_TRACE_PROGRAMS = {
+    "git", "curl", "node", "npm", "ls", "cat", "wc", "head", "grep", "playwright",
+}
+_SAFE_TRACE_TOKENS = {
+    "-m", "-c", "-l", "--version", "status", "diff", "log", "show", "unittest", "discover",
+}
+_COMMAND_SEPARATORS = {"&&", ";", "||"}
+_TRACE_SCRIPT_RE = re.compile(r"(?:src|tests)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.py")
+_TRACE_MODULE_RE = re.compile(r"(?:src|tests)(?:\.[A-Za-z0-9_]+)+")
+
+
+def _normalize_python_token(word):
+    """Python yürütülebilir adını ('python' veya 'python3') döndür; değilse None."""
+    raw_name = Path(word.replace("\\", "/")).name.lower()
+    if raw_name in {"python3", "python3.exe"}:
+        return "python3"
+    if raw_name in {"python", "python.exe"}:
+        return "python"
+    return None
+
+
 def trace_command(value):
     if value == DEMO_COMMAND:
         return value
@@ -71,28 +92,34 @@ def trace_command(value):
     if not words:
         return "[maskeli]"
     # Serbest argümanlar; kod, belirteç veya kişisel dosya yolu içerebilir.
-    programs = {"python", "python3", "git", "curl", "node", "npm", "ls", "cat", "wc", "head", "grep", "playwright"}
-    raw_name = Path(words[0].replace("\\", "/")).name.lower()
-    if words[0] in programs:
-        program = words[0]
-    elif raw_name in {"python", "python.exe", "python3"}:
-        program = "python3" if raw_name == "python3" else "python"
-    else:
-        program = "[maskeli]"
-    safe = [program]
-    for index, word in enumerate(words[1:], 1):
-        if (index == 1 and program in {"python", "python3"}
-                and re.fullmatch(r"(?:src|tests)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.py", word)):
+    safe = []
+    has_python = False
+    prev_is_python = False
+    for index, word in enumerate(words):
+        py_name = _normalize_python_token(word)
+        if py_name is not None:
+            safe.append(py_name)
+            has_python = True
+            prev_is_python = True
+            continue
+        if word in _COMMAND_SEPARATORS:
+            has_python = False
+            prev_is_python = False
+            safe.append("[maskeli]")
+            continue
+        if index == 0 and word in _SAFE_TRACE_PROGRAMS:
             safe.append(word)
-        elif (index == 2 and program in {"python", "python3"} and words[1] == "-m"
-              and re.fullmatch(r"(?:src|tests)(?:\.[A-Za-z0-9_]+)+", word)):
+        elif prev_is_python and _TRACE_SCRIPT_RE.fullmatch(word):
+            safe.append(word)
+        elif has_python and index > 0 and words[index - 1] == "-m" and _TRACE_MODULE_RE.fullmatch(word):
             safe.append(word)
         elif word.startswith(("https://", "http://")):
             safe.append(trace_url(word))
-        elif word in {"-m", "-c", "-l", "--version", "status", "diff", "log", "show", "unittest", "discover"}:
+        elif word in _SAFE_TRACE_TOKENS:
             safe.append(word)
         else:
             safe.append("[maskeli]")
+        prev_is_python = False
     return " ".join(safe)
 
 

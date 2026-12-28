@@ -132,6 +132,64 @@ class ACPPipeTest(unittest.TestCase):
             "python src/ajan2_analiz.py",
         )
 
+    def test_compound_and_flagged_python_module_trace(self):
+        cases = [
+            (
+                "python3 -u -m src.ajan1.calistir --urun Ruj",
+                "python3 [maskeli] -m src.ajan1.calistir [maskeli] [maskeli]",
+            ),
+            (
+                "PYTHONUTF8=1 python3 -m src.ajan1.teslim --onay",
+                "[maskeli] python3 -m src.ajan1.teslim [maskeli]",
+            ),
+            (
+                "cd /Users/private/repo && python3 -m src.ajan1.calistir --urun Ruj",
+                "[maskeli] [maskeli] [maskeli] python3 -m src.ajan1.calistir [maskeli] [maskeli]",
+            ),
+            (
+                'python3 -c "print(1)" && python3 -m src.ajan1.teslim',
+                "python3 -c [maskeli] [maskeli] python3 -m src.ajan1.teslim",
+            ),
+            (
+                "PYTHONUTF8=1 C:/Users/private/.venv/Scripts/python3.exe src/ajan2_analiz.py",
+                "[maskeli] python3 src/ajan2_analiz.py",
+            ),
+            (
+                "cd /Users/private/repo ; /Users/private/.venv/bin/python tests/test_acp_cekirdek.py",
+                "[maskeli] [maskeli] [maskeli] python tests/test_acp_cekirdek.py",
+            ),
+            (
+                "false || python3 -m tests.test_acp_cekirdek",
+                "[maskeli] [maskeli] python3 -m tests.test_acp_cekirdek",
+            ),
+        ]
+        for command, expected in cases:
+            with self.subTest(command=command):
+                self.assertEqual(trace_command(command), expected)
+
+    def test_module_trace_negative_cases(self):
+        cases = [
+            (
+                "curl -m src.ajan1.calistir https://example.com",
+                "curl -m [maskeli] https://example.com/",
+            ),
+            (
+                "python3 -m private.secret",
+                "python3 -m [maskeli]",
+            ),
+            (
+                "python3 -c src/private.py",
+                "python3 -c [maskeli]",
+            ),
+            (
+                'python3 -c "print(1)" && curl -m src.foo.bar',
+                "python3 -c [maskeli] [maskeli] [maskeli] -m [maskeli]",
+            ),
+        ]
+        for command, expected in cases:
+            with self.subTest(command=command):
+                self.assertEqual(trace_command(command), expected)
+
     def test_general_tool_trace(self):
         client, events = self.client("eof")
         url = "https://user:secret@example.org/private?token=private#private"
