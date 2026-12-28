@@ -106,9 +106,9 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 | `runs/20261217-180333-zincir/` | **Codex** ile rol sınırı düzeltmeli temiz uçtan uca koşu (ikinci ACP aracı, `#177`), 446 sn, 32 araç çağrısı, 0 rol ihlali | `onay`, geri gönderme 1 |
 | `runs/20261217-181143-zincir/` | Yerel web arayüzünde canlı izin onaylı **Claude** koşusu (`#178`), 24/24 `izin_istendi`/`izin_yaniti` (`allow_once`), 0 rol ihlali | `onay`, geri gönderme 1 |
 | `runs/20261224-194536-zincir/` | Windows 11 temiz klasör `onay` provası (`#176`, PR `#182`, `tests/test-log.md`) | `onay`, geri gönderme 1 |
-| `runs/20261226-212139-zincir/` | Güncel `data/` maliyetsiz tam zincir (`claude`): 4 site / 922 satır (**D&R 4 kitap** dâhil), `#183` aynı boy, `#184` maliyetsiz onay, `#185` 3 yönlü karar | `onay`, geri gönderme 0 |
-| `runs/20261226-213358-zincir/` | Kullanıcı maliyet CSV'siyle kısmi kâr denetimi (`5` kozmetik `yapildi`, `4` kitap `yapilmadi`) (`#184`) | `onay`, geri gönderme 0 |
-| `runs/20261226-213658-zincir/` | `#186` canlı ara fiyat ve üst sınır (`Şampuan` `570 → 419.50 → 269.00 TL`, sonsuz döngüye girmeden durur) | `red_ust_sinir`, geri gönderme 2 |
+| `runs/20261228-180621-zincir/` | Güncel 4 site / 1058 satır (**D&R 4 kitap** + Şampuan 200 kart derin toplama), `#183` aynı boy, `#184` maliyetsiz onay, `#185` 4 karar türü, `neden.py` ve `#198` açık modül izi (`claude`) | `onay`, geri gönderme 0 |
+| `runs/20261228-181843-zincir/` | `#186` canlı ara fiyat (`Parfüm` `799 → RED → 999 TL → ONAY`, maliyet `850 TL`, `denenen_fiyatlar_tl: [799.0, 999.0]`) | `onay`, geri gönderme 1 |
+| `runs/20261228-182122-zincir/` | Güncel `data/` senkron kullanıcı maliyetli temiz onay (5 kozmetik + 4 D&R kitap pozitif kârla onaylı, `#184`/`#185`) | `onay`, geri gönderme 0 |
 
 Her oturumda: `ozet.json` (durum ve adımlar), `oturum.jsonl` (araç izleri), `tur-<n>-…` dosyaları (o turun zarfı).
 
