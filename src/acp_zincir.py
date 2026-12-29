@@ -39,7 +39,18 @@ def _python_command():
 AJAN3_CANLI = Path("data/ajan3-canli-kontrol.csv")
 MALIYET_SUTUNLARI = ("urun", "birim_maliyet_tl", "kaynak", "uretim_zamani")
 TR_TZ = timezone(timedelta(hours=3))
-DEFAULT_TEMPLATE_PRODUCTS = ("Nemlendirici", "Şampuan", "Parfüm", "Güneş Kremi", "Ruj", "Masa Lambası")
+DEFAULT_TEMPLATE_PRODUCTS = (
+    "Nemlendirici",
+    "Şampuan",
+    "Parfüm",
+    "Güneş Kremi",
+    "Ruj",
+    "Masa Lambası",
+    "Roman",
+    "Deneme",
+    "Şiir Kitabı",
+    "Çocuk Kitabı",
+)
 
 
 def build_cost_template_csv(cwd=None):

@@ -72,13 +72,25 @@ def build_decision_rows(ajan2_cikti, nihai_rapor=None, fiyat_satirlari=None):
                     onerilen = medyan
             maliyet = _to_number(rapor_item.get("birim_maliyet_tl"))
             kar = _to_number(rapor_item.get("birim_kar_tl")) if maliyet is not None else None
+            boy = rapor_item["karsilastirilan_boy"] if "karsilastirilan_boy" in rapor_item else item.get("boy")
+            rakip_sayisi = (
+                rapor_item["karsilastirilan_rakip_sayisi"]
+                if "karsilastirilan_rakip_sayisi" in rapor_item
+                else item.get("kullanilan_rakip_sayisi")
+            )
+            denenen_fiyatlar = rapor_item.get("denenen_fiyatlar_tl")
+            if not isinstance(denenen_fiyatlar, list):
+                denenen_fiyatlar = None
             gerekce = str(oneri.get("gerekce") or rapor_item.get("gerekce") or "")
             rows.append({
                 "urun": urun,
                 "eylem": eylem,
                 "karar_etiketi": etiket,
+                "karsilastirilan_boy": boy,
+                "karsilastirilan_rakip_sayisi": rakip_sayisi,
                 "mevcut_fiyat_tl": mevcut,
                 "onerilen_fiyat_tl": onerilen,
+                "denenen_fiyatlar_tl": denenen_fiyatlar,
                 "rakip_medyan_tl": medyan,
                 "fiyat_farki_yuzde": fark,
                 "birim_maliyet_tl": maliyet,
@@ -96,8 +108,11 @@ def build_decision_rows(ajan2_cikti, nihai_rapor=None, fiyat_satirlari=None):
             "urun": urun,
             "eylem": eylem,
             "karar_etiketi": EYLEM_ETIKETLERI.get(eylem, eylem),
+            "karsilastirilan_boy": rapor_item.get("karsilastirilan_boy"),
+            "karsilastirilan_rakip_sayisi": rapor_item.get("karsilastirilan_rakip_sayisi"),
             "mevcut_fiyat_tl": _to_number(rapor_item.get("mevcut_fiyat_tl")),
             "onerilen_fiyat_tl": _to_number(rapor_item.get("onerilen_fiyat_tl")),
+            "denenen_fiyatlar_tl": rapor_item.get("denenen_fiyatlar_tl") if isinstance(rapor_item.get("denenen_fiyatlar_tl"), list) else None,
             "rakip_medyan_tl": _to_number(rapor_item.get("rakip_medyan_tl")),
             "fiyat_farki_yuzde": _to_number(rapor_item.get("fiyat_farki_yuzde")),
             "birim_maliyet_tl": maliyet,
@@ -211,6 +226,7 @@ HTML_PAGE = """<!DOCTYPE html>
           <tr>
             <th>Ürün</th>
             <th>Karar</th>
+            <th>Boy / Rakip</th>
             <th class="num">Mevcut Fiyat</th>
             <th class="num">Önerilen Fiyat</th>
             <th class="num">Rakip Ortancası</th>
@@ -281,6 +297,18 @@ function renderDecisionTable(rows) {
     tdKarar.appendChild(badge);
     tr.appendChild(tdKarar);
 
+    const tdBoy = document.createElement("td");
+    const boyTxt = r.karsilastirilan_boy ? String(r.karsilastirilan_boy) : "boy yok";
+    if (typeof r.karsilastirilan_rakip_sayisi === "number") {
+      tdBoy.textContent = boyTxt + " · n=" + r.karsilastirilan_rakip_sayisi;
+    } else if (r.karsilastirilan_boy) {
+      tdBoy.textContent = boyTxt;
+    } else {
+      tdBoy.textContent = "-";
+      tdBoy.className = "muted";
+    }
+    tr.appendChild(tdBoy);
+
     const tdMevcut = document.createElement("td");
     tdMevcut.className = "num";
     tdMevcut.textContent = fmtTl(r.mevcut_fiyat_tl);
@@ -289,6 +317,13 @@ function renderDecisionTable(rows) {
     const tdOnerilen = document.createElement("td");
     tdOnerilen.className = "num";
     tdOnerilen.textContent = fmtTl(r.onerilen_fiyat_tl);
+    if (Array.isArray(r.denenen_fiyatlar_tl) && r.denenen_fiyatlar_tl.length > 0) {
+      const hist = document.createElement("div");
+      hist.className = "muted";
+      hist.style.fontSize = "11px";
+      hist.textContent = "Denenen: " + r.denenen_fiyatlar_tl.map(fmtTl).join(" → ");
+      tdOnerilen.appendChild(hist);
+    }
     tr.appendChild(tdOnerilen);
 
     const tdMedyan = document.createElement("td");

@@ -62,9 +62,9 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 
 **1 dakikada:**
 - **Alma (`ajan2-alma`):** 19 sütun ve sırası, zorunlu alanlar, izinli değerler, fiyat biçimi, fiyat izi (`ham_fiyat_metni` = karşılaştırma fiyatı), adresler, **72 saat kuralı** (`0 ≤ referans − cekilme_zamani ≤ 72 saat`). Tek satır bile düşerse girdinin tamamı `red → ajan1`; hatalı her alan `satir[<n>].<alan>` yoluyla yazılır.
-- **İşleme (`ajan2-isleme`):** **Normal fiyat normal fiyatla:** bant ve rakip medyanı rakibin liste fiyatıyla; geçici indirim karşılaştırmaya girmez, ürün başına `kampanya_notu` olarak ayrı raporlanır (kaç rakip indirimde, ortalama indirim, indirimli medyan) ve öneri gerekçesinin sonuna not düşülür. Elenmeyen satırlardan rakip medyanı; `fiyat_farki_yuzde = 100 × (bizim − medyan) / medyan`; siparişlerden satış adedi ve ciro (yalnız `Teslim Edildi`); fark–adet ve fark–ciro Pearson.
-- **Öneri:** Medyan yoksa ya da Masa Lambası ise `veri_topla`; fark %10'dan büyükse `kampanya_test_et` (düşür), −%10'dan küçükse `fiyati_artir` (artır, rakip medyanına kadar); arada `fiyati_koru` (#185). Maliyet olmadığı için `kar_durumu = maliyet_eksik`; kâr kararı Ajan 3'ün.
-- **Teslim (`ajan2-teslim`):** `data/ajan2-cikti.json`, `data/ajan2-onerilen-fiyat.csv` (önerilen fiyat kaynağı izlenen bir sayı: liste fiyatımız ya da rakip medyanı), `data/ajan2-zarf.json`. Ajan 3 `red → ajan2` verirse `--red_zarfi` ile düzeltir.
+- **İşleme (`ajan2-isleme`):** **Normal fiyat normal fiyatla:** bant ve rakip medyanı rakibin liste fiyatıyla; geçici indirim karşılaştırmaya girmez, ürün başına `kampanya_notu` olarak ayrı raporlanır (kaç rakip indirimde, ortalama indirim, indirimli medyan) ve öneri gerekçesinin sonuna not düşülür. **Aynı boy kuralı (#183):** Ürün listesinde boyu yazılı ürünlerde (`50 ml`, `300 ml`) yalnız aynı boydaki rakiplerden medyan alınır (`l→ml`, `kg→gr`, `ml` ile `gr` karışmaz; en az `ASGARI_AYNI_BOY_RAKIP = 3` rakip yoksa `veri_topla`). Elenmeyen satırlardan rakip medyanı; `fiyat_farki_yuzde = 100 × (bizim − medyan) / medyan`; siparişlerden satış adedi ve ciro (yalnız `Teslim Edildi`); fark–adet ve fark–ciro Pearson.
+- **Öneri:** Medyan yoksa ya da Masa Lambası ise `veri_topla`; fark %10'dan büyükse `kampanya_test_et` (düşür), −%10'dan küçükse `fiyati_artir` (artır, rakip medyanına kadar); arada `fiyati_koru` (#185). Maliyet girilmediyse `kar_durumu = maliyet_eksik`; girildiyse `denetim_bekliyor` (#184) — kâr kararı Ajan 3'ün.
+- **Teslim (`ajan2-teslim`):** `data/ajan2-cikti.json`, `data/ajan2-onerilen-fiyat.csv` (önerilen fiyat kaynağı izlenen bir sayı: liste fiyatımız ya da rakip medyanı), `data/ajan2-zarf.json`. Ajan 3 `red → ajan2` verirse `--red_zarfi` ile düzeltir; doğrudan liste fiyatına dönmek yerine `(son reddedilen + liste) ÷ 2` (yarım kuruş yukarı) ara fiyatını dener (#186), geri gönderme hakkı biterse liste fiyatını korur.
 - **Çıkış:** `0` onay (`hedef_ajan: ajan3`) · `2` red (`hedef_ajan: ajan1`) · `1` hata.
 
 **Gösterilecek:** `data/ajan2-zarf.json`, `runs/ajan2/<zaman>-red.json` (7 Aralık: 72 saat reddi), `data/ajan2-cikti.json` içinde bir ürünün `kaynaklar` listesi.
@@ -106,6 +106,9 @@ Ajan 1 (toplama) ──CSV──▶ Ajan 2 (analiz) ──JSON──▶ Ajan 3 (
 | `runs/20261217-180333-zincir/` | **Codex** ile rol sınırı düzeltmeli temiz uçtan uca koşu (ikinci ACP aracı, `#177`), 446 sn, 32 araç çağrısı, 0 rol ihlali | `onay`, geri gönderme 1 |
 | `runs/20261217-181143-zincir/` | Yerel web arayüzünde canlı izin onaylı **Claude** koşusu (`#178`), 24/24 `izin_istendi`/`izin_yaniti` (`allow_once`), 0 rol ihlali | `onay`, geri gönderme 1 |
 | `runs/20261224-194536-zincir/` | Windows 11 temiz klasör `onay` provası (`#176`, PR `#182`, `tests/test-log.md`) | `onay`, geri gönderme 1 |
+| `runs/20261228-180621-zincir/` | Güncel 4 site / 1058 satır (**D&R 4 kitap** + Şampuan 200 kart derin toplama), `#183` aynı boy, `#184` maliyetsiz onay, `#185` 4 karar türü, `neden.py` ve `#198` açık modül izi (`claude`) | `onay`, geri gönderme 0 |
+| `runs/20261228-181843-zincir/` | `#186` canlı ara fiyat (`Parfüm` `799 → RED → 999 TL → ONAY`, maliyet `850 TL`, `denenen_fiyatlar_tl: [799.0, 999.0]`) | `onay`, geri gönderme 1 |
+| `runs/20261228-182122-zincir/` | Güncel `data/` senkron kullanıcı maliyetli temiz onay (5 kozmetik + 4 D&R kitap pozitif kârla onaylı, `#184`/`#185`) | `onay`, geri gönderme 0 |
 
 Her oturumda: `ozet.json` (durum ve adımlar), `oturum.jsonl` (araç izleri), `tur-<n>-…` dosyaları (o turun zarfı).
 
