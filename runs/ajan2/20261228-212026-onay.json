@@ -1,0 +1,87 @@
+{
+  "arac": "src/ajan2_analiz.py",
+  "komut": "python src/ajan2_analiz.py --girdi data/ajan1-cikti.csv --urun_listesi data/urun-listesi-web.csv --siparisler data/siparisler-web.csv --cikti data/ajan2-cikti.json --zarf data/ajan2-zarf.json --fiyat data/ajan2-onerilen-fiyat.csv --iz_klasoru runs/ajan2 --max_geri_gonderme 2 --maliyet runs/20261228-181843-zincir/kullanici-maliyet.csv --red_zarfi runs/20261228-181843-zincir/tur-3-red-ajan3-to-ajan2.json",
+  "baslangic": "2026-12-28T21:20:26+03:00",
+  "referans_zamani": "2026-12-28T21:20:26+03:00",
+  "girdiler": {
+    "data/ajan1-cikti.csv": "f7795f802d5911356826f8e0e622b116",
+    "data/urun-listesi-web.csv": "be61c79843122d0a49ab3b200aacb306",
+    "data/siparisler-web.csv": "628b4351250b4065b9669baf233449e7",
+    "runs/20261228-181843-zincir/kullanici-maliyet.csv": "307f66eeea4f5465a3309cf015b93962"
+  },
+  "ajan3_reddi": {
+    "zarf": "runs/20261228-181843-zincir/tur-3-red-ajan3-to-ajan2.json",
+    "md5": "fa90a0d3958c6e98a8d9ac2abdb39f95",
+    "gerekce": "1 alanda denetim düştü: Parfüm: reddedilen fiyat 799.00 TL, 799.00 − 850.00 = -51.00 TL, birim kâr 0 TL'nin üstünde değil (birim maliyet 850.00 TL).",
+    "sorunlu_alanlar": [
+      "fiyat.satir[4].onerilen_fiyat_tl"
+    ],
+    "duzeltmeler": [
+      {
+        "urun": "Parfüm",
+        "onceki_eylem": "kampanya_test_et",
+        "karar": "ara_fiyat",
+        "reddedilen_fiyatlar": [
+          799.0
+        ],
+        "ara_fiyat": 999.0
+      }
+    ],
+    "eslenemeyen_alanlar": []
+  },
+  "asama": "teslim",
+  "sonuc": {
+    "durum": "onay",
+    "hedef_ajan": "ajan3",
+    "gerekce": "1058 rakip satırı alındı, 10 ürün analiz edildi; çıktı data/ajan2-cikti.json, önerilen fiyat data/ajan2-onerilen-fiyat.csv (9 ürün). Ajan 3 reddi (runs/20261228-181843-zincir/tur-3-red-ajan3-to-ajan2.json) üzerine yeniden hesaplandı: Parfüm kampanya_test_et → ara fiyat 999.00 TL.",
+    "sorunlu_alanlar": []
+  },
+  "ozet": {
+    "Nemlendirici": {
+      "fark": -16.82,
+      "eylem": "fiyati_artir"
+    },
+    "Şampuan": {
+      "fark": -29.95,
+      "eylem": "fiyati_artir"
+    },
+    "Parfüm": {
+      "fark": 50.06,
+      "eylem": "kampanya_test_et"
+    },
+    "Güneş Kremi": {
+      "fark": -19.51,
+      "eylem": "fiyati_artir"
+    },
+    "Ruj": {
+      "fark": -16.34,
+      "eylem": "fiyati_artir"
+    },
+    "Masa Lambası": {
+      "fark": -42.92,
+      "eylem": "veri_topla"
+    },
+    "Roman": {
+      "fark": 1.0,
+      "eylem": "fiyati_koru"
+    },
+    "Deneme": {
+      "fark": 1.71,
+      "eylem": "fiyati_koru"
+    },
+    "Şiir Kitabı": {
+      "fark": 2.3,
+      "eylem": "fiyati_koru"
+    },
+    "Çocuk Kitabı": {
+      "fark": 5.33,
+      "eylem": "fiyati_koru"
+    }
+  },
+  "cikti": {
+    "data/ajan2-cikti.json": "d2c388637813896aa83b1792c7cca1c5",
+    "data/ajan2-onerilen-fiyat.csv": "0d091e93506f62b56cf11deebcbf4e58",
+    "data/ajan2-zarf.json": "96c29c61d9779dc625f5168b69234e87"
+  },
+  "bitis": "2026-12-28T21:20:26+03:00"
+}

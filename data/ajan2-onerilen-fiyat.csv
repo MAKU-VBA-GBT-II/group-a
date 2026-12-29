@@ -1,6 +1,10 @@
 urun,onerilen_fiyat_tl,kaynak,uretim_zamani
-Nemlendirici,559.00,data/urun-listesi-web.csv: urun=Nemlendirici; liste_fiyati,2026-12-17T21:19:16+03:00
-Şampuan,269.00,data/urun-listesi-web.csv: urun=Şampuan; liste_fiyati,2026-12-17T21:19:16+03:00
-Parfüm,1199.00,data/urun-listesi-web.csv: urun=Parfüm; liste_fiyati,2026-12-17T21:19:16+03:00
-Güneş Kremi,619.00,data/urun-listesi-web.csv: urun=Güneş Kremi; liste_fiyati,2026-12-17T21:19:16+03:00
-Ruj,379.00,data/urun-listesi-web.csv: urun=Ruj; liste_fiyati,2026-12-17T21:19:16+03:00
+Nemlendirici,672.00,data/ajan2-cikti.json: urun=Nemlendirici; rakip_medyan_fiyati; fiyati_artir,2026-12-28T21:22:04+03:00
+Şampuan,384.00,data/ajan2-cikti.json: urun=Şampuan; rakip_medyan_fiyati; fiyati_artir,2026-12-28T21:22:04+03:00
+Parfüm,799.00,data/ajan2-cikti.json: urun=Parfüm; rakip_medyan_fiyati,2026-12-28T21:22:04+03:00
+Güneş Kremi,769.00,data/ajan2-cikti.json: urun=Güneş Kremi; rakip_medyan_fiyati; fiyati_artir,2026-12-28T21:22:04+03:00
+Ruj,453.00,data/ajan2-cikti.json: urun=Ruj; rakip_medyan_fiyati; fiyati_artir,2026-12-28T21:22:04+03:00
+Roman,299.00,data/urun-listesi-web.csv: urun=Roman; liste_fiyati,2026-12-28T21:22:04+03:00
+Deneme,249.00,data/urun-listesi-web.csv: urun=Deneme; liste_fiyati,2026-12-28T21:22:04+03:00
+Şiir Kitabı,189.00,data/urun-listesi-web.csv: urun=Şiir Kitabı; liste_fiyati,2026-12-28T21:22:04+03:00
+Çocuk Kitabı,179.00,data/urun-listesi-web.csv: urun=Çocuk Kitabı; liste_fiyati,2026-12-28T21:22:04+03:00

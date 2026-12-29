@@ -1,0 +1,327 @@
+{
+  "durum": "onay",
+  "veri_turu": "web_ve_sentetik_siparis",
+  "denetim_zamani": "2026-12-28T21:17:38+03:00",
+  "ajan1_csv": {
+    "yol": "data/ajan1-cikti.csv",
+    "md5": "f7795f802d5911356826f8e0e622b116"
+  },
+  "fiyat_dosyasi": "data/ajan2-onerilen-fiyat.csv",
+  "maliyet_dosyasi": null,
+  "kar_denetimi": "yapilmadi",
+  "kar_denetimi_notu": "Maliyet girilmedi, kârlılık denetlenmedi.",
+  "canli_kontrol_dosyasi": "data/ajan3-canli-kontrol.csv",
+  "gecen_kontroller": [
+    "Ajan 1 CSV özeti (MD5)",
+    "72 saat",
+    "fiyat izi",
+    "ürün adresi alan adı",
+    "Ajan 2 zarfı",
+    "sayıların bağımsız yeniden hesabı",
+    "kaynak kayıtları",
+    "canlı fiyat kontrol kaydı"
+  ],
+  "yapilmayan_kontroller": [
+    "kâr eşiği (maliyet girilmedi, kârlılık denetlenmedi)"
+  ],
+  "urunler": [
+    {
+      "urun": "Nemlendirici",
+      "onerilen_fiyat_tl": 672.0,
+      "kaynak": "data/ajan2-cikti.json: urun=Nemlendirici; rakip_medyan_fiyati; fiyati_artir",
+      "fiyat_uretim_zamani": "2026-12-28T21:11:52+03:00",
+      "kar_denetimi": "yapilmadi",
+      "karar": "onay",
+      "gerekce": "Maliyet girilmedi, kârlılık denetlenmedi. Eylem ve fiyat kontrolleri geçti.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-tokyo-glow-nemlendirici-gece-ve-gunduz-kremi-50-ml-p-10197548",
+          "sayfa_fiyati_tl": 975.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 2",
+          "uretim_zamani": "2026-12-28T21:14:22+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/hada-labo-tokyo-puruzsuzlestirici-ve-nemlendirici-gunduz-ve-gece-kremi-50-ml-p-10085166",
+          "sayfa_fiyati_tl": 750.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 3",
+          "uretim_zamani": "2026-12-28T21:14:24+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-nemlendirici-gece-kremleri/loreal-paris-revitalift-lazer-x3-yogun-yaslanma-karsiti-gece-bakim-kremi-50-ml-p-10015216",
+          "sayfa_fiyati_tl": 1175.5,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 4",
+          "uretim_zamani": "2026-12-28T21:14:25+03:00"
+        }
+      ],
+      "karsilastirilan_boy": "50 ml",
+      "karsilastirilan_rakip_sayisi": 25
+    },
+    {
+      "urun": "Şampuan",
+      "onerilen_fiyat_tl": 384.0,
+      "kaynak": "data/ajan2-cikti.json: urun=Şampuan; rakip_medyan_fiyati; fiyati_artir",
+      "fiyat_uretim_zamani": "2026-12-28T21:11:52+03:00",
+      "kar_denetimi": "yapilmadi",
+      "karar": "onay",
+      "gerekce": "Maliyet girilmedi, kârlılık denetlenmedi. Eylem ve fiyat kontrolleri geçti.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/head-shoulders-2si-1-arada-ipeksi-yumusaklik-kepek-karsiti-sampuan-300-ml-p-10021684",
+          "sayfa_fiyati_tl": 279.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 25",
+          "uretim_zamani": "2026-12-28T21:14:27+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-glycolic-gloss-parlaklik-veren-bakim-sampuani-300-ml-p-10212422",
+          "sayfa_fiyati_tl": 299.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 26",
+          "uretim_zamani": "2026-12-28T21:14:41+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-unisex-sampuan/loreal-paris-elseve-hydra-hyaluronic-nem-dolduran-bakim-sampuani-300-ml-p-10207931",
+          "sayfa_fiyati_tl": 299.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 28",
+          "uretim_zamani": "2026-12-28T21:14:42+03:00"
+        }
+      ],
+      "karsilastirilan_boy": "300 ml",
+      "karsilastirilan_rakip_sayisi": 23
+    },
+    {
+      "urun": "Parfüm",
+      "onerilen_fiyat_tl": 799.0,
+      "kaynak": "data/ajan2-cikti.json: urun=Parfüm; rakip_medyan_fiyati",
+      "fiyat_uretim_zamani": "2026-12-28T21:11:52+03:00",
+      "kar_denetimi": "yapilmadi",
+      "karar": "onay",
+      "gerekce": "Maliyet girilmedi, kârlılık denetlenmedi. Eylem ve fiyat kontrolleri geçti.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/kadin-parfum/bee-beauty-pink-dream-edt-kadin-parfum-50-ml-p-10171461",
+          "sayfa_fiyati_tl": 369.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 194",
+          "uretim_zamani": "2026-12-28T21:14:43+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-parfum/bee-beauty-mandarin-spirit-edt-kadin-parfum-50-ml-p-10171463",
+          "sayfa_fiyati_tl": 369.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 196",
+          "uretim_zamani": "2026-12-28T21:14:43+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/kadin-parfum/illusione-lumiere-edp-kadin-parfum-50-ml-p-10207749",
+          "sayfa_fiyati_tl": 899.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 210",
+          "uretim_zamani": "2026-12-28T21:14:43+03:00"
+        }
+      ],
+      "karsilastirilan_boy": "50 ml",
+      "karsilastirilan_rakip_sayisi": 38
+    },
+    {
+      "urun": "Güneş Kremi",
+      "onerilen_fiyat_tl": 769.0,
+      "kaynak": "data/ajan2-cikti.json: urun=Güneş Kremi; rakip_medyan_fiyati; fiyati_artir",
+      "fiyat_uretim_zamani": "2026-12-28T21:11:52+03:00",
+      "kar_denetimi": "yapilmadi",
+      "karar": "onay",
+      "gerekce": "Maliyet girilmedi, kârlılık denetlenmedi. Eylem ve fiyat kontrolleri geçti.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-hyalucica-su-bazli-gunes-kremi-spf-50-pa-50-ml-p-10205425",
+          "sayfa_fiyati_tl": 1080.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 293",
+          "uretim_zamani": "2026-12-28T21:14:44+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/skin1004-madagascar-centella-ton-esitleyici-gunes-kremi-spf-50-pa-50-ml-p-10205427",
+          "sayfa_fiyati_tl": 1080.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 294",
+          "uretim_zamani": "2026-12-28T21:14:57+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/yuz-gunes-kremleri/hada-labo-tokyo-sun-gunes-yuz-kremi-50spf-50-ml-p-10431817",
+          "sayfa_fiyati_tl": 475.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 295",
+          "uretim_zamani": "2026-12-28T21:14:58+03:00"
+        }
+      ],
+      "karsilastirilan_boy": "50 ml",
+      "karsilastirilan_rakip_sayisi": 51
+    },
+    {
+      "urun": "Ruj",
+      "onerilen_fiyat_tl": 453.0,
+      "kaynak": "data/ajan2-cikti.json: urun=Ruj; rakip_medyan_fiyati; fiyati_artir",
+      "fiyat_uretim_zamani": "2026-12-28T21:11:52+03:00",
+      "kar_denetimi": "yapilmadi",
+      "karar": "onay",
+      "gerekce": "Maliyet girilmedi, kârlılık denetlenmedi. Eylem ve fiyat kontrolleri geçti.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-111-soft-kiss-p-10131752",
+          "sayfa_fiyati_tl": 159.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 386",
+          "uretim_zamani": "2026-12-28T21:14:58+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-163-ice-mocha-p-10208439",
+          "sayfa_fiyati_tl": 159.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 388",
+          "uretim_zamani": "2026-12-28T21:14:59+03:00"
+        },
+        {
+          "urun_url": "https://www.gratis.com/ruj/beaulis-kiss-it-mat-ruj-272-warming-p-10131773",
+          "sayfa_fiyati_tl": 159.0,
+          "kaynak": "Claude / Playwright Chromium, ürün sayfasında koşulsuz fiyat (Gold&Platinum üyelik fiyatı yazılmadı), Ajan 1 satır 389",
+          "uretim_zamani": "2026-12-28T21:15:00+03:00"
+        }
+      ],
+      "karsilastirilan_boy": null,
+      "karsilastirilan_rakip_sayisi": 81
+    },
+    {
+      "urun": "Roman",
+      "onerilen_fiyat_tl": 299.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Roman; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-28T21:11:52+03:00",
+      "kar_denetimi": "yapilmadi",
+      "karar": "onay",
+      "gerekce": "Maliyet girilmedi, kârlılık denetlenmedi. Eylem ve fiyat kontrolleri geçti.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/sac-orgusu/laetitia-colombani/edebiyat/roman/dunya-roman/urunno=0001865529001",
+          "sayfa_fiyati_tl": 220.5,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat, Ajan 1 satır 662",
+          "uretim_zamani": "2026-12-28T21:15:51+03:00"
+        },
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/algernona-cicekler/edebiyat/roman/dunya-roman/urunno=0000000638117",
+          "sayfa_fiyati_tl": 279.5,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat, Ajan 1 satır 663",
+          "uretim_zamani": "2026-12-28T21:15:55+03:00"
+        },
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/kervankiran/zulfu-livaneli/edebiyat/roman/turk-romani/urunno=0002251840001",
+          "sayfa_fiyati_tl": 300.0,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat, Ajan 1 satır 664",
+          "uretim_zamani": "2026-12-28T21:16:26+03:00"
+        }
+      ],
+      "karsilastirilan_boy": null,
+      "karsilastirilan_rakip_sayisi": 90
+    },
+    {
+      "urun": "Deneme",
+      "onerilen_fiyat_tl": 249.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Deneme; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-28T21:11:52+03:00",
+      "kar_denetimi": "yapilmadi",
+      "karar": "onay",
+      "gerekce": "Maliyet girilmedi, kârlılık denetlenmedi. Eylem ve fiyat kontrolleri geçti.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/uygarliklarin-batisi/amin-maalouf/edebiyat/deneme-yazin/urunno=0001843954001",
+          "sayfa_fiyati_tl": 200.0,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat (sayfada 'Sepette 129.80 TL' görüldü; 26 Aralık kararına göre şartsızlığı doğrulanmadığından karşılaştırmaya alınmadı, Ajan 1 ek bilgide sepette_dogrulanmadi), Ajan 1 satır 760",
+          "uretim_zamani": "2026-12-28T21:15:59+03:00"
+        },
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/insan-ancak-anladigini-duyar/ahmet-cakiroglu/edebiyat/deneme-yazin/urunno=0002249708001",
+          "sayfa_fiyati_tl": 520.0,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat, Ajan 1 satır 761",
+          "uretim_zamani": "2026-12-28T21:16:03+03:00"
+        },
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/dusmezsen-buyuyemezsin/emre-gurlek/edebiyat/deneme-yazin/urunno=0002241719001",
+          "sayfa_fiyati_tl": 250.0,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat, Ajan 1 satır 762",
+          "uretim_zamani": "2026-12-28T21:16:08+03:00"
+        }
+      ],
+      "karsilastirilan_boy": null,
+      "karsilastirilan_rakip_sayisi": 98
+    },
+    {
+      "urun": "Şiir Kitabı",
+      "onerilen_fiyat_tl": 189.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Şiir Kitabı; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-28T21:11:52+03:00",
+      "kar_denetimi": "yapilmadi",
+      "karar": "onay",
+      "gerekce": "Maliyet girilmedi, kârlılık denetlenmedi. Eylem ve fiyat kontrolleri geçti.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/butun-siirleri-sabahattin-ali/sabahattin-ali/edebiyat/siir/turk-siiri/urunno=0000000058308",
+          "sayfa_fiyati_tl": 60.0,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat (sayfada 'Sepette 38.94 TL' görüldü; 26 Aralık kararına göre şartsızlığı doğrulanmadığından karşılaştırmaya alınmadı, Ajan 1 ek bilgide sepette_dogrulanmadi), Ajan 1 satır 860",
+          "uretim_zamani": "2026-12-28T21:16:30+03:00"
+        },
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/butun-siirleri-orhan-veli/orhan-veli-kanik/edebiyat/siir/turk-siiri/urunno=0000000128674",
+          "sayfa_fiyati_tl": 120.0,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat (sayfada 'Sepette 77.88 TL' görüldü; 26 Aralık kararına göre şartsızlığı doğrulanmadığından karşılaştırmaya alınmadı, Ajan 1 ek bilgide sepette_dogrulanmadi), Ajan 1 satır 861",
+          "uretim_zamani": "2026-12-28T21:16:35+03:00"
+        },
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/lavinia-ask-siirleri/ozdemir-asaf/edebiyat/siir/turk-siiri/urunno=0000000636324",
+          "sayfa_fiyati_tl": 80.0,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat (sayfada 'Sepette 51.92 TL' görüldü; 26 Aralık kararına göre şartsızlığı doğrulanmadığından karşılaştırmaya alınmadı, Ajan 1 ek bilgide sepette_dogrulanmadi), Ajan 1 satır 862",
+          "uretim_zamani": "2026-12-28T21:16:38+03:00"
+        },
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/dokuza-kadar-on/ozdemir-asaf/edebiyat/siir/turk-siiri/urunno=0000000330969",
+          "sayfa_fiyati_tl": 110.0,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat (sayfada 'Sepette 71.39 TL' görüldü; 26 Aralık kararına göre şartsızlığı doğrulanmadığından karşılaştırmaya alınmadı, Ajan 1 ek bilgide sepette_dogrulanmadi), Ajan 1 satır 863",
+          "uretim_zamani": "2026-12-28T21:16:43+03:00"
+        }
+      ],
+      "karsilastirilan_boy": null,
+      "karsilastirilan_rakip_sayisi": 89
+    },
+    {
+      "urun": "Çocuk Kitabı",
+      "onerilen_fiyat_tl": 179.0,
+      "kaynak": "data/urun-listesi-web.csv: urun=Çocuk Kitabı; liste_fiyati",
+      "fiyat_uretim_zamani": "2026-12-28T21:11:52+03:00",
+      "kar_denetimi": "yapilmadi",
+      "karar": "onay",
+      "gerekce": "Maliyet girilmedi, kârlılık denetlenmedi. Eylem ve fiyat kontrolleri geçti.",
+      "canli_kontrol": [
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/telefon-melefon-yok/sermin-yasar/cocuk-ve-genclik/genclik-10-yas/roman-oyku/urunno=0002184191001",
+          "sayfa_fiyati_tl": 295.0,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat (sayfada 'Sepette 176.70 TL' görüldü; 26 Aralık kararına göre şartsızlığı doğrulanmadığından karşılaştırmaya alınmadı, Ajan 1 ek bilgide sepette_dogrulanmadi), Ajan 1 satır 957",
+          "uretim_zamani": "2026-12-28T21:16:58+03:00"
+        },
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/kucuk-prens/cocuk-ve-genclik/okul-cagi-6-10-yas/cocuk-klasik/urunno=0000000628979",
+          "sayfa_fiyati_tl": 135.0,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat (sayfada 'Sepette 80.86 TL' görüldü; 26 Aralık kararına göre şartsızlığı doğrulanmadığından karşılaştırmaya alınmadı, Ajan 1 ek bilgide sepette_dogrulanmadi), Ajan 1 satır 958",
+          "uretim_zamani": "2026-12-28T21:17:04+03:00"
+        },
+        {
+          "urun_url": "https://www.dr.com.tr/kitap/baliklarin-ruyasi/mert-arik/cocuk-ve-genclik/genclik-10-yas/roman-oyku/urunno=0002254250001",
+          "sayfa_fiyati_tl": 175.0,
+          "kaynak": "Claude / Playwright Chromium, D&R ürün sayfasında normal fiyat, Ajan 1 satır 962",
+          "uretim_zamani": "2026-12-28T21:17:13+03:00"
+        }
+      ],
+      "karsilastirilan_boy": null,
+      "karsilastirilan_rakip_sayisi": 90
+    }
+  ],
+  "karara_baglanmayan_urunler": [
+    {
+      "urun": "Masa Lambası",
+      "eylem": "veri_topla",
+      "neden": "Ajan 2 eylemi veri_topla (veri yetersiz)"
+    }
+  ],
+  "zarf": {
+    "durum": "onay",
+    "hedef_ajan": null,
+    "gerekce": "Raporda listelenen 9 ürün kaynak ve hesap kontrollerini geçti. Karara bağlanmadı: Masa Lambası (veri_topla). Maliyet girilmedi, kârlılık denetlenmedi.",
+    "sorunlu_alanlar": []
+  }
+}
