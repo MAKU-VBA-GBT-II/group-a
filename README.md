@@ -10,7 +10,7 @@ Sistem **Zed ACP v1** (`initialize` → `session/new` → `session/prompt`) prot
 
 | Bileşen | Rol ve Sorumluluk | Temel Çıktı / Zarf |
 |---|---|---|
-| **Ajan 1** (Toplama — `src/ajan1/`) | Gratis, IKEA ve Bauhaus ürün sayfalarından `robots.txt` kurallarına uyarak koşulsuz rakip fiyatlarını Playwright ile toplar ve `teslim.py` kapısından geçirir. | `data/ajan1-cikti.csv` (19 sütun), `runs/ajan1/<zaman>.json` |
+| **Ajan 1** (Toplama — `src/ajan1/`) | Gratis, IKEA, Bauhaus ve D&R ürün sayfalarından `robots.txt` kurallarına uyarak koşulsuz rakip fiyatlarını Playwright ile toplar ve `teslim.py` kapısından geçirir. | `data/ajan1-cikti.csv` (19 sütun), `runs/ajan1/<zaman>.json` |
 | **Ajan 2** (Analiz — `src/ajan2_analiz.py`) | Ajan 1 tablosunu `docs/mesaj-bicimi.md` sözleşmesine göre doğrular; 72 saatten eski veya bozuk veride `red` zarfıyla Ajan 1'e döner. Geçerli veriyi siparişlerle birleştirip rakip medyanı, fiyat farkı, ciro, Pearson ilişkisi ve fiyat/kampanya önerisi üretir. | `data/ajan2-cikti.json`, `data/ajan2-onerilen-fiyat.csv`, `data/ajan2-zarf.json` |
 | **Ajan 3** (Denetim — `src/ajan3_denetim.py`) | Ajan 1 CSV MD5 özetini, 72 saat kuralını, fiyat izlerini ve kaynak kayıtlarını ham dosyalardan bağımsız yeniden hesaplar; birim kâr eşiğini ve canlı kontrol kayıtlarını (`data/ajan3-canli-kontrol.csv`) denetler. Eksik girdide `beklemede`, hatada gerekçeli `red` (`ajan1` veya `ajan2`), onayda nihai rapor yazar. | `data/ajan3-nihai-rapor.json` / `data/ajan3-ara-rapor.json`, `data/ajan3-zarf.json` |
 | **Çekirdek ve Geri Gönderme** (`src/acp_cekirdek.py`, `src/acp_zincir.py`, `src/acp_web.py`) | **Ajan 1 → Ajan 2 → Ajan 3** zincirini çalıştırır. İsteğe bağlı kullanıcı maliyet CSV yükleme ve boş şablon indirme (`/api/maliyet-sablonu`), `red` zarfında `max_geri_gonderme = 2` turlu yeniden yönlendirme, tek tıkla izin onayı, üç yönlü karar tablosu (**Artır** / **Koru** / **Düşür**, mevcut ve önerilen fiyat yan yana) ve birleşik oturum kaydı (`runs/<oturum-id>/`) sunar. | `runs/<oturum-id>/ozet.json`, `runs/<oturum-id>/oturum.jsonl` |
@@ -65,7 +65,7 @@ Terminal üzerinden `--demo`, `--prompt` veya `--zincir` modlarını çalıştı
 - **`codex`**: `npx -y @agentclientprotocol/codex-acp`
 - **`vibe`**: `vibe-acp`
 
-Ayrıca ortak zaman aşımı (`zaman_asimi_saniye`), rol bazlı zaman aşımları (`rol_zaman_asimi_saniye`: `ajan1: 600`, `ajan2: 300`, `ajan3: 300`) ve geri gönderme üst sınırı (`max_geri_gonderme: 2`) bu dosyada tanımlanır. Web arayüzündeki `ACP Aracı` seçicisinden veya terminalde `--ajan claude|codex|vibe` parametresiyle araç değiştirilebilir.
+Ayrıca ortak zaman aşımı (`zaman_asimi_saniye`), rol bazlı zaman aşımları (`rol_zaman_asimi_saniye`: `ajan1: 600`, `ajan2: 300`, `ajan3: 600`) ve geri gönderme üst sınırı (`max_geri_gonderme: 2`) bu dosyada tanımlanır. Web arayüzündeki `ACP Aracı` seçicisinden veya terminalde `--ajan claude|codex|vibe` parametresiyle araç değiştirilebilir.
 
 ## Gerçek Uçtan Uca Koşudan Örnek Çıktı Özeti
 

@@ -56,7 +56,7 @@ Bu belge, üç ajanın Çekirdek (`src/acp_cekirdek.py`, `src/acp_zincir.py`, `s
 
 - `ajan1`: **`600` saniye** (`>= 600 sn`, #113 kararı — Playwright tarama + teslim kapısı)
 - `ajan2`: **`300` saniye** (CSV/sipariş analizi + ACP/izin payı; Codex çoklu adım toleransı)
-- `ajan3`: **`300` saniye** (bağımsız yeniden hesap + canlı fiyat kontrolü + ACP/izin payı)
+- `ajan3`: **`600` saniye** (bağımsız yeniden hesap + D&R kitaplarıyla artan canlı fiyat kontrolü + ACP/izin payı)
 - `max_geri_gonderme`: **`2`**
 
 ```json
@@ -67,7 +67,7 @@ Bu belge, üç ajanın Çekirdek (`src/acp_cekirdek.py`, `src/acp_zincir.py`, `s
   "rol_zaman_asimi_saniye": {
     "ajan1": 600,
     "ajan2": 300,
-    "ajan3": 300
+    "ajan3": 600
   },
   "ajanlar": {
     "claude": {
